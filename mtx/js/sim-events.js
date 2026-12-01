@@ -34,22 +34,22 @@
   const SCENARIOS = window.MTX_SIM_SCENARIOS || [];
 
   const MODALS = {
-    manager: "#modalPersonalManager",
-    sponsor: "#modalSponsorContract",
+    manager: "#modalOffer",   // Manager / Sponsor = the Choose page (components/offer-page.js)
+    sponsor: "#modalOffer",
     interview: "#modalInterviewEvent",
     social: "#modalSocialRandomEvent",
     post: "#modalSocialPost"
   };
   const ITEMS = {
-    manager: "#modalPersonalManager .ev-modal__cards > .ev-card",   // direct children: the back faces are .ev-card too
-    sponsor: "#modalSponsorContract .ev-modal__cards > .ev-card",
     interview: "#modalInterviewEvent .iv-choice",
     social: "#modalSocialRandomEvent .ev-modal__cards > .ev-card",
     post: "#modalSocialPost .sp-reply"
   };
   const FLIPPABLE = ["manager", "sponsor", "social"];
-  // Manager / Sponsor / Random Event need a hold on A (or mouse / touch) to select; Interview and posts are a tap.
-  const HOLD_SELECT = ["manager", "sponsor", "social"];
+  // Random Event needs a hold on A (or mouse / touch) to select; Interview and posts are a tap.
+  // Manager / Sponsor: the Choose page asks in a dialog instead (offer-page.js).
+  const OFFER = ["manager", "sponsor"];
+  const HOLD_SELECT = ["social"];
   const DECLINE_TEXT = {
     manager: { title: "Decline this offer?", body: "Going back counts as declining the manager offer.", done: "Manager offer declined" },
     sponsor: { title: "Decline this offer?", body: "Going back counts as declining the sponsor offer.", done: "Sponsor offer declined" },
@@ -57,12 +57,10 @@
     social: { title: "Decline this event?", body: "Going back counts as declining the event.", done: "Event declined" },
     post: { title: "Decline this mention?", body: "Going back counts as declining the mention.", done: "Mention declined" }
   };
-  const DECLINE_BTN = { manager: "#btnDeclineManager", sponsor: "#btnDeclineSponsor" };
+  const DECLINE_BTN = {};
   // chance of a manager offer on a Simulate day (after day 0): TESTING values, lower before shipping (0.35 / 0.08)
   const MANAGER_CHANCE = { empty: 0.50, hired: 0.35 };
   const CONFIRM_BTN = {
-    manager: "#btnConfirmManager",
-    sponsor: "#btnConfirmSponsor",
     interview: "#btnConfirmInterview",
     social: "#btnConfirmSocialEvent",
     post: "#btnConfirmSocialPost"
@@ -105,7 +103,7 @@
        sponsorNote()           -> "Name · 2 days left" for the replace note
        hireManager(id)         -> manager object or null (also redraws the cards)
        signSponsor(id)         -> { spon, previous } or null (also redraws the cards)
-       cardBack(kind, id)      -> back face html for an offer card ("mgr" | "spon") */
+       encounter(type)         -> Manager / Sponsor encounter data for the Choose page (offer-page.js) */
   function create(api, host) {
     let active = null;      // open popup type
     let index = 0;          // focused choice
@@ -123,11 +121,64 @@
       onDone: () => decline(),
       onCancel: ({ quick, notify }) => { if (quick && notify) api.toast("Hold to decline"); }
     });
+    // Manager / Sponsor Choose page: Method(data) = page.open(kind, encounter); encounter null = nothing to choose
+    const offer = window.MTX_OFFER.create(api, {
+      replaceNote(kind) {
+        if (kind === "spon") return host.hasSponsor() ? `Signing replaces your current contract: ${host.sponsorNote().replace(/<[^>]+>/g, "")}` : "";
+        const cur = host.currentManagerName?.() || "";
+        return cur ? `Hiring replaces your manager ${cur}` : "";
+      },
+      choose(kind, card) {
+        active = null;
+        const id = kind === "mgr" ? card.id : `${card.id}|${card.tier}|${card.li}`;
+        if (kind === "mgr") {
+          const previous = host.currentManagerName?.() || "";
+          const mgr = host.hireManager(id);
+          if (!mgr) return;
+          host.nextDay(1);
+          const msg = previous && previous !== mgr.name ? `Manager replaced: ${previous} → ${mgr.name}`
+            : previous ? `Manager kept: ${mgr.name}` : `Manager hired: ${mgr.name}`;
+          api.toast(msg);
+          api.log(`${msg} (${mgr.role})`, "action");
+        } else {
+          const res = host.signSponsor(id);
+          if (!res) return;
+          const { spon, previous } = res;
+          host.nextDay(2);
+          const msg = previous && previous.id !== spon.id
+            ? `Sponsor replaced: ${previous.name} → ${spon.name}`
+            : previous ? `Sponsor renewed: ${spon.name}` : `Sponsor signed: ${spon.name}`;
+          api.toast(msg);
+          api.log(`${msg} (Tier ${spon.tier})`, "action");
+        }
+        api.rumble(100, 0.4);
+      },
+      decline(kind, empty) {
+        active = null;
+        const label = empty ? `No ${kind === "mgr" ? "manager" : "sponsor"} offer today` : DECLINE_TEXT[kind === "mgr" ? "manager" : "sponsor"].done;
+        api.toast(label);
+        api.log(label, "action");
+        api.rumble(60, 0.25);
+      }
+    });
     let question = null;    // current interview question
     let offered = [];       // current random event cards (the rolled scenario's set)
     let scenario = null;    // current Random Event scenario (window.MTX_SIM_SCENARIOS)
 
     // ---------------------------------------------------------------- roll
+    // Manager / Sponsor offer chances (shared by the day roll and the Dev Tools re-roll)
+    function offerChances() {
+      return { manager: host.hasManager?.() ? MANAGER_CHANCE.hired : MANAGER_CHANCE.empty, sponsor: host.hasSponsor() ? 0.15 : 0.40 };
+    }
+    // Dev Tools: only the offer branch of the roll (manager vs sponsor at the same weights), then the Choose page
+    // with freshly rolled cards (host.encounter). Each call rolls again, so it can be pressed over and over.
+    function rollOffer() {
+      const c = offerChances();
+      const type = Math.random() * (c.manager + c.sponsor) < c.manager ? "manager" : "sponsor";
+      open(type);
+      return type;
+    }
+
     function advance() {
       const day = host.getSimDayCount();
       if (day === 0) return open("manager");
@@ -138,8 +189,7 @@
       // MANAGER_CHANCE is raised for testing (shipping values were 0.35 empty / 0.08 hired).
       //   no manager, no sponsor:  manager 50  sponsor 40  interview  2.6  event  2.6  post  3.1  normal 1.8
       //   both filled:             manager 35  sponsor 15  interview 12.9  event 12.9  post 15.3  normal 8.8
-      const managerChance = host.hasManager?.() ? MANAGER_CHANCE.hired : MANAGER_CHANCE.empty;
-      const sponsorChance = host.hasSponsor() ? 0.15 : 0.40;
+      const { manager: managerChance, sponsor: sponsorChance } = offerChances();
       const rest = [["interview", 22], ["social", 22], ["post", 26], [null, 15]];   // null = normal training day
       const restTotal = rest.reduce((s, [, w]) => s + w, 0);
       const left = 1 - managerChance - sponsorChance;
@@ -248,29 +298,19 @@
               <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
             </svg>`;
 
-    // manager / sponsor offer cards: add the back face once (data from screen-manager.js)
-    function addOfferBacks() {
-      ["manager", "sponsor"].forEach(type => {
-        api.$$(ITEMS[type]).forEach(card => {
-          card.querySelector(".ev-back")?.remove();
-          const html = host.cardBack(type === "manager" ? "mgr" : "spon", card.dataset.flowId);
-          if (!html) return;
-          card.insertAdjacentHTML("beforeend", html);
-          card.lastElementChild.classList.add("ev-back");
-        });
-      });
-    }
-
     // ---------------------------------------------------------------- open / close
-    function open(type) {
+    // encounter (Manager / Sponsor only): omitted = host.encounter(type) (the career's own data), null = nothing to choose
+    function open(type, encounter) {
       active = type;
       index = 0;
       Object.values(MODALS).forEach(sel => { const el = api.$(sel); if (el) el.style.display = "none"; });
-      if (type === "sponsor") renderReplaceNote();
+      if (OFFER.includes(type)) {
+        offer.open(type, encounter === undefined ? host.encounter(type) : encounter);
+        return;
+      }
       if (type === "post") api.getScreen("media")?.prepareMention?.();
       if (type === "interview") renderInterview();
       if (type === "social") renderEvents();
-      if (type === "manager" || type === "sponsor") addOfferBacks();
       api.$$(ITEMS[type]).forEach(c => c.classList.remove("is-flipped"));
       const target = api.$(MODALS[type]);
       if (target) {
@@ -283,19 +323,13 @@
 
     function close() {
       if (!active) return;
+      if (OFFER.includes(active)) { offer.close(); active = null; index = 0; return; }
       hold.cancel();
       declineHold.cancel();
       const target = api.$(MODALS[active]);
       if (target) target.style.display = "none";
       active = null;
       index = 0;
-    }
-
-    function renderReplaceNote() {
-      const note = api.$("#sponsorReplaceNote");
-      if (!note) return;
-      note.hidden = !host.hasSponsor();
-      if (host.hasSponsor()) note.innerHTML = `Signing replaces your current contract<br>${host.sponsorNote()}`;
     }
 
     // ---------------------------------------------------------------- focus / navigation / flip
@@ -322,6 +356,7 @@
 
     function handleNav(dir) {
       if (!active) return false;
+      if (OFFER.includes(active)) return offer.handleNav(dir);
       const list = items();
       if (!list.length) return false;
       const vertical = active === "interview" || active === "post";
@@ -334,6 +369,7 @@
 
     function handleConfirm() {
       if (!active) return false;
+      if (OFFER.includes(active)) return offer.handleConfirm();
       if (isSelectHoldReady()) {
         if (!hold.active) api.toast("Hold to select");
         return true;
@@ -345,6 +381,7 @@
     // Back = decline, after a dialog; Cancel (or B again) stays on the cards
     function handleCancel() {
       if (!active) return false;
+      if (OFFER.includes(active)) return offer.handleCancel();
       hold.cancel();
       declineHold.cancel();
       window.MTX_UI.dialog.open({
@@ -360,6 +397,7 @@
     // Y = flip the focused card, X = hold to decline the offer (manager / sponsor; let go = cancelDeclineHold)
     function handleAux(btn) {
       if (!active) return false;
+      if (OFFER.includes(active)) return offer.handleAux(btn);
       if (btn === "y") return flip() || true;
       if (btn === "x") startDeclineHold();
       return true;
@@ -404,28 +442,7 @@
       if (!el) return;
       const id = el.dataset.flowId;
 
-      if (active === "manager") {
-        const previous = host.currentManagerName?.() || "";
-        const mgr = host.hireManager(id);
-        if (!mgr) return;
-        host.nextDay(1);
-        close();
-        const msg = previous && previous !== mgr.name ? `Manager replaced: ${previous} → ${mgr.name}`
-          : previous ? `Manager kept: ${mgr.name}` : `Manager hired: ${mgr.name}`;
-        api.toast(msg);
-        api.log(`${msg} (${mgr.role})`, "action");
-      } else if (active === "sponsor") {
-        const res = host.signSponsor(id);
-        if (!res) return;
-        const { spon, previous } = res;
-        host.nextDay(2);
-        close();
-        const msg = previous && previous.id !== spon.id
-          ? `Sponsor replaced: ${previous.name} → ${spon.name}`
-          : previous ? `Sponsor renewed: ${spon.name}` : `Sponsor signed: ${spon.name}`;
-        api.toast(msg);
-        api.log(`${msg} (${spon.role})`, "action");
-      } else if (active === "interview") {
+      if (active === "interview") {
         // tone result rolled from the sheet's weighted table (Level 1)
         const rows = DATA.interview.results[id] || [];
         const res = rows.length ? weighted(rows, r => r.w).lines.map(resultText).join(" · ") : "Confirmed";
@@ -459,6 +476,7 @@
 
     // ---------------------------------------------------------------- mouse / touch (delegated: cards are re-rendered)
     function bind() {
+      offer.bind();
       HOLD_SELECT.forEach(type => {
         const root = api.$(MODALS[type]);
         const btn = api.$(CONFIRM_BTN[type]);
@@ -505,7 +523,7 @@
     }
 
     return {
-      advance, open, close, bind, flip,
+      advance, rollOffer, open, close, bind, flip,
       isOpen: () => active !== null,
       handleNav, handleConfirm, handleCancel, handleAux,
       isSelectHoldReady, startSelectHold, cancelSelectHold, startDeclineHold, cancelDeclineHold

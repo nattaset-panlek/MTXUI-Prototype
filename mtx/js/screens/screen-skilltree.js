@@ -173,6 +173,8 @@
       unlockRule = "any";
       api.store.set("unlockRule", "any");
     }
+    window.MTX_SILK?.attach(api.screens?.skilltree);   // New look ribbons (components/skilltree-silk.js), on / off from Dev > Skill tree look
+    silkColor();
     buildTree();
     initHoldListeners();
     updateTree();
@@ -203,6 +205,8 @@
     if (scr && root) scr.dataset.first = root.id;
     buildTree();
     updateTree();
+    window.MTX_SILK?.snap();   // new style: ribbons start in their state, no fade from the old tree
+    silkColor();
     if (root) focusCamera(root.id);
     return true;
   }
@@ -210,6 +214,7 @@
   function focus(el) {
     if (el && el.classList.contains("tnode")) {
       focusCamera(el.dataset.id);
+      window.MTX_SILK?.focus(el.dataset.id);   // ribbons on the focused node's links brighten
       renderNodeInfo(el.dataset.id);
       if (detailOpen && detailOpen !== el.dataset.id) {
         cancelUnlockHold();
@@ -225,6 +230,7 @@
     coreName = `${style.title} core`;
     TYPE_COLOR.root = style.color;
     if (!api) return;
+    silkColor();
     if (!syncStyle() && api.screens?.skilltree?.classList?.contains?.("is-active")) updateTree();
   }
 
@@ -283,6 +289,11 @@
       p.classList.toggle("is-on", a && b);
       p.classList.toggle("is-ready", a && !b);
     });
+    // New look: same link states for the WebGL ribbons (on = lit, ready = can unlock next, off = locked)
+    window.MTX_SILK?.setStates(new Map(TREE.edges.map(e => {
+      const a = linkMet(e.from, e.to), b = owned.has(e.to);
+      return [e.from + ">" + e.to, a && b ? "on" : a ? "ready" : "off"];
+    })), api.getFocused?.()?.dataset?.id);
     api.$$("#s-skilltree .tree-rail i").forEach((g, i) => g.classList.toggle("is-on",
       TREE.nodes.some(n => owned.has(n.id) && !n.base && n.y > GATES[i] && (GATES[i + 1] === undefined || n.y < GATES[i + 1]))));
     const pts = api.bind("skillPts");
@@ -440,6 +451,8 @@
   const vfxOff = k => api?.screens?.skilltree?.classList.contains("no-vfx-" + k);   // Dev > Skill tree VFX toggles
   function yantraRipple(id) {
     requestAnimationFrame(() => nodeForge(id));
+    window.MTX_SILK?.surge(id, k => owned.has(k));   // New look: light runs down the ribbon into the new node
+    if (api?.screens?.skilltree?.classList.contains("tree-look-new")) return;   // the ornament is hidden in the New look
     if (vfxOff("ripple") || vfxOff("ornament")) return;   // after updateTree, so the burst copies the new (owned) face
     const orn = api.$("#s-skilltree .tree__yantra"), n = TN.get(id);
     if (!orn || !n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -615,6 +628,8 @@
       cam.insertAdjacentHTML("afterbegin", `<div class="tree__yantra" aria-hidden="true" data-bx="${-w / 2}" data-by="${top}" style="left:${-w / 2 + ornOff.x}px;top:${top + ornOff.y}px;width:${w}px;height:${h}px;background:none"><div class="tree__yantra-art tree__yantra-art--plain"></div><div class="tree__yantra-art tree__yantra-art--n0"></div><div class="tree__yantra-art tree__yantra-art--n1"></div><div class="tree__yantra-art tree__yantra-art--n2"></div><div class="tree__shine"><i></i></div></div>`);   // v5 baked noise crossfade, see screens.css (user 2026-11-18)
     }
     api.bind("treeGates").innerHTML = GATES.map((y, i) => `<div class="tree__gate${FLIP ? " tree__gate--up" : ""}" style="top:${DY(y)}px"><span>ขั้น ${THAI_NUM[i] || i + 1}</span></div>`).join("");
+    // New look ribbons follow the same links; root sits at its emblem (ROOT_DY)
+    window.MTX_SILK?.setGraph(TREE.nodes.map(n => ({ id: n.id, x: n.x, y: DY(n.y) + (n.type === "root" ? ROOT_DY : 0) })), TREE.edges);
     const rail = api.bind("treeRail");
     if (rail) rail.innerHTML = GATES.map((y, i) => `<i style="top:${DY(y) / (maxY + 60) * 620 - 6}px"></i>`).join("") + "<b></b>";
   }
@@ -675,6 +690,12 @@
     ornOff.x = +x || 0; ornOff.y = +y || 0;
     const orn = api?.$?.("#s-skilltree .tree__yantra");
     if (orn) { orn.style.left = (+orn.dataset.bx + ornOff.x) + "px"; orn.style.top = (+orn.dataset.by + ornOff.y) + "px"; }
+  }
+
+  // New look ribbon colour = the shown style colour (Tactical style data), else the root type colour
+  function silkColor() {
+    const c = api?.getScreen?.("tactical")?.getStyles?.()?.[styleId]?.color || TYPE_COLOR.root;
+    window.MTX_SILK?.setColor(c);
   }
 
   let plxPct = 45;

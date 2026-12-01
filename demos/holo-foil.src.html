@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holo Foil Tag</title>
+<!-- Legendary holo options on top of base Z (rarity gradient flowing in the tag), 2026-12-01.
+     Open http://127.0.0.1:8765/demos/holo-foil.src.html (server) or demos/holo-foil.html (standalone, built by
+     tools/build-standalone-demo.mjs). Item cards = the real MTX_UI.itemCard (Figma Item Slot Corner 980:89494).
+     Base Z: the rarity gradient (Figma 1047:85375) slides along the light band; dark corner flat; Normal flat and still.
+     Legendary holo: one sheet over the whole card, 10 pattern options, all in the user's gradient
+     F3EED0 0% > E4B996 21% > 766AB2 52% > 5A8DC2 78% > 8BCAB2 100%. Every pattern is invisible until a diagonal light sweep
+     crosses the card (2.4 s across, every 4.2 s); facets facing the turning light come out brighter. Opacity slider (default 20%).
+     Not wired into the prototype. -->
+<base href="../">
+<link rel="stylesheet" href="mtx/css/tokens.css">
+<link rel="stylesheet" href="mtx/css/components.css">
+<link rel="stylesheet" href="mtx/css/screens.css">
+<style>
+  :root { color-scheme: dark; --holo-op: .2 }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #07090d; color: #f6f1eb; font-family: var(--font-ui) }
+  header { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 28px;
+    background: rgb(7 9 13 / .92); border-bottom: 1px solid #23262e; backdrop-filter: blur(6px) }
+  header h1 { margin: 0; font: 700 22px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .04em }
+  header label { font: 500 13px/1 var(--font-ui); color: #9aa0ab; display: flex; gap: 8px; align-items: center }
+  header input[type=range] { width: 140px }
+  .pal { display: inline-block; width: 160px; height: 14px; border-radius: 2px;
+    background: linear-gradient(90deg, #f3eed0 0%, #e4b996 21%, #766ab2 52%, #5a8dc2 78%, #8bcab2 100%) }
+  main { padding: 10px 28px 60px }
+  section { padding: 22px 0 20px; border-bottom: 1px solid #1a1d24 }
+  section h2 { margin: 0; font: 700 24px/1.1 var(--font-ui); text-transform: uppercase }
+  section h2 span { color: var(--yellow-3); margin-right: 10px }
+  section p { margin: 6px 0 14px; max-width: 920px; color: #9aa0ab; font: 400 15px/1.45 var(--font-ui) }
+  .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 0 40px }
+  .opts section p { min-height: 44px }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end }
+  .grp { display: flex; gap: 18px; align-items: flex-end; perspective: 900px }
+  .cap { margin-top: 8px; text-align: center; font: 600 12px/1 var(--font-ui); text-transform: uppercase; color: #8d93a0 }
+  .sep { width: 1px; align-self: stretch; background: #1f232b; margin: 0 4px }
+
+  /* tier colours (= item rarity RARITY_CORNER) */
+  .t1 { --hi: #9a9ea8; --lo: #5c5f65; --lvl: .22 }
+  .t2 { --hi: #c3fd0b; --lo: #76980a; --lvl: .38 }
+  .t3 { --hi: #8b5cff; --lo: #533799; --lvl: .6 }
+  .t4 { --hi: #e5413c; --lo: #892724; --lvl: .82 }
+  .t5 { --hi: #f3ad3b; --lo: #926823; --lvl: 1 }
+
+  /* hover only tilts the card */
+  .holo-host { transition: transform .25s ease; transform-style: preserve-3d }
+  .holo-host.is-hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) }
+
+  /* ---------------- Manager / Sponsor card (383x544 at .5) ---------------- */
+  .mcard { position: relative; width: 192px; height: 272px; flex: none }
+  .mcard__in { position: absolute; left: 0; top: 0; width: 383px; height: 544px; transform: scale(.5); transform-origin: 0 0; overflow: hidden;
+    background: url(mtx/assets/img/tex-scratch.webp) center/cover, #0c1119; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 1px #262626 }
+  .mcard__photo { position: absolute; left: 24px; top: 48px; width: 336px; height: 406px; object-fit: cover; object-position: top;
+    -webkit-mask-image: linear-gradient(#000 161px, transparent 380px); mask-image: linear-gradient(#000 161px, transparent 380px) }
+  .mcard__div { position: absolute; left: 4px; top: 409px; width: 376px; margin: 0; border: 0; border-top: 1px solid #454545 }
+  .mcard__name { position: absolute; left: 31px; top: 381px; margin: 0; font: 700 20px/19px var(--font-ui); text-transform: uppercase }
+  .mcard__desc { position: absolute; left: 31px; top: 420px; width: 321px; margin: 0; font: 400 15px/20px var(--font-ui); text-transform: uppercase }
+  .rv-tag { position: absolute; left: 0; bottom: 0; width: 383px; height: 61px }
+  .rv-tag .hi { fill: var(--hi) } .rv-tag .lo { fill: var(--lo) }
+
+  /* ---------------- Item slot (real component, 156x156) ---------------- */
+  .islot { position: relative; width: 156px; height: 156px; flex: none }
+  .islot > .item-card { position: absolute; inset: 0; width: 100%; height: 100% }
+
+  /* ---------------- base Z: the rarity gradient itself flows in the light band ----------------
+     One period = the card width (--P), repeated, slides by exactly --P: seamless. 2-colour gradients go A > B > A so the
+     loop has no seam; Legendary already starts and ends on the same yellow. */
+  .zg { position: absolute; left: 0; bottom: 0; pointer-events: none; z-index: 4;
+    background: var(--zg, none) 0 0 / var(--P) 100% repeat-x; animation: zgFlow calc(5s - var(--lvl) * 1.5s) linear infinite }
+  .mcard .zg { --P: 383px; width: 383px; height: 61px; -webkit-mask: var(--card-band-mask) 0 0 / 100% 100% no-repeat; mask: var(--card-band-mask) 0 0 / 100% 100% no-repeat }
+  .islot .zg { --P: 156px; width: 156px; height: 29px; -webkit-mask: var(--item-band-mask) 0 0 / 100% 100% no-repeat; mask: var(--item-band-mask) 0 0 / 100% 100% no-repeat }
+  .t2 { --zg: linear-gradient(90deg, #00ff62, #c3fd0b 50%, #00ff62) }
+  .t3 { --zg: linear-gradient(90deg, #b700ff, #5e1dff 50%, #b700ff) }
+  .t4 { --zg: linear-gradient(90deg, #ff6d05, #ff1d16 50%, #ff6d05) }
+  .t5 { --zg: linear-gradient(90deg, #f2df57 0%, #f3ad3b 82%, #f2df57 98%, #f2df57 100%) }
+  .t1 .zg { animation: none }
+  @keyframes zgFlow { from { background-position: 0 0 } to { background-position: var(--P) 0 } }
+
+  /* ---------------- Legendary holo sheet: canvas, drawn by holoCards() (pattern per option) ---------------- */
+  .lgh { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: inherit; opacity: var(--holo-op) }
+  .lgh canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen }
+  /* 12 reference image over the card (demos/img/holo-prism-ref.webp, user reference 2026-12-01), plays all the time.
+     The blend sits on .lgh itself (the element with the opacity), otherwise the opacity group would isolate it. */
+  .lgh--ref { mix-blend-mode: var(--blend, screen) }
+  /* the reference GIF as it is (animated WebP, original 1.1 s loop at 20 fps): the half speed and the 30 fps interpolation
+     were tried and dropped (stutter, user 2026-12-01) */
+  .lgh--ref b { position: absolute; inset: 0; background: url(demos/img/holo-prism-ref.webp) center / cover no-repeat }
+  .opts section.wide { grid-column: 1 / -1 }
+  body.paused .zg { animation-play-state: paused }
+  @media (prefers-reduced-motion: reduce) { .zg { animation: none } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Legendary Holo</h1>
+  <label>Holo opacity <input type="range" id="op" min="0.1" max="1" step="0.05" value="0.2"><b id="opV">20%</b></label>
+  <label>Colours <span class="pal"></span></label>
+  <label><input type="checkbox" id="pause"> Pause</label>
+  <label>Hover tilts a card</label>
+</header>
+<main id="main"></main>
+
+<p id="mtx-needs-server" style="margin:40px 28px;font:600 18px/1.5 sans-serif;color:#f6df2f">This page needs the prototype server: run <code>node tools/bake-server.mjs</code> in mtx-controller-flow, then open <b>http://127.0.0.1:8765/demos/holo-foil.src.html</b>, or open the standalone demos/holo-foil.html.</p>
+<script>if (location.protocol === "http:" || location.protocol === "https:") document.getElementById("mtx-needs-server").remove();</script>
+<script src="mtx/js/data/items.js"></script>
+<script src="mtx/js/components/item-card.js"></script>
+<script>
+  // the 10 Legendary holo patterns (id used by holoCards() below)
+  const PATTERNS = [
+    ["poly", "Polygon", "Low-poly triangles from a jittered grid; each facet catches the turning light on its own."],
+    ["hex", "Hexagon", "Honeycomb cells, clean and techy; reads as a protective holo seal."],
+    ["cube", "Iso cubes", "Each hexagon split in three faces with different tilts, so the sheet looks like 3D cubes."],
+    ["diamond", "Diamond lattice", "Diagonal diamonds like a quilted foil or argyle; strong diagonal that follows the sweep."],
+    ["shard", "Prism shards", "Long thin slivers at random angles, like broken prism glass catching light."],
+    ["scale", "Scales", "Overlapping round scales in rows (dragon / fish scale foil); soft and premium."],
+    ["ripple", "Ripples", "Concentric rings spreading from the tag corner, so the light seems to come out of the rarity tag."],
+    ["ray", "Burst rays", "Wedges radiating from the tag corner; a quick flash of a sunburst when the sweep passes."],
+    ["chevron", "Chevron stripes", "Bands of V stripes across the card, sporty and directional."],
+    ["glitter", "Glitter", "Hundreds of tiny 4-point sparkles; no shapes, just a field of glints in the sweep."],
+    ["prism", "Prism flare", "From the user's reference: short streaks split into a rainbow (light through a prism) plus star flares, mostly vertical with some diagonals. Uses the reference's own rainbow, not the palette. They twinkle all the time (no sweep), with a slow brightness wave drifting across."]
+  ];
+  const TIERS = [[1, "Normal"], [2, "Standard"], [3, "Rare"], [4, "Epic"], [5, "Legendary"]];
+  const SLOT_ITEMS = ["glove_shadow", "r0_0", "glove_sakura", "glove_black", "glove_golden"];   // one per rarity (items.js)
+  // Tier Tag 1047:83517 (front) and the item corner + line (item-card.js CORNER, 0..156 x 0..29)
+  const BAND = "M342.63 55.117H0V60.8038H369.722L383 46.9865V24.918L359.355 48.7287C353.819 54.3039 345.898 55.3106 342.63 55.117Z";
+  const CORNER = "M320.754 55.1764C320.423 55.1939 320.126 55.1928 319.867 55.1764H320.754C324.323 54.9877 331.92 52.6441 339.867 44.1411C348.553 34.8482 372.331 10.8417 382.997 0V37.1715L366.11 55.1764H320.754Z";
+  const I_HI = "M136.876 26.1107H0V29H149.52L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z";
+  const svgUrl = (vb, d) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}' preserveAspectRatio='none'>${d.map(p => `<path d='${p}'/>`).join("")}</svg>`)}")`;
+  document.documentElement.style.setProperty("--card-band-mask", svgUrl("0 0 383 61", [BAND]));
+  document.documentElement.style.setProperty("--item-band-mask", svgUrl("0 0 156 29", [I_HI]));
+
+  const lgh = p => !p ? "" : p.startsWith("ref:")
+    ? `<i class="lgh lgh--ref" style="--blend:${p.slice(4)}" aria-hidden="true"><b></b></i>`
+    : `<i class="lgh" aria-hidden="true"><canvas data-pattern="${p}"></canvas></i>`;
+  const BLENDS = [["screen", "Screen"], ["plus-lighter", "Linear dodge (plus-lighter)"], ["lighten", "Lighten"]];
+  const mcard = (t, p, cap) => `<div><div class="mcard holo-host t${t}"><div class="mcard__in">
+      <img class="mcard__photo" src="mtx/assets/img/manager-thanong.webp" alt="">
+      <hr class="mcard__div"><p class="mcard__name">Thanong Kiatyot</p><p class="mcard__desc">You don't need to train harder every day.</p>
+      <svg class="rv-tag" viewBox="0 0 383 61" preserveAspectRatio="none"><path class="lo" d="${CORNER}"/><path class="hi" d="${BAND}"/></svg>
+      <i class="zg"></i>${lgh(p)}
+    </div></div><div class="cap">${cap}</div></div>`;
+  const islot = (t, p, cap) => `<div><div class="islot holo-host t${t}">${MTX_UI.itemCard(SLOT_ITEMS[t - 1])}<i class="zg"></i>${lgh(p)}</div><div class="cap">${cap}</div></div>`;
+
+  // the standalone build (tools/build-standalone-demo.mjs) has this markup pre-rendered and no MTX_UI
+  if (window.MTX_UI) document.getElementById("main").innerHTML = `
+    <section><h2><span>Base</span>Z Rarity gradient flow</h2>
+      <p>The rarity gradient (Figma 1047:85375) slides along the light band toward the corner. The dark corner stays flat; Normal stays flat and still. Every option below keeps this and adds a holo sheet on Legendary only.</p>
+      <div class="row"><div class="grp">${TIERS.map(([t, n]) => mcard(t, null, `Tier ${t} ${n}`)).join("")}</div><div class="sep"></div>
+      <div class="grp">${TIERS.map(([t, n]) => islot(t, null, n)).join("")}</div></div></section>
+    <div class="opts">${PATTERNS.map(([id, name, desc], i) => `
+      <section><h2><span>${String(i + 1).padStart(2, "0")}</span>${name}</h2><p>${desc}</p>
+        <div class="row"><div class="grp">${mcard(5, id, "Legendary card")}${islot(5, id, "Legendary slot")}</div></div></section>`).join("")}
+      <section class="wide"><h2><span>12</span>Reference overlay</h2>
+        <p>The user's animated reference (original GIF speed, 1.1 s loop) laid over the whole card, playing all the time, no mask. Same image in three blend modes to compare; the opacity slider applies.</p>
+        <div class="row">${BLENDS.map(([b, name]) => `<div class="grp">${mcard(5, "ref:" + b, name)}${islot(5, "ref:" + b, name)}</div>`).join('<div class="sep"></div>')}</div></section></div>`;
+
+  // hover: small tilt
+  document.querySelectorAll(".holo-host").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add("is-hover");
+      el.style.setProperty("--ry", `${((x - .5) * 10).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((.5 - y) * 8).toFixed(2)}deg`);
+    });
+    el.addEventListener("mouseleave", () => { el.classList.remove("is-hover"); ["--rx", "--ry"].forEach(p => el.style.removeProperty(p)); });
+  });
+  const op = document.getElementById("op");
+  op.addEventListener("input", () => {
+    document.documentElement.style.setProperty("--holo-op", op.value);
+    document.getElementById("opV").textContent = `${Math.round(op.value * 100)}%`;
+  });
+  document.getElementById("pause").addEventListener("change", e => document.body.classList.toggle("paused", e.target.checked));
+
+  // ---------------- Legendary holo patterns (2D canvas) ----------------
+  // Each pattern = a list of shapes { path(ctx), cx, cy, tilt } in canvas pixels. Shared look: a shape is invisible until
+  // the diagonal sweep band reaches its centre; inside the band its colour comes from the user's gradient (by position on
+  // the card, drifting back and forth), and shapes whose tilt faces the turning light are brighter. Soft fill + thin bright edge.
+  (function holoCards() {
+    const canvases = [...document.querySelectorAll(".lgh canvas")];
+    if (!canvases.length || !canvases[0].getContext) return;
+    const hex = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+    const PAL = [[0, "F3EED0"], [.21, "E4B996"], [.52, "766AB2"], [.78, "5A8DC2"], [1, "8BCAB2"]].map(([o, h]) => [o, hex(h)]);
+    const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const colAt = x => {
+      x = ((x % 2) + 2) % 2; if (x > 1) x = 2 - x;
+      let i = 0; while (i < PAL.length - 2 && x > PAL[i + 1][0]) i++;
+      const [o0, c0] = PAL[i], [o1, c1] = PAL[i + 1];
+      return lerp(c0, c1, (x - o0) / (o1 - o0)).map(Math.round);
+    };
+    let seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const poly = pts => ctx => { ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); };
+    const centre = pts => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+    const shape = (pts, tilt = rnd() * 6.28) => { const [cx, cy] = centre(pts); return { path: poly(pts), cx, cy, tilt }; };
+    const hexPts = (x, y, r) => Array.from({ length: 6 }, (_, k) => [x + r * Math.cos(Math.PI / 3 * k + Math.PI / 6), y + r * Math.sin(Math.PI / 3 * k + Math.PI / 6)]);
+
+    const BUILD = {
+      poly(W, H) {
+        const cell = Math.max(W, H) / 7, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, P = [];
+        for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) {
+          const e = r === 0 || c === 0 || r === rows || c === cols;
+          P.push([c * cell + (e ? 0 : (rnd() - .5) * cell * .8), r * cell + (e ? 0 : (rnd() - .5) * cell * .8)]);
+        }
+        const id = (r, c) => r * (cols + 1) + c, out = [];
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const a = P[id(r, c)], b = P[id(r, c + 1)], d = P[id(r + 1, c)], e = P[id(r + 1, c + 1)];
+          ((r + c) % 2 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]]).forEach(t => out.push(shape(t)));
+        }
+        return out;
+      },
+      hex(W, H) {
+        const r = Math.max(W, H) / 13, w = Math.sqrt(3) * r, out = [];
+        for (let row = -1, y = 0; y < H + r * 2; row++, y = row * r * 1.5) for (let x = (row % 2 ? w / 2 : 0) - w; x < W + w; x += w) out.push(shape(hexPts(x, y, r * .9)));
+        return out;
+      },
+      cube(W, H) {
+        const r = Math.max(W, H) / 10, w = Math.sqrt(3) * r, out = [];
+        for (let row = -1, y = 0; y < H + r * 2; row++, y = row * r * 1.5) for (let x = (row % 2 ? w / 2 : 0) - w; x < W + w; x += w) {
+          const h = hexPts(x, y, r), c = [x, y];
+          // three rhombus faces: top, left, right, each with a fixed tilt so the light reads them as 3D
+          out.push(shape([c, h[4], h[5], h[0]], 0), shape([c, h[2], h[3], h[4]], 2.1), shape([c, h[0], h[1], h[2]], 4.2));
+        }
+        return out;
+      },
+      diamond(W, H) {
+        const s = Math.max(W, H) / 9, out = [];
+        for (let y = -s; y < H + s; y += s) for (let x = -s; x < W + s; x += s) {
+          const ox = (Math.round(y / s) % 2) * s / 2;
+          out.push(shape([[x + ox, y - s / 2 + 1], [x + ox + s / 2 - 1, y], [x + ox, y + s / 2 - 1], [x + ox - s / 2 + 1, y]]));
+        }
+        return out;
+      },
+      shard(W, H) {
+        const out = [], L = Math.max(W, H);
+        for (let i = 0; i < 42; i++) {
+          const x = rnd() * W, y = rnd() * H, a = rnd() * Math.PI, len = L * (.12 + rnd() * .3), wid = L * (.012 + rnd() * .03);
+          const dx = Math.cos(a) * len / 2, dy = Math.sin(a) * len / 2, nx = -Math.sin(a) * wid, ny = Math.cos(a) * wid;
+          out.push(shape([[x - dx, y - dy], [x + nx * .4, y + ny * .4], [x + dx, y + dy], [x - nx, y - ny]]));
+        }
+        return out;
+      },
+      scale(W, H) {
+        const r = Math.max(W, H) / 14, out = [];
+        for (let row = 0, y = -r; y < H + r; row++, y += r * .9) for (let x = (row % 2 ? r : 0) - r; x < W + r; x += r * 2) {
+          const cx = x, cy = y;
+          out.push({ cx, cy: cy + r * .5, tilt: rnd() * 6.28, path: ctx => { ctx.moveTo(cx - r * .95, cy); ctx.arc(cx, cy, r * .95, Math.PI, 0, true); ctx.closePath(); } });
+        }
+        return out;
+      },
+      ripple(W, H) {
+        const out = [], ox = W, oy = H, step = Math.max(W, H) / 16;
+        for (let i = 1; i < 26; i++) {
+          const r0 = (i - 1) * step + step * .15, r1 = i * step - step * .15;
+          for (let a = 0; a < 4; a++) {   // each ring split in 4 arcs so the sweep lights it piece by piece
+            const a0 = Math.PI + a * Math.PI / 8, a1 = a0 + Math.PI / 8, am = (a0 + a1) / 2;
+            out.push({ cx: ox + Math.cos(am) * (r0 + r1) / 2, cy: oy + Math.sin(am) * (r0 + r1) / 2, tilt: i * .7 + a, path: ctx => { ctx.arc(ox, oy, r1, a0, a1); ctx.arc(ox, oy, r0, a1, a0, true); ctx.closePath(); } });
+          }
+        }
+        return out;
+      },
+      ray(W, H) {
+        const out = [], ox = W, oy = H, R = Math.hypot(W, H) * 1.05, n = 28;
+        for (let i = 0; i < n; i++) {
+          const a0 = Math.PI + i * (Math.PI / 2) / n, a1 = a0 + (Math.PI / 2) / n * .62;
+          for (let k = 0; k < 3; k++) {   // split along the ray so it lights from the corner outward
+            const r0 = R * k / 3, r1 = R * (k + 1) / 3, am = (a0 + a1) / 2;
+            out.push({ cx: ox + Math.cos(am) * (r0 + r1) / 2, cy: oy + Math.sin(am) * (r0 + r1) / 2, tilt: i * .9, path: ctx => { ctx.arc(ox, oy, r1, a0, a1); ctx.arc(ox, oy, Math.max(.1, r0), a1, a0, true); ctx.closePath(); } });
+          }
+        }
+        return out;
+      },
+      chevron(W, H) {
+        const out = [], s = Math.max(W, H) / 12, half = W / 2;
+        for (let y = -s * 2; y < H + s * 2; y += s) {
+          const th = s * .55;
+          out.push(shape([[0, y], [half, y + s * 1.2], [half, y + s * 1.2 + th], [0, y + th]], y * .05));
+          out.push(shape([[half, y + s * 1.2], [W, y], [W, y + th], [half, y + s * 1.2 + th]], y * .05 + 3.1));
+        }
+        return out;
+      },
+      glitter(W, H) {
+        const out = [], L = Math.max(W, H);
+        for (let i = 0; i < 260; i++) {
+          const x = rnd() * W, y = rnd() * H, r = L * (.004 + rnd() * .012), k = r * .28;
+          out.push(shape([[x, y - r], [x + k, y - k], [x + r, y], [x + k, y + k], [x, y + r], [x - k, y + k], [x - r, y], [x - k, y - k]]));
+        }
+        return out;
+      }
+    };
+
+    // ---- 11 Prism flare (recreated from the user's reference image) ----
+    // sprites made once: a streak (rainbow across its width, fading at both ends) and a star flare (4 thin spikes + core)
+    function sprite(w, h, paint) { const c = document.createElement("canvas"); c.width = w; c.height = h; paint(c.getContext("2d"), w, h); return c; }
+    const STREAK = sprite(32, 256, (g, w, h) => {
+      const across = g.createLinearGradient(0, 0, w, 0);
+      [["#ff2a2a", 0], ["#ff9a1a", .2], ["#fff05a", .36], ["#ffffff", .5], ["#3dff9a", .62], ["#2fa8ff", .78], ["#7a3dff", 1]].forEach(([c, o]) => across.addColorStop(o, c));
+      g.fillStyle = across; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = "destination-in";
+      const along = g.createLinearGradient(0, 0, 0, h);
+      along.addColorStop(0, "rgba(0,0,0,0)"); along.addColorStop(.3, "rgba(0,0,0,.85)"); along.addColorStop(.5, "rgba(0,0,0,1)"); along.addColorStop(.7, "rgba(0,0,0,.85)"); along.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = along; g.fillRect(0, 0, w, h);
+      const side = g.createLinearGradient(0, 0, w, 0);
+      side.addColorStop(0, "rgba(0,0,0,0)"); side.addColorStop(.25, "rgba(0,0,0,1)"); side.addColorStop(.75, "rgba(0,0,0,1)"); side.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = side; g.fillRect(0, 0, w, h);
+    });
+    const STAR = sprite(128, 128, (g, w, h) => {
+      const c = w / 2, core = g.createRadialGradient(c, c, 0, c, c, w * .18);
+      core.addColorStop(0, "rgba(255,255,255,1)"); core.addColorStop(.35, "rgba(200,225,255,.6)"); core.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = core; g.fillRect(0, 0, w, h);
+      [[0, 1], [1, 0], [.7, .7], [-.7, .7]].forEach(([dx, dy], k) => {
+        const len = k < 2 ? c : c * .55, gr = g.createLinearGradient(c - dx * len, c - dy * len, c + dx * len, c + dy * len);
+        gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(.5, `rgba(255,255,255,${k < 2 ? .95 : .5})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.strokeStyle = gr; g.lineWidth = k < 2 ? 1.6 : 1; g.beginPath(); g.moveTo(c - dx * len, c - dy * len); g.lineTo(c + dx * len, c + dy * len); g.stroke();
+      });
+    });
+    function prismBuild(W, H) {
+      const L = Math.max(W, H), ANG = [0, 0, 0, Math.PI / 4, -Math.PI / 4, Math.PI / 2, Math.PI / 3];
+      const streaks = Array.from({ length: 70 }, () => ({ x: rnd() * W, y: rnd() * H, a: ANG[Math.floor(rnd() * ANG.length)] + (rnd() - .5) * .15,
+        len: L * (.05 + rnd() * .16), wid: L * (.006 + rnd() * .014), ph: rnd() * 6.28, sp: .6 + rnd() * 1.6 }));
+      const stars = Array.from({ length: 12 }, () => ({ x: rnd() * W, y: rnd() * H, s: L * (.06 + rnd() * .12), ph: rnd() * 6.28, sp: .8 + rnd() * 1.4 }));
+      // faint straight "lens grid" lines like the reference background
+      const lines = Array.from({ length: 10 }, () => ({ x: rnd() * W, y: rnd() * H, a: ANG[Math.floor(rnd() * 3)] + (rnd() < .5 ? 0 : Math.PI / 4) }));
+      return { streaks, stars, lines };
+    }
+    function prismDraw({ cv, prism }, t) {
+      const ctx = cv.getContext("2d"), W = cv.width, H = cv.height, L = Math.max(W, H);
+      ctx.clearRect(0, 0, W, H);
+      // plays all the time (user 2026-12-01: option 11 is not gated by the sweep); a slow brightness wave drifts across instead
+      const hitAt = (x, y) => .55 + .45 * Math.sin((x / W * .65 + y / H * .35) * 6.28 - t * 1.2);
+      ctx.globalCompositeOperation = "lighter";
+      prism.lines.forEach(l => {
+        const h = hitAt(l.x, l.y); if (h < .02) return;
+        ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.a); ctx.globalAlpha = h * .18;
+        ctx.fillStyle = "#cfd8ff"; ctx.fillRect(-L, -.5, L * 2, 1); ctx.restore();
+      });
+      prism.streaks.forEach(s => {
+        const h = hitAt(s.x, s.y); if (h < .02) return;
+        const tw = .45 + .55 * Math.pow(.5 + .5 * Math.sin(t * s.sp * 3 + s.ph), 2);
+        ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a); ctx.globalAlpha = h * tw;
+        ctx.drawImage(STREAK, -s.wid / 2, -s.len / 2, s.wid, s.len); ctx.restore();
+      });
+      prism.stars.forEach(s => {
+        const h = hitAt(s.x, s.y); if (h < .02) return;
+        const tw = Math.pow(.5 + .5 * Math.sin(t * s.sp * 2.4 + s.ph), 3);
+        ctx.globalAlpha = h * tw; ctx.drawImage(STAR, s.x - s.s / 2, s.y - s.s / 2, s.s, s.s);
+      });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    }
+
+    const cards = canvases.map(cv => {
+      const box = cv.parentElement, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(box.offsetWidth * dpr); cv.height = Math.round(box.offsetHeight * dpr);
+      seed = 11;
+      if (cv.dataset.pattern === "prism") return { cv, prism: cv.width ? prismBuild(cv.width, cv.height) : null };
+      return { cv, shapes: cv.width ? BUILD[cv.dataset.pattern](cv.width, cv.height) : [] };
+    });
+    const SWEEP_S = 4.2, CROSS_S = 2.4;
+    function draw(card, t) {
+      if (card.prism) return prismDraw(card, t);
+      const { cv, shapes } = card;
+      const ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      const ph = (t % SWEEP_S) / CROSS_S;
+      if (ph > 1) return;                         // between sweeps: nothing shows
+      const sweep = -.3 + ph * 1.6, light = t * .5;
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(1, W / 380);
+      shapes.forEach(s => {
+        const d = s.cx / W * .65 + s.cy / H * .35, hit = Math.exp(-Math.pow((d - sweep) / .11, 2));
+        if (hit < .02) return;
+        const face = Math.pow(.5 + .5 * Math.cos(s.tilt - light), 3);
+        const col = colAt(s.cx / W * .6 + s.cy / H * .4 + t * .03);
+        ctx.beginPath(); s.path(ctx);
+        ctx.fillStyle = `rgba(${col},${hit * (.3 + face * .6)})`; ctx.fill();
+        ctx.strokeStyle = `rgba(255,255,255,${hit * (.35 + face * .5)})`; ctx.stroke();
+      });
+      ctx.globalCompositeOperation = "source-over";
+    }
+    const start = performance.now();
+    (function frame(now) {
+      if (!document.body.classList.contains("paused")) cards.forEach(k => k.cv.offsetParent && draw(k, (now - start) / 1000));
+      requestAnimationFrame(frame);
+    })(start);
+  })();
+</script>
+</body>
+</html>

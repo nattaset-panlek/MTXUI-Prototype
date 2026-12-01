@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rarity Tag VFX - 10 options</title>
+<!-- Mockup: 10 VFX options for the rarity / tier tag of Item cards and Manager / Sponsor cards.
+     Open http://127.0.0.1:8765/demos/rarity-vfx.html . Item cards = the real prototype component MTX_UI.itemCard
+     (Figma MTX / Item Slot Corner 980:89494, 1:1 156x156). base href = repo root so the component's asset paths work.
+     10 options x 5 tiers: every tier has the effect, growing with the tier (--lvl .2 / .32 / .45 / .7 / 1). Not wired into the prototype. -->
+<base href="../">
+<link rel="stylesheet" href="mtx/css/tokens.css">
+<link rel="stylesheet" href="mtx/css/components.css">
+<link rel="stylesheet" href="mtx/css/screens.css">
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #07090d; color: #f6f1eb; font-family: var(--font-ui) }
+  header { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 28px;
+    background: rgb(7 9 13 / .92); border-bottom: 1px solid #23262e; backdrop-filter: blur(6px) }
+  header h1 { margin: 0; font: 700 22px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .04em }
+  header nav { display: flex; flex-wrap: wrap; gap: 6px }
+  header nav a { padding: 6px 10px; border-radius: 3px; background: #161a22; color: #cfd3dc; font: 600 13px/1 var(--font-ui); text-decoration: none; text-transform: uppercase }
+  header nav a:hover { background: #262c38; color: #fff }
+  header label { margin-left: auto; font: 500 13px/1 var(--font-ui); color: #9aa0ab; display: flex; gap: 6px; align-items: center }
+  main { padding: 10px 28px 60px }
+  section { padding: 26px 0 22px; border-bottom: 1px solid #1a1d24 }
+  section h2 { margin: 0; font: 700 26px/1.1 var(--font-ui); text-transform: uppercase }
+  section h2 span { color: var(--yellow-3); margin-right: 10px }
+  section p { margin: 6px 0 16px; max-width: 900px; color: #9aa0ab; font: 400 15px/1.45 var(--font-ui) }
+  .row { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-end }
+  .grp { display: flex; gap: 16px; align-items: flex-end }
+  .cap { margin-top: 8px; text-align: center; font: 600 12px/1 var(--font-ui); text-transform: uppercase; color: #8d93a0 }
+  .sep { width: 1px; align-self: stretch; background: #1f232b; margin: 0 6px }
+
+  /* tier colours (= item rarity RARITY_CORNER) + effect level */
+  .t1 { --hi: #9a9ea8; --lo: #5c5f65; --lvl: .2 }
+  .t2 { --hi: #c3fd0b; --lo: #76980a; --lvl: .32 }
+  .t3 { --hi: #8b5cff; --lo: #533799; --lvl: .45 }
+  .t4 { --hi: #e5413c; --lo: #892724; --lvl: .7 }
+  .t5 { --hi: #f3ad3b; --lo: #926823; --lvl: 1 }
+
+  /* ---------------- Manager / Sponsor card (383x544 shown at .5) ---------------- */
+  .mcard { position: relative; width: 192px; height: 272px; flex: none }
+  .mcard__in { position: absolute; left: 0; top: 0; width: 383px; height: 544px; transform: scale(.5); transform-origin: 0 0; overflow: hidden;
+    background: url(mtx/assets/img/tex-scratch.webp) center/cover, #0c1119; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 1px #262626 }
+  .mcard__photo { position: absolute; left: 24px; top: 48px; width: 336px; height: 406px; object-fit: cover; object-position: top;
+    -webkit-mask-image: linear-gradient(#000 161px, transparent 380px); mask-image: linear-gradient(#000 161px, transparent 380px) }
+  .mcard__div { position: absolute; left: 4px; top: 409px; width: 376px; border-top: 1px solid #454545 }
+  .mcard__name { position: absolute; left: 31px; top: 381px; margin: 0; font: 700 20px/19px var(--font-ui); text-transform: uppercase }
+  .mcard__desc { position: absolute; left: 31px; top: 420px; width: 321px; margin: 0; font: 400 15px/20px var(--font-ui); text-transform: uppercase }
+  .rv-tag { position: absolute; left: 0; bottom: 0; width: 383px; height: 61px; overflow: visible }
+  .rv-tag .hi { fill: var(--hi) } .rv-tag .lo { fill: var(--lo) }
+  .fxl { position: absolute; inset: 0; pointer-events: none; overflow: hidden }   /* effect layer, card coordinates */
+
+  /* ---------------- Item card (Store / Rewards tile, corner 36x29 at k) ---------------- */
+  .icard { --k: 1px; position: relative; width: 156px; height: 156px; flex: none; overflow: hidden; border-radius: 3px }
+  .icard > .item-card { position: absolute; inset: 0; width: 100%; height: 100% }
+  .icard > .fxl { z-index: 5 }
+  .icard img { position: absolute; inset: 14px 14px 30px; width: calc(100% - 28px); height: calc(100% - 44px); object-fit: contain }
+  .icard__line { position: absolute; left: 0; bottom: 0; right: calc(var(--k) * 30); height: calc(var(--k) * 2.7); background: var(--hi) }
+  .icard__corner { position: absolute; right: 0; bottom: 0; width: calc(var(--k) * 36); height: calc(var(--k) * 29); overflow: hidden }
+  .icard__corner .hi { fill: var(--hi) } .icard__corner .lo { fill: var(--lo) }
+
+  /* =================================================================== the 10 effects =================================================================== */
+
+  /* 1 Glint sweep: a bright diagonal glint runs across the band + corner */
+  .fx1 .glint { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; opacity: var(--lvl); overflow: hidden;
+    -webkit-mask: var(--tagmask) left bottom / 100% 100% no-repeat; mask: var(--tagmask) left bottom / 100% 100% no-repeat }
+  .fx1 .glint::before { content: ""; position: absolute; top: -40px; bottom: -40px; width: 60px; left: -80px;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / .95), transparent); transform: skewX(-20deg);
+    animation: glint calc(3.4s - var(--lvl) * 1.6s) cubic-bezier(.5, 0, .3, 1) infinite }
+  @keyframes glint { 0%, 35% { left: -80px } 100% { left: 110% } }
+
+  /* 2 Breathing glow: the tag lights the card bottom in its colour */
+  .fx2 .rv-glow { position: absolute; left: -10%; right: -10%; bottom: -30px; height: 140px; opacity: calc(var(--lvl) * .9);
+    background: radial-gradient(60% 70% at 85% 100%, var(--hi), transparent 70%); mix-blend-mode: screen; filter: blur(6px);
+    animation: breathe 2.6s ease-in-out infinite }
+  .fx2 .rv-tag, .fx2 .icard__corner { filter: drop-shadow(0 0 calc(var(--lvl) * 10px) var(--hi)) }
+  @keyframes breathe { 50% { opacity: calc(var(--lvl) * .35) } }
+
+  /* 3 Energy flow: light dashes travel along the band edge into the corner */
+  .fx3 .flow { position: absolute; left: 0; bottom: 0; width: 100%; height: 61px; overflow: visible; opacity: var(--lvl) }
+  .fx3 .flow path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 18 60;
+    filter: drop-shadow(0 0 4px var(--hi)) drop-shadow(0 0 8px var(--hi)); animation: flow calc(2.2s - var(--lvl) * .9s) linear infinite }
+  @keyframes flow { to { stroke-dashoffset: -78 } }
+
+  /* 4 Rising embers: sparks lift off the corner */
+  .fx4 .ember { position: absolute; bottom: 20px; width: 4px; height: 4px; border-radius: 50%; background: var(--hi);
+    box-shadow: 0 0 6px 2px var(--hi); opacity: 0; animation: ember var(--d) ease-out var(--dl) infinite }
+  @keyframes ember { 0% { transform: translate(0, 0) scale(1); opacity: 0 } 15% { opacity: 1 } 100% { transform: translate(var(--dx), -150px) scale(.2); opacity: 0 } }
+
+  /* 5 Holo foil: iridescent colour travels through the band */
+  .fx5 .holo { position: absolute; left: 0; right: 0; bottom: 0; height: 61px; opacity: var(--lvl); mix-blend-mode: color-dodge;
+    -webkit-mask: var(--tagmask) left bottom / 100% 100% no-repeat; mask: var(--tagmask) left bottom / 100% 100% no-repeat;
+    background: linear-gradient(110deg, #ff5f6d, #ffc371, #6dffb3, #47c9ff, #b26dff, #ff5f6d) 0 0 / 300% 100%; animation: holo 3s linear infinite }
+  @keyframes holo { to { background-position: 300% 0 } }
+
+  /* 6 Edge trail: a comet runs the card outline and lands in the corner */
+  .fx6 .trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: var(--lvl) }
+  .fx6 .trail rect { fill: none; stroke: var(--hi); stroke-width: 3; stroke-dasharray: 120 1734; filter: drop-shadow(0 0 6px var(--hi));
+    animation: trail calc(4.5s - var(--lvl) * 2s) linear infinite }
+  @keyframes trail { to { stroke-dashoffset: -1854 } }
+
+  /* 7 Spark crackle: short electric arcs flicker at the corner tip */
+  .fx7 .arc { position: absolute; right: 0; bottom: 0; width: 120px; height: 120px; overflow: visible; opacity: var(--lvl) }
+  .fx7 .arc polyline { fill: none; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 3px var(--hi)) drop-shadow(0 0 6px var(--hi)); opacity: 0;
+    animation: crackle 1.4s steps(1) infinite }
+  .fx7 .arc polyline:nth-child(2) { animation-delay: .35s } .fx7 .arc polyline:nth-child(3) { animation-delay: .8s }
+  @keyframes crackle { 0% { opacity: 1 } 8% { opacity: 0 } 12% { opacity: .8 } 18%, 100% { opacity: 0 } }
+
+  /* 8 Star twinkle: 4-point stars pop on the corner */
+  .fx8 .star { position: absolute; width: 22px; height: 22px; opacity: 0; transform: scale(0) rotate(0);
+    background: radial-gradient(circle, #fff 0 12%, transparent 13%), conic-gradient(from 45deg, transparent 0 20%, #fff 22% 28%, transparent 30% 45%, #fff 47% 53%, transparent 55% 70%, #fff 72% 78%, transparent 80% 95%, #fff 97%);
+    -webkit-mask: radial-gradient(circle, #000 0 35%, transparent 70%); mask: radial-gradient(circle, #000 0 35%, transparent 70%);
+    filter: drop-shadow(0 0 4px var(--hi)); animation: twinkle 2.4s ease-in-out var(--dl) infinite }
+  @keyframes twinkle { 0%, 60%, 100% { opacity: 0; transform: scale(0) rotate(0) } 75% { opacity: var(--lvl); transform: scale(1) rotate(45deg) } }
+
+  /* 9 Aura rise: soft colour haze climbs from the bottom and wavers */
+  .fx9 .aura { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; opacity: calc(var(--lvl) * .75); mix-blend-mode: screen;
+    background: linear-gradient(to top, var(--hi), transparent); filter: blur(4px);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 14px, rgb(0 0 0 / .35) 14px 28px); mask: repeating-linear-gradient(90deg, #000 0 14px, rgb(0 0 0 / .35) 14px 28px);
+    animation: aura 2.8s ease-in-out infinite alternate }
+  @keyframes aura { from { transform: translateY(18%) scaleY(.8); -webkit-mask-position: 0 0; mask-position: 0 0 } to { transform: none; -webkit-mask-position: 28px 0; mask-position: 28px 0 } }
+
+  /* 10 Scan line: a thin light line scans up from the tag through the card */
+  .fx10 .scan { position: absolute; left: 0; right: 0; height: 2px; bottom: 0; opacity: var(--lvl); background: var(--hi);
+    box-shadow: 0 0 10px 3px var(--hi), 0 0 30px 6px color-mix(in srgb, var(--hi) 50%, transparent);
+    animation: scan calc(3.6s - var(--lvl) * 1.2s) cubic-bezier(.6, 0, .4, 1) infinite }
+  .fx10 .scan::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 60px; background: linear-gradient(color-mix(in srgb, var(--hi) 30%, transparent), transparent) }
+  @keyframes scan { 0% { bottom: 0; opacity: 0 } 10% { opacity: var(--lvl) } 70% { opacity: var(--lvl) } 100% { bottom: 100%; opacity: 0 } }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rarity Tag VFX</h1>
+  <nav id="toc"></nav>
+  <label>10 options x 5 tiers | effect grows with the tier</label>
+</header>
+<main id="main"></main>
+
+<p id="mtx-needs-server" style="margin:40px 28px;font:600 18px/1.5 sans-serif;color:#f6df2f">This page needs the prototype server: run <code>node tools/bake-server.mjs</code> in mtx-controller-flow, then open <b>http://127.0.0.1:8765/demos/rarity-vfx.html</b> (opening the file directly cannot load the shared CSS / JS).</p>
+<script>if (location.protocol === "http:" || location.protocol === "https:") document.getElementById("mtx-needs-server").remove();</script>
+<script src="mtx/js/data/items.js"></script>
+<script src="mtx/js/components/item-card.js"></script>
+<script>
+  const FX = [
+    ["Glint sweep", "A bright diagonal glint runs across the band and corner every few seconds. Quiet, reads as \"polished metal\". Faster and brighter at higher tiers."],
+    ["Breathing glow", "The tag glows in its tier colour and lights the bottom corner of the card, slowly breathing. Simple, strong at a distance."],
+    ["Energy flow", "Light dashes travel along the band edge into the corner, like current. Shows direction and life without covering the art."],
+    ["Rising embers", "Small sparks lift off the corner and fade upward. More sparks per tier (2 / 3 / 5 / 8 / 12)."],
+    ["Holo foil", "Iridescent colour slides through the band only (masked to the tag shape), like a foil trading card."],
+    ["Edge trail", "A comet of the tier colour runs the whole card outline and ends in the corner. Makes the full card feel rare, not only the tag."],
+    ["Spark crackle", "Short electric arcs flicker at the corner tip. Aggressive, fight-game feel; best kept for Epic and Legendary."],
+    ["Star twinkle", "4-point stars pop and spin on the corner at random. Classic \"rare loot\" sign, light on screen."],
+    ["Aura rise", "A soft haze of the tier colour climbs from the bottom and wavers like heat. Fills the card mood, strongest on Legendary."],
+    ["Scan line", "A thin light line scans up from the tag through the card, leaving a short fade. Tech / HUD feel."]
+  ];
+  const TIERS = [[1, "Normal"], [2, "Standard"], [3, "Rare"], [4, "Epic"], [5, "Legendary"]];
+  const ITEMS = ["items/cc_glove_1.webp", "items/outfit_camp.webp", "items/glove_sakura.webp", "items/emote_victory.webp", "items/glove_golden.webp"];
+  const IMG = "mtx/assets/img/";
+  const SLOT_ITEMS = ["glove_shadow", "r0_0", "glove_sakura", "glove_black", "glove_golden"];   // one item per rarity (items.js)
+  // Tier Tag 1047:83517 (front) + item corner (item-card.js CORNER)
+  const BAND = "M342.63 55.117H0V60.8038H369.722L383 46.9865V24.918L359.355 48.7287C353.819 54.3039 345.898 55.3106 342.63 55.117Z";
+  const CORNERP = "M320.754 55.1764C320.423 55.1939 320.126 55.1928 319.867 55.1764H320.754C324.323 54.9877 331.92 52.6441 339.867 44.1411C348.553 34.8482 372.331 10.8417 382.997 0V37.1715L366.11 55.1764H320.754Z";
+  const tagSvg = () => `<svg class="rv-tag" viewBox="0 0 383 61" preserveAspectRatio="none"><path class="lo" d="${CORNERP}"/><path class="hi" d="${BAND}"/></svg>`;
+  const tagMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 383 61'><path d='${CORNERP}'/><path d='${BAND}'/></svg>`)}")`;
+  document.documentElement.style.setProperty("--tagmask", tagMask);
+  const ITEM_CORNER = `<svg class="icard__corner" viewBox="120 0 36 29"><path class="lo" d="M126.514 26.1384C128.205 26.049 131.803 24.9388 135.568 20.9107C139.683 16.5085 150.947 5.13597 156 0V17.609L148 26.1384Z"/><path class="hi" d="M136.876 26.1107H0V29H149.52L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z"/></svg>`;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  // effect layer per option; w / h = the box it sits in, corner = where the corner tip is (bottom right)
+  function layer(n, t, w, h) {
+    const embers = [0, 2, 3, 5, 8, 12][t];
+    switch (n) {
+      case 1: return `<div class="glint"></div>`;
+      case 2: return `<div class="rv-glow"></div>`;
+      case 3: return `<svg class="flow" viewBox="0 0 383 61" preserveAspectRatio="none"><path d="M0 57H342.6C345.9 55.3 353.8 54.3 359.4 48.7L383 25"/></svg>`;
+      case 4: return Array.from({ length: embers }, () =>
+        `<i class="ember" style="right:${rnd(2, 30)}%;--dx:${rnd(-40, 20)}px;--d:${rnd(1.6, 2.8)}s;--dl:${rnd(0, 2.5)}s"></i>`).join("");
+      case 5: return `<div class="holo"></div>`;
+      case 6: return `<svg class="trail" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" pathLength="1854"/></svg>`;
+      case 7: return `<svg class="arc" viewBox="0 0 120 120"><polyline points="118,4 100,30 110,38 86,70 96,76 70,112"/><polyline points="119,40 104,52 112,60 92,84"/><polyline points="60,118 74,100 66,96 90,82"/></svg>`;
+      case 8: return Array.from({ length: 4 }, (_, i) => `<i class="star" style="right:${rnd(2, 22)}%;bottom:${rnd(4, 26)}%;--dl:${(i * .6 + rnd(0, .4)).toFixed(2)}s"></i>`).join("");
+      case 9: return `<div class="aura"></div>`;
+      case 10: return `<div class="scan"></div>`;
+    }
+  }
+
+  function mcard(n, t, name) {
+    return `<div><div class="mcard t${t} fx${n}"><div class="mcard__in">
+        <img class="mcard__photo" src="${IMG}manager-thanong.webp" alt="">
+        <hr class="mcard__div"><p class="mcard__name">${name}</p><p class="mcard__desc">You don't need to train harder every day.</p>
+        ${tagSvg()}<div class="fxl">${layer(n, t, 383, 544)}</div>
+      </div></div><div class="cap">Tier ${t} ${TIERS[t - 1][1]}</div></div>`;
+  }
+  function icard(n, t) {
+    return `<div><div class="icard t${t} fx${n}">${window.MTX_UI.itemCard(SLOT_ITEMS[t - 1])}<div class="fxl">${layer(n, t, 156, 156)}</div>
+      </div><div class="cap">${TIERS[t - 1][1]}</div></div>`;
+  }
+
+  function render() {
+    document.getElementById("main").innerHTML = FX.map(([name, desc], i) => {
+      const n = i + 1;
+      return `<section id="fx${n}"><h2><span>${String(n).padStart(2, "0")}</span>${name}</h2><p>${desc}</p>
+        <div class="row"><div class="grp">${TIERS.map(([t]) => mcard(n, t, "Thanong Kiatyot")).join("")}</div>
+        <div class="sep"></div><div class="grp">${TIERS.map(([t]) => icard(n, t)).join("")}</div></div></section>`;
+    }).join("");
+  }
+  document.getElementById("toc").innerHTML = FX.map(([name], i) => `<a href="#fx${i + 1}">${i + 1} ${name}</a>`).join("");
+  // the item corner layers use the item tile corner instead of the card tag for masks / flow paths
+  const style = document.createElement("style");
+  style.textContent = `
+    .icard .glint, .icard .holo { left: auto; width: calc(var(--k) * 36); height: calc(var(--k) * 29);
+      -webkit-mask: url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='120 0 36 29'><path d='M126.514 26.1384C128.205 26.049 131.803 24.9388 135.568 20.9107C139.683 16.5085 150.947 5.13597 156 0V17.609L148 26.1384Z'/><path d='M136.876 26.1107H0V29H149.52L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z'/></svg>`)}") right bottom / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='120 0 36 29'><path d='M126.514 26.1384C128.205 26.049 131.803 24.9388 135.568 20.9107C139.683 16.5085 150.947 5.13597 156 0V17.609L148 26.1384Z'/><path d='M136.876 26.1107H0V29H149.52L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z'/></svg>`)}") right bottom / 100% 100% no-repeat }
+    .icard .flow { left: auto; right: 0; width: calc(var(--k) * 36); height: calc(var(--k) * 29) }
+    .icard .arc { width: 80px; height: 80px }
+    .icard .rv-glow { bottom: -20px; height: 90px }`;
+  document.head.appendChild(style);
+  render();
+</script>
+</body>
+</html>

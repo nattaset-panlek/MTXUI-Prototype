@@ -6,7 +6,7 @@
    Card size comes from the grid (1:1 = one cell, 1:2 = two rows, 2:1 = two columns). Everything inside scales with the card:
    --k = card short side / 156 (Figma size), so the same card works at 84 (Quests), 156 and 216 px.
    Rarity = 2-tone corner bottom right (Figma colours, RARITY_CORNER). States are classes: is-focused, is-pressed, is-holding,
-   is-claimed, is-locked. Claimed / locked / timer show the Corner State veil over the card (from the label type).
+   is-claimed, is-locked. Rarity flow (gradient sliding along the strip, Standard+) and Legendary holo overlay: .item-card__flow / .item-card__holo. Claimed / locked / timer show the Corner State veil over the card (from the label type).
    label: HTML from itemLabel (default: itemPriceLabel). badge: top-left text (none by default; the "New" tag was removed 2026-11-26). */
 (function () {
   const UI = window.MTX_UI = window.MTX_UI || {};
@@ -25,7 +25,47 @@
     normal: ["#9a9ea8", "#5c5f65"], standard: ["#c3fd0b", "#76980a"], rare: ["#8b5cff", "#533799"],
     epic: ["#e5413c", "#892724"], legendary: ["#f3ad3b", "#926823"]
   };
-  const CORNER = `<span class="item-card__line" aria-hidden="true"></span><svg class="item-card__corner" viewBox="120 0 36 29" aria-hidden="true"><path class="item-card__corner-lo" d="M126.514 26.1384C126.357 26.1467 126.216 26.1462 126.094 26.1384H126.514C128.205 26.049 131.803 24.9388 135.568 20.9107C139.683 16.5085 150.947 5.13597 156 0V17.609L148 26.1384H126.514Z"/><path class="item-card__corner-hi" d="M136.876 26.1107H0V28.8047H149.71L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z"/></svg>`;
+  // Rarity gradient for the light strip (Figma "Rarity colours - Gradient vs Flat" 1047:85375, 2026-12-01): left to right
+  // across the slot width; Normal stays flat, the dark corner stays flat. [offset, colour] stops.
+  const RARITY_GRAD = {
+    standard: [[0, "#00ff62"], [1, "#c3fd0b"]], rare: [[0, "#b700ff"], [1, "#5e1dff"]],
+    epic: [[0, "#ff6d05"], [1, "#ff1d16"]], legendary: [[0, "#f2df57"], [.82, "#f3ad3b"], [.98, "#f2df57"]]
+  };
+  const TIER_RARITY = ["", "normal", "standard", "rare", "epic", "legendary"];
+  UI.RARITY_GRAD = RARITY_GRAD;
+  // Rarity flow (demos/holo-foil.html base Z, user 2026-12-01): the gradient slides along the light strip in a seamless loop.
+  // Loop = one period across the 156 slot width; 2-colour gradients go A > B > A so the repeat has no seam.
+  const RARITY_LOOP = {
+    standard: "#00ff62, #c3fd0b 50%, #00ff62", rare: "#b700ff, #5e1dff 50%, #b700ff",
+    epic: "#ff6d05, #ff1d16 50%, #ff6d05", legendary: "#f2df57 0%, #f3ad3b 82%, #f2df57 98%, #f2df57 100%"
+  };
+  const RARITY_FLOW_S = { standard: "4.4s", rare: "4.1s", epic: "3.8s", legendary: "3.5s" };
+  UI.rarityLoop = r => RARITY_LOOP[r] ? `linear-gradient(90deg, ${RARITY_LOOP[r]})` : "";
+  UI.rarityFlowS = r => RARITY_FLOW_S[r] || "";
+  UI.rarityLine = r => RARITY_GRAD[r] ? `linear-gradient(90deg, ${RARITY_GRAD[r].map(([o, c]) => `${c} ${o * 100}%`).join(", ")})` : "";
+  // SVG fills: one hidden <svg> of gradients, userSpaceOnUse over the path's own width (item corner 0-156, card tier tag 0-383)
+  //   url(#mtx-rar-i-<rarity>) item slot corner, url(#mtx-rar-c-<tier 1-5>) Manager / Sponsor tier tag
+  function rarityDefs() {
+    if (document.getElementById("mtxRarityDefs")) return;
+    const grad = (id, w, stops) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="0">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+    const defs = Object.entries(RARITY_GRAD).map(([r, st]) => grad(`mtx-rar-i-${r}`, 156, st) + grad(`mtx-rar-c-${TIER_RARITY.indexOf(r)}`, 383, st)).join("");
+    document.body.insertAdjacentHTML("beforeend", `<svg id="mtxRarityDefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>${defs}</defs></svg>`);
+  }
+  UI.rarityDefs = rarityDefs;
+  // Legendary holo (.item-card__holo, Manager / Sponsor .mc-holo): a random still frame of the 22-frame sheet each time the
+  // sweep (CSS holoSweep) starts or loops; the band is off the card then, so the frame change is never seen.
+  const HOLO_FRAMES = 22, HOLO_COLS = 6;
+  function holoFrame(e) {
+    if (e.animationName !== "holoSweep") return;
+    const f = Math.floor(Math.random() * HOLO_FRAMES);
+    e.target.style.setProperty("--hx", f % HOLO_COLS);
+    e.target.style.setProperty("--hy", Math.floor(f / HOLO_COLS));
+  }
+  document.addEventListener("animationstart", holoFrame, true);
+  document.addEventListener("animationiteration", holoFrame, true);
+  if (document.body) rarityDefs(); else document.addEventListener("DOMContentLoaded", rarityDefs);
+  // corner + line are one strip: band from y 26.11 to the bottom (29) like .item-card__line (2.889 high), no sliver at the dark tip (seam fix 2026-12-01)
+  const CORNER = `<span class="item-card__line" aria-hidden="true"></span><svg class="item-card__corner" viewBox="120 0 36 29" aria-hidden="true"><path class="item-card__corner-lo" d="M126.514 26.1384C128.205 26.049 131.803 24.9388 135.568 20.9107C139.683 16.5085 150.947 5.13597 156 0V17.609L148 26.1384Z"/><path class="item-card__corner-hi" d="M136.876 26.1107H0V29H149.52L156 22.2591V11.8047L144.799 23.0844C142.176 25.7255 138.424 26.2024 136.876 26.1107Z"/></svg>`;
 
   UI.itemLabel = function (type, value) {
     if (type === "status") return `<span class="item-state item-state--claimed">${CHECK}<b>${value}</b></span>`;
@@ -53,8 +93,8 @@
     const [hi, lo] = RARITY_CORNER[item.rarity] || RARITY_CORNER.normal;
     const art = `<img class="reward-tile__art item-card__art${extra}" src="${DB().src(item.ratio === "2:1" && item.banner || item.img)}" alt=""${pos}>` +
       (item.imgExtra ? `<img class="reward-tile__art item-card__art item-card__art--second" src="${DB().src(item.imgExtra)}" alt="">` : "");
-    return `<a class="item-card reward-tile focus-ring focus-ring--out${ratio} ${cls}" style="--rar:${DB().RARITY[item.rarity].color};--rar-hi:${hi};--rar-lo:${lo};${style}" data-nav data-id="${item.id}" ${attrs}>
-      <span class="item-card__tex" aria-hidden="true"></span>${art}${CORNER}
+    return `<a class="item-card reward-tile focus-ring focus-ring--out${ratio} ${cls}" style="--rar:${DB().RARITY[item.rarity].color};--rar-hi:${hi};--rar-lo:${lo};${RARITY_GRAD[item.rarity] ? `--rar-line:${UI.rarityLine(item.rarity)};--rar-fill:url(#mtx-rar-i-${item.rarity});--rar-loop:${UI.rarityLoop(item.rarity)};--rar-flow-s:${RARITY_FLOW_S[item.rarity]};` : ""}${style}" data-nav data-id="${item.id}" ${attrs}>
+      <span class="item-card__tex" aria-hidden="true"></span>${art}${CORNER}${RARITY_GRAD[item.rarity] ? '<span class="item-card__flow" aria-hidden="true"></span>' : ""}${item.rarity === "legendary" ? '<span class="item-card__holo" aria-hidden="true"></span>' : ""}
       ${label === undefined ? UI.itemPriceLabel(item) : label}${badge ? `<span class="reward-tile__new"><b>${badge}</b></span>` : ""}
       <span class="item-card__dim"></span><span class="item-card__hold"><i></i></span>
     </a>`;

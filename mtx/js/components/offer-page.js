@@ -1,0 +1,220 @@
+/* Simulate Day: Choose page for Manager / Sponsor offers (window.MTX_OFFER). Figma "Management · Offer · Manager" 1025:86991.
+   Replaces the old #modalPersonalManager / #modalSponsorContract popups (hold to select / hold to decline).
+
+   Method(data):
+     MTX_OFFER.calculate(kind, encounter) -> card models (pure, no DOM). kind "mgr" | "spon".
+     page.open(kind, encounter)           -> calculates, then shows the page with those cards
+     page.open(kind, null)                -> the page with nothing to choose (empty state, B = continue)
+   encounter (Manager / Sponsor encounter data, every field optional):
+     { count: 3,                 how many cards to offer
+       pool: ["MGR_1", ...],     ids to draw from (default: every manager / sponsor in MTX_MGMT_DATA)
+       exclude: ["MGR_9"],       ids never offered (e.g. the one hired / signed now)
+       player: { e, s, r, gym, days, fans, money },   stats checked against the sheet requirements
+                                 ("ELevel >= 8"); a stat left out passes. No player = no requirement check.
+       tier: 1-5, level: 0-n }   sponsor contract: fixed tier / level index (default: a random tier the player
+                                 meets, level 1-3)
+   Input: Move picks a card, A = Choose -> confirm dialog, Y = Flip, X = Decline (dialog), B = Back (decline dialog).
+   Hint bar: B Back / X Decline only (Y Flip lives under the cards, user 2026-12-01).
+   Motion: transition in on open (after the roll), out after Choose / Decline; input is ignored while it plays out.
+   Pad / keyboard: the A Choose / Y Flip keys show under the selected card. Mouse: hover picks, click opens the confirm
+   dialog, right click flips (hint bar items are clickable too). */
+(function () {
+  const MG = () => window.MTX_MGMT;
+  const UI = () => window.MTX_UI;
+  const STAT = { ELevel: "e", SLevel: "s", RLevel: "r", GymLevel: "gym", "Total Simulated day": "days", Fanbase: "fans", Money: "money" };
+  const OPS = { ">=": (a, b) => a >= b, "<=": (a, b) => a <= b, ">": (a, b) => a > b, "<": (a, b) => a < b, "=": (a, b) => a === b };
+
+  // "ELevel >= 68" against player stats; unknown text or a stat the player data does not have = passes
+  function meets(reqs, player) {
+    if (!player) return true;
+    return (reqs || []).every(t => {
+      const m = /^(.*?)\s*(>=|<=|>|<|=)\s*([\d,]+)$/.exec(String(t).trim());
+      if (!m) return true;
+      const key = STAT[m[1].trim()];
+      if (!key || player[key] == null) return true;
+      return OPS[m[2]](+player[key], +m[3].replace(/,/g, ""));
+    });
+  }
+  const shuffle = list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function calculate(kind, enc) {
+    if (!enc || !MG()) return [];
+    const count = enc.count ?? 3, exclude = new Set(enc.exclude || []);
+    const D = window.MTX_MGMT_DATA || { managers: [], sponsors: [] };
+    if (kind === "mgr") {
+      const ids = (enc.pool || D.managers.map(m => m.id)).filter(id => !exclude.has(id));
+      return shuffle(ids.map(id => MG().manager(id)).filter(m => m && meets(m.req, enc.player))).slice(0, count);
+    }
+    const ids = (enc.pool || D.sponsors.map(s => s.id)).filter(id => !exclude.has(id));
+    const offers = ids.map(id => {
+      const s = D.sponsors.find(x => x.id === id);
+      if (!s) return null;
+      const ok = s.tiers.filter(t => meets(t.req, enc.player));
+      const T = enc.tier ? s.tiers.find(t => t.tier === +enc.tier) : ok[Math.floor(Math.random() * ok.length)];
+      if (!T) return null;
+      const li = enc.level ?? Math.floor(Math.random() * Math.min(3, T.levels.length));
+      return MG().contract(id, T.tier, li);
+    }).filter(Boolean);
+    return shuffle(offers).slice(0, count);
+  }
+
+  const TEXT = {
+    mgr: { title: "Personal Manager", sub: "Your manager will help shape your career. Each manager has unique bonuses and specialties.",
+      empty: "No manager offers today", verb: "Hire", noun: "manager" },
+    spon: { title: "Sponsor Contract", sub: "Sign sponsor contracts to earn additional bonuses. Complete the challenges to unlock the benefits.",
+      empty: "No sponsor offers today", verb: "Sign", noun: "sponsor" }
+  };
+  const key = c => c.kind === "mgr" ? c.id : `${c.id}|${c.tier}|${c.li}`;
+
+  /* host (screen-manager.js through sim-events.js):
+       choose(kind, card)   -> hire / sign it; returns the toast text (or "" = nothing happened)
+       decline(kind)        -> the offer is declined (toast + day goes on)
+       replaceNote(kind)    -> "" or the line (plain text) about what the choice replaces */
+  const IN_MS = 820, OUT_MS = 480;
+  const animated = () => UI().motion?.enabled !== false && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function create(api, host) {
+    let kind = null, cards = [], index = 0, leaving = false, timer = 0;
+    const root = () => api.$("#modalOffer");
+    const slots = () => api.$$("#offerCards > .offer__slot");
+
+    function render() {
+      const t = TEXT[kind], box = api.$("#offerCards"), empty = !cards.length;
+      api.$("#offerTitle").textContent = t.title;
+      api.$("#offerSub").textContent = t.sub;
+      // what the choice replaces is said only in the confirm dialog, not on the page (user 2026-12-01)
+      api.$("#offerNote").hidden = true;
+      api.$("#offerEmpty").hidden = !empty;
+      api.$("#offerEmpty").textContent = t.empty;
+      const keys = `${UI().hintItem("a", "Choose")}${UI().hintItem("y", "Flip")}`;
+      box.innerHTML = cards.map((c, i) => `
+        <div class="offer__slot" data-i="${i}" style="--i:${i}" data-flow-id="${key(c)}">
+          <div class="ev-card ev-card--mc focus-ring" tabindex="0" aria-label="${MG().esc(c.name)}, Tier ${c.tier}">${MG().faces(key(c), { offer: true })}</div>
+          <div class="offer__keys" aria-hidden="true">${keys}</div>
+        </div>`).join("");
+      box.querySelectorAll(".sim-card__face--back").forEach(b => b.classList.add("ev-back"));
+      box.dataset.count = cards.length;
+      const bar = api.$("#offerHints");
+      bar.innerHTML = UI().hintItems(empty ? { b: "Continue" } : { b: "Back", x: "Decline" });
+      focus(0);
+    }
+
+    function focus(i) {
+      const list = slots();
+      if (!list.length) return;
+      index = (i + list.length) % list.length;
+      list.forEach((s, k) => {
+        s.classList.toggle("is-focused", k === index);
+        s.querySelector(".ev-card").classList.toggle("is-focused", k === index);
+      });
+    }
+
+    function open(k, encounter) {
+      kind = k === "manager" ? "mgr" : k === "sponsor" ? "spon" : k;
+      cards = calculate(kind, encounter);
+      clearTimeout(timer);
+      leaving = false;
+      render();
+      const el = root();
+      el.classList.remove("is-leaving", "is-chosen", "is-entering");
+      el.style.display = "flex";
+      if (animated()) { void el.offsetWidth; el.classList.add("is-entering"); timer = setTimeout(() => el.classList.remove("is-entering"), IN_MS); }
+      api.rumble(60, 0.25);
+      api.log(`Offer page (${TEXT[kind].noun}): ${cards.length ? cards.map(c => `${c.name} T${c.tier}`).join(", ") : "nothing to choose"}`, "action");
+    }
+    function close() {
+      if (!kind) return;
+      clearTimeout(timer);
+      const el = root();
+      el.style.display = "none";
+      el.classList.remove("is-entering", "is-leaving", "is-chosen");
+      kind = null; cards = []; index = 0; leaving = false;
+    }
+    // transition out, then close and hand over; input is ignored until then
+    function leave(chosen, then) {
+      if (leaving || !kind) return;
+      const k = kind;
+      const done = () => { close(); then(k); };
+      if (!animated()) { done(); return; }
+      leaving = true;
+      clearTimeout(timer);
+      const el = root();
+      el.classList.remove("is-entering");
+      el.classList.toggle("is-chosen", chosen);
+      void el.offsetWidth;
+      el.classList.add("is-leaving");
+      timer = setTimeout(done, OUT_MS);
+    }
+
+    function flip() {
+      if (leaving) return false;
+      const card = slots()[index]?.querySelector(".ev-card");
+      if (!card) return false;
+      card.classList.toggle("is-flipped");
+      card.classList.remove("is-flipping");
+      void card.offsetWidth;
+      card.classList.add("is-flipping");
+      api.rumble(50, 0.2);
+      return true;
+    }
+
+    // A / click: ask first (no hold any more)
+    function ask() {
+      const c = cards[index];
+      if (!c || leaving) return;
+      const t = TEXT[kind], note = host.replaceNote(kind);
+      const body = c.kind === "mgr"
+        ? `Tier ${c.tier} ${c.role}.`
+        : `Tier ${c.tier} contract: finish ${c.challenges.length} challenges in ${c.deadline} ${c.deadline === 1 ? "day" : "days"} to unlock the benefits for ${c.days} ${c.days === 1 ? "day" : "days"}.`;
+      UI().dialog.open({
+        title: `${t.verb} ${c.name}?`,
+        body: note ? `${body} ${note}.` : body,
+        primary: t.verb, secondary: "Cancel",
+        onPrimary: () => leave(true, k => host.choose(k, c))
+      });
+    }
+    function askDecline() {
+      if (leaving) return;
+      if (!cards.length) { leave(false, k => host.decline(k, true)); return; }
+      UI().dialog.open({
+        title: "Decline this offer?",
+        body: `Going back counts as declining the ${TEXT[kind].noun} offer.`,
+        primary: "Decline", secondary: "Cancel",
+        onPrimary: () => leave(false, k => host.decline(k, false))
+      });
+    }
+
+    const handleNav = dir => { if (leaving) return true; const d = { left: -1, right: 1 }[dir]; if (d) { focus(index + d); api.rumble(30, 0.15); } return true; };
+    const handleConfirm = () => { if (leaving) return true; if (cards.length) ask(); else askDecline(); return true; };
+    const handleCancel = () => { askDecline(); return true; };
+    const handleAux = btn => { if (leaving) return true; if (btn === "y") flip(); else if (btn === "x" && cards.length) askDecline(); return true; };
+
+    function bind() {
+      const box = api.$("#offerCards");
+      if (!box) return;
+      // mouse: hover picks the card (no scroll), click asks, right click flips
+      box.addEventListener("mouseover", e => {
+        const s = e.target.closest(".offer__slot");
+        if (s && kind && !leaving && document.body.classList.contains("input-mouse")) focus(+s.dataset.i);
+      });
+      box.addEventListener("click", e => {
+        const s = e.target.closest(".offer__slot");
+        if (!s || !kind || leaving) return;
+        focus(+s.dataset.i);
+        ask();
+      });
+      box.addEventListener("contextmenu", e => {
+        const s = e.target.closest(".offer__slot");
+        if (!s || !kind || leaving) return;
+        e.preventDefault();
+        focus(+s.dataset.i);
+        flip();
+      });
+    }
+
+    return { open, close, bind, flip, isOpen: () => !!kind, kind: () => kind, cards: () => cards.slice(),
+      handleNav, handleConfirm, handleCancel, handleAux };
+  }
+
+  window.MTX_OFFER = { calculate, meets, create };
+})();

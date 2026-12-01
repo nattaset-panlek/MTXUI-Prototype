@@ -7,125 +7,12 @@
   const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const HOLD_DURATION = 1000;
 
-  // acc = R / E / S track colour used by the card. photo / logo = box inside the 383x544 card (Figma 2:880 / 2:1497).
-  // manager-kamol.webp and manager-nattapong.webp hold each other's photo, so the paths below are crossed on purpose.
-  const MANAGERS = {
-    mgr_justin: {
-      id: "mgr_justin",
-      name: "Justin Polsen",
-      role: "Business Expert",
-      acc: "track-e",
-      photo: "mtx/assets/img/manager-justin.webp",
-      photoBox: [62, 77, 260, 312],
-      perk: "+15% sponsor offers. Contract talks finish one day faster.",
-      desc: "Turns opportunities into winning deals with sharp strategy and negotiation skills.",
-      buffs: [["Sponsor offers", "+15%"], ["Contract talks", "-1 day"]]
-    },
-    mgr_kamol: {
-      id: "mgr_kamol",
-      name: "Kamol Intarak",
-      role: "Media Specialist",
-      acc: "track-s",
-      photo: "mtx/assets/img/manager-nattapong.webp",
-      photoBox: [84, 32, 208, 359],
-      perk: "+25% follower growth on social media. Unlock exclusive interviews.",
-      desc: "Turns attention into influence through media, engagement, and strong connections.",
-      buffs: [["Follower growth", "+25%"], ["Exclusive interviews", "Unlocked"]]
-    },
-    mgr_nattapong: {
-      id: "mgr_nattapong",
-      name: "Nattapong Sirisak",
-      role: "Fight Developer",
-      acc: "track-r",
-      photo: "mtx/assets/img/manager-kamol.webp",
-      photoBox: [77, 55, 235, 335],
-      perk: "+20% attribute XP from gym simulations. Stamina recovery +15%.",
-      desc: "Builds stronger fighters through discipline, training, and relentless performance.",
-      buffs: [["Attribute XP", "+20%"], ["Stamina recovery", "+15%"]]
-    }
-  };
-
-  const SPONSORS = {
-    spon_beefy: {
-      id: "spon_beefy",
-      name: "Beefy Buff",
-      role: "Meat Snacks Co.",
-      acc: "track-e",
-      logo: "mtx/assets/svg/sponsor-beefybuff.svg",
-      logoBox: [77, 69, 221, 163],
-      perk: "+10% Fight Money · +5% Sponsor Income",
-      desc: "Fuels fighters with high-protein meat snacks built for every challenge.",
-      buffs: [["Fight money", "+10%"], ["Sponsor income", "+5%"]],
-      days: 30
-    },
-    spon_primehook: {
-      id: "spon_primehook",
-      name: "Primehook",
-      role: "Professional Fight Gear",
-      acc: "track-s",
-      logo: "mtx/assets/svg/sponsor-primehook.svg",
-      logoBox: [45, 105, 293, 94],
-      perk: "+10% Fight Money · +5% Sponsor Income",
-      desc: "Professional fight gear designed to protect, perform, and go the distance.",
-      buffs: [["Fight money", "+10%"], ["Sponsor income", "+5%"]],
-      days: 30
-    },
-    spon_arken: {
-      id: "spon_arken",
-      name: "Arken Performance",
-      role: "Performance Gear",
-      acc: "track-r",
-      logo: "mtx/assets/svg/sponsor-arken.svg",
-      logoBox: [89, 75, 205, 146],
-      perk: "+20% Reputation XP · +5% Fan Growth",
-      desc: "High-performance gear built to support fighters and push every limit.",
-      buffs: [["Reputation XP", "+20%"], ["Fan growth", "+5%"]],
-      days: 30
-    }
-  };
-
-  // Card back details from the Ultimate Fight status sheets (source/UltimateFightStatus_Sheets):
-  //   managers  20_Manager.csv, Tier 1 row of the same type (ref = ManagerID)
-  //   sponsors  25_(prototype) sponser.csv, Tier 1 at contract level 5; challenge targets = Challenge Level 1 (23_Sponsor.csv)
-  // benefit: [label, value, negative?]
-  Object.assign(MANAGERS.mgr_justin, {
-    role: "Business Planner", tier: 1, ref: "MGR_109",
-    benefits: [["Money gain", "+5%"], ["Bonus gain from sponsor", "+5%"]],
-    req: ["Money > 10,000", "Fanbase > 5,000", "Gym level 1"],
-    quote: "You don't have to understand the numbers. Just make sure there's more money coming in than going out."
-  });
-  Object.assign(MANAGERS.mgr_kamol, {
-    role: "Media Expert", tier: 1, ref: "MGR_103",
-    benefits: [["RXP gain", "+4%"], ["Fans from social & interview", "+3%"], ["Fans from random events", "+4%"], ["Money spent in random events", "+10%", true]],
-    req: ["R level 10+", "Simulated days > 7", "Fanbase > 20,000", "Gym level 1"],
-    quote: "Don't worry about the camera. Just be yourself. That's usually what people want to see."
-  });
-  Object.assign(MANAGERS.mgr_nattapong, {
-    role: "Fight Tactician", tier: 1, ref: "MGR_98",
-    benefits: [["SXP gain", "+6%"], ["Match recover", "+10%"], ["SXP per day", "+50"], ["Match fitness cost", "+5", true]],
-    req: ["S level 10+", "Simulated days > 7", "Fanbase > 20,000", "Gym level 1"],
-    quote: "Don't just hit harder. Make him pay for every mistake."
-  });
-  Object.assign(SPONSORS.spon_beefy, {
-    role: "EXP focus", tier: 1, level: 5, days: 2, deadline: 3,
-    benefits: [["EXP gain", "+7%"], ["Money gain", "+5%"], ["Money per day", "+500"]],
-    challenges: [["Win matches", 2, "wins"], ["Win streak", 1, "streak"], ["Fanbase gain", 1000, "fans"]],
-    req: ["E level 4+", "Fanbase > 3,000", "Gym level 1"]
-  });
-  Object.assign(SPONSORS.spon_primehook, {
-    role: "SXP focus", tier: 1, level: 5, days: 2, deadline: 3,
-    benefits: [["SXP gain", "+9%"], ["Money gain", "+7%"], ["Fanbase gain", "+9%"], ["Money per day", "+500"]],
-    challenges: [["Win matches", 2, "wins"], ["Win streak", 1, "streak"], ["Fanbase gain", 1000, "fans"], ["Strikes landed", 30, "strikes"]],
-    req: ["S level 8+", "Simulated days > 14", "Fanbase > 12,000", "Gym level 1"]
-  });
-  Object.assign(SPONSORS.spon_arken, {
-    role: "EXP focus", tier: 1, level: 5, days: 2, deadline: 3, acc: "track-e",
-    benefits: [["EXP gain", "+5%"], ["Money per day", "+500"]],
-    challenges: [["Win matches", 2, "wins"], ["Head strikes", 15, "head"]],
-    req: ["Gym level 1"]
-  });
-  // the sponsor card front lists the same benefits
-  Object.values(SPONSORS).forEach(sp => { sp.buffs = sp.benefits.map(([k, v]) => [k, v]); });
+  // Manager / Sponsor cards: data + look from mtx/js/components/mgmt-card.js (window.MTX_MGMT, one renderer for every card).
+  // Data = Ultimate Fight Status sheets via card-prototype/data (mtx/js/data/mgmt-cards.js): 112 managers, 16 sponsors x Tier 1-5.
+  const MG = () => window.MTX_MGMT;
+  // a sponsor offer / contract is sponsor + tier + level index: key "SPN_1|3|0"
+  const sponKey = c => `${c.id}|${c.tier}|${c.li}`;
+  const sponFromKey = k => { const [id, t, li] = String(k || "").split("|"); return id ? MG().contract(id, +t || 1, +li || 0) : null; };
 
   let simDate = new Date("2026-08-04T00:00:00");
   let sponsorDaysLeft = 18;
@@ -278,12 +165,15 @@
     fitness = +api.store.get("fitness", "30");
     simDayCount = +api.store.get("simDayCount", "0");
     const mgrId = api.store.get("mtx_personal_manager", "");
-    currentManager = MANAGERS[mgrId] || null;
-    const sponId = api.store.get("mtx_sponsor", "");
-    currentSponsor = SPONSORS[sponId] || null;
+    currentManager = MG().manager(mgrId);
+    currentSponsor = sponFromKey(api.store.get("mtx_sponsor", ""));
     managerHiredDate = parseDate(api.store.get("managerHiredDate", ""), simDate);
     sponsorSignedDate = parseDate(api.store.get("sponsorSignedDate", ""), simDate);
     try { collection = Object.assign({ mgr: [], spon: [], evt: [], scn: [] }, JSON.parse(api.store.get("mtx_collection", "{}"))); } catch (e) { collection = { mgr: [], spon: [], evt: [], scn: [] }; }
+    // ids from the old 3-card set (mgr_justin, spon_beefy...) are not in the sheet data any more
+    collection.mgr = collection.mgr.filter(id => MG().manager(id));
+    collection.spon = collection.spon.filter(id => MG().sponsorIds().includes(id));
+    collection.sponCt = collection.sponCt || {};   // sponsor id -> last signed contract key (tier + level shown in the Collection)
     colTab = api.store.get("col_tab", "mgr");
     if (!COL_TABS.some(([k]) => k === colTab)) colTab = "mgr";
     if (currentManager) unlockCard("mgr", currentManager.id);
@@ -327,11 +217,14 @@
     sponsorProgress = {};
     sponsorDaysLeft = spon.days;
     sponsorSignedDate = new Date(simDate);
-    api.store.set("mtx_sponsor", spon.id);
+    collection.sponCt = Object.assign(collection.sponCt || {}, { [spon.id]: sponKey(spon) });
+    api.store.set("mtx_collection", JSON.stringify(collection));
+    api.store.set("mtx_sponsor", sponKey(spon));
     api.store.set("sponsorSignedDate", sponsorSignedDate.toISOString());
     saveSponsorStage();
   }
 
+  // challenge row = [name, target, index in the challenge pool]; progress is kept per index
   const challengeValue = c => Math.min(c[1], sponsorProgress[c[2]] || 0);
   const challengesDone = sp => sp.challenges.every(c => challengeValue(c) >= c[1]);
 
@@ -343,17 +236,23 @@
   function recordFight(r) {
     if (!currentSponsor || sponsorStage !== "deadline") return;
     const p = sponsorProgress;
-    p.wins = (p.wins || 0) + (r.win ? 1 : 0);
     p.curStreak = r.win ? (p.curStreak || 0) + 1 : 0;
-    p.streak = Math.max(p.streak || 0, p.curStreak);
-    p.fans = (p.fans || 0) + (r.fans || 0);
-    p.strikes = (p.strikes || 0) + (r.strikes || 0);
-    p.head = (p.head || 0) + (r.head || 0);
+    // prototype: the fight result only has wins / fans / strikes / head; other challenge types get a random share of the target
+    currentSponsor.challenges.forEach(([name, target, i]) => {
+      let gain;
+      if (/^Win Streak/i.test(name)) { p[i] = Math.max(p[i] || 0, p.curStreak); return; }
+      if (/^Win/i.test(name)) gain = r.win ? 1 : 0;
+      else if (/^Fanbase/i.test(name)) gain = r.fans || 0;
+      else if (/^Any Part Strike/i.test(name)) gain = r.strikes || 0;
+      else if (/^Head Strike/i.test(name)) gain = r.head || 0;
+      else gain = Math.ceil(target * (.25 + Math.random() * .35));
+      p[i] = (p[i] || 0) + gain;
+    });
     if (challengesDone(currentSponsor)) {
       sponsorStage = "active";
       sponsorDaysLeft = currentSponsor.days;
-      api.toast(`${currentSponsor.name} · challenges complete, bonus active for ${currentSponsor.days} days`);
-      api.log(`Sponsor challenges complete: ${currentSponsor.name} · bonus active`, "action");
+      api.toast(`${currentSponsor.name}: challenges complete, bonus active for ${currentSponsor.days} days`);
+      api.log(`Sponsor challenges complete: ${currentSponsor.name}, bonus active`, "action");
       api.rumble(120, .45);
     }
     saveSponsorStage();
@@ -370,7 +269,7 @@
     api.store.set("mtx_sponsor", "");
     saveSponsorStage();
     if (announce && name) {
-      api.toast(failed ? `Sponsor deadline missed · ${name} withdrew the offer` : `Sponsor contract ended · ${name}`);
+      api.toast(failed ? `Sponsor deadline missed: ${name} withdrew the offer` : `Sponsor contract ended: ${name}`);
       api.log(failed ? `Sponsor lost (challenges not finished in time): ${name}` : `Sponsor contract expired: ${name}`, "action");
     }
   }
@@ -414,74 +313,67 @@
     renderManagerCard();
     renderSponsorCard();
     renderCollectionCard();
+    renderDevMgmtNow();
   }
 
   // Management: a small link under the 3 cards (right edge), opens the Collection screen (A on it, or Y anywhere)
   function renderCollectionCard() {
     const slot = api.$("#colCardSlot");
     if (!slot) return;
-    const nM = Object.keys(MANAGERS).length, nS = Object.keys(SPONSORS).length, nE = (window.MTX_SIM_EVENTS?.scenarios || []).length;
-    const have = collection.mgr.length + collection.spon.length + collection.scn.length;
+    const nM = colList("mgr").length, nS = colList("spon").length, nE = (window.MTX_SIM_EVENTS?.scenarios || []).length;
     slot.innerHTML = `
       <a class="col-link focus-ring focus-ring--out" data-nav data-id="col" data-go="collection" data-focus-hints='{"a":"Open"}' aria-label="Collection: ${collection.mgr.length} of ${nM} managers, ${collection.spon.length} of ${nS} sponsors, ${collection.scn.length} of ${nE} random event scenarios unlocked">
         ${window.MTX_UI.glyph("y", { cls: "col-link__glyph" })}
         <span class="col-link__label">Collection</span>
-        <span class="col-link__count"><b>${have}</b> / ${nM + nS + nE}</span>
-      </a>`;
+      </a>`;   // unlocked count removed from the link (user 2026-12-01); still read out in aria-label
   }
 
-  // Collection screen: all managers and sponsors; unlocked ones flip to their bonuses
+  // Collection lists: every manager in the sheet; every sponsor at its last signed contract (Tier 1 level 1 if never signed)
+  function colList(kind) {
+    if (kind === "mgr") return MG().managers();
+    return MG().sponsorIds().map(id => sponFromKey(currentSponsor?.id === id ? sponKey(currentSponsor) : collection.sponCt?.[id] || `${id}|1|0`));
+  }
+
+  // Collection screen: all managers and sponsors; unlocked ones flip to their bonuses (card look: mgmt-card.js)
   function collectionCard(kind, c, i) {
     const owned = collection[kind].includes(c.id);
     const active = (kind === "mgr" ? currentManager : currentSponsor)?.id === c.id;
     const id = `${kind}${i}`;
+    const noun = kind === "mgr" ? "manager" : "sponsor";
     if (!owned) {
-      const art = kind === "mgr"
-        ? `<img class="col-lock__art col-lock__art--photo" src="${c.photo}" alt="" style="${boxStyle(c.photoBox)}">`
-        : `<img class="col-lock__art" src="${c.logo}" alt="" style="${boxStyle(c.logoBox)}">`;
       return `<div class="col-slot"><a class="sim-card col-card col-card--locked focus-ring focus-ring--out" data-nav data-id="${id}"
-          data-toast="Locked · ${kind === "mgr" ? "hire" : "sign"} this ${kind === "mgr" ? "manager" : "sponsor"} from a Simulate day offer" aria-label="Locked ${kind === "mgr" ? "manager" : "sponsor"}">
-          <div class="sim-card__face sim-card__face--front col-lock">
-            ${art}
-            <i class="col-lock__icon" aria-hidden="true"></i>
-            <p class="col-lock__name">???</p>
-          </div>
+          data-toast="Locked: ${kind === "mgr" ? "hire" : "sign"} this ${noun} from a Simulate day offer" aria-label="Locked ${noun}">
+          ${MG().locked(c)}
         </a></div>`;
     }
     // the hired manager / signed sponsor carries an "ACTIVE" label
     return `<div class="col-slot${active ? " is-active" : ""}">${active ? `<span class="col-slot__active">Active</span>` : ""}
-        <a class="sim-card col-card focus-ring focus-ring--out" data-nav data-id="${id}" data-fn="flipCard" style="${accStyle(c.acc)}" aria-label="${c.name}, ${c.role}${active ? ", active" : ""}">
+        <a class="sim-card col-card focus-ring focus-ring--out" data-nav data-id="${id}" data-fn="flipCard" aria-label="${MG().esc(c.name)}, ${MG().esc(c.role)}${active ? ", active" : ""}">
           ${cardFaces(kind, c)}
         </a></div>`;
   }
 
-  // front + back of an unlocked manager / sponsor card (Collection grid and the Compare overlay)
+  // front + back of a manager / sponsor card outside the Management slots (Collection grid, Compare overlay)
   function cardFaces(kind, c) {
-    const front = kind === "mgr" ? `
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--mgr">
-            <p class="ev-card__name">${c.name}</p>
-            <p class="ev-card__role">${c.role}</p>
-            <img class="ev-card__cutout" src="${c.photo}" alt="${c.name}" style="${boxStyle(c.photoBox)}">
-            <hr class="ev-card__rule ev-card__rule--photo">
-            <p class="ev-card__desc">${c.desc}</p>
-            ${CARD_CORNER}
-          </div>` : `
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--spon">
-            <span class="ev-card__days"><img src="mtx/assets/svg/icon-clock.svg" alt="">${c.days} days</span>
-            <img class="ev-card__logo" src="${c.logo}" alt="${c.name}" style="${boxStyle(c.logoBox)}">
-            <p class="ev-card__k">Bonus</p>
-            <p class="ev-card__perks">${c.buffs.map(([k, v]) => `<span><b>${v}</b> ${k}</span>`).join("")}</p>
-            <hr class="ev-card__rule ev-card__rule--a">
-            <p class="ev-card__desc">${c.desc}</p>
-            ${CARD_CORNER}
-          </div>`;
-    return front + (kind === "mgr" ? managerBack(c, null) : sponsorBack(c, null, false));
+    const live = kind === "spon" && currentSponsor?.id === c.id && sponKey(currentSponsor) === sponKey(c);
+    return MG().faces(c, live ? sponsorOpts() : {});
+  }
+  // live sponsor contract: stage 1 = inactive (deadline running, challenges with progress), stage 2 = active (bonus days left)
+  function sponsorOpts() {
+    const pending = sponsorStage === "deadline";
+    const progress = {};
+    currentSponsor.challenges.forEach(c => { progress[c[2]] = pending ? challengeValue(c) : c[1]; });
+    return { state: pending ? "inactive" : "active", left: pending ? sponsorDeadlineLeft : sponsorDaysLeft, progress };
   }
 
   //#region [Collection · Compare]
   // Y on an unlocked manager / sponsor that is not the one hired / signed now: both cards side by side with a
   // benefit-by-benefit table. A (Space) flips both cards, B or Y closes. Input is routed here through isModalOpen().
   let overlay = null;   // open Collection overlay: "compare" | "set" | null
+  // Compare transition in / out (CSS .is-entering / .is-leaving); input is ignored while it leaves
+  const CMP_IN_MS = 820, CMP_OUT_MS = 320;
+  let cmpTimer = 0, cmpLeaving = false;
+  const cmpAnimated = () => window.MTX_UI?.motion?.enabled !== false && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // "+5%" -> 5, "+500" -> 500; null when the value is not a number ("Unlocked")
   const benefitNum = v => { const n = parseFloat(String(v).replace(/[^\d.+-]/g, "")); return Number.isFinite(n) ? n : null; };
@@ -525,7 +417,7 @@
             ${cell(r.a, r.a?.neg)}
             <span class="col-compare__sel">${r.b ? `<span class="${r.b.neg ? "is-neg" : ""}">${r.b.v}</span>` : `<span class="is-none">—</span>`}${mark[r.state] ? `<i>${mark[r.state]}</i>` : ""}</span>
           </div>`).join("")}
-          <p class="col-compare__sum"><b class="is-up">${gains}</b> better &nbsp;·&nbsp; <b class="is-down">${losses}</b> worse than your ${kind === "mgr" ? "manager" : "sponsor"}</p>
+          <p class="col-compare__sum"><b class="is-up">${gains}</b> better &nbsp;|&nbsp; <b class="is-down">${losses}</b> worse than your ${kind === "mgr" ? "manager" : "sponsor"}</p>
         </div>`;
   }
 
@@ -536,26 +428,30 @@
     const [, kind, i] = m;
     if (kind === "evt") { api.toast("Compare works on Personal and Sponsor cards"); return; }
     if (card.classList.contains("col-card--locked")) { api.toast(card.dataset.toast || "Locked"); return; }
-    const sel = Object.values(kind === "mgr" ? MANAGERS : SPONSORS)[+i];
+    const sel = colList(kind)[+i];
     const cur = kind === "mgr" ? currentManager : currentSponsor;
     const noun = kind === "mgr" ? "manager" : "sponsor";
-    if (!cur) { api.toast(`No ${noun} ${kind === "mgr" ? "hired" : "signed"} yet · nothing to compare`); return; }
+    if (!cur) { api.toast(`No ${noun} ${kind === "mgr" ? "hired" : "signed"} yet, nothing to compare`); return; }
     if (cur.id === sel.id) { api.toast(`This is your current ${noun}`); return; }
     const box = api.$("#colCompare");
     if (!box) return;
     const face = (c, tag, cls) => `
         <div class="col-compare__col">
           <span class="col-compare__tag ${cls}">${tag}</span>
-          <div class="sim-card col-compare__card col-ov-card" style="${accStyle(c.acc)}" aria-label="${c.name}, ${c.role}">${cardFaces(kind, c)}</div>
+          <div class="sim-card col-compare__card col-ov-card" aria-label="${MG().esc(c.name)}, ${MG().esc(c.role)}">${cardFaces(kind, c)}</div>
         </div>`;
-    api.$("#colCompareSub").textContent = `${kind === "mgr" ? "Personal manager" : "Sponsor"} · ${cur.name} vs ${sel.name}`;
+    api.$("#colCompareSub").textContent = `${kind === "mgr" ? "Personal manager" : "Sponsor"} | ${cur.name} vs ${sel.name}`;
     api.$("#colCompareBody").innerHTML =
       face(cur, "Active", "col-compare__tag--cur") +
       compareTable(kind, cur, sel) +
       face(sel, "Selected", "col-compare__tag--sel");
     api.$$("#colCompareBody .col-ov-card").forEach(c => c.addEventListener("click", flipOverlay));
+    clearTimeout(cmpTimer);
+    cmpLeaving = false;
+    box.classList.remove("is-entering", "is-leaving");
     box.hidden = false;
     overlay = "compare";
+    if (cmpAnimated()) { void box.offsetWidth; box.classList.add("is-entering"); cmpTimer = setTimeout(() => box.classList.remove("is-entering"), CMP_IN_MS); }
     api.rumble(60, 0.25);
     api.log(`Compare: ${cur.name} vs ${sel.name}`, "action");
   }
@@ -585,6 +481,7 @@
   }
 
   function flipOverlay() {
+    if (cmpLeaving) return;
     const box = api.$(overlay === "set" ? "#colSet" : "#colCompare");
     const cards = box ? [...box.querySelectorAll(".col-ov-card")] : [];
     const flip = !cards[0]?.classList.contains("is-flipped");
@@ -592,10 +489,25 @@
     api.rumble(60, 0.25);
   }
 
-  function closeOverlay() {
-    ["#colCompare", "#colSet"].forEach(sel => { const box = api.$(sel); if (box) box.hidden = true; });
-    overlay = null;
+  // instant = no transition out (leaving the screen)
+  function closeOverlay(instant) {
+    if (cmpLeaving && !instant) return;
+    const cmp = api.$("#colCompare");
+    const finish = () => {
+      clearTimeout(cmpTimer);
+      cmpLeaving = false;
+      cmp?.classList.remove("is-entering", "is-leaving");
+      ["#colCompare", "#colSet"].forEach(sel => { const box = api.$(sel); if (box) box.hidden = true; });
+      overlay = null;
+    };
     api.rumble(40, 0.2);
+    if (instant || overlay !== "compare" || !cmp || !cmpAnimated()) { finish(); return; }
+    cmpLeaving = true;
+    clearTimeout(cmpTimer);
+    cmp.classList.remove("is-entering");
+    void cmp.offsetWidth;
+    cmp.classList.add("is-leaving");
+    cmpTimer = setTimeout(finish, CMP_OUT_MS);
   }
   //#endregion
 
@@ -665,7 +577,7 @@
   function renderCollection() {
     const host = api.$("#collectionGroups");
     if (!host) return;
-    const lists = { mgr: Object.values(MANAGERS), spon: Object.values(SPONSORS), evt: window.MTX_SIM_EVENTS?.scenarios || [] };
+    const lists = { mgr: colList("mgr"), spon: colList("spon"), evt: window.MTX_SIM_EVENTS?.scenarios || [] };
     const list = lists[colTab];
     host.innerHTML = list.map((c, i) => colTab === "evt" ? scenarioCollectionCard(c, i) : collectionCard(colTab, c, i)).join("");
     host.scrollTop = 0;
@@ -703,59 +615,7 @@
       <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
     </svg>`;
 
-  const boxStyle = ([l, t, w, h]) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
   const accStyle = acc => `--acc:var(--${acc});--acc-dark:var(--${acc}-dark)`;
-  // Back face rows: label left, value right, thin rule between (same language as the Figma event cards).
-  const backRows = rows => rows.map(([k, v]) => `<div class="sim-back__row"><span>${k}</span><b>${v}</b></div>`).join("");
-  const benefitRows = list => list.map(([k, v, neg]) => `<div class="sim-back__row${neg ? " is-neg" : ""}"><span>${k}</span><b>${v}</b></div>`).join("");
-
-  // manager back: type + tier, sheet benefits, then profile rows (or the unlock requirement in the collection)
-  function managerBack(m, rows) {
-    return `
-          <div class="sim-card__face sim-card__face--back ev-card sim-back sim-back--sheet">
-            <p class="sim-back__name">${m.name}</p>
-            <p class="sim-back__role">${m.role}  ·  Tier ${m.tier}</p>
-            <p class="sim-back__k">Benefits</p>
-            ${benefitRows(m.benefits)}
-            ${rows ? `<p class="sim-back__k">Profile</p>${backRows(rows)}` : ""}
-            <p class="sim-back__desc">&ldquo;${m.quote}&rdquo;</p>
-            ${CARD_CORNER}
-          </div>`;
-  }
-
-  // sponsor back: benefits, contract (stage 1 Deadline / stage 2 Remaining), challenges
-  //   live = the signed contract on Management; otherwise the Collection's static view
-  function sponsorBack(sp, signed, live) {
-    const pending = live && sponsorStage === "deadline";
-    const days = n => `${n} ${n === 1 ? "day" : "days"}`;
-    let contract;
-    if (!live) {
-      contract = backRows([["Challenge deadline", days(sp.deadline)], ["Bonus duration", days(sp.days)]]);
-    } else if (pending) {
-      contract = backRows([["Signed", fmtDate(signed)], ["Deadline", `${sponsorDeadlineLeft} of ${days(sp.deadline)}`]]) +
-        `<div class="sim-back__bar is-deadline"><i style="width:${(sponsorDeadlineLeft / sp.deadline * 100).toFixed(1)}%"></i></div>`;
-    } else {
-      contract = backRows([["Signed", fmtDate(signed)], ["Remaining", `${sponsorDaysLeft} of ${days(sp.days)}`]]) +
-        `<div class="sim-back__bar"><i style="width:${(sponsorDaysLeft / sp.days * 100).toFixed(1)}%"></i></div>`;
-    }
-    const quests = sp.challenges.map(c => {
-      const v = live ? (pending ? challengeValue(c) : c[1]) : 0;
-      const done = live && v >= c[1];
-      return `<li class="${done ? "is-done" : ""}"><span>${c[0]}</span><b>${live ? `${v.toLocaleString("en-US")} / ` : ""}${c[1].toLocaleString("en-US")}</b></li>`;
-    }).join("");
-    const doneCount = live ? sp.challenges.filter(c => (pending ? challengeValue(c) : c[1]) >= c[1]).length : 0;
-    return `
-          <div class="sim-card__face sim-card__face--back ev-card sim-back sim-back--sheet">
-            <p class="sim-back__name">${sp.name}</p>
-            <p class="sim-back__k">Benefits${live ? (pending ? " · locked" : " · active") : ""}</p>
-            <div class="${pending ? "sim-back__locked" : ""}">${benefitRows(sp.benefits)}</div>
-            <p class="sim-back__k">Contract</p>
-            ${contract}
-            <p class="sim-back__k">Challenges${live ? ` · ${doneCount}/${sp.challenges.length}` : ` · ${sp.challenges.length}`}</p>
-            <ul class="sim-back__quests">${quests}</ul>
-            ${CARD_CORNER}
-          </div>`;
-  }
 
   // Re-rendering a slot keeps the card on the side the player flipped it to.
   function wasFlipped(slot) {
@@ -765,36 +625,19 @@
   // State and hint of a Management card: A always reads Flip
   const cardStateAttrs = open => `aria-expanded="${open}" data-focus-hints='{"a":"Flip"}'`;
 
+  // Management slots: hired manager / signed sponsor (mgmt-card.js faces), or the empty-slot card
   function renderManagerCard() {
     const slot = api.$("#mgrCardSlot");
     if (!slot) return;
     if (!currentManager) {
       slot.innerHTML = `
-        <a class="sim-card sim-card--vacant focus-ring focus-ring--out" data-nav data-id="mgrVacant" data-figma="112:354 Group 1244834396">
-          <div class="sim-card__face sim-card__face--front sim-card__vacant sim-card__vacant--mgr">
-            <img class="sim-card__vacant-art" src="mtx/assets/img/card-no-mgr-art.webp" alt="">
-            <h3 class="sim-card__vacant-title">NO MANAGER<br>AVAILABLE</h3>
-            <div class="sim-card__vacant-scratch"></div>
-          </div>
-        </a>
-      `;
-    } else {
-      const m = currentManager;
-      slot.innerHTML = `
-        <a class="sim-card focus-ring focus-ring--out${wasFlipped(slot) ? " is-flipped" : ""}" data-nav data-id="mgr" data-fn="flipCard" ${cardStateAttrs(wasFlipped(slot))}
-          data-figma="2:880 Manager card" style="${accStyle(m.acc)}">
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--mgr">
-            <p class="ev-card__name">${m.name}</p>
-            <p class="ev-card__role">${m.role}</p>
-            <img class="ev-card__cutout" src="${m.photo}" alt="${m.name}" style="${boxStyle(m.photoBox)}">
-            <hr class="ev-card__rule ev-card__rule--photo">
-            <p class="ev-card__desc">${m.desc}</p>
-            ${CARD_CORNER}
-          </div>
-          ${managerBack(m, [["Hired", fmtDate(managerHiredDate)], ["Days on team", Math.max(0, Math.round((simDate - managerHiredDate) / 86400000))]])}
-        </a>
-      `;
+        <a class="sim-card sim-card--vacant focus-ring focus-ring--out" data-nav data-id="mgrVacant" data-figma="112:354 Group 1244834396">${MG().vacant("mgr")}</a>`;
+      return;
     }
+    const m = currentManager, flipped = wasFlipped(slot);
+    slot.innerHTML = `
+        <a class="sim-card focus-ring focus-ring--out${flipped ? " is-flipped" : ""}" data-nav data-id="mgr" data-fn="flipCard" ${cardStateAttrs(flipped)}
+          data-figma="1047:84542 Manager card" aria-label="${MG().esc(m.name)}, ${MG().esc(m.role)}">${MG().faces(m)}</a>`;
   }
 
   function renderSponsorCard() {
@@ -802,40 +645,26 @@
     if (!slot) return;
     if (!currentSponsor) {
       slot.innerHTML = `
-        <a class="sim-card sim-card--vacant focus-ring focus-ring--out" data-nav data-id="sponVacant" data-figma="112:360 Group 1244833245">
-          <div class="sim-card__face sim-card__face--front sim-card__vacant sim-card__vacant--spon">
-            <img class="sim-card__vacant-art" src="mtx/assets/img/card-no-spon-art.webp" alt="">
-            <h3 class="sim-card__vacant-title">NO SPONSOR<br>AVAILABLE</h3>
-            <div class="sim-card__vacant-scratch"></div>
-          </div>
-        </a>
-      `;
-    } else {
-      const sp = currentSponsor;
-      const expires = new Date(sponsorSignedDate);
-      expires.setDate(expires.getDate() + sp.days);
-      const pending = sponsorStage === "deadline";
-      const left = pending ? sponsorDeadlineLeft : sponsorDaysLeft;
-      const low = left <= 1 ? " is-low" : "";
-      const dayWord = left === 1 ? "day" : "days";
-      slot.innerHTML = `
-        <a class="sim-card focus-ring focus-ring--out${wasFlipped(slot) ? " is-flipped" : ""}" data-nav data-id="spon" data-fn="flipCard" ${cardStateAttrs(wasFlipped(slot))}
-          data-figma="2:1497 Sponsor card" style="${accStyle(sp.acc)}">
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--spon">
-            <span class="ev-card__days${low}${pending ? " is-deadline" : ""}"><img src="mtx/assets/svg/icon-clock.svg" alt="">${pending ? "Deadline " : ""}${left} ${dayWord}</span>
-            <img class="ev-card__logo" src="${sp.logo}" alt="${sp.name}" style="${boxStyle(sp.logoBox)}">
-            <p class="ev-card__k">Bonus${pending ? " · locked" : " · active"}</p>
-            <p class="ev-card__perks${pending ? " is-locked" : ""}">${sp.buffs.map(([k, v]) => `<span><b>${v}</b> ${k}</span>`).join("")}</p>
-            <hr class="ev-card__rule ev-card__rule--a">
-            <p class="ev-card__desc">${pending ? `Finish ${sp.challenges.length} challenges before the deadline to activate the bonus.` : sp.desc}</p>
-            <hr class="ev-card__rule ev-card__rule--b">
-            <div class="ev-card__foot"><span><b>Contract signed</b>${fmtDate(sponsorSignedDate)}</span><span><b>${pending ? "Deadline" : "Remaining"}</b>${left} ${dayWord}</span></div>
-            ${CARD_CORNER}
-          </div>
-          ${sponsorBack(sp, sponsorSignedDate, true)}
-        </a>
-      `;
+        <a class="sim-card sim-card--vacant focus-ring focus-ring--out" data-nav data-id="sponVacant" data-figma="112:360 Group 1244833245">${MG().vacant("spon")}</a>`;
+      return;
     }
+    const sp = currentSponsor, flipped = wasFlipped(slot);
+    slot.innerHTML = `
+        <a class="sim-card focus-ring focus-ring--out${flipped ? " is-flipped" : ""}" data-nav data-id="spon" data-fn="flipCard" ${cardStateAttrs(flipped)}
+          data-figma="1047:84542 Sponsor card" aria-label="${MG().esc(sp.name)}, Tier ${sp.tier}">${MG().faces(sp, sponsorOpts())}</a>`;
+  }
+
+  // Manager / Sponsor encounter data for the Choose page (offer-page.js calculates the cards from it):
+  // 3 offers, not the one hired / signed now, sheet requirements checked against the player's E / S / R level,
+  // simulated days and cash (gym level and fanbase are not in the prototype yet, so they pass)
+  function encounter(type) {
+    const p = window.MTX_PLAYER?.get?.() || {};
+    const cur = type === "manager" ? currentManager : currentSponsor;
+    return {
+      count: 3,
+      exclude: cur ? [cur.id] : [],
+      player: { e: p.e?.level, s: p.s?.level, r: p.r?.level, days: simDayCount, money: p.cash }
+    };
   }
 
   function runSimulateDay() {
@@ -965,9 +794,9 @@
       hasSponsor: () => !!currentSponsor,
       hasManager: () => !!currentManager,
       currentManagerName: () => currentManager?.name || "",
-      sponsorNote: () => `<b>${currentSponsor.name}</b> · ${sponsorStage === "deadline" ? `deadline in ${sponsorDeadlineLeft} days` : `${sponsorDaysLeft} days left`}`,
+      sponsorNote: () => `<b>${currentSponsor.name}</b>, ${sponsorStage === "deadline" ? `deadline in ${sponsorDeadlineLeft} days` : `${sponsorDaysLeft} days left`}`,
       hireManager(id) {
-        const mgr = MANAGERS[id];
+        const mgr = MG().manager(id);
         if (!mgr) return null;
         currentManager = mgr;
         unlockCard("mgr", mgr.id);
@@ -978,7 +807,7 @@
         return mgr;
       },
       signSponsor(id) {
-        const spon = SPONSORS[id];
+        const spon = sponFromKey(id);
         if (!spon) return null;
         const previous = currentSponsor;
         signSponsor(spon);
@@ -994,12 +823,118 @@
         renderCollectionCard();
       },
       // back face of an offer card in the popup (same details as the Management / Collection backs)
-      cardBack(kind, id) {
-        if (kind === "mgr") return MANAGERS[id] ? managerBack(MANAGERS[id], null) : "";
-        return SPONSORS[id] ? sponsorBack(SPONSORS[id], null, false) : "";
-      }
+      // Choose page encounter data (offer-page.js)
+      encounter
     });
   }
+
+  //#region [Dev tools: Manager / Sponsor cards]
+  // Inspect tab > "Manager / Sponsor cards": sponsor Active / Inactive toggle, and spawn any card from the sheet data
+  // (hire / sign now, unlock in the Collection, open the offer popup).
+  function devMgmtKind() { return api.$("#devMgmtKind")?.value || "mgr"; }
+  function devMgmtPicked() {
+    const id = api.$("#devMgmtCard")?.value;
+    if (devMgmtKind() === "mgr") return MG().manager(id);
+    return MG().contract(id, +api.$("#devMgmtTier").value || 1, +api.$("#devMgmtLevel").value || 0);
+  }
+  function fillDevMgmt(keepCard) {
+    const kind = devMgmtKind(), cardSel = api.$("#devMgmtCard"), tierSel = api.$("#devMgmtTier"), lvSel = api.$("#devMgmtLevel");
+    if (!cardSel) return;
+    const opt = (v, t) => `<option value="${v}">${MG().esc(t)}</option>`;
+    if (!keepCard) {
+      cardSel.innerHTML = kind === "mgr"
+        ? MG().managers().map(m => opt(m.id, `${m.name} | ${MG().TRACK_LETTER[m.track]} | T${m.tier}${m.special ? "X" : ""} ${m.role}`)).join("")
+        : MG().sponsorIds().map(id => { const c = MG().contract(id, 1, 0); return opt(id, `${c.name} | ${MG().TRACK_LETTER[c.track]} | ${c.focus}`); }).join("");
+    }
+    // manager tier comes from the sheet; sponsor = any tier 1-5, level = contract level inside that tier
+    const prevTier = +tierSel.value || 1, prevLv = lvSel.value;
+    const tier = kind === "mgr" ? MG().manager(cardSel.value).tier : prevTier;
+    tierSel.disabled = lvSel.disabled = kind === "mgr";
+    tierSel.innerHTML = [1, 2, 3, 4, 5].map(t => opt(t, `${t} ${MG().TIER_NAME[t]}`)).join("");
+    tierSel.value = tier;
+    if (kind === "mgr") lvSel.innerHTML = opt(0, "-");
+    else {
+      const T = window.MTX_MGMT_DATA.sponsors.find(x => x.id === cardSel.value).tiers.find(t => t.tier === tier);
+      lvSel.innerHTML = T.levels.map((l, i) => opt(i, `Lv ${l[0]} | ${l[2]} quests`)).join("");
+      if (keepCard && prevLv && +prevLv < T.levels.length) lvSel.value = prevLv;
+    }
+    api.$("#devMgmtSet").textContent = kind === "mgr" ? "Hire" : "Sign";
+    renderDevMgmtNow();
+  }
+  function renderDevMgmtNow() {
+    const now = api?.$("#devMgmtNow"), btn = api?.$("#devSponToggle");
+    if (!now || !btn) return;
+    const m = currentManager, sp = currentSponsor;
+    now.textContent = `Manager: ${m ? `${m.name} (${MG().TRACK_LETTER[m.track]}, T${m.tier})` : "none"} | Sponsor: ${sp ? `${sp.name} (T${sp.tier} Lv ${sp.level}, ${sponsorStage === "deadline" ? "Inactive" : "Active"})` : "none"}`;
+    btn.disabled = !sp;
+    btn.textContent = !sp ? "Sponsor: none signed" : sponsorStage === "deadline" ? "Sponsor: set Active" : "Sponsor: set Inactive";
+  }
+  function refreshCardsAll() {
+    renderCards();
+    if (api.$("#s-collection")?.classList.contains("is-active")) renderCollection();
+  }
+  function toggleSponsorStage() {
+    if (!currentSponsor) { api.toast("No sponsor signed"); return; }
+    if (sponsorStage === "deadline") {
+      sponsorStage = "active";
+      sponsorDaysLeft = currentSponsor.days;
+    } else {
+      sponsorStage = "deadline";
+      sponsorDeadlineLeft = currentSponsor.deadline;
+      sponsorProgress = {};
+    }
+    saveSponsorStage();
+    refreshCardsAll();
+    api.toast(`Dev: ${currentSponsor.name} is now ${sponsorStage === "deadline" ? "Inactive" : "Active"}`);
+  }
+  function bindDevMgmt() {
+    if (!api.$("#devMgmt")) return;
+    api.$("#devMgmtKind").addEventListener("change", () => fillDevMgmt(false));
+    api.$("#devMgmtCard").addEventListener("change", () => fillDevMgmt(true));
+    api.$("#devMgmtTier").addEventListener("change", () => fillDevMgmt(true));
+    api.$("#devSponToggle").addEventListener("click", toggleSponsorStage);
+    api.$("#devMgmtSet").addEventListener("click", () => {
+      const c = devMgmtPicked();
+      if (!c) return;
+      if (c.kind === "mgr") {
+        currentManager = c;
+        unlockCard("mgr", c.id);
+        managerHiredDate = new Date(simDate);
+        api.store.set("mtx_personal_manager", c.id);
+        api.store.set("managerHiredDate", managerHiredDate.toISOString());
+      } else signSponsor(c);
+      refreshCardsAll();
+      api.toast(`Dev: ${c.kind === "mgr" ? "hired" : "signed"} ${c.name} (Tier ${c.tier})`);
+    });
+    api.$("#devMgmtUnlock").addEventListener("click", () => {
+      const c = devMgmtPicked();
+      if (!c) return;
+      unlockCard(c.kind, c.id);
+      if (c.kind === "spon") { collection.sponCt[c.id] = sponKey(c); api.store.set("mtx_collection", JSON.stringify(collection)); }
+      refreshCardsAll();
+      api.toast(`Dev: ${c.name} unlocked in the Collection`);
+    });
+    api.$("#devMgmtUnlockAll").addEventListener("click", () => {
+      collection.mgr = MG().managers().map(m => m.id);
+      collection.spon = MG().sponsorIds().slice();
+      api.store.set("mtx_collection", JSON.stringify(collection));
+      refreshCardsAll();
+      api.toast("Dev: all managers and sponsors unlocked");
+    });
+    api.$("#devMgmtClear").addEventListener("click", () => {
+      if (devMgmtKind() === "mgr") { currentManager = null; api.store.set("mtx_personal_manager", ""); }
+      else expireSponsor(false);
+      refreshCardsAll();
+    });
+    api.$("#devMgmtOffer").addEventListener("click", () => events.open(devMgmtKind() === "mgr" ? "manager" : "sponsor"));
+    api.$("#devMgmtOfferRoll").addEventListener("click", () => {
+      const type = events.rollOffer();
+      api.log(`Dev: random offer roll -> ${type}`, "action");
+    });
+    api.$("#devMgmtOfferEmpty").addEventListener("click", () => events.open(devMgmtKind() === "mgr" ? "manager" : "sponsor", null));
+    fillDevMgmt(false);
+  }
+  //#endregion
 
   function bindEvents() {
     events.bind();
@@ -1017,6 +952,7 @@
     // Mouse hover moves the focus: #s-management is data-pointer="hover" (components/pointer-input.js), which skips it while isModalOpen().
 
     api.$("#resetCareerBtn")?.addEventListener("click", () => resetCareer());
+    bindDevMgmt();
     api.$("#resetAllStorageBtn")?.addEventListener("click", () => {
       localStorage.clear();
       location.reload();
@@ -1057,7 +993,7 @@
     isSponsorActive,
     recordFight,
     // dev / testing: open one simulate-day popup directly (manager | sponsor | interview | social | post)
-    openEvent: type => events.open(type),
+    openEvent: (type, encounter) => events.open(type, encounter),
     getSimDayCount,
     actions: {
       flipCard(el) {
@@ -1078,7 +1014,7 @@
   };
 
   window.MTX_SCREENS.collection = {
-    enter() { if (overlay) closeOverlay(); renderCollection(); },
+    enter() { if (overlay) closeOverlay(true); renderCollection(); },
     // the grid scrolls (Random Event has 21 cards): keep the focused card in view
     focus(el) { if (!window.MTX_POINTER?.isHoverPick?.()) el?.closest?.("#collectionGroups") && el.scrollIntoView({ block: "nearest" }); },
     actions: Object.assign({}, screenModule.actions, { colPrevTab: () => stepColTab(-1), colNextTab: () => stepColTab(1), compareCard, openScenario })

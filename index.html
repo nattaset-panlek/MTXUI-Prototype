@@ -18,7 +18,7 @@
 -->
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="mtx/css/tokens.css?v=403">
-  <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1">
+  <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1-silk1">
   <link rel="stylesheet" href="mtx/css/components.css?v=fs11-uw12-hv1">
   <link rel="stylesheet" href="mtx/css/match-result.css?v=24">
   <link rel="stylesheet" href="mtx/css/login.css?v=cta1-fg1-hv1">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="mtx/css/campaign.css?v=30-hv1">
   <link rel="stylesheet" href="mtx/css/tournament.css?v=pop1-fg2-hv1">
   <link rel="stylesheet" href="mtx/css/no-brand.css?v=8c">
-  <link rel="stylesheet" href="mtx/css/screens.css?v=st160-hv1-bg3">
+  <link rel="stylesheet" href="mtx/css/screens.css?v=st161-silk1-mc12-ofx2-holo2-cmp1-col1">
   <link rel="stylesheet" href="mtx/css/key-glyphs.css?v=dp1">
   <link rel="stylesheet" href="mtx/css/character3d.css?v=vid1">
   <link rel="stylesheet" href="mtx/css/hud-style.css?v=9">
@@ -1066,122 +1066,20 @@ Collection</h1>
         </div>
       </div>
 
-      <!-- ============================ Modal: 2:880 Personal manager (mtx-figma-export_EventRandom) ============================ -->
-      <div id="modalPersonalManager" class="flow-modal ev-modal" style="display:none;--title-y:298px;--sub-y:435px;--cards-y:240px;--cta-y:838px" data-figma="2:880 Personal manager">
+      <!-- ============================ Simulate Day: Choose page, Manager / Sponsor offers (Figma 1025:86991) ============================
+           One page for both kinds. Filled by mtx/js/components/offer-page.js: page.open(kind, encounter) / open(kind, null) = nothing to choose. -->
+      <div id="modalOffer" class="flow-modal offer" style="display:none" data-figma="1025:86991 Management Offer">
         <div class="screen__bg">
           <div class="bg-texture"></div>
           <div class="bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>
-          <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .35)"></div>
+          <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .55)"></div>
         </div>
-        <div data-use="player-hud"></div>
-        <span class="ev-modal__badge">Choose your</span>
-        <h1 class="page-title tex-text ev-modal__title">Personal
-Manager</h1>
-        <p class="ev-modal__sub">Your manager will help shape your career. Each manager has unique bonuses and specialties.</p>
-        <div class="ev-modal__cards" id="managerCardsContainer">
-          <div class="ev-card ev-card--mgr focus-ring is-focused" data-flow-id="mgr_justin" tabindex="0" style="--acc:var(--track-e);--acc-dark:var(--track-e-dark)">
-            <p class="ev-card__name">Justin Polsen</p>
-            <p class="ev-card__role">Business Planner</p>
-            <img class="ev-card__cutout" src="mtx/assets/img/manager-justin.webp" alt="Justin Polsen" style="left:62px;top:77px;width:260px;height:312px">
-            <hr class="ev-card__rule ev-card__rule--photo">
-            <p class="ev-card__desc">Turns opportunities into winning deals with sharp strategy and negotiation skills.</p>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-          <div class="ev-card ev-card--mgr focus-ring" data-flow-id="mgr_kamol" tabindex="0" style="--acc:var(--track-s);--acc-dark:var(--track-s-dark)">
-            <p class="ev-card__name">Kamol Intarak</p>
-            <p class="ev-card__role">Media Expert</p>
-            <img class="ev-card__cutout" src="mtx/assets/img/manager-nattapong.webp" alt="Kamol Intarak" style="left:84px;top:32px;width:208px;height:359px">
-            <hr class="ev-card__rule ev-card__rule--photo">
-            <p class="ev-card__desc">Turns attention into influence through media, engagement, and strong connections.</p>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-          <div class="ev-card ev-card--mgr focus-ring" data-flow-id="mgr_nattapong" tabindex="0" style="--acc:var(--track-r);--acc-dark:var(--track-r-dark)">
-            <p class="ev-card__name">Nattapong Sirisak</p>
-            <p class="ev-card__role">Fight Tactician</p>
-            <img class="ev-card__cutout" src="mtx/assets/img/manager-kamol.webp" alt="Nattapong Sirisak" style="left:77px;top:55px;width:235px;height:335px">
-            <hr class="ev-card__rule ev-card__rule--photo">
-            <p class="ev-card__desc">Builds stronger fighters through discipline, training, and relentless performance.</p>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-        </div>
-        <button type="button" class="btn-cta btn-cta--secondary btn-cta--key ev-modal__decline" id="btnDeclineManager"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="glyph" data-btn="x">X</span><span class="btn-cta__label">Decline</span></button>
-        <button type="button" class="btn-cta btn-cta--key ev-modal__cta" id="btnConfirmManager"><span
-            class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="glyph"
-            data-btn="a">A</span><span class="btn-cta__label">Select</span></button>
-        <nav class="hint-bar" data-hints='{"b":"Back","x":"Decline","y":"Flip","ls":"Move"}'></nav>
-        <div data-use="social-bar"></div>
-      </div>
-
-      <!-- ============================ Modal: 2:1497 Sponsor (mtx-figma-export_EventRandom) ============================ -->
-      <div id="modalSponsorContract" class="flow-modal ev-modal" style="display:none;--title-y:312px;--sub-y:451px;--cards-y:301px;--cta-y:878px" data-figma="2:1497 Sponsor">
-        <div class="screen__bg">
-          <div class="bg-texture"></div>
-          <div class="bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>
-          <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .35)"></div>
-        </div>
-        <div data-use="player-hud"></div>
-        <h1 class="page-title tex-text ev-modal__title">Sponsor
-Contract</h1>
-        <p class="ev-modal__sub">Sign sponsor contracts to earn additional bonuses. Complete the requirements to maximize your benefits.</p>
-        <p class="ev-modal__note" id="sponsorReplaceNote" hidden></p>
-        <div class="ev-modal__cards" id="sponsorCardsContainer">
-          <div class="ev-card ev-card--spon focus-ring is-focused" data-flow-id="spon_beefy" tabindex="0" style="--acc:var(--track-e);--acc-dark:var(--track-e-dark)">
-            <span class="ev-card__days"><img src="mtx/assets/svg/icon-clock.svg" alt="">30 days</span>
-            <img class="ev-card__logo" src="mtx/assets/svg/sponsor-beefybuff.svg" alt="Beefy Buff" style="left:77px;top:69px;width:221px;height:163px">
-            <p class="ev-card__k">Bonus</p>
-            <p class="ev-card__perks"><span><b>+10%</b> Fight money</span><span><b>+5%</b> Sponsor income</span></p>
-            <hr class="ev-card__rule ev-card__rule--a">
-            <p class="ev-card__desc">Fuels fighters with high-protein meat snacks built for every challenge.</p>
-            <hr class="ev-card__rule ev-card__rule--b">
-            <div class="ev-card__foot"><span><b>Contract duration</b>30 days</span><span><b>Remaining</b>30 days</span></div>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-          <div class="ev-card ev-card--spon focus-ring" data-flow-id="spon_primehook" tabindex="0" style="--acc:var(--track-s);--acc-dark:var(--track-s-dark)">
-            <span class="ev-card__days"><img src="mtx/assets/svg/icon-clock.svg" alt="">30 days</span>
-            <img class="ev-card__logo" src="mtx/assets/svg/sponsor-primehook.svg" alt="Primehook" style="left:45px;top:105px;width:293px;height:94px">
-            <p class="ev-card__k">Bonus</p>
-            <p class="ev-card__perks"><span><b>+10%</b> Fight money</span><span><b>+5%</b> Sponsor income</span></p>
-            <hr class="ev-card__rule ev-card__rule--a">
-            <p class="ev-card__desc">Professional fight gear designed to protect, perform, and go the distance.</p>
-            <hr class="ev-card__rule ev-card__rule--b">
-            <div class="ev-card__foot"><span><b>Contract duration</b>30 days</span><span><b>Remaining</b>30 days</span></div>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-          <div class="ev-card ev-card--spon focus-ring" data-flow-id="spon_arken" tabindex="0" style="--acc:var(--track-r);--acc-dark:var(--track-r-dark)">
-            <span class="ev-card__days"><img src="mtx/assets/svg/icon-clock.svg" alt="">30 days</span>
-            <img class="ev-card__logo" src="mtx/assets/svg/sponsor-arken.svg" alt="Arken" style="left:89px;top:75px;width:205px;height:146px">
-            <p class="ev-card__k">Bonus</p>
-            <p class="ev-card__perks"><span><b>+20%</b> Reputation XP</span><span><b>+5%</b> Fan growth</span></p>
-            <hr class="ev-card__rule ev-card__rule--a">
-            <p class="ev-card__desc">High-performance gear built to support fighters and push every limit.</p>
-            <hr class="ev-card__rule ev-card__rule--b">
-            <div class="ev-card__foot"><span><b>Contract duration</b>30 days</span><span><b>Remaining</b>30 days</span></div>
-            <svg class="ev-card__corner" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
-              <path class="ev-card__corner-dark" d="M319.9 55.85C319.56 55.87 319.26 55.87 319 55.85H319.9C323.52 55.66 331.23 53.29 339.29 44.68C348.1 35.27 371.95 10.97 382.77 0V37.63L358.42 55.85Z"/>
-              <path class="ev-card__corner-band" d="M0 57H330C346 57 360 49 383 25V61H0Z"/>
-            </svg>
-          </div>
-        </div>
-        <button type="button" class="btn-cta btn-cta--secondary btn-cta--key ev-modal__decline" id="btnDeclineSponsor"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="glyph" data-btn="x">X</span><span class="btn-cta__label">Decline</span></button>
-        <button type="button" class="btn-cta btn-cta--key ev-modal__cta" id="btnConfirmSponsor"><span
-            class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="glyph"
-            data-btn="a">A</span><span class="btn-cta__label">Select</span></button>
-        <nav class="hint-bar" data-hints='{"b":"Back","x":"Decline","y":"Flip","ls":"Move"}'></nav>
+        <h1 class="page-title tex-text offer__title" id="offerTitle">Personal Manager</h1>
+        <p class="offer__sub" id="offerSub"></p>
+        <p class="offer__note" id="offerNote" hidden></p>
+        <div class="offer__cards" id="offerCards"></div>
+        <p class="offer__empty" id="offerEmpty" hidden>No offers today</p>
+        <nav class="hint-bar" id="offerHints"></nav>
         <div data-use="social-bar"></div>
       </div>
 
@@ -1561,6 +1459,11 @@ Mention</h1>
           <label>VFX: ornament noise fade <input type="checkbox" data-tree-vfx="noise"></label>
           <label>VFX: unlock ripple (ornament) <input type="checkbox" data-tree-vfx="ripple"></label>
           <label>VFX: node forge (flash / rings) <input type="checkbox" data-tree-vfx="forge"></label>
+          <label>Skill tree look <select id="treeLook">
+              <option value="old">Old (yantra ornament)</option>
+              <option value="new">New (Astral Silk ribbons)</option>
+            </select></label>
+          <label>New look: Ribbon VFX panel <input type="checkbox" id="silkPanelOn"></label>
           <label>Controller rumble <input type="checkbox" id="rumbleOn"></label>
           <label>Unlock rule <select id="unlockRule">
               <option value="any" selected>Any parent (standard)</option>
@@ -1582,6 +1485,34 @@ Mention</h1>
         <section class="dev-sec">
           <h3 class="dev-sec__title">Career</h3>
           <button id="resetCareerBtn" class="chip" type="button" title="Reset Career / Simulation back to Day 1">Reset Career (Day 1)</button>
+        </section>
+
+        <section class="dev-sec" id="devMgmt">
+          <h3 class="dev-sec__title">Manager / Sponsor cards</h3>
+          <p class="dev-note" id="devMgmtNow">No manager, no sponsor</p>
+          <button id="devSponToggle" class="chip" type="button" title="Signed sponsor: switch between Inactive (challenges not done, Remaining) and Active (bonus on, Duration)">Sponsor: set Active</button>
+          <label>Card <select id="devMgmtKind">
+              <option value="mgr">Manager</option>
+              <option value="spon">Sponsor</option>
+            </select></label>
+          <select id="devMgmtCard" title="Card from the sheet data"></select>
+          <div class="dev-row">
+            <label>Tier <select id="devMgmtTier"></select></label>
+            <label>Level <select id="devMgmtLevel"></select></label>
+          </div>
+          <div class="dev-row">
+            <button id="devMgmtSet" class="chip chip--primary" type="button" title="Hire this manager / sign this sponsor contract now (Management slot)">Hire</button>
+            <button id="devMgmtUnlock" class="chip" type="button" title="Unlock this card in the Collection">Unlock</button>
+          </div>
+          <div class="dev-row">
+            <button id="devMgmtUnlockAll" class="chip" type="button" title="Unlock every manager and sponsor in the Collection">Unlock all</button>
+            <button id="devMgmtClear" class="chip" type="button" title="Remove the hired manager or signed sponsor (this kind)">Remove</button>
+          </div>
+          <button id="devMgmtOfferRoll" class="chip chip--primary" type="button" title="Roll a Simulate Day offer like the real day roll (manager or sponsor, then 3 random cards) and open the Choose page. Press again to re-roll">Random offer (roll)</button>
+          <div class="dev-row">
+            <button id="devMgmtOffer" class="chip" type="button" title="Open the Choose page for this kind with the career's encounter data (3 cards)">Offer page</button>
+            <button id="devMgmtOfferEmpty" class="chip" type="button" title="Open the Choose page with null data: nothing to choose">Offer page (null)</button>
+          </div>
         </section>
 
         <section class="dev-sec dev-sec--danger">
@@ -1665,8 +1596,8 @@ Mention</h1>
   <script src="mtx/js/components/glyph.js?v=400-cb1"></script>
   <script src="mtx/js/components/hint-bar.js?v=pin3"></script>
   <script src="mtx/js/components/tex-headers.js?v=3"></script>
-  <script src="mtx/js/data/items.js?v=8-art3"></script>
-  <script src="mtx/js/components/item-card.js?v=corner5"></script>
+  <script src="mtx/js/data/items.js?v=9-pts1"></script>
+  <script src="mtx/js/components/item-card.js?v=holo2"></script>
   <script src="mtx/js/components/mode-card.js?v=9"></script>
   <script src="mtx/js/components/loading.js?v=2"></script>
   <script src="mtx/js/components/shader-preload.js?v=4"></script>
@@ -1686,11 +1617,15 @@ Mention</h1>
   <script src="mtx/js/screens/screen-charselect.js?v=c4s"></script>
   <script src="mtx/js/screens/screen-career.js?v=402-r35"></script>
   <script src="mtx/js/screens/screen-tactical.js?v=403-r35"></script>
-  <script src="mtx/js/screens/screen-skilltree.js?v=559-r35"></script>
+  <script src="mtx/js/screens/screen-skilltree.js?v=560-silk1"></script>
+  <script src="mtx/js/components/skilltree-silk.js?v=2"></script>
   <script src="mtx/js/sim-data.js?v=400"></script>
   <script src="mtx/js/sim-scenarios.js?v=400"></script>
-  <script src="mtx/js/sim-events.js?v=400"></script>
-  <script src="mtx/js/screens/screen-manager.js?v=400-hv1-r35"></script>
+  <script src="mtx/js/data/mgmt-cards.js?v=1"></script>
+  <script src="mtx/js/components/mgmt-card.js?v=8"></script>
+  <script src="mtx/js/components/offer-page.js?v=5-ofx1"></script>
+  <script src="mtx/js/sim-events.js?v=403-offer3"></script>
+  <script src="mtx/js/screens/screen-manager.js?v=404-offer4"></script>
   <script src="mtx/js/screens/screen-quests.js?v=qi6-r35"></script>
   <script src="mtx/js/screens/screen-rewards.js?v=db1-unlock1-st9-r35"></script>
   <script src="mtx/js/attr-data.js?v=401-mp1"></script>
@@ -1725,6 +1660,7 @@ Mention</h1>
   <script src="mtx/js/hud-style.js?v=5"></script>
   <script src="mtx/js/dev-character3d.js?v=vid2"></script>
   <script src="mtx/js/dev-comments.js?v=4"></script>
+  <script src="mtx/js/dev-silk.js?v=1"></script>
 </body>
 
 </html>
