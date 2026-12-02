@@ -64,7 +64,14 @@
   function render() {
     const c = counts(), top = dominant(c), total = TONES.reduce((n, t) => n + c[t.key], 0);
     document.querySelectorAll("[data-personality]").forEach(el => {
-      el.innerHTML = `
+      // list layout (Social card v2): status chip + one labelled row per tone
+      if (el.dataset.personality === "list") el.innerHTML = `
+        <div class="persona-list__head"><span>Personality</span><b class="persona-list__chip"${top ? ` style="--tone:${top.color}"` : ""}><span>${top ? top.name : "Not set"}</span></b></div>
+        ${TONES.map(t => `
+        <div class="persona-list__row${top && top.key === t.key ? " is-top" : ""}${c[t.key] ? "" : " is-zero"}" style="--tone:${t.color}">
+          ${icon(t.key, "persona-list__svg")}<span class="persona-list__name">${t.name}</span><b class="persona-list__n">${c[t.key]}</b>
+        </div>`).join("")}`;
+      else el.innerHTML = `
         <span class="stat-card__head persona__head">Personality<b style="color:${top ? top.color : "var(--text-muted)"}">${top ? top.name : "Not set"}</b></span>
         <div class="persona__row">${TONES.map(t => `
           <div class="persona__cell${top && top.key === t.key ? " is-top" : ""}${c[t.key] ? "" : " is-zero"}" style="--tone:${t.color}"

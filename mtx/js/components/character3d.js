@@ -91,14 +91,38 @@
   function syncVideo() {
     const target = modeOf() === "video" && !document.hidden && !overlayOnTop()
       ? hosts.find(h => !h.hasAttribute("data-char3d-off") && h.closest(".screen")?.classList.contains("is-active")) : null;
-    if (!target) { video?.pause(); return; }
+    if (!target) { wantVideo = false; video?.pause(); return; }
     if (!video) {
-      video = Object.assign(document.createElement("video"), { className: "char3d__video", src: VIDEO_URL, muted: true, loop: true, playsInline: true, preload: "auto" });
+      video = Object.assign(document.createElement("video"), { className: "char3d__video", muted: true, loop: true, playsInline: true, preload: "auto" });
       video.addEventListener("loadeddata", () => { videoReady = true; markScreens(); }, { once: true });
       video.addEventListener("error", () => console.warn("[char3d] video not loaded, keeping static art"));
+      // Freeze fix (user 2026-12-02): the dev servers send no Range / 206, so the browser sometimes could not seek back to 0
+      // when the loop restarted and the clip stopped. Load it whole as a blob: URL (always seekable), like screen-wipe.js.
+      fetch(VIDEO_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(b => { video.src = URL.createObjectURL(b); if (wantVideo) video.play().catch(() => {}); })
+        .catch(() => { video.src = VIDEO_URL; });   // fetch blocked: stream it as before
+      video.addEventListener("ended", () => { video.currentTime = 0; if (wantVideo) video.play().catch(() => {}); });   // loop backup
+      startVideoWatch();
     }
+    wantVideo = true;
     if (video.parentNode !== target) target.appendChild(video);
-    video.play().catch(() => {});
+    if (video.src) video.play().catch(() => {});
+  }
+
+  // Stall guard: while the video should play, a clock that has not moved for 1.5 s gets a nudge (seek a frame, play again).
+  let wantVideo = false, lastT = -1, stuckSince = 0;
+  function startVideoWatch() {
+    setInterval(() => {
+      if (!video || !wantVideo || !videoReady || document.hidden) { stuckSince = 0; return; }
+      const t = video.currentTime;
+      if (t !== lastT) { lastT = t; stuckSince = 0; return; }
+      if (!stuckSince) { stuckSince = performance.now(); return; }
+      if (performance.now() - stuckSince > 1500) {
+        stuckSince = 0;
+        video.currentTime = (t + 0.05) % (video.duration || 1);
+        video.play().catch(() => {});
+      }
+    }, 500);
   }
 
   function sync() {

@@ -83,12 +83,11 @@
   /* ---------------- Legendary holo sheet: canvas, drawn by holoCards() (pattern per option) ---------------- */
   .lgh { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: inherit; opacity: var(--holo-op) }
   .lgh canvas { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen }
-  /* 12 reference image over the card (demos/img/holo-prism-ref.webp, user reference 2026-12-01), plays all the time.
-     The blend sits on .lgh itself (the element with the opacity), otherwise the opacity group would isolate it. */
-  .lgh--ref { mix-blend-mode: var(--blend, screen) }
-  /* the reference GIF as it is (animated WebP, original 1.1 s loop at 20 fps): the half speed and the 30 fps interpolation
-     were tried and dropped (stutter, user 2026-12-01) */
-  .lgh--ref b { position: absolute; inset: 0; background: url(demos/img/holo-prism-ref.webp) center / cover no-repeat }
+  /* the real item card now carries its own rarity flow + Legendary holo (item-card.js): hide them in options 1-11 so the
+     comparisons are not doubled; section 12 shows the real components as they are in the prototype */
+  .islot:not(.islot--real) .item-card__flow, .islot:not(.islot--real) .item-card__holo { display: none }
+  .real-mc { width: 192px; height: 272px; position: relative; flex: none }
+  .real-mc > .sim-card { position: absolute; left: 0; top: 0; transform: scale(.5); transform-origin: 0 0 }
   .opts section.wide { grid-column: 1 / -1 }
   body.paused .zg { animation-play-state: paused }
   @media (prefers-reduced-motion: reduce) { .zg { animation: none } }
@@ -108,6 +107,8 @@
 <script>if (location.protocol === "http:" || location.protocol === "https:") document.getElementById("mtx-needs-server").remove();</script>
 <script src="mtx/js/data/items.js"></script>
 <script src="mtx/js/components/item-card.js"></script>
+<script src="mtx/js/data/mgmt-cards.js"></script>
+<script src="mtx/js/components/mgmt-card.js"></script>
 <script>
   // the 10 Legendary holo patterns (id used by holoCards() below)
   const PATTERNS = [
@@ -133,10 +134,10 @@
   document.documentElement.style.setProperty("--card-band-mask", svgUrl("0 0 383 61", [BAND]));
   document.documentElement.style.setProperty("--item-band-mask", svgUrl("0 0 156 29", [I_HI]));
 
-  const lgh = p => !p ? "" : p.startsWith("ref:")
-    ? `<i class="lgh lgh--ref" style="--blend:${p.slice(4)}" aria-hidden="true"><b></b></i>`
-    : `<i class="lgh" aria-hidden="true"><canvas data-pattern="${p}"></canvas></i>`;
-  const BLENDS = [["screen", "Screen"], ["plus-lighter", "Linear dodge (plus-lighter)"], ["lighten", "Lighten"]];
+  const lgh = p => p ? `<i class="lgh" aria-hidden="true"><canvas data-pattern="${p}"></canvas></i>` : "";
+  // 12: the real prototype components (mgmt-card.js / item-card.js), nothing added by this page
+  const realCard = (cap) => `<div><div class="real-mc holo-host">${MTX_MGMT.card({ ...MTX_MGMT.manager("MGR_93"), tier: 5 })}</div><div class="cap">${cap}</div></div>`;
+  const realSlot = (id, cap) => `<div><div class="islot islot--real holo-host">${MTX_UI.itemCard(id)}</div><div class="cap">${cap}</div></div>`;
   const mcard = (t, p, cap) => `<div><div class="mcard holo-host t${t}"><div class="mcard__in">
       <img class="mcard__photo" src="mtx/assets/img/manager-thanong.webp" alt="">
       <hr class="mcard__div"><p class="mcard__name">Thanong Kiatyot</p><p class="mcard__desc">You don't need to train harder every day.</p>
@@ -154,9 +155,17 @@
     <div class="opts">${PATTERNS.map(([id, name, desc], i) => `
       <section><h2><span>${String(i + 1).padStart(2, "0")}</span>${name}</h2><p>${desc}</p>
         <div class="row"><div class="grp">${mcard(5, id, "Legendary card")}${islot(5, id, "Legendary slot")}</div></div></section>`).join("")}
-      <section class="wide"><h2><span>12</span>Reference overlay</h2>
-        <p>The user's animated reference (original GIF speed, 1.1 s loop) laid over the whole card, playing all the time, no mask. Same image in three blend modes to compare; the opacity slider applies.</p>
-        <div class="row">${BLENDS.map(([b, name]) => `<div class="grp">${mcard(5, "ref:" + b, name)}${islot(5, "ref:" + b, name)}</div>`).join('<div class="sep"></div>')}</div></section></div>`;
+      <section class="wide"><h2><span>12</span>In the prototype now</h2>
+        <p>Exactly what the prototype uses (real mgmt-card.js / item-card.js, screens.css): rarity flow on the light band, and on Legendary one random still frame of the user's reference loop (22 frames, mtx/assets/img/holo-legendary-frames.webp), Screen 45%, revealed only by a diagonal sweep band (2.4 s across, every 4.2 s); a new frame each sweep. The opacity slider does not apply here.</p>
+        <div class="row"><div class="grp">${realCard("Legendary card (Tier 5)")}${realSlot("glove_golden", "Legendary slot")}${realSlot("pts_5000", "MTX Points (Legendary)")}</div>
+        <div class="sep"></div><div class="grp">${realSlot("glove_black", "Epic slot")}${realSlot("glove_sakura", "Rare slot")}${realSlot("r0_0", "Standard slot")}${realSlot("glove_shadow", "Normal slot")}</div></div></section></div>`;
+
+  // Legendary holo frame per sweep (same as item-card.js, needed in the standalone where item-card.js is not loaded)
+  const pickFrame = el => { const f = Math.floor(Math.random() * 22); el.style.setProperty("--hx", f % 6); el.style.setProperty("--hy", Math.floor(f / 6)); };
+  document.querySelectorAll(".item-card__holo, .mc-holo").forEach(pickFrame);   // first sweep already random
+  if (!window.MTX_UI) ["animationstart", "animationiteration"].forEach(ev => document.addEventListener(ev, e => {
+    if (e.animationName === "holoSweep") pickFrame(e.target);
+  }, true));
 
   // hover: small tilt
   document.querySelectorAll(".holo-host").forEach(el => {

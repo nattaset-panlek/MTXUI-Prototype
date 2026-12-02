@@ -77,16 +77,28 @@
     let kind = null, cards = [], index = 0, leaving = false, timer = 0;
     const root = () => api.$("#modalOffer");
     const slots = () => api.$$("#offerCards > .offer__slot");
+    // hold A / mouse on a card to choose (user 2026-12-02): the focused card ring fills clockwise; let go or move = cancel
+    let hold = null;
+    const getHold = () => hold || (hold = UI().createHold({ ms: 1000, flash: "is-unlocked-flash",
+      onDone: () => choose(),
+      onCancel: ({ quick }) => { if (quick && kind) api.toast("Hold to choose"); } }));
+    const canHold = () => !!kind && !leaving && cards.length > 0;
+    function startHold(source) {
+      const card = slots()[index]?.querySelector(".ev-card");
+      if (!canHold() || !card) return false;
+      return getHold().start(card, { source });
+    }
+    const cancelHold = () => { hold?.cancel(); };
 
     function render() {
       const t = TEXT[kind], box = api.$("#offerCards"), empty = !cards.length;
       api.$("#offerTitle").textContent = t.title;
       api.$("#offerSub").textContent = t.sub;
-      // what the choice replaces is said only in the confirm dialog, not on the page (user 2026-12-01)
+      // what the choice replaces is not shown on the page (user 2026-12-02; the hold is the confirm, no dialog)
       api.$("#offerNote").hidden = true;
       api.$("#offerEmpty").hidden = !empty;
       api.$("#offerEmpty").textContent = t.empty;
-      const keys = `${UI().hintItem("a", "Choose")}${UI().hintItem("y", "Flip")}`;
+      const keys = `${UI().hintItem("a", "Hold Choose")}${UI().hintItem("y", "Flip")}`;
       box.innerHTML = cards.map((c, i) => `
         <div class="offer__slot" data-i="${i}" style="--i:${i}" data-flow-id="${key(c)}">
           <div class="ev-card ev-card--mc focus-ring" tabindex="0" aria-label="${MG().esc(c.name)}, Tier ${c.tier}">${MG().faces(key(c), { offer: true })}</div>
@@ -102,7 +114,9 @@
     function focus(i) {
       const list = slots();
       if (!list.length) return;
-      index = (i + list.length) % list.length;
+      const next = (i + list.length) % list.length;
+      if (next !== index) cancelHold();
+      index = next;
       list.forEach((s, k) => {
         s.classList.toggle("is-focused", k === index);
         s.querySelector(".ev-card").classList.toggle("is-focused", k === index);
@@ -124,6 +138,7 @@
     }
     function close() {
       if (!kind) return;
+      cancelHold();
       clearTimeout(timer);
       const el = root();
       el.style.display = "none";
@@ -158,20 +173,11 @@
       return true;
     }
 
-    // A / click: ask first (no hold any more)
-    function ask() {
+    // the hold finished: choose the focused card (no confirm dialog any more, the hold is the confirm)
+    function choose() {
       const c = cards[index];
       if (!c || leaving) return;
-      const t = TEXT[kind], note = host.replaceNote(kind);
-      const body = c.kind === "mgr"
-        ? `Tier ${c.tier} ${c.role}.`
-        : `Tier ${c.tier} contract: finish ${c.challenges.length} challenges in ${c.deadline} ${c.deadline === 1 ? "day" : "days"} to unlock the benefits for ${c.days} ${c.days === 1 ? "day" : "days"}.`;
-      UI().dialog.open({
-        title: `${t.verb} ${c.name}?`,
-        body: note ? `${body} ${note}.` : body,
-        primary: t.verb, secondary: "Cancel",
-        onPrimary: () => leave(true, k => host.choose(k, c))
-      });
+      leave(true, k => host.choose(k, c));
     }
     function askDecline() {
       if (leaving) return;
@@ -185,8 +191,8 @@
     }
 
     const handleNav = dir => { if (leaving) return true; const d = { left: -1, right: 1 }[dir]; if (d) { focus(index + d); api.rumble(30, 0.15); } return true; };
-    const handleConfirm = () => { if (leaving) return true; if (cards.length) ask(); else askDecline(); return true; };
-    const handleCancel = () => { askDecline(); return true; };
+    const handleConfirm = () => { if (leaving) return true; if (cards.length) { if (!hold?.active) api.toast("Hold to choose"); } else askDecline(); return true; };
+    const handleCancel = () => { cancelHold(); askDecline(); return true; };
     const handleAux = btn => { if (leaving) return true; if (btn === "y") flip(); else if (btn === "x" && cards.length) askDecline(); return true; };
 
     function bind() {
@@ -197,12 +203,16 @@
         const s = e.target.closest(".offer__slot");
         if (s && kind && !leaving && document.body.classList.contains("input-mouse")) focus(+s.dataset.i);
       });
-      box.addEventListener("click", e => {
+      // press and hold a card to choose it; let go / leave the card = cancel
+      const press = e => {
         const s = e.target.closest(".offer__slot");
         if (!s || !kind || leaving) return;
         focus(+s.dataset.i);
-        ask();
-      });
+        startHold(e.type === "touchstart" ? "touch" : "mouse");
+      };
+      box.addEventListener("mousedown", e => { if (e.button === 0) press(e); });
+      box.addEventListener("touchstart", press, { passive: true });
+      ["mouseup", "mouseleave", "touchend", "touchcancel"].forEach(ev => box.addEventListener(ev, cancelHold));
       box.addEventListener("contextmenu", e => {
         const s = e.target.closest(".offer__slot");
         if (!s || !kind || leaving) return;
@@ -213,7 +223,7 @@
     }
 
     return { open, close, bind, flip, isOpen: () => !!kind, kind: () => kind, cards: () => cards.slice(),
-      handleNav, handleConfirm, handleCancel, handleAux };
+      handleNav, handleConfirm, handleCancel, handleAux, canHold, startHold, cancelHold };
   }
 
   window.MTX_OFFER = { calculate, meets, create };

@@ -3041,25 +3041,13 @@ html body .attr__trigger .glyph[data-btn] {
 
 .xside__user-who b .xp__verified { width: 16px; height: 16px }
 
-/* ================= Mention modal (random social event) ================= */
-.sp-stats {
-  position: absolute;
-  left: 98px;
-  top: 560px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font: 400 18px/1 var(--font-ui);
-  text-transform: uppercase;
-  color: var(--text-muted)
-}
-
-.sp-stats b { font-weight: 700; color: var(--text-1); margin-right: 6px }
-
+/* ================= Mention modal (Figma 1092:90098): post about the player + Interview answer cards ================= */
+/* centred on the Figma post centre (x 960, y 475): short and tall (media) posts both stay in the middle above the cards */
 .sp-post {
   position: absolute;
-  left: 640px;
-  top: 228px;
+  left: 960px;
+  top: 475px;
+  transform: translate(-50%, -50%);
   width: 600px;
   box-sizing: border-box;
   display: flex;
@@ -3067,71 +3055,10 @@ html body .attr__trigger .glyph[data-btn] {
   padding: 18px 20px 14px;
   border-radius: 16px;
   background: rgb(0 0 0 / .7);
-  box-shadow: inset 0 0 0 1px var(--line-1)
+  box-shadow: inset 0 0 0 1px #373737
 }
 
-.sp-post .xp__media { height: 300px }
-
-.sp-replies {
-  position: absolute;
-  left: 1290px;
-  top: 228px;
-  width: 570px
-}
-
-.sp-replies__head {
-  margin: 0 0 12px;
-  font: 400 16px/20px var(--font-ui);
-  color: var(--text-muted)
-}
-
-.sp-replies__head b { color: var(--text-1) }
-.sp-replies__head em { font-style: normal; color: #4a90ff }
-
-.sp-replies__list { display: flex; flex-direction: column; gap: 12px }
-
-.sp-reply {
-  position: relative;
-  box-sizing: border-box;
-  min-height: 140px;
-  padding: 14px 18px 12px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-radius: 3px;
-  background: linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)), var(--surface-card);
-  box-shadow: inset 0 0 0 1px var(--line-1);
-  cursor: pointer;
-  outline: none
-}
-
-.sp-reply::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--tone)
-}
-
-body.input-mouse .sp-reply:hover::after { opacity: 1 }
-
-.sp-reply__tone {
-  font: 700 13px/16px var(--font-ui);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--tone)
-}
-
-.sp-reply__text { margin: 0; flex: 1; font: 400 18px/24px var(--font-ui); color: var(--text-1) }
-.sp-reply__text em { font-style: normal; color: #4a90ff }
-
-.sp-reply__fx {
-  font: 600 13px/16px var(--font-ui);
-  text-transform: uppercase;
-  color: var(--text-muted)
-}
+.sp-post .xp__media { height: 220px }
 
 /* ================= Mastery skill tree (data-driven, Phra Nakorn) =================
    Visual style = Figma "Phranakon Skill Tree" (diamond frames, thick black octilinear
@@ -4460,6 +4387,50 @@ body.input-mouse .sim-card--vacant:hover,
   gap: 24px
 }
 
+/* Simulate day encounters (Interview / Random Event / Social mention): transition in, same feel as the Manager /
+   Sponsor Choose page (sim-events.js adds .is-entering on open, user 2026-12-02). Page fades in, background settles,
+   badge / title / sub slide from the left, the cards / answers / replies rise one by one. */
+.ev-modal.is-entering { animation: offer-fade-in .28s ease-out both }
+.ev-modal.is-entering .bg-gym { animation: offer-bg-in .7s cubic-bezier(.16,1,.3,1) both }
+.ev-modal.is-entering :is(.ev-modal__badge, .ev-modal__title, .ev-modal__sub) { animation: offer-text-in .5s cubic-bezier(.16,1,.3,1) both }
+.ev-modal.is-entering .ev-modal__title { animation-delay: .04s }
+.ev-modal.is-entering .ev-modal__sub { animation-delay: .08s }
+.ev-modal.is-entering :is(.ev-modal__cards > .ev-card, .iv-choice, .sp-post, .sp-reply) { animation: ev-rise .56s cubic-bezier(.16,1,.3,1) .14s both }
+.ev-modal.is-entering :is(.ev-modal__cards > .ev-card, .iv-choice, .sp-reply):nth-child(2) { animation-delay: .22s }
+.ev-modal.is-entering :is(.ev-modal__cards > .ev-card, .iv-choice, .sp-reply):nth-child(3) { animation-delay: .3s }
+.ev-modal.is-entering :is(.ev-modal__cards > .ev-card, .iv-choice, .sp-reply):nth-child(4) { animation-delay: .38s }
+.ev-modal.is-entering :is(.ev-modal__cards > .ev-card, .iv-choice, .sp-reply):nth-child(n+5) { animation-delay: .46s }
+.ev-modal.is-entering :is(.hint-bar, .ev-modal__cta, .ev-modal__decline, .sp-stats, .media__followers, .media__rep) { animation: offer-fade-in .3s ease-out .3s both }
+@keyframes ev-rise { from { opacity: 0; translate: 0 60px } }
+/* Interview / Social mention / Random Event intro (sim-events.js adds .is-intro, user 2026-12-02):
+   0-.45s empty page (bg + title) | .45s question / post fades in low on the screen (--intro-dy) | holds .75s | 1.6s slides up to its place
+   | 2.0s answers fade up one by one | hint bar last. A / left / right are off until it ends (INTRO_MS 3000). */
+.ev-modal.is-intro { animation: offer-fade-in .28s ease-out both }
+.ev-modal.is-intro :is(.ev-modal__title, .ev-modal__sub) { animation: offer-text-in .5s cubic-bezier(.16,1,.3,1) both }
+.ev-modal.is-intro .ev-modal__sub { animation-delay: .08s }
+.ev-modal.is-intro :is(.iv-question, .sp-post) { animation: intro-q 1.75s .45s both }
+.ev-modal.is-intro .iv-choice { animation: ev-rise .56s cubic-bezier(.16,1,.3,1) 2s both }
+.ev-modal.is-intro .iv-choice:nth-child(2) { animation-delay: 2.1s }
+.ev-modal.is-intro .iv-choice:nth-child(3) { animation-delay: 2.2s }
+.ev-modal.is-intro .iv-choice:nth-child(n+4) { animation-delay: 2.3s }
+.ev-modal.is-intro :is(.hint-bar, .sp-stats, .media__followers, .media__rep) { animation: offer-fade-in .3s ease-out 2.4s both }
+/* Social mention: no empty page and the post does not move; it fades in at its place (screen centre) from the start,
+   is read for .75s, then the answers fade up (INTRO_MS_POST 2150) */
+.sp-modal.is-intro .sp-post { animation: offer-fade-in .4s ease-out both }
+.sp-modal.is-intro .iv-choice { animation-delay: 1.15s }
+.sp-modal.is-intro .iv-choice:nth-child(2) { animation-delay: 1.25s }
+.sp-modal.is-intro .iv-choice:nth-child(3) { animation-delay: 1.35s }
+.sp-modal.is-intro .iv-choice:nth-child(n+4) { animation-delay: 1.45s }
+.sp-modal.is-intro :is(.hint-bar, .sp-stats, .media__followers, .media__rep) { animation-delay: 1.55s }
+@keyframes intro-q {
+  0% { opacity: 0; translate: 0 calc(var(--intro-dy, 0px) + 40px); animation-timing-function: cubic-bezier(.16,1,.3,1) }
+  23% { opacity: 1; translate: 0 var(--intro-dy, 0px) }
+  66% { opacity: 1; translate: 0 var(--intro-dy, 0px); animation-timing-function: cubic-bezier(.65,0,.35,1) }
+  100% { opacity: 1; translate: 0 0 }
+}
+@media (prefers-reduced-motion: reduce) { .ev-modal.is-intro, .ev-modal.is-intro * { animation: none !important } }
+@media (prefers-reduced-motion: reduce) { .ev-modal.is-entering, .ev-modal.is-entering * { animation: none !important } }
+
 .ev-card {
   width: 383px;
   height: 544px;
@@ -4659,139 +4630,133 @@ body.input-mouse .ev-card:hover::after { opacity: 1 }
 .ev-card--spon .ev-card__corner { position: absolute }
 
 /* ---- Interview (2:2611): question panel + four response rows ---- */
-.iv-question {
-  position: absolute;
-  left: 711px;
-  top: 228px;
-  width: 481px;
-  height: 665px;
+/* ---- Interview (Figma 1088:87807): reporter question bubble + 4 tone answers in one row ---- */
+.iv-modal__bg { position: absolute; inset: 0 }
+.iv-modal__bg img { width: 100%; height: 100%; object-fit: cover; display: block }
+.iv-modal .ev-modal__title { left: 70px; width: 910px; white-space: nowrap }
+.iv-modal .ev-modal__sub { left: 70px; width: 872px }
+
+.iv-question { position: absolute; left: 66px; top: 611px }   /* Figma: 18px up for the taller cards */
+.iv-question__tag {
+  display: block;
+  width: 150px;
+  height: 41px;
+  background: #f2df57;
+  font: 600 24px/41px var(--font-ui);
+  text-align: center;
+  text-transform: uppercase;
+  color: #000
+}
+.iv-question__bubble {
+  position: relative;
+  width: max-content;
+  min-width: 860px;
+  max-width: 1788px;
+  height: 70px;
+  margin-top: 11px;
   box-sizing: border-box;
-  border-radius: var(--r-md);
-  background: #151515;
-  box-shadow: inset 0 0 0 1px var(--line-1)
+  padding: 0 24px 0 75px;
+  display: flex;
+  align-items: center;
+  background: rgb(20 19 19 / .8)
 }
-
-.iv-question > * { position: absolute; margin: 0 }
-
-.iv-question__photo {
-  left: 23px;
-  top: 29px;
-  width: 435px;
-  height: 325px;
-  object-fit: cover
+/* tail under the bubble, bottom-left */
+.iv-question__bubble::after {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 100%;
+  width: 18px;
+  height: 13px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 0 100%)
 }
-
-.iv-question__title {
-  left: 29px;
-  top: 386px;
-  width: 290px;
-  font: 600 36px/34px var(--font-ui);
-  text-transform: uppercase;
-  color: var(--yellow-3)
+.iv-question__icon {
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  width: 42px;
+  height: 37px;
+  background: #f4dd2f;
+  -webkit-mask: url(../assets/svg/icon-speech.svg) center/contain no-repeat;
+  mask: url(../assets/svg/icon-speech.svg) center/contain no-repeat
 }
-
-.iv-question__icon { left: 369px; top: 390px; width: 75px; height: 66px }
-
-.iv-question__rule {
-  left: 29px;
-  top: 485px;
-  width: 422px;
-  border: 0;
-  border-top: 1px solid var(--line-1)
-}
-
 .iv-question__q {
-  left: 29px;
-  top: 505px;
-  font: 500 17px/24px var(--font-ui);
+  margin: 0;
+  font: 600 24px/30px var(--font-ui);
   text-transform: uppercase;
-  color: var(--text-1)
-}
-
-.iv-question__desc {
-  left: 29px;
-  top: 532px;
-  font: 400 15px/28px var(--font-ui);
-  text-transform: uppercase;
-  color: #6c6c6c
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
 }
 
 .iv-choices {
   position: absolute;
-  left: 1363px;
-  top: 227px;
+  left: 74px;
+  top: 777px;
   display: flex;
-  flex-direction: column;
-  gap: 14px
+  gap: 17px
 }
-
 .iv-choice {
-  width: 495px;
-  height: 156px;
+  position: relative;
+  width: 430px;
+  height: 218px;   /* Figma 2026-12-02: 218 so a value can wrap to 2 lines */
   box-sizing: border-box;
-  padding: 70px 0 0 52px;
-  display: flex;
-  border-radius: var(--r-md);
-  background: linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)), var(--tex-scratch) center/cover, var(--surface-card);
-  background-blend-mode: normal, soft-light, normal;
-  box-shadow: inset 0 0 0 1px var(--acc);
+  background: none;
   cursor: pointer;
-  outline: none
+  /* Figma "card border": 2px #454545 on top of the card bg (an inset box-shadow was hidden under ::before) */
+  outline: 2px solid #454545;
+  outline-offset: -2px
 }
-
-body.input-mouse .iv-choice:hover::after { opacity: 1 }
-
-.iv-choice__head {
+body.input-mouse .iv-choice:hover::after { opacity: 1; scale: 1 }   /* same ring size as the focused card */
+/* Figma: unselected answers at 60%; full on focus or mouse hover (Interview + Social mention) */
+.iv-choice { transition: opacity .14s ease-out }
+.iv-choice:not(.is-focused) { opacity: .6 }
+body.input-mouse .iv-choice:hover { opacity: 1 }
+/* card bg = Figma "card bg" group 1090:88605 exported as is (50% group opacity: #0b1018 + scratch texture 45% lighten), so it matches 1:1 */
+.iv-choice::before {
+  content: "";
   position: absolute;
-  left: 1px;
-  right: 1px;
-  top: 1px;
-  height: 57px;
-  box-sizing: border-box;
-  padding: 7px 0 0 51px;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  background: var(--surface-chip)
+  inset: 0;
+  background: url(../assets/img/event-card-bg.webp) 0 0/100% 100% no-repeat
 }
-
+.iv-choice > * { position: absolute; margin: 0 }
 .iv-choice__tag {
-  font: 700 12px/17px var(--font-ui);
+  left: 24px;
+  top: 20px;
+  height: 26px;
+  padding: 1px 12px 0;
+  box-sizing: border-box;
+  background: var(--acc);
+  font: 600 16px/25px var(--font-ui);
   text-transform: uppercase;
-  color: var(--acc)
+  color: #000
 }
-
 .iv-choice__quote {
-  font: 500 18px/19px var(--font-ui);
+  left: 24px;
+  top: 58px;
+  width: 382px;
+  font: 600 18px/22px var(--font-ui);
   text-transform: uppercase;
-  color: var(--text-1)
+  color: var(--text-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden
 }
-
-.iv-choice__col {
-  width: 257px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font: 400 15px/19px var(--font-ui);
-  text-transform: uppercase;
-  color: var(--text-1)
+.iv-choice__stats {
+  left: 24px;
+  top: 144px;
+  width: 382px;
+  display: grid;
+  grid-template-columns: 167px 191px;
+  column-gap: 24px   /* risks at 191px; a long value wraps to 2 lines, no font shrink */
 }
-
-.iv-choice__col + .iv-choice__col { width: auto }
-
-.iv-choice__k {
-  margin-bottom: 7px;
-  font: 600 15px/19px var(--font-ui)
-}
-
-.iv-choice__row {
-  display: flex;
-  align-items: center
-}
-
-.iv-choice__row img { width: 20px; height: 20px; margin-right: 20px }
-.iv-choice__row b { font-weight: 600; margin-right: 6px }
-.iv-choice__fx { margin-top: 4px }
+.iv-choice__col { display: flex; flex-direction: column; gap: 2px; text-transform: uppercase }
+.iv-choice__k { font: 600 14px/16px var(--font-ui); color: #8c8c8c }
+.iv-choice__k--risk { color: #8c8c8c }   /* same grey as Rewards (user 2026-12-02); the risk values stay red */
+.iv-choice__v { font: 600 16px/18px var(--font-ui); color: var(--text-1); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere }
 
 /* ---- Sponsor offer: shown when signing would replace the active contract ---- */
 .ev-modal__note {
@@ -6511,17 +6476,20 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 .ev-card__fx { margin: 10px 0 14px; display: flex; flex-direction: column; gap: 5px; min-height: 21px }
 .ev-fx { font: 400 15px/19px var(--font-ui); text-transform: uppercase; color: var(--text-1) }
 .ev-fx.is-bad { color: #ff5a6e }
+/* Random Event cards = same card look as Interview / Social mention (Figma card bg group 50%: #0b1018 + scratch 45% lighten,
+   border 2px #454545). Texture sits in ::before (z -1) so it can be faded without fading the text. */
+.ev-modal__cards > .ev-card--event { background: none; isolation: isolate; outline: 2px solid #454545; outline-offset: -2px }
+.ev-modal__cards > .ev-card--event::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none;
+  background: linear-gradient(rgb(11 16 24 / .55) 0 0), var(--tex-scratch) center/cover, #0b1018;
+  background-blend-mode: normal, lighten, normal
+}
 .ev-card--event .ev-card__title { height: auto; min-height: 28px }
 .ev-card--event .ev-card__photo { margin: 12px 0 }
 .ev-card--event .ev-card__foot { margin-top: auto; margin-bottom: 70px }
 .ev-back__desc { text-transform: none !important; color: var(--text-1) !important }
 .ev-back__list li::before { display: none }
 
-/* interview: answers from the sheet are long -> 2 lines on the card, full text in the left panel */
-.iv-choice__quote { font-size: 14px; line-height: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: 18px }
-.iv-question__q { width: 422px }
-.iv-question__desc { width: 422px; top: 560px; line-height: 22px; text-transform: none; color: var(--text-1) }
-.iv-question__desc b { text-transform: uppercase }
 
 /* ================= Style preset: Mastery skill panel (focused move) ================= */
 .cc-sp__tac-art { position: relative }
@@ -8948,3 +8916,199 @@ body.input-mouse .offer__keys { display: none !important }
 @media (prefers-reduced-motion: reduce) { .item-card__holo, .mc > .mc-holo { animation: none; -webkit-mask: none; mask: none; opacity: .2 } }
 .mc-lock .mc-tier-flow, .mc-lock .mc-holo { display: none }
 @media (prefers-reduced-motion: reduce) { .item-card__flow, .mc > .mc-tier-flow { animation: none } }
+
+/* ================= Social card v2 (Figma 1080:83733 State=Default / Hover, 2026-12-02) =================
+   rest (Figma edit 2026-12-02): art on top with the title over it (y31), followers at the bottom (y449). Hover (mouse) or controller focus = .is-focused:
+   art fades out, title and followers slide up, personality list fades in. 300 ms ease out, like the Figma Smart animate. */
+.soc-card { --soc-t: .3s cubic-bezier(.2, .8, .2, 1); overflow: hidden; padding: 0 }
+.soc-card > * { position: absolute; margin: 0 }
+.soc-card__art { left: 0; top: 0; width: 383px; height: 424px; overflow: hidden; transition: opacity var(--soc-t), transform var(--soc-t) }
+.soc-card__art img { width: 100%; height: 100%; object-fit: cover; display: block }
+.soc-card__title { left: 31px; top: 29px; width: 325px; text-align: left; transform: translateY(2px); transition: transform var(--soc-t) }
+.soc-card__fol { left: 31px; top: 150px; width: 321px; height: 93px; transform: translateY(299px); transition: transform var(--soc-t) }
+.soc-card__fol::after { content: ""; position: absolute; left: 0; right: 0; top: 92px; height: 1px; background: var(--line-1); opacity: 0; transition: opacity var(--soc-t) }
+.soc-card__k { position: absolute; left: 0; top: 0; font: 700 14px/14px var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted) }
+.soc-card__fol-icon { position: absolute; left: 0; top: 26px; width: 64px; height: 45px }
+.soc-card__fol-v { position: absolute; left: 80px; top: 24px; font: 700 48px/48px var(--font-ui); color: #f4dd2f }
+.soc-card__info { left: 31px; top: 256px; width: 321px; opacity: 0; transform: translateY(12px); transition: opacity var(--soc-t), transform var(--soc-t) }
+
+#managementCards .sim-card.is-focused .soc-card__art { opacity: 0; transform: scale(1.04) }
+#managementCards .sim-card.is-focused .soc-card__title,
+#managementCards .sim-card.is-focused .soc-card__fol { transform: none }
+#managementCards .sim-card.is-focused .soc-card__fol::after { opacity: 1 }
+#managementCards .sim-card.is-focused .soc-card__info { opacity: 1; transform: none; transition-delay: .08s }
+
+/* personality list (data-personality="list") */
+.sim-card .persona--list, .persona--list { position: static; width: 100%; height: auto; padding: 0; background: none; border: 0; box-shadow: none }
+.persona-list__head { display: flex; justify-content: space-between; align-items: center; height: 26px; margin-bottom: 25px;
+  font: 700 14px/14px var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted) }
+.persona-list__chip { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 26px; padding: 0 10px; box-sizing: border-box; white-space: nowrap;
+  border: 1px solid var(--tone, var(--text-muted)); border-radius: 3px; color: var(--tone, var(--text-muted));
+  font: 700 13px/1 var(--font-ui); letter-spacing: .08em }
+/* chip label centred on the box axis: cap height trimmed, trailing letter-spacing cancelled */
+.persona-list__chip span { display: block; line-height: 1; text-box: trim-both cap alphabetic; margin-right: -.08em }
+.persona-list__row { position: relative; display: flex; align-items: center; height: 28px; margin-bottom: 15px; padding-bottom: 11px; box-sizing: content-box; color: var(--tone) }
+.persona-list__row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-1) }
+.persona-list__svg { width: 28px; height: 28px; flex: none }
+.persona-list__name { margin-left: 16px; font: 700 16px/16px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--text-1) }
+.persona-list__n { margin-left: auto; font: 700 28px/28px var(--font-ui); color: var(--text-1) }
+.persona-list__row.is-zero .persona-list__n { color: var(--text-muted) }
+.persona-list__row.is-top .persona-list__n { color: var(--tone) }
+
+/* ================= Management layout v2 (Figma 1082:84024, 2026-12-02) =================
+   title 70,76 + page description 70,131 (872 wide, 20/30 uppercase, like the Choose page) | 3 cards 383 wide, 122 apart, centred (264 - 1657)
+   Collection link under the Social card, right edge on the card edge | A Flip key under the focused Manager / Sponsor card (pad / keyboard only) */
+#s-management > .screen__safe > .management__title { left: 70px; margin-top: -83px }
+#s-management > .screen__safe > .management__sub { position: absolute; left: 70px; top: 131px; width: 872px; margin: 0; font: 400 20px/30px var(--font-ui); text-transform: uppercase; color: var(--text-1) }
+#s-management > .screen__safe > .sim__cards { gap: 122px }
+#managementCards .col-link { bottom: -61px }
+.mgmt-keys { position: absolute; left: 0; right: 0; top: calc(100% + 22px); display: none; justify-content: center; pointer-events: none }
+#managementCards .sim-card.is-focused .mgmt-keys { display: flex }
+body.input-mouse .mgmt-keys { display: none !important }
+/* Management background = Figma 1082:84025 screen__bg (Mastery), visible layers bottom to top (2026-12-02):
+   store-bg (1082:84028, scaled 108% from the centre so its blurred edges fall outside the screen) | bg-texture (1082:84029, exported with its opacity)
+   | bg-scrim black 35% (1082:84030) | bg-scrim gradient, clear at the top to black 80% at the bottom (1082:84357). blue tint and bg-gym are hidden in Figma. */
+#s-management > .screen__bg { background:
+  linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .8)),
+  linear-gradient(rgb(0 0 0 / .35), rgb(0 0 0 / .35)),
+  url(../assets/img/management-bg-texture.png) 0 0/1920px 1080px no-repeat,
+  url(../assets/img/management-bg.jpg) 50% 50%/2074px 1166px no-repeat,
+  #05070b }
+/* Management: empty Manager / Sponsor slot ("No ... available") at 70% opacity (user 2026-12-02) */
+#managementCards .sim-card--vacant { opacity: .7 }
+/* Management background colour (user 2026-12-02: "too dull, no blue"): blue tint 1082:84031 back on (soft-light, under the scrims) and the layer saturated */
+#s-management > .screen__bg { background:
+  linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .7)),
+  linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)),
+  url(../assets/img/management-bg-texture.png) 0 0/1920px 1080px no-repeat,
+  linear-gradient(rgb(28 78 190 / .1), rgb(28 78 190 / .1)),
+  url(../assets/img/management-bg.jpg) 50% 50%/2074px 1166px no-repeat,
+  #05070b;
+  background-blend-mode: normal, normal, normal, color, normal, normal;
+  filter: saturate(1.6) }
+
+/* Hold to answer / choose (user 2026-12-02): Interview + Social mention answer cards, Manager / Sponsor offer cards.
+   The focus ring itself is the hold bar: shown full on focus / hover as usual; pressing A empties it to 0 and it fills clockwise
+   from 12 o'clock with --hold-p (MTX_UI.createHold) while held. Let go or move to another card = back to the full focus ring.
+   No overlay: the ring mask (base.css .focus-ring::after) is cut by a conic layer. */
+:is(.iv-choice, .offer__slot > .ev-card).is-holding::after {
+  opacity: 1 !important; scale: 1;
+  -webkit-mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: intersect, exclude }
+
+/* Social mention answer stats (user 2026-12-02): own columns, not Interview's Rewards / Risks.
+   Followers | RXP | Outcome in the same 382 px stats box; one line each (sim-events fitValues shrinks long text). */
+.iv-choice__stats.sp-stats { grid-template-columns: 96px 80px 166px; column-gap: 20px }
+/* positive / negative stat values on Interview + Social answer cards (user 2026-12-02) */
+.iv-choice__v--pos { color: #3fd28b }
+.iv-choice__v--neg { color: #ff6078 }
+
+/* ---- Random Event = Figma 1094:93450 RandomEvent - Encounter (+ one frame per type). Same parts as Interview (.iv-modal):
+   type tag + description bubble + outcome cards, but no tone chip, quote at the top, up to 7 stats that wrap, and the
+   bubble / cards stack grows UP from the Figma bottom (cards bottom 995) so long text never overlaps. ---- */
+.re-modal .re-stack { position: absolute; left: 66px; bottom: 85px; display: flex; flex-direction: column; align-items: flex-start }
+.re-modal .iv-question { position: static }
+.re-modal .iv-question__tag { width: auto; padding: 0 19px; display: inline-block }
+.re-modal .iv-question__bubble { height: auto; min-height: 70px; min-width: 0; max-width: 1788px; padding-block: 10px }
+.re-modal .iv-question__q { line-height: 50px }
+.re-modal .iv-choices { position: static; margin: 44px 0 0 8px; align-items: stretch }
+.re-modal .iv-choice { height: auto; min-height: 218px; padding: 24px 24px 20px; display: flex; flex-direction: column }
+.re-modal .iv-choice > * { position: static }
+.re-modal .iv-choice__quote { width: auto; display: block; -webkit-line-clamp: unset; overflow: visible }
+.re-modal .iv-choice__stats { width: auto; margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 24px }
+.re-modal .iv-choice__col { min-width: 96px }
+.re-modal .iv-choices:not([data-count="1"]) .iv-choice:not(.is-focused) { opacity: .6 }
+.re-modal .iv-choices[data-count="1"] .iv-choice { opacity: 1 }
+
+/* ---- Random Event hand (2026-12-02) = Figma 1109:108285 Normal Hand, 1109:109308 Bad Day, 1109:110331 Pool Shortage,
+   1109:111281 Burned Out, 1109:112158 Manager Special - Raul. Hand = cards 430 x 601, gap 40, centred, top 250.
+   Generated by random-event-gen.js, rendered by sim-events.js renderHand. ---- */
+.rh-modal .ev-modal__title { left: 70px; width: 910px; white-space: nowrap }   /* Figma header 70,76 / sub 70,131 (872 wide) */
+.rh-modal .ev-modal__sub { left: 70px; width: 872px }
+.rh-modal .rh-hand { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; gap: 40px }
+.rh-hand:not([data-count="1"]) .evc:not(.is-focused) { opacity: .6 }   /* same as Interview / Social answers: unselected 60 % */
+body.input-mouse .rh-hand .evc:hover { opacity: 1 }
+body.input-mouse .rh-hand .evc:hover::after { opacity: 1; scale: 1 }
+.ev-modal.is-entering .rh-hand > .evc { animation: ev-rise .56s cubic-bezier(.16,1,.3,1) .14s both }
+.ev-modal.is-entering .rh-hand > .evc:nth-child(2) { animation-delay: .22s }
+.ev-modal.is-entering .rh-hand > .evc:nth-child(3) { animation-delay: .3s }
+.ev-modal.is-entering .rh-hand > .evc:nth-child(n+4) { animation-delay: .38s }
+
+/* ---- Event Card (event-card.js) = Figma COMPONENT_SET "Event Card" 1109:113474, one variant per type (--evc-acc):
+   All Negative #ff6078, All Positive #3fd28b, Trade Off #ffc94a, Appear Random #b583ff, Manager Special #4fb3ff ---- */
+.evc {
+  position: relative;
+  flex: none;
+  width: 430px;
+  height: 601px;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: linear-gradient(rgb(0 0 0 / .3), rgb(0 0 0 / .3)), #0b1018;   /* Card bg: #0b1018 + black 30 % */
+  outline: 1px solid #171b21;   /* Card outline */
+  outline-offset: -1px;
+  transition: opacity .14s ease-out
+}
+.evc::before {   /* texture frame 430 x 691 (exported with its #262626 stroke), cut at the card bottom */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../assets/img/event-card-tex.webp) 0 0/430px 691px no-repeat;
+  pointer-events: none
+}
+.evc > * { position: absolute; margin: 0 }
+.evc__img { left: 0; top: 0; width: 430px; height: 305px; overflow: hidden }
+.evc__img img { width: 100%; height: 100%; object-fit: cover; display: block }
+.evc__text { left: 24px; top: 318px; width: 382px }
+.evc__head { display: flex; align-items: center; gap: 10px; height: 22px }
+.evc__chip {
+  flex: none;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  background: var(--evc-acc);
+  font: 600 12px/12px var(--font-ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #0b1018
+}
+.evc__title { min-width: 0; font: 600 18px/22px var(--font-ui); color: var(--evc-acc); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.evc__quote {
+  margin-top: 9px;   /* Figma quote y 349 = title row 318 + 31 */
+  font: 600 18px/22px var(--font-ui);
+  color: var(--text-1);
+  text-transform: uppercase;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden
+}
+.evc[data-rows="3"] .evc__quote { -webkit-line-clamp: 3 }
+.evc__stats { left: 24px; bottom: 27px; width: 382px; display: flex; flex-direction: column; gap: 12px }
+.evc__row { display: grid; grid-template-columns: repeat(3, 118px); column-gap: 14px }
+.evc__stat { display: flex; flex-direction: column; gap: 2px; text-transform: uppercase }
+.evc__k { font: 600 14px/16px var(--font-ui); color: #8c8c8c }
+.evc__v { font: 600 16px/18px var(--font-ui) }
+.evc__v--pos { color: #3fd28b }
+.evc__v--neg { color: #ff6078 }
+/* hold A: the focus ring fills clockwise (same as the Interview answer cards) */
+.evc.is-holding::after {
+  opacity: 1 !important; scale: 1;
+  -webkit-mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: intersect, exclude }
+/* Random Event: the focused card's picture behind the hand (user 2026-12-02), blurred + darkened over the Figma background,
+   crossfade .45s when the focus moves (sim-events.js setHandArt). Scrim keeps the title / hint bar readable. */
+.rh-art { position: absolute; inset: -60px; overflow: hidden }
+.rh-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: blur(22px) brightness(.6) saturate(.9);
+  transition: opacity .45s ease-out }
+.rh-art img.is-on { opacity: .75 }
+.rh-art img:not([src]) { display: none }
+.rh-art__scrim { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / .2) 45%, rgb(0 0 0 / .7)) }
+@media (prefers-reduced-motion: reduce) { .rh-art img { transition: none } }

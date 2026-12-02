@@ -105,7 +105,8 @@
       : `<img class="mc-logo${c.placeholder ? " is-placeholder" : ""}" src="${c.logo}" alt="${c.placeholder ? "" : esc(c.name)}" loading="lazy" decoding="async">`;
     const left = o.left ?? (active ? c.days : c.deadline);
     const chip = live ? `<span class="mc-days${active ? " is-active" : ""}">${CLOCK}<b>${active ? "Duration" : "Remaining"} ${days(left)}</b></span>` : "";
-    const status = live ? `<span class="mc-status${active ? " is-on" : ""}">${active ? BOX_ON : BOX_OFF}<b>Active</b></span>` : "";
+    // the [ ] Active label looked like a checkbox players tried to click (user 2026-12-02): not shown; the chip (Remaining / Duration) tells the state
+    const status = "";
     return `
           <div class="sim-card__face sim-card__face--front mc mc--front mc--${c.kind}" data-tier="${c.tier}" data-track="${c.track}">
             ${art}

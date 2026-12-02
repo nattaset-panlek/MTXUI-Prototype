@@ -232,18 +232,41 @@
   function prepareMention() {
     mention = MENTIONS[Math.floor(Math.random() * MENTIONS.length)];
     const acc = ACCOUNTS[mention.by];
-    api.bind("mentionTag").textContent = mention.tag;
+    const tag = api.bind("mentionTag");
+    if (tag) tag.textContent = mention.tag;
     api.bind("mentionPost").innerHTML =
       avatarHtml(acc) +
       `<div class="xp__main">${whoHtml(acc, "now")}<p class="xp__text">${richText(mention.text)}</p>` +
       (mention.media ? `<div class="xp__media"><img src="${mention.media}" alt=""></div>` : "") +
       `${actionsHtml(mention.stats, false)}</div>`;
-    api.bind("mentionReplyTo").textContent = "@" + acc.handle;
-    api.bind("mentionReplies").innerHTML = mention.replies.map((r, i) =>
-      `<div class="sp-reply focus-ring focus-ring--3${i === 0 ? " is-focused" : ""}" data-flow-id="${i}" tabindex="0" style="--tone:${r.color}">` +
-      `<span class="sp-reply__tone">${r.tone}</span>` +
-      `<p class="sp-reply__text">${richText(r.text)}</p>` +
-      `<span class="sp-reply__fx">${r.effect}</span></div>`).join("");
+    const replyTo = api.bind("mentionReplyTo");
+    if (replyTo) replyTo.textContent = "@" + acc.handle;
+    // Figma 1092:90098: the 4 replies as Interview answer cards, ordered Professional / Controversy / Boastful / Cold.
+    // The tone comes from the reply colour; data-flow-id keeps the reply slot (0-3) for replyToMention + personality.
+    const TONE_BY_COLOR = { "#03d0a4": "Professional", "#ff0027": "Controversy", "#c509ff": "Boastful", "#4190e3": "Cold" };
+    const ORDER = ["Professional", "Controversy", "Boastful", "Cold"];
+    // Social stats (user 2026-12-02), not Interview's Rewards / Risks: "+1,200 Followers · -400 RXP · Heated rivalry"
+    // -> Followers +1,200 | RXP -400 | Outcome "Heated rivalry". A minus value is red; a missing one shows "0".
+    const stats = effect => {
+      const out = { Followers: "0", RXP: "0", outcome: [] };
+      effect.split("·").map(s => s.trim()).filter(Boolean).forEach(s => {
+        const m = s.match(/^([+-][\d,.]+%?)\s+(.+)$/);
+        if (m && m[2] in out) out[m[2]] = m[1];
+        else out.outcome.push(s);
+      });
+      return out;
+    };
+    const col = (k, v, cls = "") => `<div class="iv-choice__col"><b class="iv-choice__k">${k}</b>` +
+      `<span class="iv-choice__v${/^[+-]0*[1-9]/.test(v.replace(/,/g, "")) ? (v.startsWith("-") ? " iv-choice__v--neg" : " iv-choice__v--pos") : ""}${cls}">${esc(v)}</span></div>`;
+    const cards = mention.replies.map((r, slot) => ({ r, slot, tone: TONE_BY_COLOR[r.color.toLowerCase()] || r.tone }))
+      .sort((a, b) => ORDER.indexOf(a.tone) - ORDER.indexOf(b.tone));
+    api.bind("mentionReplies").innerHTML = cards.map(({ r, slot, tone }, i) => {
+      const s = stats(r.effect);
+      return `<div class="iv-choice focus-ring${i === 0 ? " is-focused" : ""}" data-flow-id="${slot}" tabindex="0" style="--acc:${r.color}">` +
+        `<span class="iv-choice__tag">${tone}</span>` +
+        `<p class="iv-choice__quote">&ldquo;${richText(r.text)}&rdquo;</p>` +
+        `<div class="iv-choice__stats sp-stats">${col("Followers", s.Followers)}${col("RXP", s.RXP)}${col("Outcome", s.outcome.join(", ") || "None")}</div></div>`;
+    }).join("");
     return mention;
   }
 

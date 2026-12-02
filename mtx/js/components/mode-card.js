@@ -110,6 +110,25 @@
     b.classList.toggle("is-long", ms > est);
   }
 
-  window.MTX_MODE_CARD = { stripHTML, create, setState, startFind, stopFind, cancelFind, isFinding: () => !!find, isLocked: () => !!find && !find.bg,
+  // Long one-word titles (MANAGEMENT, TOURNAMENT) were wider than the card text box, so the last letter was cut (user 2026-12-02):
+  // shrink the font of an overflowing title until it fits (min 28 px). Runs once fonts are loaded and when a screen becomes visible.
+  const FIT_MIN = 28;
+  function fitTitles(root = document) {
+    root.querySelectorAll(".mode-card__title").forEach(el => {
+      if (!el.clientWidth) return;   // not laid out (hidden screen): fit later
+      el.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth + 1 && size > FIT_MIN) el.style.fontSize = --size + "px";
+    });
+  }
+  let fitT = 0;
+  const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(fitTitles, 60); };
+  (document.fonts?.ready || Promise.resolve()).then(() => {
+    fitTitles();
+    const stage = document.getElementById("stage");
+    if (stage) new MutationObserver(fitSoon).observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+  });
+
+  window.MTX_MODE_CARD = { fitTitles, stripHTML, create, setState, startFind, stopFind, cancelFind, isFinding: () => !!find, isLocked: () => !!find && !find.bg,
     getFind: () => find && { mode: find.mode, started: find.started, bg: find.bg, card: find.card } };
 })();

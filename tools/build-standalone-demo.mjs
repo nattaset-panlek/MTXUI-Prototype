@@ -21,11 +21,11 @@ function dataUri(abs) {
   return cache.get(abs);
 }
 // css assets embedded; any other url in an inlined sheet points back into the repo
-const EMBED_CSS = /Industry-(Book|Demi|Bold)|tex-scratch\.webp|item-card-tex\.webp/;
+const EMBED_CSS = /Industry-(Book|Demi|Bold)|tex-scratch\.webp|item-card-tex\.webp|holo-legendary-frames\.webp/;
 // heavy files swapped for a small copy made for the standalone pages (demos/img)
 const SMALL = { "tex-scratch.webp": path.join(ROOT, "demos/img/tex-scratch-small.webp") };
 // big shared sheets: keep only the top-level rules whose selector matches
-const KEEP_RULES = { "mtx/css/screens.css": /item-card|reward-tile|item-label|item-state/, "mtx/css/components.css": /^\s*\.focus-ring/ };
+const KEEP_RULES = { "mtx/css/screens.css": /item-card|reward-tile|item-label|item-state|\.mc\b|\.mc-|sim-card|holoSweep|rarFlow|mcTierFlow/, "mtx/css/components.css": /^\s*\.focus-ring/ };
 function pickRules(css, re) {
   const rules = [];
   let depth = 0, start = 0;
@@ -35,7 +35,7 @@ function pickRules(css, re) {
     else if (c === "}" && --depth === 0) {
       const rule = css.slice(start, i + 1);
       const sel = rule.slice(0, rule.indexOf("{")).replace(/\/\*[\s\S]*?\*\//g, "").trim();
-      if (!sel.startsWith("@") && re.test(sel)) rules.push(rule.trim());
+      if ((!sel.startsWith("@") || sel.startsWith("@keyframes")) && re.test(sel)) rules.push(rule.trim());
       start = i + 1;
     }
   }
@@ -47,7 +47,7 @@ const ctx = { console, Math, JSON, Number, String, Array, Object, Map, Set, enco
 ctx.window = ctx;
 const els = {}, vars = {};
 const el = id => (els[id] ||= { id, innerHTML: "", textContent: "", value: "1", style: {}, addEventListener() {}, remove() {}, classList: { toggle() {}, add() {}, remove() {} } });
-ctx.document = { documentElement: { style: { setProperty: (k, v) => { vars[k] = v; } } }, getElementById: el, querySelectorAll: () => [], querySelector: () => null, body: { classList: { toggle() {}, add() {} } } };
+ctx.document = { documentElement: { style: { setProperty: (k, v) => { vars[k] = v; } } }, getElementById: el, querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, body: { classList: { toggle() {}, add() {} } } };
 vm.createContext(ctx);
 for (const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)) vm.runInContext(fs.readFileSync(path.join(ROOT, m[1]), "utf8"), ctx);
 const pageScript = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes("innerHTML"));

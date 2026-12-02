@@ -323,7 +323,6 @@
     const nM = colList("mgr").length, nS = colList("spon").length, nE = (window.MTX_SIM_EVENTS?.scenarios || []).length;
     slot.innerHTML = `
       <a class="col-link focus-ring focus-ring--out" data-nav data-id="col" data-go="collection" data-focus-hints='{"a":"Open"}' aria-label="Collection: ${collection.mgr.length} of ${nM} managers, ${collection.spon.length} of ${nS} sponsors, ${collection.scn.length} of ${nE} random event scenarios unlocked">
-        ${window.MTX_UI.glyph("y", { cls: "col-link__glyph" })}
         <span class="col-link__label">Collection</span>
       </a>`;   // unlocked count removed from the link (user 2026-12-01); still read out in aria-label
   }
@@ -623,7 +622,11 @@
   }
 
   // State and hint of a Management card: A always reads Flip
-  const cardStateAttrs = open => `aria-expanded="${open}" data-focus-hints='{"a":"Flip"}'`;
+  // A Flip sits under the focused card (Figma 1082:84024); the hint bar keeps B Back / Y Collection / LS Move
+  // Y (screen data-y="fn:flipCard") or A flips the focused card; "Y Flip" shows under the card only, not in the hint bar.
+  // Collection has no Y shortcut any more (user 2026-12-02): move focus down to the link and press A.
+  const cardStateAttrs = open => `aria-expanded="${open}" data-focus-hints='{}'`;
+  const flipKey = () => `<span class="mgmt-keys" aria-hidden="true">${window.MTX_UI.hintItem("y", "Flip")}</span>`;
 
   // Management slots: hired manager / signed sponsor (mgmt-card.js faces), or the empty-slot card
   function renderManagerCard() {
@@ -637,7 +640,7 @@
     const m = currentManager, flipped = wasFlipped(slot);
     slot.innerHTML = `
         <a class="sim-card focus-ring focus-ring--out${flipped ? " is-flipped" : ""}" data-nav data-id="mgr" data-fn="flipCard" ${cardStateAttrs(flipped)}
-          data-figma="1047:84542 Manager card" aria-label="${MG().esc(m.name)}, ${MG().esc(m.role)}">${MG().faces(m)}</a>`;
+          data-figma="1047:84542 Manager card" aria-label="${MG().esc(m.name)}, ${MG().esc(m.role)}">${MG().faces(m)}${flipKey()}</a>`;
   }
 
   function renderSponsorCard() {
@@ -651,7 +654,7 @@
     const sp = currentSponsor, flipped = wasFlipped(slot);
     slot.innerHTML = `
         <a class="sim-card focus-ring focus-ring--out${flipped ? " is-flipped" : ""}" data-nav data-id="spon" data-fn="flipCard" ${cardStateAttrs(flipped)}
-          data-figma="1047:84542 Sponsor card" aria-label="${MG().esc(sp.name)}, Tier ${sp.tier}">${MG().faces(sp, sponsorOpts())}</a>`;
+          data-figma="1047:84542 Sponsor card" aria-label="${MG().esc(sp.name)}, Tier ${sp.tier}">${MG().faces(sp, sponsorOpts())}${flipKey()}</a>`;
   }
 
   // Manager / Sponsor encounter data for the Choose page (offer-page.js calculates the cards from it):
@@ -927,12 +930,33 @@
       refreshCardsAll();
     });
     api.$("#devMgmtOffer").addEventListener("click", () => events.open(devMgmtKind() === "mgr" ? "manager" : "sponsor"));
-    api.$("#devMgmtOfferRoll").addEventListener("click", () => {
-      const type = events.rollOffer();
-      api.log(`Dev: random offer roll -> ${type}`, "action");
-    });
     api.$("#devMgmtOfferEmpty").addEventListener("click", () => events.open(devMgmtKind() === "mgr" ? "manager" : "sponsor", null));
     fillDevMgmt(false);
+    bindDevEncounter();
+  }
+  //#endregion
+
+  //#region [Dev tools: Random encounter]
+  // Inspect tab > "Random encounter": every encounter a Simulate day can roll (sim-events.js rollType), opened at once
+  // with freshly rolled content on each press. Random = the real day roll (day 1 / day 2 always give the manager /
+  // sponsor offer, a normal training day moves the calendar on).
+  const ENC_NAME = { manager: "Manager offer", sponsor: "Sponsor offer", interview: "Interview", social: "Random event",
+    post: "Social mention", normal: "Normal training day" };
+  function bindDevEncounter() {
+    const last = api.$("#devEncLast");
+    if (!last) return;
+    const show = (type, how) => {
+      const name = ENC_NAME[type || "normal"];
+      if (last) last.textContent = `Last: ${name}${how ? ` (${how})` : ""}`;
+      api.log(`Dev: encounter -> ${name}${how ? ` (${how})` : ""}`, "action");
+    };
+    api.$("#devEncRandom").addEventListener("click", () => { events.close(); show(events.advance(), "rolled"); });
+    api.$("#devEncOffer").addEventListener("click", () => { events.close(); show(events.rollOffer(), "offer roll"); });
+    api.$$("#devEncounter [data-enc]").forEach(b => b.addEventListener("click", () => {
+      const type = b.dataset.enc;
+      events.force(type);   // Random event = the generator (random-event-gen.js); its forced cases are bound in sim-events.js
+      show(type, "");
+    }));
   }
   //#endregion
 
