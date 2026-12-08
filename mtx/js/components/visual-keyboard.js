@@ -76,14 +76,14 @@
     const keys = vkRows(vk).map((row, r) => `<div class="vk__row">${row.map((k, c) => {
       const face = VK_FACE[k] || (vk.shift ? k.toUpperCase() : k);
       return `<button type="button" tabindex="-1" class="vk__k${VK_FACE[k] ? " vk__k--fn" : ""}${r === vk.row && c === vk.col ? " is-focused" : ""}${k === "shift" && vk.shift ? " is-on" : ""}" style="flex-grow:${vkW(vk, k)}" data-vk-r="${r}" data-vk-c="${c}">${G2(k)}<span>${o.esc(face)}</span></button>`; }).join("")}</div>`).join("");
-    const pad = vk.num ? { b: "Cancel", a: "Select", x: "Delete", y: o.pinShown() ? "Hide PIN" : "Show PIN", menu: "Done" } : { b: "Cancel", a: "Select", x: "Delete", y: "Space", lb: "Shift", menu: "Done" };
+    const padSet = vk.num ? "vk.pin" : "vk.text", pad = window.MTX_UI.hintSet(padSet, vk.num && o.pinShown() ? { y: "Hide PIN" } : null);   // data/hints.js
     const kb = [["Enter", "Done"], ["Esc", "Cancel"], ["Backspace", "Delete"], ["Arrows", "Move"], ...(vk.secret ? [["Y", o.pinShown() ? "Hide PIN" : "Show PIN"]] : [])];
     return `<div class="vk${vk.num ? " vk--num" : ""}${vk.nav ? " is-nav" : ""}" role="dialog" aria-label="${o.esc(vk.label)} keyboard"><div class="vk__wrap"><section class="vk__panel">
       <header class="vk__head"><span class="vk__label">${o.esc(vk.label)}</span><span class="vk__count">${vk.text.length} / ${vk.max}</span></header>
       <div class="vk__field"><span>${o.esc(vk.secret && !o.pinShown() ? "•".repeat(vk.text.length) : vk.text)}</span><i></i>${vk.secret ? `<span class="vk__eye" data-cl-pin>${o.ico(o.pinShown() ? "eye" : "eyeoff")}</span>` : ""}</div>
       <p class="vk__err">${o.esc(vk.err)}</p>
       <div class="vk__keys">${keys}</div></section>
-      <nav class="cl-md__keys vk__hints vk__hints--pad">${window.MTX_UI.hintItems(pad)}</nav>
+      <nav class="cl-md__keys vk__hints vk__hints--pad" data-hint-set="${padSet}">${window.MTX_UI.hintItems(pad)}</nav>
       <nav class="cl-md__keys vk__hints vk__hints--kb">${kb.map(([k, l]) => `<span class="vk__kbhint"><kbd>${k}</kbd>${l}</span>`).join("")}</nav></div></div>`;
   }
     return { vkOpen, vkInput, vkKey, vkHtml, vkPress, vkRows };

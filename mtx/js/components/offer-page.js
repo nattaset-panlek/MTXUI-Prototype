@@ -98,7 +98,7 @@
       api.$("#offerNote").hidden = true;
       api.$("#offerEmpty").hidden = !empty;
       api.$("#offerEmpty").textContent = t.empty;
-      const keys = `${UI().hintItem("a", "Hold Choose")}${UI().hintItem("y", "Flip")}`;
+      const keys = UI().hintItems("offer.card");   // data/hints.js
       box.innerHTML = cards.map((c, i) => `
         <div class="offer__slot" data-i="${i}" style="--i:${i}" data-flow-id="${key(c)}">
           <div class="ev-card ev-card--mc focus-ring" tabindex="0" aria-label="${MG().esc(c.name)}, Tier ${c.tier}">${MG().faces(key(c), { offer: true })}</div>
@@ -107,7 +107,7 @@
       box.querySelectorAll(".sim-card__face--back").forEach(b => b.classList.add("ev-back"));
       box.dataset.count = cards.length;
       const bar = api.$("#offerHints");
-      bar.innerHTML = UI().hintItems(empty ? { b: "Continue" } : { b: "Back", x: "Decline" });
+      bar.innerHTML = UI().hintItems(empty ? "offer.empty" : "offer"); bar.dataset.hintSet = empty ? "offer.empty" : "offer";
       focus(0);
     }
 

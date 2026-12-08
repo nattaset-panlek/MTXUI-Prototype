@@ -17,23 +17,25 @@
   in the Dev panel (` key) to see which Figma node each part comes from.
 -->
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="mtx/css/tokens.css?v=403">
-  <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1-silk1-mc1">
-  <link rel="stylesheet" href="mtx/css/components.css?v=fs11-uw12-hv1">
+  <link rel="stylesheet" href="mtx/css/tokens.css?v=404">
+  <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1-silk1-mc1-pf1-pch1-pad1">
+  <link rel="stylesheet" href="mtx/css/components.css?v=fs11-uw12-hv1-hv2-cta2">
+  <link rel="stylesheet" href="mtx/css/skill-frame.css?v=sf1">
   <link rel="stylesheet" href="mtx/css/match-result.css?v=24">
   <link rel="stylesheet" href="mtx/css/login.css?v=cta1-fg1-hv1">
   <link rel="stylesheet" href="mtx/css/shader-preload.css?v=3">
-  <link rel="stylesheet" href="mtx/css/dialog.css?v=cta1-fg2">
+  <link rel="stylesheet" href="mtx/css/dialog.css?v=cta1-fg2-mh3">
   <link rel="stylesheet" href="mtx/css/spotlight.css?v=bl1-hv1">
   <link rel="stylesheet" href="mtx/css/campaign.css?v=30-hv1">
   <link rel="stylesheet" href="mtx/css/tournament.css?v=pop1-fg2-hv1">
-  <link rel="stylesheet" href="mtx/css/no-brand.css?v=8c">
-  <link rel="stylesheet" href="mtx/css/screens.css?v=st161-silk1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3">
+  <link rel="stylesheet" href="mtx/css/no-brand.css?v=8c-col3-qs3">
+  <link rel="stylesheet" href="mtx/css/screens.css?v=st161-silk1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3-det2-sr15-grp3-cs13-wt1-srf1-col4-cc1-ic1-ic2-ic3-dv1-qs3-mct1-qs3b-qs4-qs5b-qs7-qs8b-qs10b-qs11-qs12-qs13-qs14-qs15-qs16-qs17-qs18-qs19-qs20-qs21-qs22-qs23-qs24-qs25-qs26-qs27-sf3-op1-flip12-rcf2-pch1-nomm1">
   <link rel="stylesheet" href="mtx/css/key-glyphs.css?v=dp1">
   <link rel="stylesheet" href="mtx/css/character3d.css?v=vid1">
   <link rel="stylesheet" href="mtx/css/hud-style.css?v=9">
-  <link rel="stylesheet" href="mtx/css/loadout.css?v=11-fg2">
-  <link rel="stylesheet" href="mtx/css/node-detail.css?v=10-fb8-hv1">
+  <link rel="stylesheet" href="mtx/css/loadout.css?v=16-sf1-ms3-sv1">
+  <link rel="stylesheet" href="mtx/css/loadout-inventory.css?v=2">
+  <link rel="stylesheet" href="mtx/css/node-detail.css?v=10-fb8-hv1-st3-tb1-sf1-cl2">
   <link rel="stylesheet" href="mtx/css/dev-comments.css?v=5">
 </head>
 
@@ -141,12 +143,12 @@
           <aside class="news-stack news-stack--shop main__news" data-figma="1:6496 News stack">
             <!-- News items closed: the news opens as the Campaign window on first entry; Shop (Figma 1:854 menu button) + the event card (388:146972) take their place -->
             <a class="shop-btn tex focus-ring" data-nav data-id="up" data-go="store" data-figma="1:854 Shop button"><svg class="shop-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="shop-btn__label">Shop</span><svg class="shop-btn__go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="news-ev tex focus-ring" data-nav data-id="ev" data-focus-hints='{"lt+rt":"Event"}' data-fn="openCampaign" data-figma="388:146972 Event card under Shop"></a>
+            <a class="news-ev tex focus-ring" data-nav data-id="ev" data-focus-hints="main.eventCard" data-fn="openCampaign" data-figma="388:146972 Event card under Shop"></a>
           </aside>
 
           <nav class="card-row main__cards" data-figma="Mode card row (Component 1 / 8 + loose groups)">
-            <a class="mode-card tex focus-ring focus-ring--out" data-nav data-id="quick" data-focus-hints='{"lt+rt":"Mode"}' data-fn="startQuickFight"
-              data-toast="Quick Fight · matchmaking starts here" data-figma="1:6599 Component 8 (Quick fight)">
+            <a class="mode-card tex focus-ring focus-ring--out" data-nav data-id="quick" data-focus-hints="main.modeCard" data-fn="startQuickFight"
+              data-toast="Quick Fight matchmaking starts here" data-figma="1:6599 Component 8 (Quick fight)">
               <h3 class="mode-card__title">Quick
                 Fight</h3>
               <p class="mode-card__sub">Prepare for your upcoming fight</p>
@@ -178,7 +180,7 @@
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:6363 Layer_1 (logo)">
           <div data-use="player-hud" data-variant="wallet"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Confirm"}' data-figma="1:6527 Hint bar"></nav>
+          <nav class="hint-bar" data-hints="main" data-figma="1:6527 Hint bar"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -240,7 +242,7 @@
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud" data-variant="wallet"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","lt+rt":"Character"}'></nav>
+          <nav class="hint-bar" data-hints="charselect.empty"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -294,11 +296,11 @@
           <aside class="news-stack news-stack--shop career__news" data-figma="1:1219 News stack">
             <!-- News items closed: the news opens as the Campaign window on first entry; the Shop button (Figma 1:854 menu button) takes their place -->
             <a class="shop-btn tex focus-ring" data-nav data-id="up" data-go="store" data-figma="1:854 Shop button"><svg class="shop-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="shop-btn__label">Shop</span><svg class="shop-btn__go" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="news-ev tex focus-ring" data-nav data-id="ev" data-focus-hints='{"lt+rt":"Event"}' data-fn="openCampaign" data-figma="388:146972 Event card under Shop"></a>
+            <a class="news-ev tex focus-ring" data-nav data-id="ev" data-focus-hints="career.eventCard" data-fn="openCampaign" data-figma="388:146972 Event card under Shop"></a>
           </aside>
 
           <nav class="card-row career__cards" data-figma="Career card row (Component 2 + 3 loose frames)">
-            <a class="mode-card tex focus-ring focus-ring--out" data-nav data-id="next" data-focus-hints='{"lt+rt":"Mode"}' data-fn="startNextFight"
+            <a class="mode-card tex focus-ring focus-ring--out" data-nav data-id="next" data-focus-hints="career.modeCard" data-fn="startNextFight"
               data-career-mode="rank" data-figma="1:1395 Component 2 (Next fight)">
               <h3 class="mode-card__title">Rank
 Fight</h3>
@@ -333,7 +335,7 @@ board</h3>
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:1121 Layer_1 (logo)">
           <div data-use="player-hud"></div>
           <!-- Simulate day: Y shown on the Simulate day button only, not in the hint bar (user 2026-11-24) -->
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Confirm"}' data-figma="1:1238 Hint bar">
+          <nav class="hint-bar" data-hints="career" data-figma="1:1238 Hint bar">
           </nav>
           <div data-use="social-bar"></div>
         </div>
@@ -392,7 +394,7 @@ board</h3>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:1816 Layer_1 (logo)">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Confirm","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="mastery"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -472,7 +474,7 @@ board</h3>
         </div>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:3195 Layer_1 (logo)">
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Choose","ls":"Move"}' data-figma="8:154 Hint bar"></nav>
+          <nav class="hint-bar" data-hints="tactical" data-figma="8:154 Hint bar"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -518,68 +520,47 @@ board</h3>
             <span class="skill__points-gem"><img src="mtx/assets/svg/skill-points.svg" alt=""><b
                 data-bind="skillPts">2</b></span><span>Skill points</span>
           </div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Details","lt+rt":"Level","ls":"Move"}'
+          <nav class="hint-bar" data-hints="skilltree"
             data-figma="14:1296 Hint bar"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
 
-      <!-- ============================ Quests (Figma 1:5475) ============================ -->
+      <!-- ============================ Quests (Figma 977:75714 style colors) ============================ -->
       <section class="screen" id="s-quests" data-pointer="hover" data-screen="quests" data-first="q0" data-lt="fn:prevQuestLevel"
-        data-rt="fn:nextQuestLevel" data-x="fn:trackQuest" data-figma="123:100 Mastery Quest">
+        data-rt="fn:nextQuestLevel" data-x="fn:trackQuest" data-figma="977:75715 Quests - Base - Thasao">
         <div class="screen__bg">
-          <div class="bg-texture"></div>
-          <div class="bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>
-          <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .35)"></div>
+          <!-- Figma 977:75716: gym blur 35 > scrim #000 .7 > texture #0b1018 + img op .1 Lighten -->
+          <div class="bg-gym qs-bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>
+          <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .7)"></div>
+          <div class="bg-texture qs-bg-tex"></div>
         </div>
         <div class="screen__safe">
-          <h1 class="page-title tex-text quests__title" data-figma="123:129 QUESTs">Quests</h1>
-
-          <div class="mq-progress" data-figma="123:105 Progression Milestone">
-            <div class="mq-progress__inner">
-              <img class="mq-progress__art" src="mtx/assets/img/quest-progression.webp" alt="">
-              <span class="mq-progress__sep"></span>
-              <div class="mq-emblem" data-bind="mqLevel" data-figma="123:122 Style Level Border">02</div>
-              <p class="mq-progress__word" data-bind="mqStyleName">Phranakhon</p>
-              <p class="mq-progress__sub" data-bind="mqSub">Complete the quests below to level up this style</p>
-              <span class="mq-progress__pts" data-bind="mqPts"><b>2</b> | 6 Quests</span>
-              <div class="mq-bar" data-figma="123:116 ProgressionBar">
-                <div class="mq-bar__track"><i class="mq-bar__fill" data-bind="mqBar"></i></div>
-              </div>
-            </div>
+          <!-- Quests = Figma "Quests - style colors" 977:75714 (one Base copy per style; colours follow --style-color). Figma px = stage px -->
+          <nav class="lb-tabs qs-tabs" data-bind="mqTabs" role="tablist" aria-label="Style level" data-figma="977:75799 lb-tabs"></nav>
+          <div class="qs-panel" data-figma="978:77390 Style Level Panel">
+            <!-- level line art (Figma 972:75246 content 01-05) + light patches drifting along the lines (as the Attributes emblem) -->
+            <div class="qs-panel__art" aria-hidden="true"><i class="qs-art__base"></i><i class="qs-art__n"></i><i class="qs-art__n"></i><i class="qs-art__n"></i></div>
+            <i class="qs-panel__tex" aria-hidden="true"></i>
+            <i class="qs-panel__scrim" aria-hidden="true"></i>
+            <p class="qs-panel__style" data-bind="mqStyleName">Phranakhon</p>
+            <p class="qs-panel__level" data-bind="mqLevel">01</p>
+            <p class="qs-panel__count"><b data-bind="mqDone">0</b><span data-bind="mqNeed">/10</span></p>
+            <p class="qs-panel__done">Quests completed</p>
+            <p class="qs-panel__rank" data-bind="mqRank">Rank up to Style Level 02</p>
+            <p class="qs-panel__cleared tex-scratched" data-figma="1174:117129 cleared title">Cleared</p>
+            <p class="qs-panel__cleared-note" data-bind="mqClearedNote" data-figma="1174:117136 cleared note">All 10 quests completed</p>
+            <div class="qs-panel__lock" data-figma="1174:117057 Lock"><p class="qs-panel__lock-title">Locked</p><p class="qs-panel__lock-note">Style Level up by completing every quest of the Style Level before this one</p></div>
           </div>
-
-          <span class="glyph mq-tabs__key mq-tabs__key--prev" data-btn="lt" aria-hidden="true">Q</span>
-          <nav class="mq-tabs" data-bind="mqTabs" role="tablist" aria-label="Mastery level" data-figma="123:293 Mastery level tabs"></nav>
-          <span class="glyph mq-tabs__key mq-tabs__key--next" data-btn="rt" aria-hidden="true">E</span>
-          <div class="mq-list" data-bind="mqList" data-figma="123:312 Quest List"></div>
-          <div class="scrollbar quests__scroll" data-figma="123:309 Scrollbar"><span class="scrollbar__thumb"
+          <div class="qs-list" data-bind="mqList" data-figma="971:81475 Quest List"></div>
+          <p class="qs-tracking tex-scratched" data-bind="mqTracking" data-figma="978:79742 quest tracking">Tracked 0/4</p>
+          <div class="scrollbar qs-scroll" data-figma="977:75725 MTX / Scrollbar"><span class="scrollbar__thumb"
               data-bind="questThumb" style="top:0"></span></div>
-
-          <div class="mq-watermark" aria-hidden="true"></div>
-          <img class="mq-art" src="mtx/assets/img/fighter-knee.webp" alt="">
-
-          <article class="mq-detail" data-figma="123:226 Quest Infomation">
-            <h2 class="mq-detail__title tex-text" data-bind="questTitle"></h2>
-            <span class="mq-detail__accent"></span>
-            <p class="mq-detail__desc" data-bind="questDesc"></p>
-            <hr class="divider">
-            <div class="mq-detail__cols">
-              <section>
-                <h3 class="mq-detail__label">Current objective</h3>
-                <div class="mq-objectives" data-bind="questObjectives"></div>
-              </section>
-            </div>
-          </article>
-
-          <a class="btn-cta mq-track" data-bind="trackBtn" data-figma="123:282 Track"><span class="btn-cta__grad"></span><span
-              class="btn-cta__tex"></span><span class="glyph glyph--lg" data-btn="a">A</span><span
-              class="btn-cta__label">Track</span></a>
         </div>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:5478 Layer_1 (logo)">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Track","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="quests"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -620,7 +601,7 @@ board</h3>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud" data-variant="rpoint"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Buy","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="store"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -655,7 +636,7 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Buy","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="pack"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -706,7 +687,7 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="1:4852 Layer_1 (logo)">
           <div data-use="player-hud" data-variant="rpoint"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Unlock","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="rewards"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -764,7 +745,7 @@ Collection</h1>
         </div>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="51:191 Layer_1 (logo)">
-          <nav class="hint-bar" data-hints='{"b":"Back","dl+dr":"Adjust"}' aria-label="Controls"></nav>
+          <nav class="hint-bar" data-hints="attributes" aria-label="Controls"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -782,7 +763,7 @@ Collection</h1>
           <div class="sim__cards" id="managementCards">
             <div id="mgrCardSlot" style="display:contents"></div>
             <div id="sponCardSlot" style="display:contents"></div>
-            <a class="sim-card focus-ring focus-ring--out" data-nav data-id="soc" data-go="media" data-focus-hints='{"a":"View Social"}'
+            <a class="sim-card focus-ring focus-ring--out" data-nav data-id="soc" data-go="media" data-focus-hints="management.socialCard"
               data-figma="2:735 Social card">
               <!-- Social card v2 (Figma 1080:83733 Social Media Card, State=Default / Hover): art + title at rest;
                    hover or controller focus (.is-focused) -> art fades, title / followers slide up, personality list fades in -->
@@ -790,7 +771,7 @@ Collection</h1>
                 <div class="soc-card__art"><img src="mtx/assets/img/social-card-art.jpg" alt=""></div>
                 <h3 class="sim-card__social-title tex-text soc-card__title">Social<br>Media</h3>
                 <div class="soc-card__fol">
-                  <span class="soc-card__k">Followers</span>
+                  <span class="soc-card__k">Fans</span>
                   <img class="soc-card__fol-icon" src="mtx/assets/svg/icon-followers.svg" alt="">
                   <b class="soc-card__fol-v" data-followers>125,420</b>
                 </div>
@@ -804,7 +785,7 @@ Collection</h1>
         </div>
         <div class="screen__chrome">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="management"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -864,7 +845,7 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Profile","lt+rt":"Tabs","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="leaderboard.personal"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -880,10 +861,10 @@ Collection</h1>
         <div class="screen__safe">
           <div class="md-head">
             <p class="md-result" data-bind="mdResult" data-result="win">WIN</p>
-            <p class="md-method" data-bind="mdMethod">KO · Round 2 · Total time 4:45</p>
+            <p class="md-method" data-bind="mdMethod">KO Round 2 Total time 4:45</p>
             <p class="md-meta" data-bind="mdMeta">Rank</p>
             <p class="md-rp" data-bind="mdRp" data-result="win">+18 RP</p>
-            <p class="md-rewards" data-bind="mdRewards">+420 fans · +3,500</p>
+            <p class="md-rewards" data-bind="mdRewards">+420 fans +3,500</p>
             <i class="md-rule"></i>
           </div>
           <nav class="md-pages" role="tablist" aria-label="Match detail">
@@ -905,7 +886,7 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar md-hints" data-hints='{"b":"Back","lt+rt":"Page","zl+zr":"Round"}'></nav>
+          <nav class="hint-bar md-hints" data-hints="matchdetail"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -937,11 +918,11 @@ Collection</h1>
             <p class="lb-you__k lb-you__k--tier" data-bind="mhStyle">Opponent</p>
             <p class="lb-you__tier" data-bind="mhName">Opponent</p>
             <p class="lb-you__elo mh-detail__tier" data-bind="mhTier">Tier</p>
-            <p class="lb-you__next" data-bind="mhHow">Won by KO · Round 2 of 5 · 1:45</p>
+            <p class="lb-you__next" data-bind="mhHow">Won by KO Round 2 of 5 1:45</p>
             <hr class="lb-you__rule lb-you__rule--1">
             <p class="lb-you__k lb-you__k--season">Result</p>
             <p class="lb-you__rank mh-detail__result" data-bind="mhResult">WIN</p>
-            <p class="lb-you__top"><span data-bind="mhRp">+18 RP</span><span data-bind="mhWhen">14 Oct 2026 · Ranked</span></p>
+            <p class="lb-you__top"><span data-bind="mhRp">+18 RP</span><span data-bind="mhWhen">14 Oct 2026 Ranked</span></p>
             <hr class="lb-you__rule lb-you__rule--2">
             <div class="lb-you__stats">
               <div class="lb-stat"><span>Score</span><b data-bind="mhScore">10–9</b></div>
@@ -962,20 +943,19 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Select","lt+rt":"Filter","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="history"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
 
       <!-- ============================ Collection: managers / sponsors unlocked so far ============================ -->
-      <section class="screen" id="s-collection" data-screen="collection" data-first="mgr0" data-y="fn:compareCard"
+      <section class="screen" id="s-collection" data-pointer="hover" data-screen="collection" data-first="mgr0" data-y="fn:compareCard"
         data-lt="fn:colPrevTab" data-rt="fn:colNextTab">
         <div class="screen__bg">
           <div class="bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>   <!-- same as Rewards -->
           <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .35)"></div>
         </div>
         <div class="screen__safe">
-          <h1 class="page-title tex-text collection__title">Collection</h1>
           <nav class="col-tabs" role="tablist" aria-label="Collection">
             <span class="glyph" data-btn="lt">Q</span>
             <span class="lb-tab is-active" data-col-tab="mgr" role="tab" aria-selected="true">Personal</span>
@@ -990,7 +970,7 @@ Collection</h1>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme">
           <div data-use="player-hud"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Flip","y":"Compare","lt+rt":"Tabs","ls":"Move"}'></nav>
+          <nav class="hint-bar" data-hints="collection"></nav>
           <div data-use="social-bar"></div>
         </div>
         <!-- Compare: Y on an unlocked card that is not the hired manager / signed sponsor; A flips both cards -->
@@ -998,14 +978,22 @@ Collection</h1>
           <h2 class="page-title tex-text col-compare__title" id="colCompareTitle">Compare</h2>
           <p class="col-compare__sub" id="colCompareSub"></p>
           <div class="col-compare__body" id="colCompareBody"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Flip","y":"Close"}'></nav>
+          <nav class="hint-bar" data-hints="collection.compare"></nav>
         </div>
-        <!-- Random Event scenario: A on an unlocked group shows its whole card set; A flips them all -->
-        <div class="col-compare col-set" id="colSet" hidden role="dialog" aria-modal="true" aria-labelledby="colSetTitle">
-          <h2 class="page-title tex-text col-compare__title" id="colSetTitle">Scenario</h2>
-          <p class="col-compare__sub" id="colSetSub"></p>
-          <div class="col-compare__body col-set__body" id="colSetBody"></div>
-          <nav class="hint-bar" data-hints='{"b":"Back","a":"Flip"}'></nav>
+        <!-- Random Event group (user 2026-12-03): A on an unlocked group = its cards in the Random Event hand layout
+             (Figma 1109:108285, same parts as #modalSocialRandomEvent). Filled by screen-manager.js openGroup -->
+        <div class="col-group ev-modal rh-modal" id="colGroup" hidden role="dialog" aria-modal="true" aria-labelledby="colGroupTitle"
+          style="--title-y:76px;--sub-y:131px" data-figma="1109:108285 RandomEvent - Normal Hand (layout)">
+          <div class="screen__bg">
+            <div class="iv-modal__bg"><img src="mtx/assets/img/bg-random-event.webp" alt=""></div>
+            <div class="rh-art" aria-hidden="true"><img alt=""><img alt=""></div>
+            <div class="rh-art__scrim"></div>
+            <div class="bg-texture bg-texture--choose"></div>
+          </div>
+          <h2 class="page-title tex-text ev-modal__title" id="colGroupTitle">Random Event</h2>
+          <p class="ev-modal__sub" id="colGroupSub"></p>
+          <div class="rh-hand" id="colGroupHand"></div>
+          <nav class="hint-bar" data-hints="collection.group"></nav>
         </div>
       </section>
 
@@ -1074,6 +1062,7 @@ Collection</h1>
           <div class="bg-texture"></div>
           <div class="bg-gym"><img src="mtx/assets/img/bg-gym.webp" alt=""></div>
           <div class="bg-scrim" style="position:absolute;background:rgb(0 0 0 / .55)"></div>
+          <div class="bg-texture bg-texture--choose" data-figma="bg-texture: top layer, same order and blend as Interview / Social / Random Event (op .125 user, Screen)"></div>
         </div>
         <h1 class="page-title tex-text offer__title" id="offerTitle">Personal Manager</h1>
         <p class="offer__sub" id="offerSub"></p>
@@ -1089,6 +1078,7 @@ Collection</h1>
       <div id="modalInterviewEvent" class="flow-modal ev-modal iv-modal" style="display:none;--title-y:76px;--sub-y:131px" data-figma="1088:87807 RandomEvent - Interview">
         <div class="screen__bg">
           <div class="iv-modal__bg"><img src="mtx/assets/img/bg-interview-press.webp" alt=""></div>
+          <div class="bg-texture bg-texture--choose" data-figma="bg-texture over the page picture (op .125 user, Screen per Figma)"></div>
         </div>
         <h1 class="page-title tex-text ev-modal__title">Interview</h1>
         <p class="ev-modal__sub">You've been invited for an interview.<br>Choose your response. Shape your image.</p>
@@ -1133,7 +1123,7 @@ Collection</h1>
             </div>
           </div>
         </div>
-        <nav class="hint-bar" data-hints='{"a":"Hold Answer"}'></nav>
+        <nav class="hint-bar" data-hints="event.interview"></nav>
       </div>
 
       <!-- ============================ Modal: Random Event (Figma 1094:93450 RandomEvent - Encounter, one frame per event type) ============================ -->
@@ -1148,11 +1138,12 @@ Collection</h1>
           <!-- the focused card's picture, blurred behind the hand; crossfades between the 2 imgs (sim-events.js setHandArt) -->
           <div class="rh-art" aria-hidden="true"><img alt=""><img alt=""></div>
           <div class="rh-art__scrim"></div>
+          <div class="bg-texture bg-texture--choose" data-figma="bg-texture over the page picture (op .125 user, Screen per Figma)"></div>
         </div>
         <h1 class="page-title tex-text ev-modal__title" id="evScenarioTitle">Random Event</h1>
         <p class="ev-modal__sub" id="evScenarioSub">A random event came up. Pick one to answer.</p>
         <div class="rh-hand" id="socialEventCardsContainer" data-figma="1109:113388 Hand (Event Card 1109:113474)"></div>
-        <nav class="hint-bar" data-hints='{"a":"Hold Answer"}'></nav>
+        <nav class="hint-bar" data-hints="event.random"></nav>
       </div>
 
       <!-- ============================ Modal: Social media mention (Figma 1092:90098 RandomEvent - Socialmedia) ============================ -->
@@ -1161,12 +1152,35 @@ Collection</h1>
         data-figma="1092:90098 RandomEvent - Socialmedia">
         <div class="screen__bg">
           <div class="iv-modal__bg"><img src="mtx/assets/img/bg-social-phone.webp" alt=""></div>
+          <div class="bg-texture bg-texture--choose" data-figma="bg-texture over the page picture (op .125 user, Screen per Figma)"></div>
         </div>
         <h1 class="page-title tex-text ev-modal__title">Social media</h1>
         <p class="ev-modal__sub">Someone is talking about you. Pick a reply.<br>Your fans, rivals and sponsors are watching.</p>
         <article class="sp-post" data-bind="mentionPost" data-figma="1092:91475 sp-post"></article>
         <div class="iv-choices" data-bind="mentionReplies" data-figma="1092:90812 answers"></div>
-        <nav class="hint-bar" data-hints='{"a":"Hold Answer"}'></nav>
+        <nav class="hint-bar" data-hints="event.socialPost"></nav>
+      </div>
+
+      <!-- ============================ Simulate Day Result (Figma 1128:143288 Sponsor | 1128:143460 Manager | 1128:143632 Random Event |
+           1128:143804 Social Media | 1128:143976 Interview): shown after every Simulate day choice. Filled by components/sim-result.js
+           (sim-events.js passes the type + id): picked card left, Result list right (max 750 px, scrolls), numbers fly into the Hub -->
+      <div id="modalSimResult" class="flow-modal sr-modal" style="display:none" data-figma="1128:140320 Simulate Day Result (base)">
+        <div class="screen__bg">
+          <img class="sr-modal__bg" src="mtx/assets/img/store-bg.webp" alt="">
+          <div class="sr-modal__scrim"></div>
+          <div class="bg-texture bg-texture--surface" data-figma="bg-texture (game surface, over the picture: op .2, Screen)"></div>
+        </div>
+        <div class="sr-hub" data-figma="Player Hub (MTX / Player HUD + Fans cell)"></div>
+        <div class="sr-card" data-figma="Picked card"></div>
+        <div class="sr-list" data-figma="Result list"></div>
+        <nav class="hint-bar" data-hints="event.result"></nav>
+      </div>
+
+      <!-- ============================ Card details (Figma 1126:84470, table 1127:85852): Y on a Random Event / Interview / Social mention card.
+           Blurred overlay over the open page + the focused card's table (components/compare-table.js). Filled by sim-events.js -->
+      <div id="evCompare" class="ev-compare" hidden data-figma="1126:84470 RandomEvent - Normal Hand (details)">
+        <div class="ev-compare__body" data-figma="1127:85852 col-compare__table"></div>
+        <nav class="hint-bar" data-hints="event.compare" data-figma="1126:85270 hint-bar"></nav>
       </div>
 
       <!-- ============================ Media (Figma 2:2234) ============================ -->
@@ -1184,8 +1198,8 @@ Collection</h1>
             <div class="xprofile__body">
               <div class="xp__who xprofile__who"><b>SX.MTX</b><i class="xp__verified"></i></div>
               <p class="xprofile__handle">@sx_mtx</p>
-              <p class="xprofile__bio">Nak Muay · Phranakhon style · Lumpinee rookie. Kru first, always. <em>#MTX</em></p>
-              <p class="xprofile__counts"><span><b data-post-count>214</b> Posts</span><span><b>312</b> Following</span><span><b data-followers>125,420</b> Followers</span></p>
+              <p class="xprofile__bio">Nak Muay Phranakhon style Lumpinee rookie. Kru first, always. <em>#MTX</em></p>
+              <p class="xprofile__counts"><span><b data-post-count>214</b> Posts</span><span><b>312</b> Following</span><span><b data-followers>125,420</b> Fans</span></p>
               <div class="xprofile__rep">
                 <div class="xprofile__rep-head"><span>Reputation</span><span data-rxp>31,250 / 40,000</span></div>
                 <div class="xprofile__rep-bar" data-rxp-bar style="--p:78%"><i></i></div>
@@ -1208,7 +1222,7 @@ Collection</h1>
         </div>
         <div class="screen__chrome">
           <img class="brand" src="mtx/assets/svg/logo.svg" alt="Muay Thai Xtreme" data-figma="2:2273 Layer_1 (logo)">
-          <nav class="hint-bar" data-hints='{"b":"Back","ls":"Scroll"}'></nav>
+          <nav class="hint-bar" data-hints="media"></nav>
           <div data-use="social-bar"></div>
         </div>
       </section>
@@ -1361,6 +1375,10 @@ Collection</h1>
       <div class="figma-tab-content" id="tabContentSystem" style="display:none">
         <section class="dev-sec">
           <h3 class="dev-sec__title">Input</h3>
+          <label>Platform <select id="platform">
+              <option value="pc">PC</option>
+              <option value="console">Console</option>
+            </select></label>
           <label>Glyphs <select id="device">
               <option value="auto">Auto (last input)</option>
               <option value="xbox">Xbox</option>
@@ -1567,20 +1585,23 @@ Collection</h1>
 
   <script src="mtx/js/components/hold.js?v=402"></script>
   <script src="mtx/js/components/skill-info.js?v=2"></script>
-  <script src="mtx/js/components/node-detail.js?v=13-fb7"></script>
-  <script src="mtx/js/components/visual-keyboard.js?v=400"></script>
+  <script src="mtx/js/components/skill-frame.js?v=sf1"></script>
+  <script src="mtx/js/components/node-detail.js?v=13-fb7-pr1-tb1-sf1"></script>
+  <script src="mtx/js/components/visual-keyboard.js?v=400-hs2"></script>
   <script src="mtx/js/components/motion.js?v=3"></script>
+  <script src="mtx/js/data/platform.js?v=1-pch1-inv1"></script>
+  <script src="mtx/js/data/hints.js?v=4-grp1-qs3-st1-pch1-lt1-inv1"></script>
   <script src="mtx/js/components/glyph.js?v=400-cb1"></script>
-  <script src="mtx/js/components/hint-bar.js?v=pin3"></script>
+  <script src="mtx/js/components/hint-bar.js?v=pin3-pf1-hs3-pch1"></script>
   <script src="mtx/js/components/tex-headers.js?v=3"></script>
   <script src="mtx/js/data/items.js?v=9-pts1"></script>
   <script src="mtx/js/components/item-card.js?v=holo2"></script>
-  <script src="mtx/js/components/mode-card.js?v=9-fit1"></script>
+  <script src="mtx/js/components/mode-card.js?v=9-fit1-hs2"></script>
   <script src="mtx/js/components/loading.js?v=2"></script>
   <script src="mtx/js/components/shader-preload.js?v=4"></script>
   <script src="mtx/js/components/match-found.js?v=1"></script>
   <script src="mtx/js/components/screen-wipe.js?v=6"></script>
-  <script src="mtx/js/components/match-result.js?v=24"></script>
+  <script src="mtx/js/components/match-result.js?v=24-hs2"></script>
   <script src="mtx/js/components/scrollbar.js?v=400"></script>
   <script src="mtx/js/components/nav-graph.js?v=402"></script>
   <script src="mtx/js/player-data.js?v=400"></script>
@@ -1591,45 +1612,48 @@ Collection</h1>
   <script src="mtx/js/style-presets.js?v=4"></script>
   <script src="mtx/js/style-dev.js?v=4"></script>
   <script src="mtx/js/screens/screen-main.js?v=407-r35"></script>
-  <script src="mtx/js/screens/screen-charselect.js?v=c4s"></script>
+  <script src="mtx/js/screens/screen-charselect.js?v=c4s-hs2"></script>
   <script src="mtx/js/screens/screen-career.js?v=402-r35"></script>
-  <script src="mtx/js/screens/screen-tactical.js?v=403-r35"></script>
-  <script src="mtx/js/screens/screen-skilltree.js?v=560-silk1"></script>
+  <script src="mtx/js/screens/screen-tactical.js?v=403-r35-pch1"></script>
+  <script src="mtx/js/screens/screen-skilltree.js?v=560-silk1-sf1-cl1"></script>
   <script src="mtx/js/components/skilltree-silk.js?v=2"></script>
   <script src="mtx/js/sim-data.js?v=400"></script>
   <script src="mtx/js/sim-scenarios.js?v=400"></script>
   <script src="mtx/js/data/mgmt-cards.js?v=1"></script>
-  <script src="mtx/js/components/mgmt-card.js?v=8-na1"></script>
-  <script src="mtx/js/components/offer-page.js?v=5-ofx1"></script>
+  <script src="mtx/js/components/mgmt-card.js?v=8-na1-wt1"></script>
+  <script src="mtx/js/components/offer-page.js?v=5-ofx1-hs2"></script>
   <script src="mtx/js/data/random-events.js?v=1"></script>
   <script src="mtx/js/random-event-gen.js?v=1"></script>
-  <script src="mtx/js/components/event-card.js?v=2"></script>
-  <script src="mtx/js/sim-events.js?v=414-rh2"></script>
-  <script src="mtx/js/screens/screen-manager.js?v=406-yflip-card"></script>
-  <script src="mtx/js/screens/screen-quests.js?v=qi6-r35"></script>
+  <script src="mtx/js/components/event-card.js?v=2-cs10-ic1-ic2-ic3-flip1"></script>
+  <script src="mtx/js/components/compare-table.js?v=1"></script>
+  <script src="mtx/js/components/sim-result.js?v=16"></script>
+  <script src="mtx/js/sim-events.js?v=415-result4-cs13-fans1-flip1"></script>
+  <script src="mtx/js/screens/screen-manager.js?v=406-yflip-card-hs2-fg2-grp3-cs12-hv2-flip12"></script>
+  <script src="mtx/js/data/quests-phranakorn.js?v=1"></script>
+  <script src="mtx/js/screens/screen-quests.js?v=qs15"></script>
   <script src="mtx/js/screens/screen-rewards.js?v=db1-unlock1-st9-r35"></script>
   <script src="mtx/js/attr-data.js?v=401-mp1"></script>
   <script src="mtx/js/screens/screen-attributes.js?v=433"></script>
-  <script src="mtx/js/screens/screen-loadout.js?v=20"></script>
-  <script src="mtx/js/screens/screen-customize.js?v=hb4"></script>
-  <script src="mtx/js/screens/screen-store.js?v=db9-r2-sl15-r35"></script>
-  <script src="mtx/js/screens/screen-leaderboard.js?v=404-r35"></script>
+  <script src="mtx/js/screens/screen-loadout.js?v=27-sf1-ms6-sv1-vid1-inv2"></script>
+  <script src="mtx/js/screens/screen-loadout-inventory.js?v=4"></script>
+  <script src="mtx/js/screens/screen-customize.js?v=hb4-nm1-sf3"></script>
+  <script src="mtx/js/screens/screen-store.js?v=db9-r2-sl15-r35-pf1"></script>
+  <script src="mtx/js/screens/screen-leaderboard.js?v=404-r35-pch1"></script>
   <script src="mtx/js/screens/screen-history.js?v=400-r35"></script>
-  <script src="mtx/js/screens/screen-matchdetail.js?v=ic1"></script>
-  <script src="mtx/js/screens/screen-media.js?v=400"></script>
-  <script src="mtx/js/components/spotlight.js?v=hb1"></script>
-  <script src="mtx/js/components/dialog.js?v=db5"></script>
-  <script src="mtx/js/components/modal.js?v=hb3"></script>
-  <script src="mtx/js/screens/screen-settings.js?v=hb2-r35"></script>
-  <script src="mtx/js/screens/screen-options.js?v=hb1"></script>
-  <script src="mtx/js/screens/screen-friends.js?v=hb1"></script>
-  <script src="mtx/js/screens/screen-tournament.js?v=hb3c-r35"></script>
-  <script src="mtx/js/screens/screen-lobby.js?v=sb19v60"></script>
-  <script src="mtx/js/screens/screen-login.js?v=hb1"></script>
+  <script src="mtx/js/screens/screen-matchdetail.js?v=ic1-sf1"></script>
+  <script src="mtx/js/screens/screen-media.js?v=401-fans1"></script>
+  <script src="mtx/js/components/spotlight.js?v=hb1-hs2"></script>
+  <script src="mtx/js/components/dialog.js?v=db5-hs2-mh2"></script>
+  <script src="mtx/js/screens/screen-settings.js?v=hb2-r35-pf1-hs2-rs1"></script>
+  <script src="mtx/js/screens/screen-options.js?v=hb1-pf1-hs2-rs1"></script>
+  <script src="mtx/js/screens/screen-friends.js?v=hb1-pf1-hs2-rs1"></script>
+  <script src="mtx/js/screens/screen-tournament.js?v=hb3c-r35-hs2-nomm1"></script>
+  <script src="mtx/js/screens/screen-lobby.js?v=sb19v60-hs2-sf1"></script>
+  <script src="mtx/js/screens/screen-login.js?v=hb1-pf2-hs2"></script>
   <script src="mtx/js/screens/screen-campaign.js?v=hb1"></script>
   <script src="mtx/js/components/site-home.js?v=1"></script>
   <script src="mtx/js/components/pointer-input.js?v=3"></script>
-  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35"></script>
+  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35-pf1-hs2-rs1-nm1-rc1"></script>
   <script src="mtx/js/components/character3d.js?v=vid4-vf1"></script>
   <script src="mtx/js/dev-text.js?v=400"></script>
   <script src="mtx/js/dev-bake.js?v=400"></script>

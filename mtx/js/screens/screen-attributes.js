@@ -194,7 +194,7 @@
     document.getElementById("resetAttrBtn")?.addEventListener("click", () => {
       resetStyle();
       if (ptsIn) ptsIn.value = pts();
-      api.toast("Attributes reset (this style) · base values, " + pts() + " points");
+      api.toast("Attributes reset (this style) base values, " + pts() + " points");
     });
     // tabs are not focus stops (Q / E only) but still take a click; the confirm button is a mouse hold
     api.$$("#s-attributes .attr-tab").forEach(t => t.addEventListener("click", e => { e.stopPropagation(); tab = t.dataset.tab; renderAttr(); }));
@@ -272,7 +272,7 @@
       return `<a class="attr-row focus-ring" data-nav data-id="a${i}" data-fn="upgradeAttr">` +
         `<span class="attr-row__name">${n}</span>` +
         `<span class="attr-row__bar"><i class="attr-row__fill" style="width:${pv}%"></i>` +
-        `<i class="attr-row__bonusfill" style="width:${pb}%" title="${bl.map(b => `${b.label} +${b.value}${b.detail ? " · " + b.detail : ""}`).join("\n")}"></i><i class="attr-row__gain" style="width:${pg}%"></i><i class="attr-row__rest"></i>` +
+        `<i class="attr-row__bonusfill" style="width:${pb}%" title="${bl.map(b => `${b.label} +${b.value}${b.detail ? " " + b.detail : ""}`).join("\n")}"></i><i class="attr-row__gain" style="width:${pg}%"></i><i class="attr-row__rest"></i>` +
         `<span class="attr-row__tick${g ? " is-gain" : ""}" style="left:calc(5px + ${(pv + pb + pg) / 100} * (100% - 11px))"></span></span>` +
         `<span class="attr-row__adjust">` +
         `<span class="attr-row__key${canRemove ? "" : " is-off"}" data-btn="dl" role="button" aria-label="Remove a point">${ARROW_L}</span>` +
@@ -329,14 +329,14 @@
       return;
     }
     if (pendingTotal() >= pts()) { api.rumble(120, 0.2); api.toast("No points left"); return; }
-    if (overallFull()) { api.rumble(120, 0.2); api.toast(`Overall is at ${OVERALL_MAX} · this style can't go higher`); return; }
+    if (overallFull()) { api.rumble(120, 0.2); api.toast(`Overall is at ${OVERALL_MAX} this style can't go higher`); return; }
     const sm = subPointCaps(a)[i];
     if (values()[tab][i] + (pending[key] || 0) >= sm) { api.rumble(120, 0.2); api.toast(`${a.subs[i][0]} is at its max (${sm})`); return; }
     const lv = level(), cap = a.caps[lv - 1];
     if (attrValue(tab) >= a.max) { api.rumble(120, 0.2); api.toast(`${SHORT[tab]} is at its Max Stat (${a.max})`); return; }
     if (attrValue(tab) >= cap) {
       api.rumble(120, 0.2);
-      api.toast(lv < 5 ? `${SHORT[tab]} is at its Lv ${pad2(lv)} cap (${cap}) · Style Lv ${pad2(lv + 1)} raises it to ${a.caps[lv]}` : `${SHORT[tab]} is maxed (${a.hard})`);
+      api.toast(lv < 5 ? `${SHORT[tab]} is at its Lv ${pad2(lv)} cap (${cap}) Style Lv ${pad2(lv + 1)} raises it to ${a.caps[lv]}` : `${SHORT[tab]} is maxed (${a.hard})`);
       return;
     }
     pending[key] = (pending[key] || 0) + 1;
@@ -363,7 +363,7 @@
     if (ptsIn) ptsIn.value = pts();
     renderAttr();
     api.rumble(140, 0.5);
-    api.toast(`Attributes saved (+${n}) · ${pts()} points left`);
+    api.toast(`Attributes saved (+${n}) ${pts()} points left`);
     diamondRipple();
   }
 

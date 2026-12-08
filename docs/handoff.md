@@ -1,3 +1,68 @@
+## Loadout: skill video (side) + card (2026-12-04, not committed)
+- Video open: the skill card moves to x 1347 (right of .nd-vside, 18 px gap), video stays left. While the video is open, D-pad / mouse hover / click on another skill do not change the selection; B (or Y) closes the video first, a click on a cell only closes it. Tab hint (LT RT Tab) removed from the Loadout bar (tab row shows the keys). screen-loadout.js?v=...-vid1.
+
+## Loadout fix: selection after mouse use (2026-12-04, not committed)
+- Bug: after a mouse use, pad input never brought the grid / slot selection back (app.js sends the pad straight to MTX_LOADOUT.pad, past MTX_POINTER.setKeys, so mouse mode stayed on). Fix in screen-loadout.js pad(): setKeys() first; the first d-pad press after the mouse only shows the selection again (slots / grid with nothing picked take the entry item). screen-loadout.js?v=...-pad2.
+
+## PC preset: hidden hints (2026-12-04, not committed)
+- PC only hides the Confirm / Buy / Unlock / Track / Flip / Adjust / Profile hints listed in docs/pc-hintbar-hide.md (list: mtx/js/data/platform.js PC_HIDE; revert steps in the doc). Console unchanged. Management flip key back to Y Flip without the right-click icon. Update: a controller shows every hint again (only PC + keyboard / mouse hides); Loadout on controller saves with Select.
+
+## Prototype: Skill Frame standard (2026-12-04, not committed)
+- One component for every Perk / Special / Decisive / Signature frame: mtx/js/components/skill-frame.js + mtx/css/skill-frame.css, from Figma Perk Frame 1007:83007. Spec, usage and the list of places: docs/SKILL-FRAME-STANDARD.md.
+
+## Prototype: Loadout hub follows Figma 1174:118308 (2026-12-04, not committed)
+- Details in ../../.claude/handoff.md (same title). Replaces the 740:109350 geometry notes in "Loadout hub = TSP Hub B" below.
+
+## Prototype: Quests = Figma style colors 977:75714 + real Phranakorn data + tab lock (2026-12-04, not committed)
+- Locked panel: lock icon replaced by Figma 1174:117059 title LOCKED + 1174:117058 note "Style Level up by completing every quest of the Style Level before this one" (screens.css -qs11).
+- Layout per Figma Base copies (Thasao 977:75715 ...): lb-tabs 01-05 top left (977:75799), Style Level Panel left (978:77390: style name, Style Level, done / need, Rank up to Style Level NN, emblem tinted with --style-color), Quest List right (971:81475, rows = Quest Row 971:82023: name, objective, progress bar + end tick, golden count, Tracked tag, Completed overlay). Old progress card, detail panel and Track button removed. CSS block "Quests = Figma Quests - style colors" at the end of screens.css (.qs-*); old .mq-* rules left unused; no-brand.css #s-quests lines removed.
+- Data: mtx/js/data/quests-phranakorn.js (window.MTX_QUEST_DATA.phranakorn), generated from mtxworkingstation pages/08-data-tables/25-Phranakorn-Quest.md: Tier 2/3/4/5 = 10/15/20/25 quests, [id, title, objective, target]. Only Phranakorn has a table: other styles show the same quests. MTX_PLAYER.CONFIG.styleTargets = [10,15,20,25,25].
+- Model: tab N = Tier N quests (rank up to Style Level N); tabs 02-05 only (FIRST_TAB, user 2026-12-04: quests start at Tier 2; Level 01 = start level). Opens on tab level + 1. Tier N <= level: all completed; Tier level + 1: first styleOf().quests done, the rest sample progress; Tier > level + 1: locked (lock icon icon-lock-sm.svg on the tab, rows dim read only, 0 progress, no Track).
+- Panel art per Style Level (user 2026-12-04): line art of Figma 972:75246 content 01-05 (art mask groups 1173:116772/116823/116901/116945/116989, PNG -> mtx/assets/img/quests/style-level-art-01..05.webp), picked by the tab shown (LT / RT changes the art too). Lines tinted with the style colour (Phranakhon red #e6003f): art = mask over a --sub fill (base .55), patches = noise x art masks (mask-composite intersect) in a lighter mix. Light along the lines = Attributes emblem recipe: faint base .4 + 3 copies masked by baked seamless noise tiles that pan (qs-noise-a/b/c). Style emblem (quest-style-emblem.svg) no longer used. Level number box grows with wide digits (no clipping).
+- Panel follows the tab shown (user 2026-12-04): level number, art, done / need of that tier, rank line "Rank up to Style Level NN" (or "Style Level NN reached" when cleared). Locked tier = Figma Lock 1174:117057 overlay (.qs-panel__lock: black .5 + quest-panel-lock.svg #dac79c .5), count / rank hidden.
+- Tab change transition (user 2026-12-04): art = noise dissolve (SVG filter #qsDissolve-in / -out built by screen-quests.js dissolve(): coarse feTurbulence 0.012 + fine grain 0.55 mixed (arithmetic), thresholded by feFuncA slope 22 / intercept per frame, gold #ffd977 band on the lines at the dissolve front); old art = clone .qs-panel__art.is-out dissolving out 520 ms, new in 900 ms. Panel text rises in (margin, not transform: tex-scratched digits), rows slide from the move side (--qs-dir, --i stagger 32 ms), class #s-quests.qs-swap. Reduced motion: none. Shine patches + dissolve front = style colour 55 % + white (gold tried, user dropped it). Lock overlay fades .35 s.
+- Hints quests: B Back, A Track, LT+RT Level, LS Move. Emblem SVG: mtx/assets/svg/quest-style-emblem.svg (Figma 977:75395). Backups: .index.pre-quests-v3.bak, mtx/js/screens/.screen-quests.pre-v3.bak.
+
+## Prototype: Simulate Day Result component (2026-12-03, not committed)
+- Figma: Base 1128:140320, per type Sponsor 1128:143288, Manager 1128:143460, Random Event 1128:143632, Social Media 1128:143804, Interview 1128:143976.
+- Component mtx/js/components/sim-result.js (window.MTX_SIM_RESULT): show({type,id,ctx,snap},{onClose}), snapshot(), press(btn), close(), isOpen(), FORMATS, targetOf. Type -> format: manager | sponsor | event | interview | post.
+- sim-events.js: after a choice (offer choose, interview / post / random event confirm) -> showResult(type, id, ctx, snap); active = "result" routes A / B to the result. Toasts for interview / post / event removed (result replaces them).
+- Animation: one global time T.total 1.8 s whatever the row count: card in 450 ms, then the rows share 1350 ms (each: count 60 %, Hub tick + gold ring 40 %, ends on fixed deadlines). Row slide-in stagger fits 320 ms (--sr-step). Delta tag only for rows that change a value (no tag for buffs). Result card has pointer-events none (no hover / focus ring).
+- One sequence with the choice page: its elements fade out (.sr-handoff 280 ms; offer uses its own leave), the page stays as the background (.sr-under, Random Event = picked card art), result elements come in over it (.is-over). Continue: elements out 300 ms, then that background fades 420 ms, then both hide. A while playing = skip, A / B after = continue. Sponsor: static rows (challenges 0 / target, deadline, locked benefits), no animation.
+- Hub = copy of #tpl-player-hud + Fans cell. Applies Money / EXP / SXP / RXP / Fans when the row lands (post: already applied in sim-events, applied:true). Fans: screen-media addFollowers / getFollowers.
+- In: card slides + fades from the left (no scale pop), list head and rows slide in one by one from the right (--i stagger 70 ms). List scroll = shared .scrollbar (MTX_UI.syncScrollbar, same as Rewards / Store), vertical only, native bar hidden, overflow-x hidden.
+- List scroll by pad: D-pad / L-stick up / down (sim-events handleNav -> MTX_SIM_RESULT.nav) = 68 px (one row) per step, repeats while held; R-stick = analog scroll (app.js gamepad loop calls MTX_UI.rStickScroll(axes[3]), new hook; backup .app.pre-rstick.bak). Mouse wheel = native.
+- Simulate Day while a match search runs (MTX_MODE_CARD.isFinding()): screen-manager blockedByFind() stops the hold (keyboard / pad / mouse / touch all go through startSimulateHold) and runSimulateDay, and opens MTX_UI.dialog "Can't Simulate Day" (OK). Backup .screen-manager.pre-findguard.bak.
+- Interview / Social result card: one flex column (gap 30 px), question or post then answer; post / answer scaled with zoom (not transform) so tall posts with a photo push the answer down. Interview and Social rows = benefits only (no personality row).
+- Background texture per Figma (rules: docs/BACKGROUND-RULES.md): Result own bg = .bg-texture--surface (op .2 Screen); Offer = .bg-texture under gym + .bg-texture--soft (op .1) over it; Interview / Social / Random Event = page picture + .bg-texture--surface over it (pictures do not hold the texture). Backup .index.pre-bgtex.bak.
+- Choose pages (Sponsor, Manager, Random Event, Social, Interview): one texture class .bg-texture--choose, op .125, Screen, always the top layer of screen__bg (Offer: above the scrim too), above the page picture (user). Backups .index.pre-tex50.bak, mtx/css/.screens.pre-tex50.bak.
+- Result over a choice page: .sr-modal.is-over::before = bg-scrim #000 .55, fades in .35 s on open, fades out with the page on Continue (user: drop the page back, focus on the result). Backup mtx/css/.screens.pre-srdim.bak.
+- Result rows: the row being counted has no yellow highlight (.sr-row.is-active background removed).
+- Manager perk-only benefits (no number) show "Active".
+- Markup #modalSimResult in index.html, CSS block "Simulate Day Result (sim-result.js)" at the end of screens.css, hints "event.result" / "event.resultPlaying".
+- Backups: .sim-events.pre-result.bak, .index.pre-result.bak.
+
+## Prototype: Hint bars as data (2026-12-03, not committed)
+- All hint bar labels: mtx/js/data/hints.js (window.MTX_HINTS, 85 sets: id -> screen, state, keys, note). Table: docs/HINTS.md, rebuilt by `node tools/build-hints-doc.mjs` after editing the data.
+- Component hint-bar.js: pass an id instead of data (MTX_UI.hintBar("store"), hintItems("modal.list"), data-hints="store", data-focus-hints="main.modeCard"); opts.patch = { key: label | null } for run-time labels; MTX_UI.hintSet(id, patch); bars get data-hint-set; MTX_UI.hintAudit() lists bars on the active screen with their id.
+- Converted: all 23 static bars + 5 focus hints in index.html, Intro, Login, Options, Settings, Friends, Character Select, Offer, Mode card finding, Modal, Visual keyboard, Management Flip, Match Result, Lobby (browse, room states, stats, standby, detail), Tournament (all views).
+- Listed in the data but labels still built in code (tagged with data-hint-set): dialog (from its buttons), lobby.modal (from modal buttons), spotlight (patch), loadout.* (Figma order, own item renderer).
+- A hint can carry only: "pc" | "console" | feature id (platform preset).
+
+## Prototype: Y = card details on Random Event / Interview / Social mention (2026-12-03, not committed)
+- Figma 1126:84470 (table 1127:85852, hint bar 1126:85270). #evCompare overlay (blur + #0d0d0d .6) over the open page; table = mtx/js/components/compare-table.js (MTX_COMPARE.html({chip,color,name,rows})), CSS block "Card details" at the end of screens.css.
+- sim-events.js: Y opens / closes (openDetail / closeDetail), left / right = other cards (focus behind moves), B closes, A ignored, mouse: pointer over a card behind the blur picks it, click outside the table closes. Hints: "Y Details" on the 3 pages, overlay "Close" + "Other cards" (standard hint order: B first).
+- Data: Random Event = the shown variant (continuous: "+8% for 4 days"), Interview = the tone result the card shows (most likely), Social = the reply effect. Name = event name / the answer quote (28 px when long).
+
+## Prototype: Platform preset PC / Console (2026-12-03, not committed)
+- Dev > System > Input > Platform (#platform, store mtx.platform, default PC) -> body[data-platform]. Separate from Glyphs (#device). Console never draws keyboard glyphs (app.js setDevice: kb -> last pad, Xbox first). Mouse still works on Console (prototype review).
+- Data + API: mtx/js/data/platform.js (MTX_PLATFORM): FEATURES (id -> only pc|console) and WORDING tables; has / filter / text / set / onChange, event "mtx:platform".
+- Markup: [data-platform-only="pc"|"console"] hidden by base.css; hint value { label, only } is dropped on the other platform (hint-bar.js).
+- PC only: Options Exit game; Intro / Login B Quit; Login Steam / Epic + or line; Settings Controls Device, Keyboard Bindings (new link), Mouse Sensitivity (new slider), Button Icon Style; Graphics Display Mode, Resolution, VSync, Frame Rate Limit, Render Scale, Quality group.
+- Console only: Graphics Dynamic Resolution; Friends "View platform profile" action, X "Invite platform friends" hint.
+- Wording: Intro "Press any key" (PC) / "Press any button" (Console); MTX Points "Pay with Steam" / "Pay with platform store" + purchase dialog body.
+- Not marked (on purpose): site Home link (dev tools chip, not a game feature), pointer-input (mouse stays usable for review). "Pay with Steam" is a guess.
+
 ## Prototype: Random Event generator + hand (2026-12-02, not committed)
 - Spec: user file Downloads/random_event_generation_spec.md. Pure generator mtx/js/random-event-gen.js (MTX_RANDOM_EVENT_GEN.generateDailyEvent(state, rng)): Step 0 Nothing, 1 Raul (P = 0.15 x daysSinceLastFanMeeting, hand EVN_1-3, counter 0), 2 Bad Day (AN / total, unique AN, Pool Shortage shrink, EVN_5 Burned Out -> only it), 3 Normal (AP / TO / AR by weight). buildPools(events, ctx): Gym Level + conditions (no data = not met).
 - Cards: mtx/js/components/event-card.js (MTX_EVENT_CARD.html) = Figma Event Card 1109:113474; type art mtx/assets/img/events/random-event/type/{an,ap,to,ar,ms}.webp, texture event-card-tex.webp. CSS "Random Event hand" + "Event Card" at the end of screens.css.
@@ -5,6 +70,7 @@
 - Daily Tick: sim-events advance() adds 1 to re.daysSinceFanMeeting before the day roll; a normal day = generator Nothing. Raul = hired manager named Raul (MGR_7 Raul Thanaporn).
 - Dev > Random encounter: force Nothing / Raul / Normal / Bad Day / Pool Shortage / Burned Out (same generator, inputs set so the case comes out), Raul Auto/On/Off, days since fan meeting, hand size, gym level, AP/AN/TO/AR weights (store re.config). Defaults are placeholders: hand 4, AP 30 AN 20 TO 35 AR 15 (spec has no numbers).
 - Decisions to confirm: Appear Random card shows one outcome rolled with the hand (as Figma); Normal hand avoids duplicate cards; unselected cards 60%.
+- Collection > Random Event tab (2026-12-03): one group card per scenario (sim-scenarios.js) in Figma Event Card 1109:108200 format, only picture + group name + description. Unlocks once a card of the group was picked (collection.evt) or collection.scn has it. A = #colGroup (Random Event hand layout 1109:108285, .rh-modal rules), cards not met yet = "???" locked card. Left/right or hover = focus + blurred art, A nothing, B or click outside = back to same group. Code: screen-manager.js openGroup / groupCollectionCard, hint collection.group. Old #colSet flip set removed.
 
 ## Prototype + Figma: Rarity flow + Legendary holo (2026-12-01, not committed)
 - Rarity colours = Figma 1047:85375 gradients (item-card.js RARITY_GRAD, SVG defs #mtx-rar-i-* / #mtx-rar-c-*). Flow: the gradient slides along the light strip in a seamless loop (A > B > A, one period = slot width): .item-card__flow (mask = line + corner band) and .mc-tier-flow (mask = tier band, mirrored on the back). Standard 4.4 s, Rare 4.1 s, Epic 3.8 s, Legendary 3.5 s; Normal flat.

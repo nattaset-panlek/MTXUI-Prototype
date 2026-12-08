@@ -28,12 +28,12 @@
   ];
 
   const TRENDS = [
-    ["Sports · Trending", "#Lumpinee", "24.1K posts"],
-    ["Muay Thai · Trending", "#SXvsPetch", "12.8K posts"],
+    ["Sports Trending", "#Lumpinee", "24.1K posts"],
+    ["Muay Thai Trending", "#SXvsPetch", "12.8K posts"],
     ["Trending in Thailand", "#WaiKru", "8,402 posts"],
     ["Combat sports", "Rajadamnern", "5,960 posts"],
-    ["Muay Thai · Trending", "#MaeMai", "3,118 posts"],
-    ["Sports · Trending", "#BeefyBuffFuel", "2,450 posts"]
+    ["Muay Thai Trending", "#MaeMai", "3,118 posts"],
+    ["Sports Trending", "#BeefyBuffFuel", "2,450 posts"]
   ];
   const FOLLOW = ["camp", "beefy", "rival"];
 
@@ -45,10 +45,10 @@
       text: "Heard @sx_mtx is the new name at Lumpinee. Bring your shins, kid. I'll check every kick you throw.",
       stats: [1800, 960, 6400, 98000],
       replies: [
-        { tone: "Respect", color: "#03d0a4", text: "Respect, P'Petch. I'll bring my best shins and my Wai Kru. See you on Saturday.", effect: "+1,200 Followers · +600 RXP · Fans respect you", fx: [1200, 600] },
-        { tone: "Confident", color: "#c509ff", text: "Check all you want. My Te Tad doesn't stop at your shin.", effect: "+2,500 Followers · +300 RXP · Rivalry grows", fx: [2500, 300] },
-        { tone: "Trash talk", color: "#ff0027", text: "You were checking kicks before I was born. Saturday you retire.", effect: "+4,800 Followers · -400 RXP · Heated rivalry", fx: [4800, -400] },
-        { tone: "Focus", color: "#4190e3", text: "Back to the bag. Talk is cheap, roadwork isn't.", effect: "+600 Followers · +200 RXP · Focus up", fx: [600, 200] }
+        { tone: "Respect", color: "#03d0a4", text: "Respect, P'Petch. I'll bring my best shins and my Wai Kru. See you on Saturday.", effect: "+1,200 Fans · +600 RXP · Fans respect you", fx: [1200, 600] },
+        { tone: "Confident", color: "#c509ff", text: "Check all you want. My Te Tad doesn't stop at your shin.", effect: "+2,500 Fans · +300 RXP · Rivalry grows", fx: [2500, 300] },
+        { tone: "Trash talk", color: "#ff0027", text: "You were checking kicks before I was born. Saturday you retire.", effect: "+4,800 Fans · -400 RXP · Heated rivalry", fx: [4800, -400] },
+        { tone: "Focus", color: "#4190e3", text: "Back to the bag. Talk is cheap, roadwork isn't.", effect: "+600 Fans · +200 RXP · Focus up", fx: [600, 200] }
       ]
     },
     {
@@ -56,10 +56,10 @@
       text: "5am roadwork spotted again. @sx_mtx do you ever sleep? Saturday I'm buying ringside seats for the whole family.",
       stats: [120, 44, 2100, 26000],
       replies: [
-        { tone: "Grateful", color: "#03d0a4", text: "Thank you Ploy! Sleep is for after the fight. See you ringside.", effect: "+1,500 Followers · +500 RXP · Fan loyalty", fx: [1500, 500] },
-        { tone: "Hype", color: "#c509ff", text: "Bring the whole village. Saturday we make noise at Lumpinee!", effect: "+2,200 Followers · +300 RXP · Hype builds", fx: [2200, 300] },
-        { tone: "Joke", color: "#ff0027", text: "Kru says if I sleep in he makes me do 500 teeps. So no.", effect: "+1,800 Followers · +200 RXP · Fans love it", fx: [1800, 200] },
-        { tone: "Quiet", color: "#4190e3", text: "Thank you.", effect: "+300 Followers · +100 RXP", fx: [300, 100] }
+        { tone: "Grateful", color: "#03d0a4", text: "Thank you Ploy! Sleep is for after the fight. See you ringside.", effect: "+1,500 Fans · +500 RXP · Fan loyalty", fx: [1500, 500] },
+        { tone: "Hype", color: "#c509ff", text: "Bring the whole village. Saturday we make noise at Lumpinee!", effect: "+2,200 Fans · +300 RXP · Hype builds", fx: [2200, 300] },
+        { tone: "Joke", color: "#ff0027", text: "Kru says if I sleep in he makes me do 500 teeps. So no.", effect: "+1,800 Fans · +200 RXP · Fans love it", fx: [1800, 200] },
+        { tone: "Quiet", color: "#4190e3", text: "Thank you.", effect: "+300 Fans · +100 RXP", fx: [300, 100] }
       ]
     },
     {
@@ -68,10 +68,10 @@
       media: IMG + "event-interview.webp",
       stats: [2400, 1300, 8800, 260000],
       replies: [
-        { tone: "Humble", color: "#03d0a4", text: "The odds are fair. He's a champion. I'll let my Muay do the talking.", effect: "+1,400 Followers · +700 RXP · Press likes you", fx: [1400, 700] },
-        { tone: "Bold", color: "#c509ff", text: "Put your money on the rookie. You'll thank me Saturday night.", effect: "+3,000 Followers · +200 RXP · Odds shift", fx: [3000, 200] },
-        { tone: "Trash talk", color: "#ff0027", text: "3:1? Petch should take those odds and run.", effect: "+4,200 Followers · -300 RXP · Rival angry", fx: [4200, -300] },
-        { tone: "No comment", color: "#4190e3", text: "Training. Talk after the fight.", effect: "+500 Followers · +300 RXP · Focus up", fx: [500, 300] }
+        { tone: "Humble", color: "#03d0a4", text: "The odds are fair. He's a champion. I'll let my Muay do the talking.", effect: "+1,400 Fans · +700 RXP · Press likes you", fx: [1400, 700] },
+        { tone: "Bold", color: "#c509ff", text: "Put your money on the rookie. You'll thank me Saturday night.", effect: "+3,000 Fans · +200 RXP · Odds shift", fx: [3000, 200] },
+        { tone: "Trash talk", color: "#ff0027", text: "3:1? Petch should take those odds and run.", effect: "+4,200 Fans · -300 RXP · Rival angry", fx: [4200, -300] },
+        { tone: "No comment", color: "#4190e3", text: "Training. Talk after the fight.", effect: "+500 Fans · +300 RXP · Focus up", fx: [500, 300] }
       ]
     },
     {
@@ -79,10 +79,10 @@
       text: "Who eats Beefy Buff before pad rounds? Tag your favourite Nak Muay. #FuelTheFight",
       stats: [340, 210, 3300, 54000],
       replies: [
-        { tone: "Promote", color: "#03d0a4", text: "Two packs before every session. Fuel for Saturday. #FuelTheFight", effect: "+1,600 Followers · +400 RXP · Sponsor happy", fx: [1600, 400] },
-        { tone: "Hype", color: "#c509ff", text: "Beefy Buff in the corner, Petch on the canvas. That's the plan.", effect: "+2,400 Followers · +200 RXP · Hype builds", fx: [2400, 200] },
-        { tone: "Joke", color: "#ff0027", text: "Kru found my stash. Send help (and more Beefy Buff).", effect: "+2,000 Followers · +300 RXP · Fans love it", fx: [2000, 300] },
-        { tone: "Skip", color: "#4190e3", text: "Rice and fish before fights. Kru's rules.", effect: "+400 Followers · -200 RXP · Sponsor annoyed", fx: [400, -200] }
+        { tone: "Promote", color: "#03d0a4", text: "Two packs before every session. Fuel for Saturday. #FuelTheFight", effect: "+1,600 Fans · +400 RXP · Sponsor happy", fx: [1600, 400] },
+        { tone: "Hype", color: "#c509ff", text: "Beefy Buff in the corner, Petch on the canvas. That's the plan.", effect: "+2,400 Fans · +200 RXP · Hype builds", fx: [2400, 200] },
+        { tone: "Joke", color: "#ff0027", text: "Kru found my stash. Send help (and more Beefy Buff).", effect: "+2,000 Fans · +300 RXP · Fans love it", fx: [2000, 300] },
+        { tone: "Skip", color: "#4190e3", text: "Rice and fish before fights. Kru's rules.", effect: "+400 Fans · -200 RXP · Sponsor annoyed", fx: [400, -200] }
       ]
     },
     {
@@ -90,10 +90,10 @@
       text: "Lucky win last week. The ref stopped it early. Rematch and @sx_mtx is done. Calling it now.",
       stats: [210, 80, 640, 31000],
       replies: [
-        { tone: "Respect", color: "#03d0a4", text: "Rematch any time. Respect to my opponent, he fought hard.", effect: "+1,300 Followers · +600 RXP · Respect earned", fx: [1300, 600] },
-        { tone: "Confident", color: "#c509ff", text: "Watch the replay. Three clean knees before the stop.", effect: "+2,000 Followers · +300 RXP", fx: [2000, 300] },
-        { tone: "Trash talk", color: "#ff0027", text: "Lose your bet? Try picking the winner next time.", effect: "+3,600 Followers · -300 RXP · Drama", fx: [3600, -300] },
-        { tone: "Ignore", color: "#4190e3", text: "(Mute and keep training)", effect: "+0 Followers · +300 RXP · Focus up", fx: [0, 300] }
+        { tone: "Respect", color: "#03d0a4", text: "Rematch any time. Respect to my opponent, he fought hard.", effect: "+1,300 Fans · +600 RXP · Respect earned", fx: [1300, 600] },
+        { tone: "Confident", color: "#c509ff", text: "Watch the replay. Three clean knees before the stop.", effect: "+2,000 Fans · +300 RXP", fx: [2000, 300] },
+        { tone: "Trash talk", color: "#ff0027", text: "Lose your bet? Try picking the winner next time.", effect: "+3,600 Fans · -300 RXP · Drama", fx: [3600, -300] },
+        { tone: "Ignore", color: "#4190e3", text: "(Mute and keep training)", effect: "+0 Fans · +300 RXP · Focus up", fx: [0, 300] }
       ]
     }
   ];
@@ -126,7 +126,7 @@
 
   function whoHtml(acc, time) {
     return `<div class="xp__who"><b>${esc(acc.name)}</b>${acc.verified ? '<i class="xp__verified"></i>' : ""}` +
-      `<span>@${acc.handle}${time ? " · " + time : ""}</span></div>`;
+      `<span>@${acc.handle}${time ? " " + time : ""}</span></div>`;
   }
 
   function actionsHtml(stats, bookmarked) {
@@ -218,7 +218,7 @@
     }).join("");
   }
 
-  // Followers / reputation appear on Media, Management and the Interview modal.
+  // Fans / reputation appear on Media, Management and the Interview modal.
   function renderStats() {
     api.$$("[data-followers]").forEach(el => { el.textContent = fmt(followers); });
     const r = rep();
@@ -245,10 +245,10 @@
     // The tone comes from the reply colour; data-flow-id keeps the reply slot (0-3) for replyToMention + personality.
     const TONE_BY_COLOR = { "#03d0a4": "Professional", "#ff0027": "Controversy", "#c509ff": "Boastful", "#4190e3": "Cold" };
     const ORDER = ["Professional", "Controversy", "Boastful", "Cold"];
-    // Social stats (user 2026-12-02), not Interview's Rewards / Risks: "+1,200 Followers · -400 RXP · Heated rivalry"
-    // -> Followers +1,200 | RXP -400 | Outcome "Heated rivalry". A minus value is red; a missing one shows "0".
+    // Social stats (user 2026-12-02), not Interview's Rewards / Risks: "+1,200 Fans · -400 RXP · Heated rivalry"
+    // -> Fans +1,200 | RXP -400 | Outcome "Heated rivalry". A minus value is red; a missing one shows "0".
     const stats = effect => {
-      const out = { Followers: "0", RXP: "0", outcome: [] };
+      const out = { Fans: "0", RXP: "0", outcome: [] };
       effect.split("·").map(s => s.trim()).filter(Boolean).forEach(s => {
         const m = s.match(/^([+-][\d,.]+%?)\s+(.+)$/);
         if (m && m[2] in out) out[m[2]] = m[1];
@@ -265,7 +265,7 @@
       return `<div class="iv-choice focus-ring${i === 0 ? " is-focused" : ""}" data-flow-id="${slot}" tabindex="0" style="--acc:${r.color}">` +
         `<span class="iv-choice__tag">${tone}</span>` +
         `<p class="iv-choice__quote">&ldquo;${richText(r.text)}&rdquo;</p>` +
-        `<div class="iv-choice__stats sp-stats">${col("Followers", s.Followers)}${col("RXP", s.RXP)}${col("Outcome", s.outcome.join(", ") || "None")}</div></div>`;
+        `<div class="iv-choice__stats sp-stats">${col("Fans", s.Fans)}${col("RXP", s.RXP)}${col("Outcome", s.outcome.join(", ") || "None")}</div></div>`;
     }).join("");
     return mention;
   }
@@ -304,6 +304,9 @@
     onInput,
     prepareMention,
     replyToMention,
-    resetSocial
+    resetSocial,
+    // Simulate Day Result (components/sim-result.js): Fans cell of the Hub
+    getFollowers: () => followers,
+    addFollowers(n) { followers = Math.max(0, followers + Math.round(+n || 0)); api.store.set("social_followers", followers); renderStats(); return followers; }
   };
 })();

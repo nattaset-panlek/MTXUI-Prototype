@@ -42,6 +42,23 @@
   --red:#ff0027;  --red-2:#c8133f;  --red-3:#ed153f;  --red-dark:#680920;
   --green:#00fd86;  --mint:#4dffd9;  --cream:#f5e5b5;  --bar:#fff7e1;  --link:#2568ef;
 
+  /* ---- status text (2026-12-03) ----
+     IN USE now: --status-buff (numbers in skill / perk text), --status-flaw (kept available; FLAW text is white).
+     The rest are defined but switched OFF in the skill / perk text for now (see the "Status text colours: OFF" blocks at
+     the end of node-detail.css and loadout.css); screens still using their own hex values move to these one by one. */
+  --status-buff:#3fd28b;     /* positive numbers, BUFF                                   (on)  */
+  --status-flaw:#ff8a9b;     /* flaw / negative text                                     (on, not used: FLAW text is white) */
+  --status-flaw-tag:#ff4060; /* FLAW tag fill                                            */
+  --status-ok:#0de673;       /* Owned / Claimed / Completed / Ready                      (off) */
+  --status-active:#f6df2f;   /* selected / New / Win                                     (off) */
+  --status-cond:#f4dd2f;     /* condition values: shown underlined, no colour            (off) */
+  --status-warn:#ff8a8a;     /* warning actions (kick / leave)                           (off) */
+  --status-urgent:#ff594d;   /* countdown / time running out                             (off) */
+  --status-locked:#9a9ea8;   /* locked                                                   (off) */
+  --status-disabled:#6c6c6c; /* off / disabled                                           (off) */
+  --status-wait:#acacbb;     /* waiting / not ready / secondary                          (off) */
+  --status-on-accent:#16181f;/* text on yellow / gold fills                              (off) */
+
   /* ---- selected Tactical style (set by app.js; default Phranakhon red) ---- */
   --style-color:#e6003f;
   --style-fg:#ffffff;

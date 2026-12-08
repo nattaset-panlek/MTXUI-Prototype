@@ -34,7 +34,10 @@
         </div>
         ${n > 1 ? `<div class="spot__dots">${cur.slides.map((_, i) => `<i class="${i === cur.page ? "is-on" : ""}" data-spot-dot="${i}"></i>`).join("")}</div>` : ""}
       </article>
-      ${UI.hintBar({ b: cur.closeHint || "Close", ...(n > 1 ? { "lb+rb": s.hint || "Slide" } : {}), ...(s.cta && cur.ctaInHints ? { a: { label: s.cta, attrs: 'data-cl-btn="a"' } } : {}) }, { cls: "spot__hints" })}`;
+      ${UI.hintBar("spotlight", { cls: "spot__hints", patch: {   // data/hints.js: B [closeHint], LB RB only with more than one slide, A [cta]
+        ...(cur.closeHint ? { b: cur.closeHint } : {}),
+        "lb+rb": n > 1 ? (s.hint || window.MTX_HINTS.spotlight.keys["lb+rb"]) : null,
+        ...(s.cta && cur.ctaInHints ? { a: { label: s.cta, attrs: 'data-cl-btn="a"' } } : {}) } })}`;
   }
   // switch = a slide change: the window entry (panel / art / media) does not replay, only the copy crossfades
   function render(sw) { if (root && cur) { root.className = `spot${cur.id ? " spot--" + cur.id : ""}${sw ? " is-switch" : ""}`; root.innerHTML = html(); } }

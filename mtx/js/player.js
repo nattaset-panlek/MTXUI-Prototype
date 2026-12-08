@@ -236,7 +236,7 @@
     const rank = rankIcon();
     huds.forEach(h => {
       const badge = h.querySelector("[data-pl-rank]");
-      if (badge && rank) { badge.src = rank.src; badge.alt = rank.label; badge.title = `${rank.label} · ${fmt(state.rp)} RP`; }
+      if (badge && rank) { badge.src = rank.src; badge.alt = rank.label; badge.title = `${rank.label} ${fmt(state.rp)} RP`; }
       const l = h.querySelector("[data-pl-l]");
       if (l) l.textContent = fmt(state.l);
       const cash = h.querySelector("[data-pl-cash]");

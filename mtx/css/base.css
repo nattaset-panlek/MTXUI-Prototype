@@ -727,3 +727,9 @@ body.input-mouse #silkPanel .silk-p__x:hover { color: #fff }
 #silkPanel .silk-p__row input[type=range] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #0d99ff }
 #silkPanel .silk-p__row--sel select { font: inherit; color: #fff; background: #1e1e1e; border: 1px solid #383838; border-radius: 4px; padding: 3px 6px }
 #silkPanel .silk-p__reset { margin-top: 4px; width: 100% }
+
+/* Platform preset (mtx/js/data/platform.js): body[data-platform] = pc | console. [data-platform-only] items exist on one platform only */
+body[data-platform="console"] [data-platform-only="pc"],
+body[data-platform="pc"] [data-platform-only="console"]{display:none !important}
+/* PC preset hide list (data/platform.js PC_HIDE, docs/pc-hintbar-hide.md): hints marked data-pc-hide are hidden on PC with keyboard / mouse only; a controller (body[data-device] xbox / ps) shows them all (user 2026-12-04) */
+body[data-platform="pc"]:not([data-device="xbox"]):not([data-device="ps"]) .hint[data-pc-hide]{display:none !important}

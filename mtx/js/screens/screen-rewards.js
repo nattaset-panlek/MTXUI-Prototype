@@ -74,7 +74,7 @@
     renderPage();
     if (sound) {
       api.rumble(50, 0.2);
-      api.toast(`Rewards · ${PAGES[currentPage].pageName} (${PAGES[currentPage].subtitle})`);
+      api.toast(`Rewards ${PAGES[currentPage].pageName} (${PAGES[currentPage].subtitle})`);
     }
     const firstTile = api.$(`#s-rewards .reward-tile[data-id="${focusedTileId}"]`);
     if (firstTile) api.setFocus(firstTile);

@@ -79,7 +79,8 @@
   // ---------------------------------------------------------------- parts
   // Money / Business Planner has no Figma track: placeholder "$" badge (green) until a design exists
   const TRACK_LETTER = { e: "E", s: "S", r: "R", m: "$" };
-  const badge = t => `<span class="mc-badge mc-badge--${t}" aria-hidden="true"><b>${TRACK_LETTER[t]}</b></span>`;
+  // Figma Track Badge 1047:83490: track icon (same SVGs as the tag), letter layer hidden (user 2026-12-03)
+  const badge = t => `<span class="mc-badge mc-badge--${t}" aria-hidden="true"><img class="mc-badge__icon" src="${SVG}track-icon-${t}.svg" alt=""></span>`;
   // Tier Tag 1047:83517 (vectors exported 2026-12-01): band (light) + corner (dark); Side=Back = the same paths mirrored
   const tierTag = (tier, back) => `<svg class="mc-tier${back ? " mc-tier--back" : ""}" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
       <path class="mc-tier__lo" d="M320.754 55.1764C320.423 55.1939 320.126 55.1928 319.867 55.1764H320.754C324.323 54.9877 331.92 52.6441 339.867 44.1411C348.553 34.8482 372.331 10.8417 382.997 0V37.1715L366.11 55.1764H320.754Z"/>
@@ -125,7 +126,7 @@
     if (c.kind === "mgr") {
       const buffs = c.benefits.filter(r => !r[2]);
       rows = buffs.length + c.conditions.length;
-      body = `<span class="mc-role mc-role--${c.track}">${esc(c.role)}</span>` +
+      body = `<span class="mc-role mc-role--${c.track}"><img class="mc-role__icon" src="${SVG}track-icon-${c.track}.svg" alt=""><b>${esc(c.role)}</b></span>` +
         section("Benefits", "good", buffs.map(r => rowHtml(r))) +
         section("Conditions", "bad", c.conditions.map(r => rowHtml(r)));
     } else {
@@ -144,8 +145,8 @@
       const ben = c.benefits.map(r => rowHtml(r, active ? "" : "is-locked"));
       rows = (active ? 0 : c.challenges.length) + c.benefits.length + 2;
       body = active
-        ? section("Benefits", "good", ben) + section("Contract", "gold", contract)   // active: challenges done, so hidden (user 2026-12-01)
-        : section("Challenges to unlock benefits", "bad", chRows) + section("Benefits", "good", ben) + section("Contract", "gold", contract);
+        ? section("Benefits", "good", ben) + section("Contract", "white", contract)   // active: challenges done, so hidden (user 2026-12-01)
+        : section("Challenges to unlock benefits", "white", chRows) + section("Benefits", "good", ben) + section("Contract", "white", contract);   // sponsor back: Challenges / Contract titles white (user 2026-12-04)
     }
     return `
           <div class="sim-card__face sim-card__face--back mc mc--back mc--${c.kind}${rows > 10 ? " mc--dense" : ""}" data-tier="${c.tier}" data-track="${c.track}">

@@ -1,0 +1,14 @@
+/* Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md; Figma "Perk Frame" 1007:83007).
+   --sf = frame size: Perk = Base box (board 128), Move = slot frame (board 135). Every part is placed in % of --sf,
+   so ring thickness keeps the board ratio at any size (Perk ring 5 / 128, Move ring band 6.7 / 135). */
+.sf { position: relative; display: block; width: var(--sf); height: var(--sf); flex: none; pointer-events: none }
+.sf > img, .sf > svg, .sf > i { position: absolute; display: block; max-width: none }
+.sf__frame { pointer-events: none }
+/* Empty perk: plus on the Base centre (Loadout Perk empty 740:109646) */
+.sf__plus { left: 50%; top: 50%; width: calc(var(--sf) * .2435); height: calc(var(--sf) * .2435); transform: translate(-50%, -50%);
+  background: linear-gradient(#6e6e7a, #6e6e7a) center / 100% calc(var(--sf) * .0403) no-repeat, linear-gradient(#6e6e7a, #6e6e7a) center / calc(var(--sf) * .0403) 100% no-repeat }
+.sf--perk.is-locked > .sf__frame, .sf--perk.is-locked > .sf__icon { opacity: .4 }
+/* Move slot: one sprite (black outer + ring band), ring fill = --sf-ring (inline style inside the symbol) */
+.sf__svg { inset: 0; width: 100%; height: 100% }
+.sf--move > .sf__icon { left: 50%; top: 50%; width: 64%; height: 64%; transform: translate(-50%, -50%); object-fit: contain }
+.sf--move.is-locked > .sf__svg, .sf--move.is-locked > .sf__icon { opacity: .4 }

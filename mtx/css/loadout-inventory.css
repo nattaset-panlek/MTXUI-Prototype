@@ -1,0 +1,55 @@
+/* Tactical Loadout, Inventory tab (screen-loadout-inventory.js): scaffold of Figma "Inventory option 1" 787:77060.
+   Every box in Figma frame px (1920 x 1080). Square corners, Industry font. Text top = Figma y, line box = Figma text height,
+   .tl-inv__t adds .155em on top (Industry sits higher in the browser than in Figma, same fix as the Profile tab). */
+.tl-inv { position: absolute; inset: 0; pointer-events: none;
+  --inv-room: calc(var(--focus-w) + var(--focus-gap)) }   /* room for the global focus ring (outside the element), from the global spacing tokens */
+.tl-inv > * { pointer-events: auto }
+.tl-anim-x .tl-inv { animation: tl-x .2s ease-out both }
+.tl-inv__t { padding-top: .155em; white-space: nowrap }
+
+/* ---- category tabs 787:80690 (92,149): LB 92,156 / Consumables 168 / Collectable 416 / RB 616,156 */
+.tl-inv__cats { position: absolute; left: 92px; top: 149px; width: 566px; height: 33px }
+.tl-inv__cats > .glyph { position: absolute; top: 7px; --g: 24px }
+.tl-inv__cats > .glyph:first-child { left: 0 } .tl-inv__cats > .glyph:last-child { left: 524px }
+.tl-inv__cat { position: absolute; top: 0; height: 33px; font: 700 22px/33px var(--font-ui); text-transform: uppercase; color: #acacbb; cursor: pointer }
+.tl-inv__cat:nth-child(2) { left: 76px } .tl-inv__cat:nth-child(3) { left: 324px }
+.tl-inv__cat.is-active, .tl-inv__cat:hover { color: #f6f1eb }
+.tl-inv__cat.is-focus { color: #f4dd2f }
+
+/* ---- Filter row 787:80691 (X 92,212 21 px, label 124,211.5 Bold 14 ls 1) + divider 787:80919 (92,252 896 x 1) */
+.tl-inv__filter { position: absolute; left: 92px; top: 211.5px; height: 21.5px; display: flex; align-items: center; gap: 11px; color: #f6f1eb }
+.tl-inv__filter .glyph { --g: 21px }
+.tl-inv__filter span { font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase }
+.tl-inv__div { position: absolute; left: 92px; top: 252px; width: 896px; height: 1px; background: #4e4e4e }
+
+/* ---- grid 787:80716 (92,276): 6 columns x 4 visible rows, 156 px cells, 12 px gap; scrollbar 787:80041 (1112,272 7 x 664) */
+/* viewport grows by --inv-room on every side (padding) so the selected card's ring is never clipped; the cells stay at 92,276 */
+.tl-inv__gv { position: absolute; left: calc(92px - var(--inv-room)); top: calc(276px - var(--inv-room)); width: calc(996px + var(--inv-room) * 2); height: calc(660px + var(--inv-room) * 2); padding: var(--inv-room); overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain }
+.tl-inv__gv::-webkit-scrollbar { display: none }
+.tl-inv__grid { display: grid; grid-template-columns: repeat(6, 156px); grid-auto-rows: 156px; gap: 12px }
+.tl-inv__cell { position: relative; width: 156px; height: 156px; cursor: pointer }
+.tl-inv__cell.is-empty { background: rgb(22 24 31 / .9); box-shadow: inset 0 0 0 1px #2c2f38; cursor: default }
+.tl-inv__cell .item-card { width: 156px; height: 156px; border-radius: 0 }
+.tl .scrollbar.tl-inv__sb { left: 1112px; top: 272px; height: 664px; z-index: 2 }
+
+/* ---- detail panel 787:80721: sheet 1160,124 700 x 856 black 72 %; children in panel px (Figma x - 1160, y - 124) */
+.tl-inv__sheet { position: absolute; left: 1160px; top: 124px; width: 700px; height: 856px; background: rgb(0 0 0 / .72); pointer-events: none }
+.tl-inv__detail { position: absolute; left: 1160px; top: 124px; width: 700px; height: 856px; color: #f6f1eb }
+.tl-inv__detail > * { position: absolute }
+.tl-inv__prev, .tl-inv__desc, .tl-inv__foot { background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px #2c2f38 }
+.tl-inv__lbl { position: absolute; left: 16px; height: 20px; font: 600 13px/20px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #6e6e7a; padding-top: 0 }
+.tl-inv__lbl.tl-inv__t { padding-top: .155em }
+.tl-inv__prev { left: 24px; top: 24px; width: 156px; height: 156px; overflow: hidden }
+.tl-inv__prev .tl-inv__lbl { top: 10px; z-index: 1 }
+.tl-inv__art { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: contain }
+.tl-inv__kind { left: 204px; top: 29.5px; height: 21px; font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
+.tl-inv__name { left: 204px; top: 49.5px; height: 45px; max-width: 472px; overflow: hidden; text-overflow: ellipsis; font: 700 30px/45px var(--font-ui); text-transform: uppercase; color: #f6f1eb }
+.tl-inv__tier { left: 204px; top: 103.5px; height: 21px; font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
+.tl-inv__tier b { color: #f6f1eb }
+.tl-inv__detail > .tl-inv__div--d { left: 24px; top: 204px; width: 652px }
+.tl-inv__desc { left: 24px; top: 221px; width: 652px; height: 523px }
+.tl-inv__desc .tl-inv__lbl { top: 8px }
+.tl-inv__p { position: absolute; left: 16px; right: 16px; top: 40px; margin: 0; font: 500 18px/27px var(--font-ui); color: #f6f1eb }
+.tl-inv__foot { left: 24px; top: 760px; width: 652px; height: 72px }
+.tl-inv__foot .tl-inv__lbl { top: 10px }
+.tl-inv__fv { position: absolute; left: 16px; top: 36px; height: 24px; font: 700 16px/24px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #f6f1eb }

@@ -8,12 +8,12 @@
     {
       title: "Quick\nFight",
       sub: "Prepare for your upcoming fight",
-      toast: "Quick Fight · matchmaking starts here",
+      toast: "Quick Fight matchmaking starts here",
     },
     {
       title: "Training\nMode",
       sub: "Practice combos and hone your techniques",
-      toast: "Training Mode · sparring & combo practice",
+      toast: "Training Mode sparring & combo practice",
     },
   ];
   let quickModeIdx = 0;

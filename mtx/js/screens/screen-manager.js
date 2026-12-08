@@ -59,6 +59,11 @@
 
   // true while a modal is up or the simulate-day transition is playing: the app routes all input here,
   // so nothing behind (Quest, Tactical style, Manager, Social ...) can be entered mid-animation
+  // Simulate-day event pages (Sponsor / Manager offer, Random Event, Social Media post, Interview): Options and Friends
+  // can NOT be opened over them (user 2026-12-04; app.js checks this before Start / Select)
+  const NO_MENU_PAGES = ["sponsor", "manager", "social", "post", "interview"];
+  const isEventPageOpen = () => NO_MENU_PAGES.includes(events?.activeType?.());
+
   function isModalOpen() {
     return !!events?.isOpen() || isSimulatingDay || !!overlay;
   }
@@ -71,6 +76,9 @@
 
   function init(coreApi) {
     api = coreApi;
+    // Collection group view (#colGroup): mouse hover focuses a card without scrolling the hand (user 2026-12-04, components/pointer-input.js)
+    const grpBox = document.getElementById("colGroup");
+    if (grpBox) window.MTX_POINTER?.hoverPick(grpBox, "#colGroupHand .evc", c => { const i = grpCards().indexOf(c); if (grp && i >= 0 && i !== grp.index) groupFocus(i); }, { when: () => !!grp });
     simHold = window.MTX_UI.createHold({
       ms: HOLD_DURATION,
       flash: "is-unlocked-flash",
@@ -98,17 +106,27 @@
 
   // popup input (app.js routes buttons here while a popup is open)
   // (the Collection's Compare / card-set overlays take the same route: A flips their cards, B / Y close them)
-  const handleNav = dir => { if (!overlay) events.handleNav(dir); };
-  const handleConfirm = () => (overlay ? flipOverlay() : events.handleConfirm());
+  // (the Random Event group view: left / right = its cards, A does nothing, B closes)
+  const handleNav = dir => { if (overlay === "group") groupNav(dir); else if (!overlay) events.handleNav(dir); };
+  const handleConfirm = () => (overlay === "group" ? true : overlay ? flipOverlay() : events.handleConfirm());
   const handleCancel = () => (overlay ? closeOverlay() : events.handleCancel());
-  const handleAux = btn => (overlay ? btn === "y" && closeOverlay() : events.handleAux(btn));
+  const handleAux = btn => (overlay ? btn === "y" && overlay !== "group" && closeOverlay() : events.handleAux(btn));
   const isSelectHoldReady = () => !overlay && events.isSelectHoldReady();
   const startSelectHold = source => events.startSelectHold(source);
   const cancelSelectHold = () => events.cancelSelectHold();
   const cancelDeclineHold = notify => events.cancelDeclineHold(notify);
 
+  // a day cannot pass while a match is being searched (Find Match / Quick Fight): warn instead
+  function blockedByFind() {
+    if (!window.MTX_MODE_CARD?.isFinding?.()) return false;
+    api.log?.("Simulate day blocked: match search running", "action");
+    if (!window.MTX_UI?.dialog?.isOpen?.()) window.MTX_UI?.dialog?.open({ title: "Can't Simulate Day", body: "A match search is running. Cancel the match search to simulate a day.", primary: "OK", onPrimary: () => {}, onClose: () => {} });
+    return true;
+  }
+
   function startSimulateHold(btn, source) {
     if (simHold.active) return false;
+    if (blockedByFind()) return false;
     // Y holds from anywhere on the screen: the focused element is not the button then, so drive the visible Simulate day button
     const isSimBtn = el => el && (el.dataset?.fn === "holdSimulateDay" || el.dataset?.holdAction === "simulate");
     const target = (isSimBtn(btn) ? btn : null) || api.$(".screen.is-active .simulate-btn") || api.$("#s-career .simulate-btn");
@@ -320,9 +338,9 @@
   function renderCollectionCard() {
     const slot = api.$("#colCardSlot");
     if (!slot) return;
-    const nM = colList("mgr").length, nS = colList("spon").length, nE = (window.MTX_SIM_EVENTS?.scenarios || []).length;
+    const nM = colList("mgr").length, nS = colList("spon").length, nE = (window.MTX_RANDOM_EVENTS || []).length;
     slot.innerHTML = `
-      <a class="col-link focus-ring focus-ring--out" data-nav data-id="col" data-go="collection" data-focus-hints='{"a":"Open"}' aria-label="Collection: ${collection.mgr.length} of ${nM} managers, ${collection.spon.length} of ${nS} sponsors, ${collection.scn.length} of ${nE} random event scenarios unlocked">
+      <a class="col-link focus-ring focus-ring--out" data-nav data-id="col" data-go="collection" data-focus-hints='{"a":"Open"}' aria-label="Collection: ${collection.mgr.length} of ${nM} managers, ${collection.spon.length} of ${nS} sponsors, ${collection.evt.length} of ${nE} random event cards collected">
         <span class="col-link__label">Collection</span>
       </a>`;   // unlocked count removed from the link (user 2026-12-01); still read out in aria-label
   }
@@ -368,7 +386,7 @@
   //#region [Collection · Compare]
   // Y on an unlocked manager / sponsor that is not the one hired / signed now: both cards side by side with a
   // benefit-by-benefit table. A (Space) flips both cards, B or Y closes. Input is routed here through isModalOpen().
-  let overlay = null;   // open Collection overlay: "compare" | "set" | null
+  let overlay = null;   // open Collection overlay: "compare" | "group" | null
   // Compare transition in / out (CSS .is-entering / .is-leaving); input is ignored while it leaves
   const CMP_IN_MS = 820, CMP_OUT_MS = 320;
   let cmpTimer = 0, cmpLeaving = false;
@@ -425,6 +443,7 @@
     const m = /^(mgr|spon|evt)(\d+)$/.exec(card?.dataset?.id || "");
     if (!m || !card.closest("#collectionGroups")) return;
     const [, kind, i] = m;
+    if (kind === "evt" && card.classList.contains("evc--flip")) { card.classList.toggle("is-flipped"); api.rumble(50, 0.2); return; }   // flip style: A (bar "A Flip", as on Personal / Sponsor cards) or Y turns the card over
     if (kind === "evt") { api.toast("Compare works on Personal and Sponsor cards"); return; }
     if (card.classList.contains("col-card--locked")) { api.toast(card.dataset.toast || "Locked"); return; }
     const sel = colList(kind)[+i];
@@ -455,33 +474,84 @@
     api.log(`Compare: ${cur.name} vs ${sel.name}`, "action");
   }
 
-  // A on an unlocked scenario group: the cards of that scenario the player has chosen, side by side
-  // (A flips them all, B / Y close). Cards never chosen are not shown.
-  function openScenario(el) {
-    const card = el?.dataset?.scenario ? el : api.getFocused?.();
-    const s = (window.MTX_SIM_EVENTS?.scenarios || []).find(x => x.id === card?.dataset?.scenario);
-    const box = api.$("#colSet");
+  // A on an unlocked Random Event group (user 2026-12-03): #colGroup in the Random Event hand layout (Figma 1109:108285),
+  // the group's cards as Event Cards (components/event-card.js); cards not met yet stay "???".
+  // Left / right or mouse hover = focus (the blurred background follows its picture), A does nothing, B = back to the same group.
+  let grp = null;   // { id, index } while #colGroup is open
+  const grpCards = () => api.$$("#colGroupHand .evc");
+  // a card not met yet: the same type-icon placeholder as the Collection list (event-card.js locked)
+  const lockedEventCard = (e, i) => window.MTX_EVENT_CARD.locked(e, `data-i="${i}"`);
+  function openGroup(el) {
+    const card = el?.dataset?.group ? el : api.getFocused?.();
+    const s = eventGroups().find(x => x.id === card?.dataset?.group);
+    const box = api.$("#colGroup");
     if (!s || !box) return;
-    const SE = window.MTX_SIM_EVENTS;
-    const all = scenarioCards(s), chosen = chosenCards(s);
-    api.$("#colSetTitle").textContent = s.name;
-    api.$("#colSetSub").textContent = `${s.desc} · ${chosen.length} of ${all.length} cards chosen`;
-    const body = api.$("#colSetBody");
-    body.dataset.count = chosen.length;
-    body.innerHTML = chosen.length ? chosen.map(e => `<div class="col-set__col">
-          <div class="sim-card col-set__card col-ov-card" style="${accStyle(SE.EVENT_ACC[e.type] || "track-r")}" aria-label="${SE.esc(e.name)}">${eventFaces(e, SE.events.indexOf(e))}</div>
-        </div>`).join("")
-      : `<p class="col-set__empty">No card chosen yet. Pick one when this scenario comes up on a Simulate day.</p>`;
-    api.$$("#colSetBody .col-ov-card").forEach(c => c.addEventListener("click", flipOverlay));
+    const EC = window.MTX_EVENT_CARD, cards = s.cards, met = metCards(s);
+    api.$("#colGroupTitle").textContent = s.name;
+    const hand = api.$("#colGroupHand");
+    hand.dataset.count = cards.length;
+    hand.toggleAttribute("data-many", cards.length > 4);   // more than fits: the row scrolls with the focus
+    hand.innerHTML = cards.map((e, i) => met.includes(e) ? EC.html(e, null, `data-i="${i}"`) : lockedEventCard(e, i)).join("");
+    bindGroup(box);
+    box.querySelectorAll(".rh-art img").forEach(i => { i.classList.remove("is-on"); i.removeAttribute("src"); });
     box.hidden = false;
-    overlay = "set";
+    overlay = "group";
+    grp = { id: s.id, index: 0, desc: groupDesc(s), n: cards.length };
+    groupFocus(0);
+    if (cmpAnimated()) { box.classList.remove("is-entering"); void box.offsetWidth; box.classList.add("is-entering"); clearTimeout(cmpTimer); cmpTimer = setTimeout(() => box.classList.remove("is-entering"), CMP_IN_MS); }
     api.rumble(60, 0.25);
-    api.log(`Scenario card set: ${s.name}`, "action");
+    api.log(`Random Event group: ${s.name}, ${met.length} of ${cards.length} cards met`, "action");
+  }
+  function groupFocus(i) {
+    const list = grpCards();
+    if (!grp || !list.length) return;
+    grp.index = (i + list.length) % list.length;
+    list.forEach((c, k) => c.classList.toggle("is-focused", k === grp.index));
+    list[grp.index].focus({ preventScroll: true });
+    const hand = api.$("#colGroupHand"), el = list[grp.index];
+    if (hand?.hasAttribute("data-many") && !window.MTX_POINTER?.isHoverPick?.()) hand.scrollTo({ left: el.offsetLeft - (hand.clientWidth - el.offsetWidth) / 2, behavior: cmpAnimated() ? "smooth" : "auto" });
+    const sub = api.$("#colGroupSub");
+    if (sub) sub.textContent = `${grp.desc} | Card ${grp.index + 1} of ${grp.n}`;
+    // the focused card's picture behind the hand (same as the Random Event page, sim-events.js setHandArt)
+    const imgs = api.$$("#colGroup .rh-art img"), url = list[grp.index].querySelector(".evc__img img")?.getAttribute("src");
+    const on = imgs.find(x => x.classList.contains("is-on"));
+    if (!url || imgs.length < 2 || on?.getAttribute("src") === url) return;
+    const next = imgs.find(x => x !== on);
+    next.src = url;
+    next.classList.add("is-on");
+    on?.classList.remove("is-on");
+  }
+  function groupNav(dir) {
+    const d = { left: -1, right: 1 }[dir];
+    if (d && grp) { groupFocus(grp.index + d); api.rumble(30, 0.15); }
+  }
+  function bindGroup(box) {
+    if (box.dataset.bound) return;
+    box.dataset.bound = "1";
+    box.addEventListener("mouseover", e => {
+      const c = e.target.closest?.("#colGroupHand .evc");
+      if (!c || overlay !== "group" || !document.body.classList.contains("input-mouse")) return;
+      const i = grpCards().indexOf(c);
+      if (i >= 0 && i !== grp.index) groupFocus(i);
+    });
+    box.addEventListener("wheel", e => {   // mouse wheel steps through a long group
+      if (overlay !== "group" || !api.$("#colGroupHand")?.hasAttribute("data-many")) return;
+      e.preventDefault();
+      groupNav((e.deltaY || e.deltaX) > 0 ? "right" : "left");
+    }, { passive: false });
+    box.addEventListener("click", e => {
+      if (overlay !== "group") return;
+      e.stopPropagation();
+      const h = e.target.closest(".hint[data-hint-key]");
+      if (h?.dataset.hintKey === "b") closeOverlay();
+      else if (h?.dataset.hintKey === "dl+dr") groupNav(e.offsetX < 30 ? "left" : "right");
+      else if (!h && !e.target.closest(".evc")) closeOverlay();   // a click outside the cards goes back
+    });
   }
 
   function flipOverlay() {
     if (cmpLeaving) return;
-    const box = api.$(overlay === "set" ? "#colSet" : "#colCompare");
+    const box = api.$("#colCompare");
     const cards = box ? [...box.querySelectorAll(".col-ov-card")] : [];
     const flip = !cards[0]?.classList.contains("is-flipped");
     cards.forEach(c => c.classList.toggle("is-flipped", flip));
@@ -496,8 +566,11 @@
       clearTimeout(cmpTimer);
       cmpLeaving = false;
       cmp?.classList.remove("is-entering", "is-leaving");
-      ["#colCompare", "#colSet"].forEach(sel => { const box = api.$(sel); if (box) box.hidden = true; });
+      const back = overlay === "group" && grp ? api.$(`#collectionGroups [data-group="${grp.id}"]`) : null;
+      ["#colCompare", "#colGroup"].forEach(sel => { const box = api.$(sel); if (box) { box.hidden = true; box.classList.remove("is-entering"); } });
       overlay = null;
+      grp = null;
+      if (back && !instant) api.setFocus(back);   // B: focus back on the group that was open
     };
     api.rumble(40, 0.2);
     if (instant || overlay !== "compare" || !cmp || !cmpAnimated()) { finish(); return; }
@@ -510,65 +583,39 @@
   }
   //#endregion
 
-  // front + back of one Random Event card (Collection card-set overlay); i = index in MTX_SIM_EVENTS.events (photo)
-  function eventFaces(e, i) {
-    const SE = window.MTX_SIM_EVENTS, esc = SE.esc;
-    const random = e.variants.length > 1, v = e.variants[0];
-    const list = arr => arr.length ? arr.map(SE.effect).map(x => `<span class="ev-fx${x.good ? "" : " is-bad"}">${esc(x.text)}</span>`).join("") : `<span class="ev-fx">None</span>`;
-    const body = random
-      ? `<p class="ev-card__k">Outcome</p><p class="ev-card__fx"><span class="ev-fx">Random · ${e.variants.length} possible results</span></p>`
-      : `<p class="ev-card__k">Instant</p><p class="ev-card__fx">${list(v.instant)}</p><hr class="ev-card__rule"><p class="ev-card__k">Over time</p><p class="ev-card__fx">${list(v.cont)}</p>`;
-    return `
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--event">
-            <p class="ev-card__title">${esc(e.name)}</p>
-            <img class="ev-card__photo" src="mtx/assets/img/${SE.EVENT_PHOTOS[i % SE.EVENT_PHOTOS.length]}" alt="">
-            ${body}
-            <div class="ev-card__foot"><span><b>Type</b>${esc(e.type)}</span><span><b>Ref</b>${esc(e.id)}</span></div>
-            ${CARD_CORNER}
-          </div>
-          <div class="sim-card__face sim-card__face--back ev-card sim-back sim-back--sheet">
-            <p class="sim-back__name">${esc(e.name)}</p>
-            <p class="sim-back__k">What happens</p>
-            <p class="sim-back__desc ev-back__desc">${esc(e.desc)}</p>
-            <p class="sim-back__k">${random ? "Possible results" : "Result"}</p>
-            <ul class="sim-back__quests ev-back__list">${e.variants.map(x => `<li><span>${esc([...x.instant, ...x.cont].map(l => SE.effect(l).text).join(" · ") || "Nothing")}</span></li>`).join("")}</ul>
-            ${CARD_CORNER}
-          </div>`;
+  // Random Event tab (user 2026-12-04): every card of mtx/js/data/random-events.js (built from card-prototype/data/
+  // random-events.json), grouped by its "type" field, the only grouping in the data. Group card = Figma "Event Card" 1109:108200
+  // with only picture, type name and a description made from the data (cards collected, gym levels). A card counts as collected
+  // once it was picked on a Simulate day (collection.evt, host.seenEvent); the rest show locked "???" in the group view.
+  function eventGroups() {
+    const T = window.MTX_EVENT_CARD?.TYPE || {}, all = window.MTX_RANDOM_EVENTS || [];
+    const order = ["All Positive", "All Negative", "Trade Off", "Appear Random", "Manager Special Event"];
+    const types = [...order.filter(t => all.some(e => e.type === t)), ...new Set(all.map(e => e.type).filter(t => !order.includes(t)))];
+    return types.map(t => ({ id: (T[t]?.pool || t).toLowerCase(), name: t, cards: all.filter(e => e.type === t) }));
+  }
+  const metCards = s => s.cards.filter(e => collection.evt.includes(e.id));
+  function groupDesc(s) {
+    const lv = s.cards.map(e => e.gymLevel).filter(n => Number.isFinite(n));
+    const lo = Math.min(...lv), hi = Math.max(...lv);
+    const gym = lv.length ? (lo === hi ? `Gym level ${lo}` : `Gym level ${lo} to ${hi}`) : "";
+    return [`${metCards(s).length} of ${s.cards.length} cards collected`, gym].filter(Boolean).join(" | ");
   }
 
-  // Random Event tab: one group per scenario (sim-scenarios.js); a scenario unlocks once it has come up on a
-  // Simulate day, and A on it opens its whole card set as an overlay. Locked groups stay "???".
-  function scenarioCards(s) {
-    const events = window.MTX_SIM_EVENTS?.events || [];
-    return s.cards.map(id => events.find(e => e.id === id)).filter(Boolean);
+  // Random Event tab, ungrouped (user 2026-12-04): every card of the JSON in data order, in the chosen card style;
+  // collected cards (picked on a Simulate day) show in full, the rest locked. The focused card shows its Expanded state.
+  function eventCollectionCard(e, i) {
+    const EC = window.MTX_EVENT_CARD, attrs = `data-nav data-id="evt${i}" data-ev="${e.id}"`;
+    const card = collection.evt.includes(e.id) ? EC.html(e, null, attrs + ' data-fn="compareCard"') : EC.locked(e, attrs + ` data-toast="Locked - pick this card on a Simulate day"`);
+    return `<div class="col-slot col-slot--grp">${card.replace('focus-ring"', 'focus-ring focus-ring--out"')}</div>`;
   }
-  const chosenCards = s => scenarioCards(s).filter(e => collection.evt.includes(e.id));
 
-  function scenarioCollectionCard(s, i) {
-    const SE = window.MTX_SIM_EVENTS, esc = SE.esc;
-    const id = `evt${i}`;
-    if (!collection.scn.includes(s.id)) {
-      return `<div class="col-slot"><a class="sim-card col-card col-card--locked focus-ring focus-ring--out" data-nav data-id="${id}"
-          data-toast="Locked · meet this scenario on a Simulate day" aria-label="Locked random event scenario">
-          <div class="sim-card__face sim-card__face--front col-lock">
-            <i class="col-lock__icon" aria-hidden="true"></i>
-            <p class="col-lock__name">???</p>
-          </div>
-        </a></div>`;
-    }
-    const cards = scenarioCards(s), chosen = chosenCards(s);
-    const first = SE.events.indexOf(chosen[0] || cards[0]);
-    return `<div class="col-slot col-slot--set">
-        <a class="sim-card col-card col-card--set focus-ring focus-ring--out" data-nav data-id="${id}" data-fn="openScenario" data-scenario="${s.id}"
-          style="${accStyle("track-r")}" aria-label="${esc(s.name)}, ${chosen.length} of ${cards.length} cards chosen">
-          <div class="sim-card__face sim-card__face--front ev-card ev-card--event ev-card--scn">
-            <p class="ev-card__title">${esc(s.name)}</p>
-            <img class="ev-card__photo" src="mtx/assets/img/${SE.EVENT_PHOTOS[Math.max(0, first) % SE.EVENT_PHOTOS.length]}" alt="">
-            <p class="ev-card__k">Chosen · ${chosen.length} / ${cards.length}</p>
-            <p class="ev-card__fx">${chosen.length ? chosen.map(e => `<span class="ev-fx">${esc(e.name)}</span>`).join("") : `<span class="ev-fx">None yet</span>`}</p>
-            <div class="ev-card__foot"><span><b>Scenario</b>${esc(s.id)}</span><span><b>Chosen</b>${chosen.length} / ${cards.length}</span></div>
-            ${CARD_CORNER}
-          </div>
+  function groupCollectionCard(s, i) {
+    const esc = MG().esc, pic = window.MTX_EVENT_CARD.art(s.cards[0]);
+    return `<div class="col-slot col-slot--grp">
+        <a class="evc evc--group focus-ring focus-ring--out" data-nav data-id="evt${i}" data-group="${s.id}" data-fn="openGroup"
+          aria-label="${esc(s.name)}, ${esc(groupDesc(s))}">
+          <div class="evc__img"><img src="${pic}" alt=""></div>
+          <div class="evc__text"><b class="evc__title">${esc(s.name)}</b><p class="evc__quote">${esc(groupDesc(s))}</p></div>
         </a></div>`;
   }
 
@@ -576,9 +623,9 @@
   function renderCollection() {
     const host = api.$("#collectionGroups");
     if (!host) return;
-    const lists = { mgr: colList("mgr"), spon: colList("spon"), evt: window.MTX_SIM_EVENTS?.scenarios || [] };
+    const lists = { mgr: colList("mgr"), spon: colList("spon"), evt: window.MTX_RANDOM_EVENTS || [] };
     const list = lists[colTab];
-    host.innerHTML = list.map((c, i) => colTab === "evt" ? scenarioCollectionCard(c, i) : collectionCard(colTab, c, i)).join("");
+    host.innerHTML = list.map((c, i) => colTab === "evt" ? eventCollectionCard(c, i) : collectionCard(colTab, c, i)).join("");
     host.scrollTop = 0;
     api.$$("#s-collection [data-col-tab]").forEach(t => {
       const on = t.dataset.colTab === colTab;
@@ -587,7 +634,9 @@
       if (!t.dataset.bound) { t.dataset.bound = "1"; t.addEventListener("click", () => setColTab(t.dataset.colTab)); }
     });
     const count = api.$("#colCount");
-    if (count) count.innerHTML = `<b>${collection[colTab === "evt" ? "scn" : colTab].length}</b> / ${list.length} unlocked`;
+    if (count) count.innerHTML = colTab === "evt"
+      ? `<b>${(window.MTX_RANDOM_EVENTS || []).filter(e => collection.evt.includes(e.id)).length}</b> / ${(window.MTX_RANDOM_EVENTS || []).length} cards collected`
+      : `<b>${collection[colTab].length}</b> / ${list.length} unlocked`;
     const scr = api.$("#s-collection");
     if (scr) scr.dataset.first = `${colTab}0`;
     // scrollbar inside the grid's right edge, synced on scroll (screen just shown: lay out first)
@@ -626,7 +675,7 @@
   // Y (screen data-y="fn:flipCard") or A flips the focused card; "Y Flip" shows under the card only, not in the hint bar.
   // Collection has no Y shortcut any more (user 2026-12-02): move focus down to the link and press A.
   const cardStateAttrs = open => `aria-expanded="${open}" data-focus-hints='{}'`;
-  const flipKey = () => `<span class="mgmt-keys" aria-hidden="true">${window.MTX_UI.hintItem("y", "Flip")}</span>`;
+  const flipKey = () => `<span class="mgmt-keys" aria-hidden="true">${window.MTX_UI.hintItems("management.flip")}</span>`;
 
   // Management slots: hired manager / signed sponsor (mgmt-card.js faces), or the empty-slot card
   function renderManagerCard() {
@@ -672,6 +721,7 @@
 
   function runSimulateDay() {
     if (isSimulatingDay) return;
+    if (blockedByFind()) return;
     const overlay = api.$("#simulateDayOverlay");
     if (!overlay) return;
     isSimulatingDay = true;
@@ -778,8 +828,8 @@
         renderCards();
 
         const dateStr = `${DAYS_SHORT[simDate.getDay()]}, ${MONTHS[simDate.getMonth()].slice(0, 3)} ${simDate.getDate()}`;
-        api.toast(`Day simulated · ${dateStr}`);
-        api.log(`Simulate day: ${dateStr} · Fitness ${fitness}`, "action");
+        api.toast(`Day simulated ${dateStr}`);
+        api.log(`Simulate day: ${dateStr} Fitness ${fitness}`, "action");
 
         events.advance();
       }, 350);
@@ -1006,6 +1056,7 @@
     handleCancel,
     handleAux,
     isModalOpen,
+    isEventPageOpen,
     isSelectHoldReady,
     startSelectHold,
     cancelSelectHold,
@@ -1037,11 +1088,13 @@
     }
   };
 
+  // card style changed in Dev Tools: redraw the Random Event tab if it is on screen
+
   window.MTX_SCREENS.collection = {
     enter() { if (overlay) closeOverlay(true); renderCollection(); },
     // the grid scrolls (Random Event has 21 cards): keep the focused card in view
     focus(el) { if (!window.MTX_POINTER?.isHoverPick?.()) el?.closest?.("#collectionGroups") && el.scrollIntoView({ block: "nearest" }); },
-    actions: Object.assign({}, screenModule.actions, { colPrevTab: () => stepColTab(-1), colNextTab: () => stepColTab(1), compareCard, openScenario })
+    actions: Object.assign({}, screenModule.actions, { colPrevTab: () => stepColTab(-1), colNextTab: () => stepColTab(1), compareCard, openGroup })
   };
   window.MTX_SCREENS.simulation = screenModule;
   window.MTX_SCREENS.management = screenModule;

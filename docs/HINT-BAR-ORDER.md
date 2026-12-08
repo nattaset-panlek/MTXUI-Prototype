@@ -5,6 +5,8 @@ Every hint bar uses the same order, so players always find a key in the same pla
 
 Build hint bars with `MTX_UI.hintBar` (see `GLOBAL-COMPONENTS.md`) and write the keys in this order, so the source reads like the screen.
 
+The labels of every bar live in `mtx/js/data/hints.js` (one id per bar or state); the full table is `docs/HINTS.md`. Add a new bar there and use its id.
+
 ## The order
 
 Always read left to right. Skip a slot when the screen does not have that action. Never move a key to another slot.

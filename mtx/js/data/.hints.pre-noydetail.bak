@@ -1,0 +1,132 @@
+/* Hint bars of every screen, as data. One entry = one hint bar (or one state of it).
+   Edit a label here and every place that uses the id follows. The table docs/HINTS.md is built from this file
+   (node tools/build-hints-doc.mjs). Order on screen always follows docs/HINT-BAR-ORDER.md, whatever the order here.
+
+   id: { screen, state, keys, note }
+     keys   { key: label }  label = text or { label, off, only, attrs }
+            only = "pc" | "console" | a MTX_PLATFORM feature id (data/platform.js): left out on the other platform
+     note   what the code changes at run time (labels in [brackets] are set by the screen, the text here is the default)
+
+   Use:  static   <nav class="hint-bar" data-hints="store"></nav>         (index.html, filled at startup)
+                  <a data-nav data-focus-hints="main.modeCard">           (joins the bar while this item is focused)
+         runtime  MTX_UI.hintBar("friends.browse", { cls })               MTX_UI.hintItems("modal.list")
+                  MTX_UI.hintBar("settings", { patch: { a: "Toggle" } })  patch: add / change keys, null = drop a key
+   Every bar built from an id gets data-hint-set="<id>"; MTX_UI.hintAudit() lists the bars on screen and their ids. */
+window.MTX_HINTS = {
+  //#region Before the game
+  "intro":              { screen: "Intro", keys: { b: { label: "Quit", only: "introQuit" } } },
+  "login.login":        { screen: "Login", state: "Login", keys: { b: { label: "Quit", only: "introQuit" }, a: "Select" } },
+  "login.signup":       { screen: "Login", state: "Sign up", keys: { b: "Back", a: "Select" } },
+  "charselect.empty":   { screen: "Character Select", state: "Empty slot", keys: { b: "Back", "lt+rt": "Character" } },
+  "charselect.filled":  { screen: "Character Select", state: "Character in slot", keys: { b: "Back", x: "Remove", "lt+rt": "Character" }, note: "keyboard shows I for Remove" },
+  //#endregion
+
+  //#region Main / Career
+  "main":               { screen: "Main Menu", keys: { b: "Back", a: "Confirm" } },
+  "main.eventCard":     { screen: "Main Menu", state: "Event card focused (joins the bar)", keys: { "lt+rt": "Event" } },
+  "main.modeCard":      { screen: "Main Menu", state: "Mode card focused (joins the bar)", keys: { "lt+rt": "Mode" } },
+  "career":             { screen: "Ultimate Fight", keys: { b: "Back", a: "Confirm" } },
+  "career.eventCard":   { screen: "Ultimate Fight", state: "Event card focused (joins the bar)", keys: { "lt+rt": "Event" } },
+  "career.modeCard":    { screen: "Ultimate Fight", state: "Mode card focused (joins the bar)", keys: { "lt+rt": "Mode" } },
+  "modeCard.finding":   { screen: "Mode card", state: "Finding a match", keys: { "b+a": "Cancel match find" } },
+  //#endregion
+
+  //#region Fighter
+  "mastery":            { screen: "Mastery", keys: { b: "Back", a: "Confirm", ls: "Move" } },
+  "tactical":           { screen: "Tactical Style", keys: { b: "Back", a: "Choose", ls: "Move" } },
+  "skilltree":          { screen: "Skill tree", keys: { b: "Back", a: "Details", "lt+rt": "Level", ls: "Move" } },
+  "attributes":         { screen: "Attributes", keys: { b: "Back", "dl+dr": "Adjust" } },
+  "quests":             { screen: "Quests", keys: { b: "Back", a: "Track", ls: "Move" } },
+  //#endregion
+
+  //#region Store
+  "store":              { screen: "Store", keys: { b: "Back", a: "Buy", ls: "Move" }, note: "A label follows the tab: Buy / Unlock (Rewards) / Purchase (MTX Points)" },
+  "pack":               { screen: "Pack", keys: { b: "Back", a: "Buy", ls: "Move" } },
+  "rewards":            { screen: "Rewards", keys: { b: "Back", a: "Unlock", ls: "Move" } },
+  //#endregion
+
+  //#region Management / Simulate day
+  "management":         { screen: "Management", keys: { b: "Back", ls: "Move" } },
+  "management.socialCard": { screen: "Management", state: "Social card focused (joins the bar)", keys: { a: "View Social" } },
+  "management.flip":    { screen: "Management", state: "Key under the focused card", keys: { y: "Flip" } },
+  "collection":         { screen: "Collection", keys: { b: "Back", a: "Flip", y: "Compare", "lt+rt": "Tabs", ls: "Move" } },
+  "collection.compare": { screen: "Collection", state: "Compare", keys: { b: "Back", a: "Flip", y: "Close" } },
+  "collection.set":     { screen: "Collection", state: "Scenario set", keys: { b: "Back", a: "Flip" } },
+  "event.interview":    { screen: "Interview event", keys: { a: "Hold Answer", y: "Details" } },
+  "event.random":       { screen: "Random event", keys: { a: "Hold Answer", y: "Details" } },
+  "event.socialPost":   { screen: "Social post event", keys: { a: "Hold Answer", y: "Details" } },
+  "event.compare":      { screen: "Event details", keys: { b: "Close", "dl+dr": "Other cards" } },
+  "event.result":       { screen: "Simulate Day Result", keys: { a: "Continue" } },
+  "event.resultPlaying": { screen: "Simulate Day Result", state: "Playing", keys: { a: "Skip" } },
+  "offer":              { screen: "Offer page", keys: { b: "Back", x: "Decline" } },
+  "offer.empty":        { screen: "Offer page", state: "No offer", keys: { b: "Continue" } },
+  "offer.card":         { screen: "Offer page", state: "Keys under the selected card", keys: { a: "Hold Choose", y: "Flip" } },
+  "media":              { screen: "Social media", keys: { b: "Back", ls: "Scroll" } },
+  //#endregion
+
+  //#region Records
+  "leaderboard":        { screen: "Leaderboard", keys: { b: "Back", a: "Profile", "lt+rt": "Tabs", ls: "Move" } },
+  "history":            { screen: "Match History", keys: { b: "Back", a: "Select", "lt+rt": "Filter", ls: "Move" } },
+  "matchdetail":        { screen: "Match Detail", keys: { b: "Back", "lt+rt": "Page", "zl+zr": "Round" } },
+  "matchResult":        { screen: "Match Result", keys: { a: "Skip", "lb+rb": "Tabs" }, note: "A becomes [Next] / [Continue] when a page is done" },
+  //#endregion
+
+  //#region Overlays
+  "options":            { screen: "Options", keys: { b: "Back", a: "Select", ls: "Move", menu: "Close", view: "Friends" }, note: "before login: no Friends" },
+  "settings":           { screen: "Settings", keys: { b: "Back", y: "Restore", menu: "Save" }, note: "A / Left Right follow the focused row (Toggle, Change, Adjust, Open); Start shows Saved (off) when nothing changed" },
+  "friends.browse":     { screen: "Friends", state: "Browse", keys: { b: "Back", a: "Select", x: { label: "Invite platform friends", only: "platformInvite" }, y: "Search", view: "Close" } },
+  "friends.selected":   { screen: "Friends", state: "Player selected", keys: { b: "Deselect", a: "Confirm", ls: "Choose", view: "Close" } },
+  "modal.list":         { screen: "Modal", state: "List", keys: { b: "Back", a: "Select" } },
+  "modal.confirm":      { screen: "Modal", state: "Confirm", keys: { b: "Cancel", a: "Confirm" } },
+  "vk.text":            { screen: "Visual keyboard", state: "Text", keys: { b: "Cancel", a: "Select", x: "Delete", y: "Space", lb: "Shift", menu: "Done" } },
+  "vk.pin":             { screen: "Visual keyboard", state: "PIN", keys: { b: "Cancel", a: "Select", x: "Delete", y: "Show PIN", menu: "Done" }, note: "Y [Show PIN / Hide PIN]" },
+  "dialog":             { screen: "Dialog", keys: { b: "Cancel", a: "Confirm" }, note: "built from the dialog's own buttons (dialog.js open: primary / secondary)" },
+  "spotlight":          { screen: "Spotlight", keys: { b: "Close", "lb+rb": "Slide" }, note: "built in spotlight.js: B [closeHint], LB RB only with more than one slide, A [cta] when ctaInHints" },
+  //#endregion
+
+  //#region Loadout
+  "loadout.hub":        { screen: "Loadout", state: "Hub", keys: { b: "Close", a: { label: "Select", off: true }, y: "History", x: { label: "Edit", off: true }, "lt+rt": "Tab", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js (Figma order, not the standard sort)" },
+  "loadout.page":       { screen: "Loadout", state: "Second page", keys: { b: "Close", a: { label: "Select", off: true }, "lt+rt": "Tab", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js" },
+  "loadout.grid":       { screen: "Loadout", state: "Card grid", keys: { b: "Cancel", a: "Equip", dall: "Move", "lt+rt": "Level", y: "Video", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: Perk = LT RT Level; Moves = LT RT Tier (family) + Y Video / Hide video" },
+  "loadout.group":      { screen: "Loadout", state: "Group", keys: { b: "Close", a: "Open", dall: "Move", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: A Locked (off) on a locked style, Save off when nothing changed, + Style / Tab keys" },
+  "loadout.slots":      { screen: "Loadout", state: "Slots", keys: { b: "Back", a: "Select", dall: "Move", x: "Remove", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: keyboard adds 1-4 Slot" },
+  //#endregion
+
+  //#region Create Lobby
+  "lobby.browse":       { screen: "Lobby", state: "Lobby list", keys: { b: "Back", a: "Join", y: "Create", lb: "Refresh", rb: "Find" } },
+  "lobby.room":         { screen: "Lobby", state: "Room (player)", keys: { b: "Leave", a: "Actions", x: "Ready", y: "Preset" }, note: "X [Ready / Unready]; + the selection key of the focused zone; private room adds LB [Show PIN / Hide PIN]" },
+  "lobby.room.host":    { screen: "Lobby", state: "Room (host)", keys: { b: "Leave", a: "Actions", x: "Ready", y: "Preset", rb: "Edit" }, note: "same as lobby.room" },
+  "lobby.room.spec":    { screen: "Lobby", state: "Room (spectating)", keys: { b: "Leave", a: "Actions" }, note: "host adds RB Edit" },
+  "lobby.room.ready":   { screen: "Lobby", state: "Room (you are ready)", keys: { x: "Unready" } },
+  "lobby.room.menu":    { screen: "Lobby", state: "Room (player menu open)", keys: { b: "Close", a: "Confirm", ls: "Choose" } },
+  "lobby.modal":        { screen: "Lobby", state: "Create / edit / PIN modal", keys: { b: "Cancel", a: "Confirm" }, note: "built from the modal's buttons + Up Down Digit (PIN) or Right Keyboard on a text row" },
+  "lobby.stats":        { screen: "Lobby", state: "Statistics", keys: { a: "Continue", "lb+rb": "Round" } },
+  "lobby.standby":      { screen: "Lobby", state: "Standby (opponent)", keys: { x: "Hold to ready", y: "Player detail" }, note: "your own card: no keys" },
+  "lobby.detail":       { screen: "Lobby", state: "Player detail", keys: { b: "Back", a: "Save", "lb+rb": "Change style" } },
+  //#endregion
+
+  //#region Tournament
+  "tournament.hub":     { screen: "Tournament", state: "Hub", keys: { b: "Back", a: "Open", ls: "Move" } },
+  "tournament.browse":  { screen: "Tournament", state: "Browse", keys: { b: "Back", a: "Open", x: "Filter", y: "Watch", "lb+rb": "Tabs", ls: "Move" } },
+  "tournament.join":    { screen: "Tournament", state: "Join as", keys: { b: "Back", a: "Confirm", "dl+dr": "Fighter / Spectator", ls: "Move" } },
+  "tournament.settings": { screen: "Tournament", state: "Settings", keys: { b: "Cancel", "lt+rt": "Column", dlr: "Change", ls: "Move" } },
+  "tournament.settings.name": { screen: "Tournament", state: "Settings (name row)", keys: { b: "Cancel", "lt+rt": "Column", dr: "Edit", ls: "Move" } },
+  "tournament.wait":    { screen: "Tournament", state: "Waiting room", keys: { b: "Leave", x: "Ready", y: "Style" } },
+  "tournament.out":     { screen: "Tournament", state: "Knocked out", keys: { b: "Leave", a: "Bracket" } },
+  "tournament.time":    { screen: "Tournament", state: "Time picker", keys: { b: "Back", a: "Open", dud: "Change", dlr: "Field" }, note: "A [Save] when opened from the lobby" },
+  "tournament.lobby":   { screen: "Tournament lobby", state: "Entrants", keys: { b: "Back", ls: "Move", a: "Actions", "lb+rb": "Board", menu: "Hold to start" } },
+  "tournament.lobby.start": { screen: "Tournament lobby", state: "Start button", keys: { b: "Back", ls: "Move", a: "Hold to start" } },
+  "tournament.lobby.board": { screen: "Tournament lobby", state: "Board", keys: { b: "Back", ls: "Move", x: "Remove", y: "Random seed", "lb+rb": "Entrants", rs: "Edit time", view: "Settings" } },
+  "tournament.lobby.carry": { screen: "Tournament lobby", state: "Board (moving a player)", keys: { b: "Cancel", ls: "Move", a: "Place", "lb+rb": "Entrants" } },
+  "tournament.lobby.menu":  { screen: "Tournament lobby", state: "Player menu", keys: { b: "Close", ls: "Move", a: "Select" } },
+  "tournament.round":       { screen: "Tournament", state: "Round over (owner)", keys: { b: "Back", ls: "Move", a: "Watch replay", menu: "Hold Next round", y: "Pause" }, note: "Start [Hold See winner] after the final" },
+  "tournament.round.wait":  { screen: "Tournament", state: "Round running (owner)", keys: { b: "Back", y: "Pause" } },
+  "tournament.live.owner":  { screen: "Tournament", state: "Live bracket (owner)", keys: { b: "Back", a: "Next round", y: "Pause" } },
+  "tournament.live.spect":  { screen: "Tournament", state: "Live bracket (spectator)", keys: { b: "Back", a: "Watch", ls: "Move", "lb+rb": "Streams", y: "Final" } },
+  "tournament.payout":  { screen: "Tournament", state: "Payout (round)", keys: { b: "Close", a: "Pay prize" } },
+  "tournament.final":   { screen: "Tournament", state: "Payout (final)", keys: { b: "Close", a: "Pay prize", x: "Stats", y: "Replays" } },
+  "tournament.won":     { screen: "Tournament", state: "Match won", keys: { a: "Bracket" } },
+  "tournament.podium":  { screen: "Tournament", state: "Podium", keys: { b: "Leave", y: "Replays" } },
+  "tournament.live.player": { screen: "Tournament", state: "Live bracket (fighter)", keys: { b: "Back", a: "My match", ls: "Move", "lb+rb": "Streams" } },
+  //#endregion
+};

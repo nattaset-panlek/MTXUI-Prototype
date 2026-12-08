@@ -186,6 +186,7 @@
     const g = api.$(`#s-tactical .hint-bar .glyph[data-btn="${btn}"]`);
     const span = g && g.closest(".hint")?.lastElementChild;
     if (span) span.textContent = label;
+    window.MTX_UI?.markPcHide?.(g?.closest(".hint"));   // PC hide list (data/platform.js) depends on the label
   }
 
   // B / Y on this screen: zoom out first; the caller goes back only when this returns false

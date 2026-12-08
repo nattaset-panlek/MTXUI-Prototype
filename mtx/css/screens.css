@@ -6069,6 +6069,8 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 }
 
 /* ---- Compare overlay (Y on an unlocked card that is not the current one): current | table | selected ---- */
+/* Collection uses no currency or level: no player HUD here at all, no E/S/R and no Wallet (user 2026-12-04) */
+#s-collection .player-hud { display: none }
 .col-compare { position: absolute; inset: 0; z-index: 950; background: rgb(6 7 10 / .985) }
 .col-compare[hidden] { display: none }
 #s-collection:has(.col-compare:not([hidden])) .screen__safe { visibility: hidden }
@@ -6205,8 +6207,7 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 }
 
 .cc-sp__row.is-active .cc-sp__slot { box-shadow: inset 0 0 0 1px var(--yellow-2) }
-.cc-sp__slot img { width: 66px; height: 66px }
-.cc-sp__slot.is-decisive img { width: 74px; height: 74px }
+.cc-sp__slot > img { width: 66px; height: 66px }   /* skill art = Skill Frame (size set in screen-customize.js) */
 
 /* move grid */
 .cc-sp__box {
@@ -6242,7 +6243,7 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
   box-shadow: inset 0 0 0 1px var(--line-3)
 }
 
-.cc-move img { width: 104px; height: 104px; display: block; object-fit: contain }
+.cc-move > img { width: 104px; height: 104px; display: block; object-fit: contain }
 /* equipped move: a big grey-white veil over the art saying SELECTED, the slot's input on the top corner */
 .cc-move__sel {
   position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
@@ -6251,7 +6252,7 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
   pointer-events: none
 }
 .cc-move.is-locked { background: rgb(0 0 0 / .94) }
-.cc-move.is-locked img { opacity: .06; filter: grayscale(1) }
+.cc-move.is-locked > img, .cc-move.is-locked > .sf { opacity: .06; filter: grayscale(1) }
 .cc-move.is-locked .cc-lock { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background-size: 130px }
 
 /* show owned (Y) */
@@ -6494,7 +6495,7 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 /* ================= Style preset: Mastery skill panel (focused move) ================= */
 .cc-sp__tac-art { position: relative }
 .cc-sp__tac-art > img:first-child { opacity: .35 }
-.cc-sp__skill-move { position: absolute; left: 50%; top: 18px; width: 150px !important; height: 150px !important; margin-left: -75px; object-fit: contain }
+.cc-sp__skill-move { position: absolute; left: 50%; top: 18px; width: 150px !important; height: 150px !important; margin-left: -75px; display: grid; place-items: center }   /* holds a Skill Frame */
 .cc-sp__skill .cc-sp__tac-emblem { object-fit: contain }
 .cc-sp__skill-kind { position: absolute; left: 26px; top: 282px; width: 323px; margin: 0; font: 600 13px/16px var(--font-ui); text-transform: uppercase; color: var(--st, #f6df2f) }
 .cc-sp__skill .cc-sp__tac-name { top: 300px; font-size: 32px; line-height: 34px; max-height: 68px; overflow: hidden }
@@ -7035,21 +7036,24 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 
 /* ================= Collection: Q / E tabs + one scrolling grid ================= */
-.col-tabs { position: absolute; left: 92px; top: 262px; display: flex; align-items: center; gap: 10px }
+/* no page title: the tabs take its place at the top (user 2026-12-04, Figma 70,76) */
+.col-tabs { position: absolute; left: 70px; top: 76px; display: flex; align-items: center; gap: 10px }
 .col-tabs .glyph { --g: 36px }
-.col-count { position: absolute; right: 92px; top: 276px; margin: 0; font: 600 18px/1 var(--font-ui); color: var(--text-muted) }
+/* unlocked / collected count: bottom left of the grid panel, 20 px under it (user 2026-12-04; was top right) */
+.col-count { position: absolute; left: 80px; top: 996px; margin: 0; font: 600 18px/1 var(--font-ui); color: var(--text-muted) }
 .col-count b { color: var(--yellow-3) }
 .collection__groups {
   /* 28 px top padding: room for the ACTIVE label above a first-row card (the grid scrolls, so it would clip);
      the box starts 16 px higher so the cards stay where they were */
-  left: 80px; right: 80px; top: 318px; height: 606px; gap: 22px 12px; padding: 40px 12px 12px;
+  left: 80px; right: 80px; top: 203px; height: 721px;   /* grown up to the tabs (user 2026-12-04): box 150..923 */
+  gap: 22px 12px; padding: 40px 12px 12px;
   /* more top room (user 2026-12-01, Sponsor tab cropped): a row scrolled to the top keeps its ACTIVE label + focus ring */
   scroll-padding: 40px 0 16px;
   display: grid; grid-template-columns: repeat(auto-fill, 268px); justify-content: start; align-content: start;
   overflow-y: auto; scrollbar-width: none
 }
 .collection__groups::-webkit-scrollbar { display: none }
-.col-tabs .lb-tab { width: auto; min-width: 220px; padding: 0 28px; white-space: nowrap }
+.col-tabs .lb-tab { width: auto; min-width: 180px; padding: 0 20px; white-space: nowrap }   /* tighter: the row ends left of the HUD (user 2026-12-04) */
 .col-link .col-link__glyph { --g: 26px; flex: none }
 .col__scroll[hidden] { display: none }
 
@@ -7170,6 +7174,7 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .md-card { position: relative; border-radius: 2px; background: rgb(0 0 0 / .62) }
 .md-card > * { position: absolute; margin: 0 }
 .md-card__icon, .md-card__hex { left: 12px; top: 12px; width: 32px; height: 32px; object-fit: contain }
+.md-card > .md-card__icon.sf--perk { left: 14px; top: 14px; width: 28px; height: 28px }   /* Skill Frame perk Base 28 in the 32 icon box */
 .md-card__hex img { width: 100%; height: 100% }
 .md-card__hex b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 17px/1 var(--font-display); text-transform: uppercase;
   background: linear-gradient(#acacbb, #4e4e56); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 7px rgb(246 223 47 / .55)) }
@@ -7315,63 +7320,6 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .pf-appearance svg { flex: none; width: 22px; height: 22px }
 .pf-appearance i { margin-left: auto; width: 9px; height: 9px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); opacity: .7 }
 
-/* ================= Global modal (components/modal.js) · Options (Start), confirms =================
-   console style: dark glass panel with a cut corner and a yellow accent line, big rows, the focused row is a
-   full yellow bar (same language as the active tab), button prompts in the footer */
-.mm { position: absolute; inset: 0; z-index: 998; display: grid; place-items: center }
-.mm[hidden] { display: none }
-.mm__scrim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgb(6 8 12 / .55), rgb(4 5 8 / .9) 75%); backdrop-filter: blur(6px) }
-.mm__panel { position: relative; width: 760px; box-sizing: border-box; padding: 40px 44px 0; color: #f6f1eb;
-  background: linear-gradient(160deg, rgb(26 30 40 / .96), rgb(10 12 18 / .97) 55%), var(--tex-scratch) center/cover;
-  background-blend-mode: normal, soft-light;
-  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 34px 100%, 0 calc(100% - 34px));
-  box-shadow: inset 0 0 0 1px #2e323d; animation: mm-in .22s cubic-bezier(.2, .9, .3, 1.2) }
-@keyframes mm-in { from { opacity: 0; transform: translateY(18px) scale(.97) } to { opacity: 1; transform: none } }
-.mm__accent { position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #f4dd2f 0 42%, rgb(244 221 47 / 0) 100%) }
-.mm__accent::after { content: ""; position: absolute; right: 0; top: 0; width: 48px; height: 48px; background: linear-gradient(225deg, #f4dd2f 0 24px, transparent 24px) }
-.mm__head { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 20px; padding-bottom: 22px; margin-bottom: 18px; border-bottom: 1px solid #2e323d }
-.mm__kicker { width: 100%; margin: 0 0 8px; font: 700 15px/1 var(--font-ui); letter-spacing: .24em; text-transform: uppercase; color: #f4dd2f }
-.mm__title { margin: 0; font: 400 54px/50px var(--font-display); text-transform: uppercase }
-.mm__player { margin-left: auto; display: grid; grid-template-columns: 44px auto; column-gap: 12px; align-items: center; text-align: left }
-.mm__player img { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #16181f; box-shadow: 0 0 0 2px #f4dd2f }
-.mm__player b { font: 700 17px/1.1 var(--font-ui) }
-.mm__player small { font: 500 13px/1.2 var(--font-ui); color: #acacbb }
-
-.mm-list { display: flex; flex-direction: column; gap: 6px }
-.mm-item { position: relative; height: 74px; display: flex; align-items: center; gap: 18px; padding: 0 22px 0 14px; border-radius: 4px;
-  background: rgb(255 255 255 / .03); transition: background .12s, transform .12s; cursor: pointer }
-.mm-item__ico { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 4px; background: rgb(255 255 255 / .06) }
-.mm-ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-.mm-ico path[d^="M8 5v14"] { fill: currentColor; stroke: none }
-.mm-item__txt { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
-.mm-item__txt b { font: 700 22px/1 var(--font-ui); letter-spacing: .02em; text-transform: uppercase }
-.mm-item__txt small { font: 500 15px/1 var(--font-ui); color: #8f94a3 }
-.mm-item__key { margin-left: auto }
-.mm-item__key .glyph { --g: 30px }
-.mm-item__chev { margin-left: auto; width: 11px; height: 11px; border: solid #5e6372; border-width: 3px 3px 0 0; transform: rotate(45deg) }
-.mm-item.is-focused { background: var(--tex-scratch) center/cover, #f4dd2f; background-blend-mode: soft-light, normal; color: #111; transform: translateX(6px) }
-.mm-item.is-focused .mm-item__ico { background: #111; color: #f4dd2f }
-.mm-item.is-focused .mm-item__txt small { color: #3a3416 }
-.mm-item.is-focused .mm-item__chev { border-color: #111 }
-.mm-item.is-focused::before { content: ""; position: absolute; left: -6px; top: 0; bottom: 0; width: 4px; background: #f4dd2f }
-.mm-item.is-off { opacity: .4 }
-
-.mm--confirm .mm__panel { width: 680px }
-.mm-body { display: flex; gap: 22px; align-items: flex-start; padding: 6px 0 30px }
-.mm-body__ico { flex: none; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: rgb(244 221 47 / .14); color: #f4dd2f }
-.mm-body__ico .mm-ico { width: 30px; height: 30px }
-.mm-body__ico.mm-tone--danger { background: rgb(255 92 92 / .14); color: #ff6b6b }
-.mm-body p { margin: 4px 0 0; font: 500 21px/30px var(--font-ui); color: #d9d6cf }
-.mm-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 6px }
-.mm-btn { height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px #3a3e4a;
-  font: 700 21px/1 var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: #f6f1eb; cursor: pointer }
-.mm-btn .glyph { --g: 30px }
-.mm-btn.is-focused { background: var(--tex-scratch) center/cover, #f4dd2f; background-blend-mode: soft-light, normal; box-shadow: none; color: #111 }
-.mm-btn--danger.is-focused { background: var(--tex-scratch) center/cover, #ff5c5c; color: #160404 }
-.mm__foot { display: flex; justify-content: flex-end; gap: 34px; margin: 22px -44px 0; padding: 18px 44px 22px; border-top: 1px solid #2e323d; background: rgb(0 0 0 / .25) }
-.mm__foot .hint { position: static }
-.mm__foot .glyph { --g: 30px }
-
 /* ================= Options (Start · keyboard Tab) · screen-options.js · Figma Section 18 "1D · Watermark" =================
    side rail over the page, title "Options" */
 #stage.ovl-open .screen.is-active .hint-bar { visibility: hidden }
@@ -7390,7 +7338,7 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .op__row { position: relative; display: flex; align-items: center; height: 88px; margin-bottom: 8px; padding-left: 36px; box-sizing: border-box; border-radius: 4px;
   font: 700 36px/1 var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb; cursor: pointer }
 .op__row.is-focused { background: #232434; color: #f6f1eb }
-.op__row.is-focused::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 4px 0 0 4px; background: #f6df2f }
+/* the 6 px yellow side bar on the focused row was removed (user 2026-12-04: AI-looking element); focus = row tint + focus ring */
 .op__rule { display: block; width: 608px; height: 1px; margin: 16px 0 15px 36px; background: #3a3e4a }   /* collapses with the row's 8 px: rule at 596, Exit at 612 */
 .op__hints { left: 59px; bottom: 23px }
 /* slide in from the left: the rail first, title and list a beat behind; the scrim fades. Closing reverses it (screen-options.js SLIDE_OUT_MS) */
@@ -7793,10 +7741,6 @@ button.is-overlay { opacity: .45; cursor: default }
 
 
 
-/* modal keys float under the panel as plain hints (no key inside the CTAs) */
-.mm { grid-template-rows: auto auto; align-content: center; row-gap: 22px }
-.mm__panel { padding-bottom: 36px }
-.mm__foot { position: relative; z-index: 1; justify-content: center; margin: 0; padding: 0; border: 0; background: none }
 .cl-md__wrap { position: absolute; left: 478px; top: 50%; width: 965px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 22px }
 .cl-md__wrap .cl-md__panel { position: relative; left: auto; top: auto; width: auto; transform: none }
 .cl-md__keys { display: flex; justify-content: center; gap: 34px; font: 600 18px/1 var(--font-ui); text-transform: uppercase }
@@ -8041,8 +7985,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 .cl-pd-slot { position: absolute; top: 30px; width: 58px; height: 60px; background: url(../assets/img/standby/slot.png) 0 0/100% 100% }
 .cl-pd-slot:nth-of-type(1) { left: 0 } .cl-pd-slot:nth-of-type(2) { left: 71.5px } .cl-pd-slot:nth-of-type(3) { left: 143.5px } .cl-pd-slot:nth-of-type(4) { left: 215px }
 .cl-pd-card--r .cl-pd-slot:nth-of-type(1) { left: 0 } .cl-pd-card--r .cl-pd-slot:nth-of-type(2) { left: 72px } .cl-pd-card--r .cl-pd-slot:nth-of-type(3) { left: 144px } .cl-pd-card--r .cl-pd-slot:nth-of-type(4) { left: 215px }
-.cl-pd-slot img { position: absolute; left: 5px; top: 6px; width: 48px; height: 48px }
-.cl-pd-slot.is-dec img { left: 3px; top: 5px; width: 53px; height: 51px }
+.cl-pd-slot > .cl-pd-sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Frame: move 52, perk Base 44 */
 
 /* Custom Lobby transitions (screen-lobby.js render) */
 @keyframes cl-fade-in { from { opacity: 0 } }
@@ -8089,7 +8032,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
    Owned perk face = MTX / Perk Frame 719:80514 art, user order Lv 1 copper, Lv 2 silver, Lv 3 gold + perk icon; locked / ready keep the lock / star faces.
    Detail panel for a perk = MTX / Perk Info Card 719:89368: level tabs, RS = Level, Lv 3 drawback. */
 .tnode>span.tnode__perk { display: none; width: 80px; height: 80px }
-.tnode__perk img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+.tnode__perk > .sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Frame perk, Base 88 */
 /* before unlock a perk looks like any node (lock / ready quatrefoil); once owned the quatrefoil gives way to the level frame */
 .tnode--perk.is-owned>span.node { display: none }
 .tnode.is-owned>span.tnode__perk { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--lvc, #e08a4e) 55%, transparent)) }
@@ -8103,7 +8046,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 
 /* DSM / SPE: normal node face until unlocked, then the Tactical Loadout slot art (Decisive red, Special lime) */
 .tnode>span.tnode__move { display: none; width: 84px; height: 84px }
-.tnode__move img { width: 84px; height: 84px; display: block }
+.tnode__move > .sf { width: 84px; height: 84px }   /* Skill Frame move slot */
 .tnode--dsm.is-owned>span.node, .tnode--spe.is-owned>span.node, .tnode--sgm.is-owned>span.node { display: none }
 .tnode--dsm.is-owned>span.tnode__move, .tnode--spe.is-owned>span.tnode__move, .tnode--sgm.is-owned>span.tnode__move { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--mvc) 55%, transparent)) }
 .tnode--dsm { --mvc: #ff4060 }
@@ -8124,8 +8067,8 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 .tnode--root>span.tnode__focus { width: 116px; height: 116px; display: none; z-index: 3 }
 .tnode--root.is-focused>span.tnode__focus, body.input-mouse .tnode--root:hover>span.tnode__focus { display: block }
 /* owned perk / DSM / SPE: the frame or slot art outline */
-.tnode--perk.is-owned>span.tnode__focus { --fs: var(--fm); width: 106px; height: 104px }
-.tnode--perk.is-owned[data-lv="3"]>span.tnode__focus { width: 112px; height: 109px }
+.tnode--perk.is-owned>span.tnode__focus { --fs: var(--fm); width: 104px; height: 104px }
+.tnode--perk.is-owned[data-lv="3"]>span.tnode__focus { width: 112px; height: 112px }
 .tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus { --fs: var(--fm); width: 100px; height: 100px }
 /* no glow / scale on focus any more */
 .tnode.is-focused .tnode__lock, body.input-mouse .tnode:hover .tnode__lock { transform: translate(-50%, -50%) scale(1.18); filter: none }
@@ -8659,11 +8602,12 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 /* Store / Rewards background = Figma screen__bg 980:96285 exported as one image (gym photo with exposure +0.08 and
    saturation -37%, black scrim 35%, Scath Texture overlay), so colour, softness and texture match exactly */
 /* Style Hub (mastery) and Management use the Store background too (user 2026-11-27) */
-#s-store > .screen__bg, #s-rewards > .screen__bg, #s-mastery > .screen__bg, #s-management > .screen__bg {
+/* Quests too (user 2026-12-04: same as Style Hub) */
+#s-store > .screen__bg, #s-rewards > .screen__bg, #s-mastery > .screen__bg, #s-management > .screen__bg, #s-quests > .screen__bg {
   /* blue tint (user 2026-11-27: "too grey, want blue"): a blue colour layer keeps the image brightness, changes only hue / saturation */
   background: linear-gradient(rgb(28 78 190 / .15), rgb(28 78 190 / .15)), #05070b url(../assets/img/store-bg.webp) 0 0/1920px 1080px no-repeat;
   background-blend-mode: color, normal }
-#s-store > .screen__bg > *, #s-rewards > .screen__bg > *, #s-mastery > .screen__bg > *, #s-management > .screen__bg > * { display: none !important }
+#s-store > .screen__bg > *, #s-rewards > .screen__bg > *, #s-mastery > .screen__bg > *, #s-management > .screen__bg > *, #s-quests > .screen__bg > * { display: none !important }
 
 /* rarity chip on a light colour (Normal grey, Standard lime, Legendary gold, tags): black text, user 2026-11-26 */
 #s-store .rw-meta__rarity.is-light, #s-rewards .rw-meta__rarity.is-light { color: #000 }
@@ -8766,6 +8710,7 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 }
 /* letter centred on the cap height, not the line box */
 .mc-badge b { display: block; font: 700 36px/1 var(--font-ui); text-box: trim-both cap alphabetic }
+.mc-badge__icon { display: block; height: 31px; width: auto }
 .mc-badge--e { background: var(--track-e) }
 .mc-badge--s { background: var(--track-s) }
 .mc-badge--r { background: var(--track-r) }
@@ -8797,13 +8742,18 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 .mc--mgr .mc-back { gap: 25px; align-items: flex-start }
 .mc-sec { width: 321px }
 .mc-sec__title { margin: 0; font: 700 17px/19px var(--font-ui); text-transform: uppercase }
-.mc-sec__title--good { color: #3fd28b }
-.mc-sec__title--bad { color: #ff6078 }
+.mc-sec__title--good { color: #fff7e1 }   /* section titles cream: Manager Benefits / Conditions, Sponsor Challenges / Benefits / Contract (user 2026-12-04) */
+.mc-sec__title--bad { color: #fff7e1 }
 .mc-sec__title--gold { color: var(--yellow-3) }
+.mc-sec__title--white { color: #fff7e1 }
+/* track tag = Figma "Card Tag / Track" 1138:171639: [icon 17][gap 5][label], hug, radius 1, label cap-trimmed on the box axis */
 .mc-role {
-  height: 21px; padding: 0 9px; border-radius: var(--r-md);
-  font: 700 15px/22px var(--font-ui); text-transform: uppercase; color: #000; background: #3fd28b
+  display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box;
+  height: 21px; padding: 0 9px; border-radius: var(--r-xs);
+  font: 700 15px/1 var(--font-ui); text-transform: uppercase; color: #000; background: #3fd28b
 }
+.mc-role__icon { width: auto; height: 17px; flex: none; display: block }
+.mc-role b { display: block; font-weight: inherit; text-box: trim-both cap alphabetic }
 .mc-role--e { background: var(--track-e) }
 .mc-role--s { background: var(--track-s) }
 .mc-role--r { background: var(--track-r) }
@@ -8849,7 +8799,7 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 /* A Choose / Y Flip under the selected card: pad / keyboard only (mouse clicks the card instead) */
 .offer__keys { left: 0; right: 0; top: calc(100% + 26px); position: absolute; display: none; justify-content: center; gap: 28px }
 .offer__slot.is-focused .offer__keys { display: flex }
-body.input-mouse .offer__keys { display: none !important }
+body.input-mouse .offer__keys .hint:not([data-hint-key="y"]) { display: none }   /* mouse: only Flip, as a right click (see .mgmt-keys) */
 /* Figma 1025:87005 / 87007: gym photo blurred, scrim clear at the top to black at the bottom */
 .offer .bg-gym img { filter: blur(14px); transform: scale(1.06) }
 .offer .bg-scrim { background: linear-gradient(rgb(0 0 0 / .35), #000) !important }
@@ -8964,7 +8914,9 @@ body.input-mouse .offer__keys { display: none !important }
 #managementCards .col-link { bottom: -61px }
 .mgmt-keys { position: absolute; left: 0; right: 0; top: calc(100% + 22px); display: none; justify-content: center; pointer-events: none }
 #managementCards .sim-card.is-focused .mgmt-keys { display: flex }
-body.input-mouse .mgmt-keys { display: none !important }
+/* Mouse: the Flip key under the card stays (Management: "Y Flip", no right-click icon, user 2026-12-04 docs/pc-hintbar-hide.md; Offer page keeps the icon); its other keys stay hidden */
+body.input-mouse .mgmt-keys .hint:not([data-hint-key="y"]) { display: none }
+body.input-mouse .offer__keys .glyph[data-btn="y"] { min-width: 16px; width: 16px; height: 22px; padding: 0; border-radius: 0; box-shadow: none; font-size: 0; color: transparent; background: url("../assets/svg/glyph-mouse-right.svg") center / contain no-repeat !important }   /* !important: the kb glyph rule clears backgrounds with !important */
 /* Management background = Figma 1082:84025 screen__bg (Mastery), visible layers bottom to top (2026-12-02):
    store-bg (1082:84028, scaled 108% from the centre so its blurred edges fall outside the screen) | bg-texture (1082:84029, exported with its opacity)
    | bg-scrim black 35% (1082:84030) | bg-scrim gradient, clear at the top to black 80% at the bottom (1082:84357). blue tint and bg-gym are hidden in Figma. */
@@ -9112,3 +9064,399 @@ body.input-mouse .rh-hand .evc:hover::after { opacity: 1; scale: 1 }
 .rh-art img:not([src]) { display: none }
 .rh-art__scrim { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / .2) 45%, rgb(0 0 0 / .7)) }
 @media (prefers-reduced-motion: reduce) { .rh-art img { transition: none } }
+/* ---- Card details (compare-table.js) = Figma 1126:84470 (Y on a Random Event / Interview / Social mention card):
+   blurred dark overlay over the page (Rectangle 11842 #0d0d0d), table 1127:85852 1129 wide centred at y 240, hint bar 1126:85270 ---- */
+.ev-compare { position: absolute; inset: 0; z-index: 960; background: rgb(13 13 13 / .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px) }
+.ev-compare[hidden] { display: none }
+.ev-compare__body { position: absolute; left: 50%; top: 240px; width: 1129px; translate: -50% 0 }
+.cmp__head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px }
+.cmp__chip {
+  height: 28px; padding: 0 12px; border-radius: 2px; box-sizing: border-box;
+  display: flex; align-items: center;
+  background: var(--cmp-acc); color: #0b1018;
+  font: 700 14px/14px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; white-space: nowrap
+}
+.cmp__name { margin: 0; max-width: 1129px; font: 700 40px/52px var(--font-ui); color: var(--cmp-acc) }
+.cmp__name--long { font-size: 28px; line-height: 36px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+.cmp__table { margin-top: 60px }   /* Figma: table head at y 152, name ends at 92 */
+.cmp__row {
+  display: grid; grid-template-columns: 637px 263px; column-gap: 0;   /* stat from x 19, result right edge at x 919 */
+  align-items: center; min-height: 42px; padding-left: 19px; box-sizing: border-box;
+  border-bottom: 1px solid #4e4e4e
+}
+.cmp__row--head { min-height: 29px; align-items: start; font: 700 14px/18px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb }
+.cmp__row--head > :last-child, .cmp__v { text-align: right }
+.cmp__k { font: 600 18px/23px var(--font-ui); color: var(--text-1) }
+.cmp__v { font: 700 18px/23px var(--font-ui); color: var(--text-1) }
+
+/* ================= Simulate Day Result (sim-result.js) =================
+   Figma base 1128:140320 + per type 1128:143288 Sponsor | 1128:143460 Manager | 1128:143632 Random Event | 1128:143804 Social Media |
+   1128:143976 Interview. Picked card at 119,179 (516 wide), Result list at 793,213 (1050 wide, max 750 high: head 43.5 + rows 706.5,
+   scrolls with the MTX / Scrollbar look 719:78179 at x 1855), Player Hub top right (HUD + Fans cell 160x62, right edge 1843). */
+.sr-modal { display: flex; overflow: hidden; z-index: 960 }
+.sr-modal__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(20px); transform: scale(1.04) }
+.sr-modal__scrim { position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .8)), rgb(0 0 0 / .35) }
+.sr-modal > .hint-bar { position: absolute; left: 59px; bottom: 40px }
+
+/* Player Hub: copy of the HUD (values driven by sim-result.js) + Fans cell */
+.sr-hub { position: absolute; right: 77px; top: 76px; display: flex; gap: 3px; align-items: flex-start }
+.sr-hub .player-hud { position: static; display: flex; gap: 3px; align-items: flex-start }
+.sr-hub [data-hub] { position: relative }
+.sr-fans { width: 160px; height: 62px; box-sizing: border-box; padding: 8px 14px; border-radius: 2px; background: rgb(5 7 11 / .85);
+  display: flex; flex-direction: column; gap: 2px }
+.sr-fans__k { font: 500 12px/14px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb }
+.sr-fans__v { font: 700 24px/28px var(--font-ui); color: var(--text-1) }
+.sr-delta { position: absolute; right: 0; top: calc(100% + 6px); white-space: nowrap; font: 700 16px/20px var(--font-ui); color: #3fd28b;
+  animation: sr-delta-in .3s cubic-bezier(.16,1,.3,1) both }
+.sr-delta.is-neg { color: #ff6078 }
+/* landing blink = white fill over the cell (was a yellow stroke, user 2026-12-04) */
+.sr-hub .is-landing::after { content: ""; position: absolute; inset: 0; background: #fff; border-radius: 2px; pointer-events: none;
+  animation: sr-ring .5s ease-out both }
+@keyframes sr-ring { 0% { opacity: 0 } 30% { opacity: .6 } 100% { opacity: 0 } }
+@keyframes sr-delta-in { from { opacity: 0; transform: translateY(-6px) } }
+
+/* Picked card */
+.sr-card { position: absolute; left: 119px; top: 179px; width: 620px; transform-origin: 0 0; pointer-events: none }   /* a picture of the pick: no hover / focus ring */
+.sr-card__mgmt { width: 383px; height: 544px; transform: scale(1.3); transform-origin: 0 0 }
+.sr-card__mgmt .sim-card { cursor: default }
+.sr-modal[data-kind="event"] .sr-card > .evc { transform: scale(1.2); transform-origin: 0 0; cursor: default }
+.sr-question { margin: 0 0 30px; width: 620px; font: 600 28px/34px var(--font-ui); text-transform: uppercase; color: var(--text-1) }
+.sr-card__answer { width: 430px; zoom: 1.442 }   /* zoom (not transform) so the box takes its real size in the column */
+.sr-card__answer .iv-choice { opacity: 1; cursor: default }
+.sr-card__post { width: 600px; zoom: 1.033 }
+/* Interview / Social: question or post, then the answer card: one column, 30 px apart, each box as tall as its content */
+.sr-modal[data-kind="answer"] .sr-card { display: flex; flex-direction: column; align-items: flex-start; gap: 30px }
+.sr-modal[data-kind="answer"] .sr-question { margin: 0 }
+.sr-card__post .sp-post { position: relative; left: 0; top: 0; transform: none }
+
+/* Result list: head + rows (max 706.5, scroll) */
+.sr-list { position: absolute; left: 793px; top: 213px; width: 1069px; max-height: 750px; display: flex; flex-direction: column }
+.sr-list__head { width: 1050px; box-sizing: border-box; display: flex; justify-content: space-between; padding: 0 18px 9px;
+  border-bottom: 1px solid #4e4e4e; margin-bottom: 13px; font: 700 14px/21px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb }
+.sr-list__head--inner { margin-top: 35px }
+.sr-list__rows { max-height: 706.5px; overflow-x: hidden; overflow-y: auto; padding-right: 12px; overscroll-behavior: contain }
+.sr-list__rows { scrollbar-width: none }
+.sr-list__rows::-webkit-scrollbar { display: none }
+/* shared .scrollbar (MTX / Scrollbar, same as Rewards / Store): vertical only, on the right edge of the rows (MTX_UI.syncScrollbar) */
+.sr-list__bar { z-index: 2 }
+.sr-list__bar[hidden] { display: none }
+.sr-row { width: 1050px; height: 60px; margin-bottom: 8px; box-sizing: border-box; display: flex; align-items: center; gap: 16px;
+  padding: 0 18px; border-bottom: 1px solid rgb(78 78 78 / .6); transition: opacity .2s ease-out, background-color .2s ease-out }
+.sr-row__k { flex: 1; font: 600 22px/33px var(--font-ui); color: var(--text-1) }
+.sr-row__v { font: 700 34px/51px var(--font-ui); color: var(--text-1); font-variant-numeric: tabular-nums; text-align: right; min-width: 304px }
+.sr-row__v.is-pos { color: #3fd28b }
+.sr-row__v.is-neg { color: #ff6078 }
+.sr-row__status { font: 700 14px/18px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #ffc94a }
+.sr-row.is-waiting { opacity: .35 }
+/* the row being counted gets no highlight (user, 2026-12-03): only its number moves */
+.sr-row.is-locked { opacity: .5 }
+/* one sequence with the choice page: its elements leave (.sr-handoff, 280 ms), its background stays (.sr-under),
+   the result elements come in over it (.is-over = no own background). Continue: elements out 300 ms, then the background fades 420 ms */
+.sr-modal.is-over { background: transparent }
+.sr-modal.is-over > .screen__bg { display: none }
+/* over the choice page: a bg-scrim fades in so the page behind drops back and the result text is in focus (user 2026-12-03); fades out with the page on Continue */
+.sr-modal.is-over::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(0 0 0 / .55); pointer-events: none; animation: offer-fade-in .35s ease-out both }
+.sr-modal.is-over.is-leaving::before { animation: offer-fade-out .42s ease-in-out .3s both }
+.sr-handoff { pointer-events: none }
+.sr-handoff > :not(.screen__bg) { animation: offer-fade-out .26s ease-in both !important }
+.sr-under { animation: none !important; pointer-events: none }
+.sr-under > :not(.screen__bg) { visibility: hidden !important }
+.sr-under.sr-under-out { animation: offer-fade-out .42s ease-in-out .3s both !important }
+
+/* in: card 0-600 ms, Hub from the top, list from the right, hints last */
+.sr-modal.is-in:not(.is-over) > .screen__bg { animation: offer-fade-in .35s ease-out both }
+.sr-modal.is-in .sr-card { animation: sr-card-in .45s cubic-bezier(.16,1,.3,1) both }
+.sr-modal.is-in :is(.sr-list__head, .sr-row) { animation: sr-row-in .36s cubic-bezier(.16,1,.3,1) calc(.12s + var(--i, 0) * var(--sr-step, 70ms)) both }
+@keyframes sr-row-in { from { opacity: 0; transform: translateX(48px) } }
+.sr-modal.is-in .sr-hub { animation: sr-in-top .45s cubic-bezier(.16,1,.3,1) .08s both }
+.sr-modal.is-in .sr-list { animation: offer-fade-in .2s ease-out .1s both }
+.sr-modal.is-in > .hint-bar { animation: offer-fade-in .3s ease-out .35s both }
+@keyframes sr-card-in { from { opacity: 0; transform: translateX(-160px) } }
+@keyframes sr-in-top { from { opacity: 0; transform: translateY(-24px) } }
+@keyframes sr-in-right { from { opacity: 0; transform: translateX(60px) } }
+
+/* out (Continue) */
+.sr-modal.is-leaving { pointer-events: none }
+.sr-modal.is-leaving .sr-card { animation: sr-out-left .3s cubic-bezier(.7,0,.84,0) both }
+.sr-modal.is-leaving .sr-list { animation: sr-out-right .3s cubic-bezier(.7,0,.84,0) .03s both }
+.sr-modal.is-leaving :is(.sr-hub, > .hint-bar) { animation: offer-fade-out .24s ease-in both }
+.sr-modal.is-leaving:not(.is-over) > .screen__bg { animation: offer-fade-out .42s ease-in-out .3s both }
+@keyframes sr-out-left { to { opacity: 0; transform: translateX(-60px) } }
+@keyframes sr-out-right { to { opacity: 0; transform: translateX(60px) } }
+/* the chosen Manager / Sponsor page: cards leave, the page itself stays as the result background */
+.offer.is-leaving.is-chosen { animation: none }
+
+/* Game surface texture over a page picture (Figma screen__bg "bg-texture": image fill, opacity 20 %, blend Screen, no colour).
+   Rule: docs/BACKGROUND-RULES.md. Used by the Simulate Day choose pages (Offer, Interview, Random Event, Social) and the result. */
+.bg-texture.bg-texture--surface { background: var(--tex-scratch) center / cover; opacity: .2; mix-blend-mode: screen }
+/* Offer (Figma 1025:87008): a second, lighter texture over the gym picture: image only, opacity 10 %, Normal */
+.bg-texture.bg-texture--soft { background: var(--tex-scratch) center / cover; opacity: .1 }
+/* choose pages (Sponsor, Manager, Random Event, Social, Interview): same texture on all, op .125 (user 2026-12-03); blend per Figma: Screen, Offer = Normal (1025:87008) */
+.bg-texture.bg-texture--choose { background: var(--tex-scratch) center / cover; opacity: .125; mix-blend-mode: screen }
+.bg-texture.bg-texture--choose.bg-texture--normal { mix-blend-mode: normal }
+/* ---- Collection, Random Event tab (user 2026-12-03): group card = Figma "Event Card" 1109:108200 (430 x 601) with only
+   the picture, group name (#f6f1eb Demi 20/22 at 24,318) and description (#9a9ea8 Demi 18/22 at 24,349), shown at 268 wide.
+   A opens #colGroup = the Random Event hand layout (Figma 1109:108285, .rh-modal rules above) ---- */
+.col-slot--grp { width: 268px; height: 375px }
+.col-slot--grp .evc { position: absolute; left: 0; top: 0; transform: scale(.6233); transform-origin: 0 0 }
+.evc--group .evc__title { display: block; font: 600 20px/22px var(--font-ui); color: #f6f1eb; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.evc--group .evc__quote { color: #9a9ea8; -webkit-line-clamp: 9 }
+.evc--locked .evc__img img { filter: grayscale(1) brightness(.35) }
+.evc--locked .evc__title, .evc--locked .evc__quote { color: #8c8c8c }
+.col-group { position: absolute; inset: 0; z-index: 950; background: var(--surface-frame) }
+.col-group[hidden] { display: none }
+#s-collection:has(.col-group:not([hidden])) .screen__safe { visibility: hidden }
+.col-group.is-entering .rh-hand > .evc { animation: ev-rise .56s cubic-bezier(.16,1,.3,1) .14s both }
+.col-group.is-entering .rh-hand > .evc:nth-child(2) { animation-delay: .22s }
+.col-group.is-entering .rh-hand > .evc:nth-child(3) { animation-delay: .3s }
+.col-group.is-entering .rh-hand > .evc:nth-child(n+4) { animation-delay: .38s }
+/* Collection group view with more cards than fit (user 2026-12-04, a whole event type): the hand scrolls with the focus */
+.col-group .rh-hand[data-many] { justify-content: flex-start; overflow: hidden; padding: 24px 70px; margin-top: -24px; scrollbar-width: none }
+/* ---- Event Card styles (event-card.js style(), Dev Tools > Card style, user 2026-12-04). Positions are Figma px on the 430 x 601 card.
+   Frame / textures / rim / tier band = one image per style exported from the Figma component (content layers hidden). ---- */
+.evc--b, .evc--silver { outline: none; background: url(../assets/img/event-card-b.webp) 0 0/430px 601px no-repeat }
+/* Silver Foil Scratch: Metal rim = Figma gradient (6 stops, 129deg) that keeps sliding round the card (user 2026-12-04), Rim texture
+   screened on it, card face + Figma "Track Background" 1173:116713 + texture on top (event-card-silver-face-track.webp, user 2026-12-04; rim shows through) */
+@property --evc-rim { syntax: "<length>"; inherits: true; initial-value: 0px }
+@keyframes evc-rim { to { --evc-rim: -574px } }
+/* the rim slides only on the selected card (user 2026-12-04); the others hold the Figma frame 0 */
+.evc--silver.is-focused { animation: evc-rim 7s linear infinite }
+.evc--silver {
+  background: url(../assets/img/event-card-silver-face-track.webp) 0 0/430px 601px no-repeat, url(../assets/img/event-card-silver-rim.webp) 0 0/430px 601px no-repeat, repeating-linear-gradient(129deg, #7d848f calc(var(--evc-rim) + 116.9px), #e6e9ed calc(var(--evc-rim) + 212.6px), #666d78 calc(var(--evc-rim) + 308.3px), #d2d6dc calc(var(--evc-rim) + 404.0px), #555c67 calc(var(--evc-rim) + 499.7px), #b4b9c1 calc(var(--evc-rim) + 595.4px), #7d848f calc(var(--evc-rim) + 691.1px));
+  background-blend-mode: normal, screen, normal }
+/* Figma "Rectangle 11848": 2 px rim-gradient stroke at 20% (15,13 400x574, centre stroke), above the art and text, sliding with the rim */
+.evc--silver::before { content: ""; position: absolute; z-index: 1; inset: auto; left: 14px; top: 12px; width: 402px; height: 576px; box-sizing: border-box; padding: 2px; opacity: .2; pointer-events: none;
+  background: repeating-linear-gradient(129deg, #7d848f calc(var(--evc-rim) * .94 + 111.0px), #e6e9ed calc(var(--evc-rim) * .94 + 201.0px), #666d78 calc(var(--evc-rim) * .94 + 291.0px), #d2d6dc calc(var(--evc-rim) * .94 + 380.9px), #555c67 calc(var(--evc-rim) * .94 + 470.9px), #b4b9c1 calc(var(--evc-rim) * .94 + 560.9px), #7d848f calc(var(--evc-rim) * .94 + 650.9px));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+@media (prefers-reduced-motion: reduce) { .evc--silver { animation: none } }
+/* Stats B: Figma "Rectangle 11848" (2 px #383838 centre stroke, 10,9 410x583) lies ABOVE the art and the stats panel (user 2026-12-04);
+   it stops at y 531 where the Tier Tag, above it in Figma, takes over (that part is in event-card-b.webp) */
+.evc--b::before { content: ""; position: absolute; z-index: 1; inset: auto; left: 9px; top: 8px; width: 412px; height: 523px; box-sizing: border-box; border: 2px solid #383838; border-bottom: 0; background: none; opacity: 1; mix-blend-mode: normal; filter: none; pointer-events: none }
+.evc--b .evc__img, .evc--silver .evc__img { transition: height .22s cubic-bezier(.16,1,.3,1) }
+.evc--b .evc__title, .evc--silver .evc__title { display: block; color: #fff7e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.evc--b .evc__quote, .evc--silver .evc__quote { text-transform: none; -webkit-line-clamp: 3 }
+.evc__sum { display: flex; flex-direction: column; gap: 5px }
+.evc__sumrow { margin: 0; font: 700 18px/22px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.evc__sumrow--pos { color: #3fd28b }
+.evc__sumrow--neg { color: #ff6078 }
+.evc__li { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.evc__lk { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.evc__lv { flex: none; text-align: right }
+.evc__lv--pos { color: #3fd28b }
+.evc__lv--neg { color: #ff6078 }
+/* Collapsed (not focused) vs Expanded (focused) */
+.evc--b:not(.is-focused) .evc__list, .evc--silver:not(.is-focused) .evc__list { display: none }
+.evc--b.is-focused .evc__sum, .evc--silver.is-focused .evc__sum { display: none }
+.evc--locked .evc__sum, .evc--locked .evc__list { display: none }
+
+/* Stats B = Figma 1157:175608 */
+.evc--b .evc__img { left: 9px; top: 9px; width: 412px; height: 392px }
+.evc--b .evc__text { left: 24px; top: 414px; width: 380px }
+.evc--b .evc__title { font: 700 18px/22px var(--font-ui); text-transform: uppercase }
+.evc--b .evc__quote { margin-top: 8px; font: 600 15px/20px var(--font-ui); color: #797d88 }
+.evc--b .evc__sum { left: 24px; top: 522px; width: 380px }
+.evc--b.is-focused .evc__img { height: 232px }
+.evc--b.is-focused .evc__text { top: 254px }
+.evc--b .evc__list { left: 9px; top: 356px; width: 412px; padding: 9px 0; background: rgb(5 7 11 / .4) }
+.evc--b .evc__li { height: 22px; padding: 0 15px }
+.evc--b .evc__li:nth-child(even) { background: rgb(255 255 255 / .035) }
+.evc--b .evc__lk { font: 600 14px/16px var(--font-ui); color: #8c8c8c; text-transform: uppercase }
+.evc--b .evc__lv { font: 700 16px/18px var(--font-ui) }
+
+/* Silver Foil Scratch = Figma 1157:176447 */
+.evc--silver .evc__img { left: 20px; top: 20px; width: 390px; height: 360px }
+.evc--silver .evc__text { left: 28px; top: 395px; width: 374px }   /* Figma mockups: Title row y 395 (8 px more air under the art, user 2026-12-04) */
+.evc--silver .evc__title { font: 700 20px/22px var(--font-ui); text-transform: none }
+.evc--silver .evc__quote { margin-top: 5px; font: 600 15px/20px var(--font-ui); color: #a6acb7 }
+/* Summary drawn bottom-up (user 2026-12-04): box fixed at 2 rows (523..572), rows sit on the bottom line; a single Gain or Lose
+   row takes the bottom slot, a second row appears above it */
+.evc--silver .evc__sum { left: 31px; top: 523px; width: 368px; height: 51px; justify-content: flex-end }   /* Figma Summary 523, pad 2: last row ends at 574 */
+.evc--silver.is-focused .evc__img { height: 188px }
+.evc--silver.is-focused .evc__text { top: 224px }
+.evc--silver.is-focused .evc__quote { margin-top: 10px }
+.evc--silver .evc__list { left: 28px; top: 339px; width: 374px; display: flex; flex-direction: column; gap: 19px }
+.evc--silver .evc__gh { margin: 0 0 5px; font: 700 15px/16px var(--font-ui); color: #fff7e1 }
+.evc--silver .evc__li { height: 26px }
+.evc--silver .evc__lk { font: 600 15px/20px var(--font-ui); color: #acacbb }
+.evc--silver .evc__lv { font: 700 18px/22px var(--font-ui) }
+/* 7 to 9 rows: quote 2 lines, list starts higher, rows 22 */
+.evc--silver.is-focused[data-dense] .evc__quote { -webkit-line-clamp: 2 }
+.evc--silver[data-dense] .evc__list { top: 310px; gap: 12px }
+.evc--silver[data-dense] .evc__li { height: 22px }
+.evc--b[data-dense].is-focused .evc__quote { -webkit-line-clamp: 2 }
+/* ---- Silver Flip (event-card.js style "flip", user 2026-12-04): Silver Foil Scratch front that never expands + a back
+   (Figma ".../Back" 1164:113016). Y (pick page and Collection) toggles .is-flipped: the flipper turns 180deg in 3D. Each face is
+   a full Silver card (animated rim on the selected card, face image, inner rim); the back list sits at 28,39, 374 wide. ---- */
+.evc--flip { background: none; outline: none; perspective: 1800px }
+.evc--flip::before { content: none }
+.evc--flip .evc__flipper { inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,0,.2,1) }
+.evc--flip.is-flipped .evc__flipper { transform: rotateY(180deg) }
+/* locked Flip card in the Collection: manager / sponsor lock placeholder (.col-lock), the card-type icon in place of the lock */
+.evc--flip.evc--locked .evc__lock { inset: 0 }
+.evc__lock-icon { position: relative; width: 120px; height: 120px; background: #c9ccd3; opacity: .85;
+  -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
+.evc__lock-icon--an { --evc-type-icon: url(../assets/svg/event-type/an.svg) }   /* Negative */
+.evc__lock-icon--ap { --evc-type-icon: url(../assets/svg/event-type/ap.svg) }   /* Positive */
+.evc__lock-icon--to { --evc-type-icon: url(../assets/svg/event-type/to.svg) }   /* Trade Off */
+.evc__lock-icon--ar { --evc-type-icon: url(../assets/svg/event-type/ar.svg) }   /* Appear Random */
+.evc__lock-icon--ms { --evc-type-icon: url(../assets/svg/event-type/ms.svg) }   /* Special */
+/* type symbol in the chip on every card (user 2026-12-04): same icons as the locked card, ink colour of the chip text */
+.evc__chip { gap: 5px }
+/* styled cards (b / silver / flip): type symbol before the title, Figma "Title row" 1171:115517 (icon 22, gap 6, #f6f1eb) */
+.evc__titlerow { display: flex; align-items: center; gap: 6px; min-width: 0 }
+.evc__titlerow .evc__title { min-width: 0 }
+/* Divider between title and description, Figma mockups 1171:115356..115484 "Divider" (user 2026-12-04): 1 px #454545 across the text
+   column, 10 px under the title row and 10 px above the description */
+.evc__titlerow { padding-bottom: 10px; border-bottom: 1px solid #454545 }
+.evc__titlerow + .evc__quote { margin-top: 10px }
+.evc__type { flex: none; width: 22px; height: 22px; background: #f6f1eb;
+  -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
+.evc__chip-icon { flex: none; width: 12px; height: 12px; background: currentColor;
+  -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
+.evc--flip .evc__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
+.evc--flip .evc__face > * { position: absolute; margin: 0 }
+.evc--flip .evc__face--back { transform: rotateY(180deg) }
+.evc--flip.is-focused .evc__face { animation: evc-rim 7s linear infinite }
+.evc.evc--flip .evc__face--back .evc__list { display: flex; flex-direction: column; gap: 15px; left: 28px; top: 39px; width: 374px }
+.evc--flip .evc__face--back .evc__grp { display: flex; flex-direction: column; gap: 5px }
+.evc--flip .evc__face--back .evc__gh { margin: 0; font: 700 15px/16px var(--font-ui); color: #fff7e1; text-transform: uppercase }
+.evc--flip .evc__face--back .evc__li { height: 33px; box-shadow: inset 0 -1px #454545 }
+.evc--flip .evc__face--back .evc__lk { font: 600 15px/20px var(--font-ui); color: #acacbb }
+.evc--flip .evc__face--back .evc__lv { font: 700 18px/22px var(--font-ui) }
+@media (prefers-reduced-motion: reduce) { .evc--flip .evc__flipper { transition: none } .evc--flip.is-focused .evc__face { animation: none } }
+/* Silver Flip: "Y Flip" under the focused card, as on Manager / Sponsor cards (.mgmt-keys; hidden with the mouse) */
+.evc--flip.is-focused .evc__keys { display: flex }
+/* Collection: no room under the small cards; the bar already reads "A Flip" there */
+.col-slot .evc__keys { display: none !important }
+/* Simulate-day event pages: no Options / Friends there (sim-events.js #stage.no-social, user 2026-12-04) */
+#stage.no-social .social-bar { visibility: hidden }
+
+/* ---- Quests = Figma "Quests - style colors" 977:75714 (user 2026-12-04), Figma px = stage px.
+   Tabs top left (lb-tabs 977:75799), Style Level Panel 978:77390 left, Quest List 971:81475 / Quest Row 971:82023 right.
+   Style colour = --style-color (Tactical screen): panel emblem + the venue tint on each row. Code: screen-quests.js ---- */
+#s-quests { --sub: var(--style-color, #e6003f) }
+#s-quests .qs-bg-gym img { filter: blur(35px); transform: scale(1.06) }
+#s-quests .bg-texture.qs-bg-tex { background: var(--tex-scratch) center / cover, #0b1018; opacity: .1; mix-blend-mode: lighten }
+/* level tabs: MTX / Tab 125 x 50, 23.5 px apart, LT / RT glyphs 28 px */
+#s-quests .qs-tabs { left: 70px; top: 76px; gap: 23.5px; z-index: 3 }
+#s-quests .qs-tabs .glyph { --g: 28px }
+#s-quests .qs-tab { width: 125px; height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 24px }
+#s-quests .qs-tab__label { display: block; line-height: 1 }
+/* locked (Style Level too low for that tier): lock icon + dim label; still opens read only */
+#s-quests .qs-tab.is-locked:not(.is-active) { color: #8a8a8a }
+#s-quests .qs-tab__lock { flex: none; width: 18px; height: 18px; background: currentColor;
+  -webkit-mask: url(../assets/svg/icon-lock-sm.svg) center / contain no-repeat; mask: url(../assets/svg/icon-lock-sm.svg) center / contain no-repeat }
+body.input-mouse #s-quests .qs-tab:not(.is-active):hover { box-shadow: inset 0 0 0 1px #f6f1eb }
+
+/* Style Level Panel 690 x 690 */
+#s-quests .qs-panel { position: absolute; left: 109px; top: 197px; width: 690px; height: 690px; overflow: hidden;
+  background: #151515; box-shadow: inset 0 0 0 2px #272727 }
+#s-quests .qs-panel > * { position: absolute; margin: 0 }
+/* level line art (one picture per Style Level, white lines already faded by the Figma panel mask): faint base + 3 copies
+   shown only through drifting noise patches = light running along the lines (same recipe as the Attributes emblem, screen-quests.js bakes the tiles) */
+#s-quests .qs-panel__art { inset: 0; pointer-events: none }
+/* tinted with the style colour (user 2026-12-04 "make it red": Phranakhon = red): the line art is a mask over a colour fill */
+#s-quests .qs-panel__art > i { position: absolute; inset: 0;
+  -webkit-mask: var(--qs-art) 0 0 / 100% 100% no-repeat; mask: var(--qs-art) 0 0 / 100% 100% no-repeat }
+#s-quests .qs-panel__art > .qs-art__base { background: var(--sub); opacity: .55 }
+/* light patches: noise tile (panned) x line art */
+#s-quests .qs-panel__art > .qs-art__n { background: color-mix(in srgb, var(--sub) 55%, #fff);   /* light in the style colour (user 2026-12-04: gold did not fit) */
+  -webkit-mask-image: var(--qs-noise), var(--qs-art); mask-image: var(--qs-noise), var(--qs-art);
+  -webkit-mask-size: 690px 690px, 100% 100%; mask-size: 690px 690px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: qs-noise-a 24s linear infinite }
+#s-quests .qs-panel__art > .qs-art__n:nth-child(3) { animation: qs-noise-b 33s linear infinite; opacity: .8 }
+#s-quests .qs-panel__art > .qs-art__n:nth-child(4) { animation: qs-noise-c 42s linear infinite; opacity: .6 }
+#s-quests .qs-panel__art:not(.is-baked) .qs-art__n { display: none }
+@keyframes qs-noise-a { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0 } to { -webkit-mask-position: 690px -690px, 0 0; mask-position: 690px -690px, 0 0 } }
+@keyframes qs-noise-b { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0 } to { -webkit-mask-position: -690px -690px, 0 0; mask-position: -690px -690px, 0 0 } }
+@keyframes qs-noise-c { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0 } to { -webkit-mask-position: 0 -1380px, 0 0; mask-position: 0 -1380px, 0 0 } }
+@media (prefers-reduced-motion: reduce) { #s-quests .qs-panel__art > .qs-art__n { animation: none } }
+#s-quests .qs-panel__tex { inset: 0; background: var(--tex-scratch) center / cover; opacity: .2; mix-blend-mode: lighten }
+#s-quests .qs-panel__scrim { left: 0; right: 0; top: 330px; height: 360px; opacity: .4;
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .6) 50%, rgb(0 0 0 / .9)) }
+#s-quests .qs-panel__style { left: 33px; top: 27px; max-width: 640px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 64px/80px var(--font-display); text-transform: uppercase; color: #fff }
+#s-quests .qs-panel__level { left: 23px; top: 107px; min-width: 194px; width: max-content; height: 118px; display: grid; place-items: center;   /* box grows with wide digits (05): the scratch texture is clipped to the box */
+  font: 400 128px/80px var(--font-display); color: #fff }
+#s-quests .qs-panel__count { left: 33px; top: 534px; height: 82px; display: flex; align-items: flex-end; gap: 14px; white-space: nowrap }
+#s-quests .qs-panel__count b { font: 400 128px/82px var(--font-display); color: #bdbdbd }
+#s-quests .qs-panel__count span { font: 400 40px/26px var(--font-display); color: #8a8a8a; padding-bottom: 2px }
+#s-quests .qs-panel__done { left: 33px; top: 634px; font: 700 18px/27px var(--font-ui); text-transform: uppercase; color: #878787 }
+#s-quests .qs-panel__rank { right: 23px; top: 638px; font: 700 18.1px/19px var(--font-ui); text-transform: uppercase; color: #f6f1eb; white-space: nowrap }
+
+/* Quest List 900 x 688, rows 108 + 8 gap; room around the rows keeps the focus ring unclipped */
+/* tracked count under the list, right edge on the list edge (Figma 978:79742 quest tracking) */
+#s-quests .qs-tracking { position: absolute; left: 883px; top: 912px; width: 900px; height: 36px; margin: 0; text-align: right; white-space: nowrap;
+  font: 400 40px/36px var(--font-display); text-transform: uppercase; color: #acacbb }
+#s-quests .qs-list { --ring-room: calc(3px + var(--focus-gap)); position: absolute; left: calc(883px - var(--ring-room)); top: calc(196px - var(--ring-room));
+  width: 900px; height: 688px; padding: var(--ring-room); box-sizing: content-box; display: flex; flex-direction: column; gap: 8px;
+  overflow-y: auto; overflow-x: hidden; scrollbar-width: none }
+#s-quests .qs-list::-webkit-scrollbar { display: none }
+#s-quests .qs-scroll { left: 1820px; top: 196px; height: 688px }
+#s-quests .qs-row { position: relative; flex: none; display: block; width: 900px; height: 108px; box-sizing: border-box; cursor: pointer;
+  background: var(--tex-scratch) center / cover, #131416f0; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 2px #242424; color: #fff7e1 }
+#s-quests .qs-row > * { position: absolute }
+/* venue art: style colour 30 % in the Figma brush shape 977:75418, then the scrim 977:75421 (.92 -> 0 at 55 %) */
+#s-quests .qs-row__venue { left: 0; top: 0; width: 349px; height: 108px; pointer-events: none; background: color-mix(in srgb, var(--sub) 30%, transparent);   /* Figma 30 %; mask PNG is full alpha */
+  -webkit-mask: url(../assets/img/quests/quest-row-brush.png?v=2) 0 0 / 349px 108px no-repeat; mask: url(../assets/img/quests/quest-row-brush.png?v=2) 0 0 / 349px 108px no-repeat }
+#s-quests .qs-row__scrim { inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(11 16 24 / .92), rgb(11 16 24 / 0) 55%) }
+#s-quests .qs-row__name { left: 20px; top: 12px; width: 688px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 600 24px/36px var(--font-ui); color: #fff7e1 }
+#s-quests .qs-row__obj { left: 20px; top: 44px; width: 688px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 18px/27px var(--font-ui); color: #acacbb }
+/* progress (the one bar the user asked for): frame 600 x 20, track inset 3.5, fill + 3 px end tick */
+#s-quests .qs-row__bar { left: 20px; top: 76px; width: 600px; height: 20px; background: rgb(0 0 0 / .5) }
+#s-quests .qs-row__bar::before { content: ""; position: absolute; left: 3.5px; top: 4px; width: 593px; height: 12px; box-sizing: border-box;
+  background: #4e4e4e; box-shadow: inset 0 0 0 1px #6b6b6b }
+#s-quests .qs-row__bar i { position: absolute; left: 3.5px; top: 4px; width: calc(var(--p, 0) * 5.93px); height: 12px; background: #fff7e1 }   /* --p = 0-100 */
+#s-quests .qs-row__bar::after { content: ""; position: absolute; top: 0; left: calc(3.5px + var(--p, 0) * 5.93px - 1px); width: 2px; height: 20px; background: #fff7e1 }   /* Figma progress tick */
+#s-quests .qs-row__count { right: 20px; top: 44px; height: 48px; display: flex; align-items: flex-end; gap: 0; white-space: nowrap }
+#s-quests .qs-row__count b { font: 400 64px/48px var(--font-display); color: #c9c6b1 }   /* Figma Quest Row count value, user 2026-12-04 */
+#s-quests .qs-row__count small { min-width: 63px; text-align: right; font: 700 22px/26px var(--font-ui); color: #acacbb }   /* Figma count total: 63 px box, right */
+/* Tracked: ribbon 30 x 50 at the top right, notched bottom (Figma 1174:117152 Tracker_badge_new) */
+#s-quests .qs-row__tag { left: 842px; top: 0; width: 30px; height: 50px; background: #f4dd2f;   /* one colour for every style, user 2026-12-04 */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74.53%, 0 100%) }
+/* completed: dark overlay + label in the middle, count goes grey */
+#s-quests .qs-row.is-done .qs-row__count b { background: none; -webkit-text-fill-color: #fff7e1 }   /* Figma: completed rows keep a cream count under the overlay */
+#s-quests .qs-row__done { inset: 0; display: grid; place-items: center; background: rgb(3 3 3 / .8);
+  font: 700 32px/48px var(--font-ui); letter-spacing: 6px; text-transform: uppercase; color: #acacbb }
+/* locked tab: rows read only and dim */
+#s-quests .qs-row.is-locked > :not(.qs-row__venue, .qs-row__scrim) { opacity: .45 }
+#s-quests .qs-row.is-locked .qs-row__count b { background: none; -webkit-text-fill-color: #8a8a8a }
+/* Level 01 = start level, no quests */
+#s-quests .qs-empty { height: 108px; flex: none; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 20px;
+  background: #131416f0; box-shadow: inset 0 0 0 2px #242424 }
+#s-quests .qs-empty b { font: 600 24px/36px var(--font-ui); color: #fff7e1 }
+#s-quests .qs-empty span { font: 400 18px/27px var(--font-ui); color: #acacbb }
+/* locked level = Figma Lock 1174:117057: black 50 % over the panel, lock 96 x 128 (#dac79c, 50 %); count + rank-up hidden */
+#s-quests .qs-panel__lock { inset: 0; opacity: 0; background: rgb(0 0 0 / .5); pointer-events: none; transition: opacity .35s ease-out }   /* fades in / out (user 2026-12-04) */
+#s-quests .qs-panel__lock p { position: absolute; left: 125px; width: 440px; margin: 0; text-align: center; text-transform: uppercase }   /* Figma 1174:117059 / 117058, lock icon hidden there */
+#s-quests .qs-panel__lock-title { top: 282px; font: 700 32px/48px var(--font-ui); letter-spacing: 6px; color: #dac79c }
+#s-quests .qs-panel__lock-note { top: 338px; font: 400 20px/28px var(--font-ui); color: #acacbb }
+#s-quests .qs-panel.is-locked .qs-panel__lock { opacity: 1 }
+@media (prefers-reduced-motion: reduce) { #s-quests .qs-panel__lock { transition: none } }
+#s-quests .qs-panel:is(.is-locked, .is-finished) :is(.qs-panel__count, .qs-panel__done, .qs-panel__rank) { display: none }
+/* every quest done: Cleared stamp (Figma 1174:117127) in place of the count */
+#s-quests .qs-panel__cleared, #s-quests .qs-panel__cleared-note { display: none; left: 33px; margin: 0; white-space: nowrap; text-shadow: 0 0 4px rgb(0 0 0 / .25) }
+#s-quests .qs-panel__cleared { top: 556px; font: 400 80px/51px var(--font-display); text-transform: uppercase; color: #dac79c }
+#s-quests .qs-panel__cleared-note { top: 634px; font: 700 18px/27px var(--font-ui); text-transform: uppercase; color: #878787 }
+#s-quests .qs-panel.is-finished :is(.qs-panel__cleared, .qs-panel__cleared-note) { display: block }
+/* Cleared comes in each time it shows (user 2026-12-04): title tracks in from wide letter-spacing and fades up, note follows.
+   Textured text animates margin / spacing, not transform */
+#s-quests .qs-panel.is-finished .qs-panel__cleared { animation: qs-cleared-in .6s cubic-bezier(.2, .8, .2, 1) .12s both }
+#s-quests .qs-panel.is-finished .qs-panel__cleared-note { animation: qs-cleared-note-in .45s cubic-bezier(.2, .7, .2, 1) .42s both }
+@keyframes qs-cleared-in { from { opacity: 0; letter-spacing: .32em; margin-top: 10px } 60% { opacity: 1 } to { opacity: 1; letter-spacing: 0; margin-top: 0 } }
+@keyframes qs-cleared-note-in { from { opacity: 0; margin-top: 8px } to { opacity: 1; margin-top: 0 } }
+@media (prefers-reduced-motion: reduce) { #s-quests .qs-panel.is-finished :is(.qs-panel__cleared, .qs-panel__cleared-note) { animation: none } }
+/* tab change (screen-quests.js swapIn, user 2026-12-04): panel numbers + rank line rise in, rows slide in from the side
+   of the move with a short stagger; the art dissolves through noise (SVG filter, JS). */
+#s-quests .qs-panel__art.is-out { z-index: 0 }
+#s-quests.qs-swap :is(.qs-panel__level, .qs-panel__count, .qs-panel__rank, .qs-panel__done) { animation: qs-text-in .42s cubic-bezier(.2, .7, .2, 1) both }
+#s-quests.qs-swap .qs-panel__count { animation-delay: .06s }
+#s-quests.qs-swap :is(.qs-panel__rank, .qs-panel__done) { animation-delay: .1s }
+#s-quests.qs-swap .qs-row { animation: qs-row-in .38s cubic-bezier(.2, .7, .2, 1) calc(var(--i, 0) * 32ms) both }
+@keyframes qs-text-in { from { opacity: 0; margin-top: 14px } to { opacity: 1; margin-top: 0 } }   /* margin, not transform: a transform can stop the textured (background-clip: text) digits painting */
+@keyframes qs-row-in { from { opacity: 0; transform: translateX(calc(var(--qs-dir, 1) * 36px)) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { #s-quests.qs-swap :is(.qs-panel__level, .qs-panel__count, .qs-panel__rank, .qs-panel__done, .qs-row) { animation: none } }

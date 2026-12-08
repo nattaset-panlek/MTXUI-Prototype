@@ -52,8 +52,13 @@
   // PlayStation glyphs come in two icon sets (assets/img/pad/ps5 | ps4); body[data-pad] picks one
   let device = "kb", deviceLock = store.get("device", "auto"), psModel = "ps5";
   if (deviceLock === "ps") deviceLock = "ps5";
+  // Platform preset (data/platform.js): Console never draws keyboard glyphs; kb input shows the last pad (Xbox until a pad is used)
+  let lastPad = "xbox", rawDevice = "kb";
   function setDevice(d) {
     if (deviceLock !== "auto") d = deviceLock;
+    rawDevice = d;
+    if (d !== "kb") lastPad = d;
+    else if (window.MTX_PLATFORM?.is("console")) d = lastPad;
     if (d === "ps4" || d === "ps5") { psModel = d; d = "ps"; }
     if (d === device && document.body.dataset.device && document.body.dataset.pad === psModel) return;
     device = d; document.body.dataset.device = d; document.body.dataset.pad = psModel;
@@ -68,8 +73,14 @@
   const start = document.createElement("div");
   start.id = "start";
   start.className = "intro";   // Figma "Intro" 301:44036
-  start.innerHTML = `<p class="intro__press">Press  any button to start</p>
-    ${window.MTX_UI.hintBar({ b: "Quit" }, { cls: "intro__hints" })}`;
+  const renderIntro = () => { start.innerHTML = `<p class="intro__press">${window.MTX_PLATFORM?.text("introPress") || "Press  any button to start"}</p>
+    ${window.MTX_UI.hintBar("intro", { cls: "intro__hints" })}`; };
+  renderIntro();
+  // platform change: intro wording + hints, glyphs (Console: no keyboard glyphs)
+  document.addEventListener("mtx:platform", () => {
+    renderIntro();
+    const d = rawDevice; device = ""; setDevice(d);
+  });
   const titleBg = document.createElement("div");
   titleBg.id = "titleBg"; titleBg.innerHTML = `<div class="tb__arena"></div><div class="tb__crowd"></div><div class="tb__logo"></div>`;
   stage.appendChild(titleBg);
@@ -386,6 +397,8 @@
     const ovl = [window.MTX_OPTIONS, window.MTX_SETTINGS, window.MTX_FRIENDS, window.MTX_CLOBBY, window.MTX_TOUR].find(o => o?.isOpen?.());
     // the Custom Lobby has no Menu / View of its own: Tab / F (Start / Select) still open Options / Friends over it
     if (ovl && !(ovl === window.MTX_CLOBBY && (a === "menu" || a === "view") && !ovl.noLauncher?.())) { ovl.input(a); return; }
+    // Simulate-day event pages: Options (Start) and Friends (Select) stay shut (user 2026-12-04)
+    if ((a === "menu" || a === "view") && (window.MTX_SCREENS?.management || window.MTX_SCREENS?.simulation)?.isEventPageOpen?.()) return;
     if (a === "menu") { window.MTX_OPTIONS?.open?.(); return; }
     if (a === "view") { window.MTX_FRIENDS?.open?.(); return; }
     const s = screens[cur].dataset;
@@ -599,6 +612,22 @@
   addEventListener("pointerup", hintUp, true);
   addEventListener("pointercancel", hintUp, true);
   document.addEventListener("click", e => { if (e.target.closest?.(HINT_SEL) && !e.target.closest(".mode-card__pager")) e.stopPropagation(); }, true);
+  // Mouse: left click = A, right click = B (Back) on every screen; over a card that flips, right click flips it instead (user 2026-12-04).
+  // On window, so it runs after the document listeners: a right click a component already handled (Loadout, event card, offer slot, dev tools) is left alone.
+  addEventListener("contextmenu", e => {
+    if (e.defaultPrevented || editing || layoutEditing || !started || /\b(cmt-on|nav-editing|text-editing)\b/.test(document.body.className)) return;
+    const t = e.target;
+    if (!t?.closest || t.closest("#tools, input, textarea, select, [contenteditable]")) return;   // dev tools and text fields keep the browser menu
+    e.preventDefault();
+    const card = t.closest(".sim-card");
+    if (card && card.querySelector(".sim-card__face--back")) {
+      if (card.matches(".col-ov-card")) { card.click(); return; }   // Compare overlay: both cards flip together
+      const open = card.classList.toggle("is-flipped");
+      if (card.hasAttribute("aria-expanded")) card.setAttribute("aria-expanded", open);
+      return;
+    }
+    keyEv("keydown", "Escape"); keyEv("keyup", "Escape");
+  });
   addEventListener("mousemove", wake);
   $("#fs").addEventListener("click", () => {
     try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast("Fullscreen isn't available here")); }
@@ -742,6 +771,9 @@
       const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
       safePress("sU", ay < -DEAD, "up", "L-stick ↑"); safePress("sD", ay > DEAD, "down", "L-stick ↓");
       safePress("sL", ax < -DEAD, "left", "L-stick ←"); safePress("sR", ax > DEAD, "right", "L-stick →");
+      // R-stick: analog scroll for a list that asks for it (MTX_UI.rStickScroll, set while e.g. the Simulate Day Result is open)
+      const ry = gp.axes[3] || 0;
+      if (Math.abs(ry) > .2) window.MTX_UI?.rStickScroll?.(ry);
     }
     requestAnimationFrame(loop);
   }

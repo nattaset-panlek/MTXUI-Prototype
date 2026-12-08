@@ -21,8 +21,8 @@
   const IMG = "mtx/assets/img/match/";
   const SVG = "mtx/assets/svg/";
   const STYLE_ID = { "Muay Phra Nakhon": "phranakhon", "Muay Chaiya": "south", "Muay Korat": "isan", "Muay Tha Sao": "north", "Muay Lopburi": "west" };
-  const STYLE_NOTE = { phranakhon: "Balanced  ·  counter striking", south: "Fast elbows  ·  close range", isan: "Buffalo punch  ·  heavy power",
-    north: "Quick feet  ·  speed kicks", west: "Clever feints  ·  combinations" };
+  const STYLE_NOTE = { phranakhon: "Balanced counter striking", south: "Fast elbows close range", isan: "Buffalo punch heavy power",
+    north: "Quick feet speed kicks", west: "Clever feints combinations" };
   // decisive-move art cut from the Figma "Style Icon" frames; other styles fall back to the generic decisive icons
   const DECISIVE_ART = { isan: [1, 2, 3, 4].map(i => `${IMG}dec-korat-${i}.png`), phranakhon: [1, 2, 3].map(i => `${IMG}dec-phranakhon-${i}.png`) };
   const decisiveArt = (sid, i) => (DECISIVE_ART[sid] || [1, 2, 3].map(n => `${SVG}moves/move-decisive-${n}.svg`))[i % (DECISIVE_ART[sid]?.length || 3)];
@@ -190,21 +190,21 @@
     const m = match;
     const res = m.result.toLowerCase();
     const total = (m.round - 1) * ROUND_SEC + secs(m.time);
-    const method = m.method === "Decision" ? "Decision" : `${m.method} · Round ${m.round}`;
+    const method = m.method === "Decision" ? "Decision" : `${m.method} Round ${m.round}`;
     api.bind("mdResult").textContent = m.result;
     api.bind("mdResult").dataset.result = res;
-    api.bind("mdMethod").textContent = `${method} · Total time ${mmss(total)}`;
+    api.bind("mdMethod").textContent = `${method} Total time ${mmss(total)}`;
     // method / meta start after the result word (WIN / LOSS / DRAW differ in width), never before x 330
     const x = Math.max(330, 98 + api.bind("mdResult").offsetWidth + 24) + "px";
     api.bind("mdMethod").style.left = api.bind("mdMeta").style.left = x;
-    api.bind("mdMeta").textContent = `${m.modeName || (m.mode === "rank" ? "Ranked" : "Casual")}  ·  Regional Tournament III  ·  ${new Date(m.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}  ·  Match ID MTX-${m.date.slice(2).replace(/-/g, "")}-${String(Math.abs(hash(m.opp)) % 10000).padStart(4, "0")}`;
+    api.bind("mdMeta").textContent = `${m.modeName || (m.mode === "rank" ? "Ranked" : "Casual")} Regional Tournament III ${new Date(m.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} Match ID MTX-${m.date.slice(2).replace(/-/g, "")}-${String(Math.abs(hash(m.opp)) % 10000).padStart(4, "0")}`;
     const rp = api.bind("mdRp");
     rp.textContent = m.mode === "casual" ? "No RP" : `${signed(m.rp)} RP`;
     rp.dataset.result = m.mode === "casual" ? "draw" : m.rp > 0 ? "win" : m.rp < 0 ? "loss" : "draw";
     // cash reward, with the HUD wallet's M after the amount
     api.bind("mdRewards").innerHTML = `+${m.result === "WIN" ? "3,500" : "1,200"}<img src="mtx/assets/svg/icon-m.svg" width="18" height="10" alt="M">`;
     api.bind("mdOppName").textContent = m.opp;
-    api.bind("mdOppSub").textContent = `Opponent  ·  ${m.style}  ·  Regional Tournament III`;
+    api.bind("mdOppSub").textContent = `Opponent ${m.style} Regional Tournament III`;
   }
 
   function roundTabs() {
@@ -250,7 +250,7 @@
         <span>${String(i + 1).padStart(2, "0")}</span>${r ? cell(r[0], r[1], "red") + cell(r[1], r[0], "blue") : "<b>—</b><b>—</b>"}</div>`).join("");
     const [a, b] = sc.total;
     const finish = match.method === "Decision" ? { WIN: "Won on points", LOSS: "Lost on points", DRAW: "Draw on points" }[match.result]
-      : `${match.result === "LOSS" ? "Lost" : "Won"} by ${match.method} · Round ${match.round}`;
+      : `${match.result === "LOSS" ? "Lost" : "Won"} by ${match.method} Round ${match.round}`;
     return `<aside class="md-score" aria-label="Score">
         <h3 class="md-sec">Score</h3>
         <div class="md-score__panel">
@@ -265,8 +265,9 @@
 
   function card(kind, sid, i, s, corner) {
     if (!s) return `<div class="md-card is-empty" aria-label="Empty slot"><span>Empty</span></div>`;
-    const icon = kind === "decisive" ? `<img class="md-card__icon" src="${decisiveArt(sid, i)}" alt="">`
-      : `<img class="md-card__icon" src="mtx/assets/svg/moves/move-hex-${((i + ({ signature: 0, special: 1, perks: 2 })[kind]) % 4) + 1}.svg" alt="">`;   // the Customize move icons (hex symbols)
+    // icon = Skill Frame standard (components/skill-frame.js): Move Slot of the type, perks = Perk Frame (tier by slot, mock)
+    const icon = kind === "perks" ? window.MTX_SKILL_FRAME.html({ type: "perk", tier: (i % 3) + 1, size: 28, cls: "md-card__icon", icon: `mtx/assets/svg/loadout/pf2-icon-${(i % 15) + 1}.svg` })
+      : window.MTX_SKILL_FRAME.html({ type: kind, size: 32, cls: "md-card__icon" });
     const stats = kind === "perks"
       ? `<span class="md-stat md-stat--active"><b>${s[1]}</b><small>Activated</small></span><span class="md-stat"><b>+${s[2]}</b><small>Dmg</small></span>`
       : `<span class="md-stat md-stat--${corner}"><b>${s[1]}</b><small>Landed</small></span><span class="md-stat"><b>${s[2]}</b><small>Used</small></span><span class="md-stat"><b>${s[3]}</b><small>Dmg</small></span>`;
@@ -293,7 +294,7 @@
     header();
     roundTabs();
     api.bind("mdBody").innerHTML = page === "stats" ? statsHtml() : loadoutHtml();
-    api.bind("mdYouSub").textContent = `You  ·  ${PLAYER_LOADOUT.style}  ·  Regional Tournament III`;
+    api.bind("mdYouSub").textContent = `You ${PLAYER_LOADOUT.style} Regional Tournament III`;
     api.$$("#s-matchdetail [data-md-page]").forEach(t => {
       const on = t.dataset.mdPage === page;
       t.classList.toggle("is-active", on);

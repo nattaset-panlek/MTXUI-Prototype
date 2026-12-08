@@ -1,0 +1,370 @@
+/* Tactical Loadout overlay (screen-loadout.js).
+   Figma eKm2meOcqHG0cFBt4eoWQr page Prototype: Style preset v2 Profile 719:28883, Inventory 719:29474,
+   TSP 01 Hub 726:39699, Perk 02-06b (719:28292 ... 719:88261), Special 07/08, Decisive 09/10.
+   Every box below is in Figma frame pixels (1920 x 1080). Square corners, Industry font. */
+.tl { position: absolute; inset: 0; z-index: 991; overflow: hidden; background: #101318; color: #f6f1eb; font-family: var(--font-ui);
+  --prism: linear-gradient(90deg, #f3eed0, #e4b996 25%, #766ab2 50%, #5a8dc2 75%, #8bcab2) }
+.tl[hidden] { display: none }
+.tl * { box-sizing: border-box }
+.tl .abs, .tl-abs { position: absolute }
+.tl-up { text-transform: uppercase }
+
+/* ---- background: cc-style-bg + #0b1018 35 % + vertical shade, bottom shade (cc__bg / cc__shade) */
+.tl-bg { position: absolute; inset: 0; background: url(../assets/img/cc-style-bg.webp) center/cover }
+.tl-bg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#16181f, rgb(22 24 31 / .4) 30%, rgb(22 24 31 / .4) 70%, #16181f), rgb(11 16 24 / .35) }
+.tl-shade { position: absolute; left: -160px; top: 720px; width: 2240px; height: 360px; background: linear-gradient(rgb(21 23 30 / 0), rgb(21 23 30 / .95)) }
+.tl-hubart { position: absolute; inset: 0; pointer-events: none }
+.tl-hubart__icon { position: absolute; left: -620px; top: -14px; width: 1580px; height: 1580px; opacity: .1 }
+.tl-hubart__fighter { display: none; position: absolute; left: 1163px; top: 263px; width: 556px; height: 1026px; object-fit: cover; object-position: top }
+
+/* ---- breadcrumb (60,14) */
+.tl-crumb { position: absolute; left: 60px; top: 14px; height: 23px; display: flex; gap: 12px; align-items: center; font: 600 15px/23px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb; white-space: nowrap }
+.tl-crumb b { font-weight: 700; color: #f4dd2f } .tl-crumb em { font-style: normal; font-weight: 700; color: #f6f1eb }
+
+/* ---- tab bar (60,56): LT 28 px, 12 px, tabs with 4 px gaps, 12 px, RT */
+.tl-tabs { position: absolute; left: 60px; top: 56px; height: 48px; display: flex; align-items: center; gap: 4px }
+.tl-tabs > .glyph:first-child { margin-right: 8px } .tl-tabs > .glyph:last-child { margin-left: 8px }
+.tl-tabs .glyph { --g: 28px }
+.tl-tab { height: 48px; display: grid; place-items: center; padding: 0; background: var(--tex-scratch) center/cover, #16181f; background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 0 0 1px #4e4e4e; font: 400 24px/1 var(--font-display); text-transform: uppercase; color: #f6f1eb; white-space: nowrap; cursor: pointer }
+.tl-tab.is-active { background: var(--tex-scratch) center/cover, #f4dd2f; box-shadow: none; color: #16181f }
+
+/* ---- wallet = core Player HUD (tpl-player-hud wallet + rpoint), Figma 1448,49 412 x 62: Credit | Money | R Point | Tickets */
+.tl .player-hud.tl-wallet { right: 60px; top: 49px; z-index: 2 }
+.tl .tl-wallet .wallet { width: 412px }
+.tl .tl-wallet .wallet__rpoint { order: 1 } .tl .tl-wallet .wallet__tickets { order: 2 }
+.tl .tl-wallet i.wallet__rpoint { order: 1 } .tl .tl-wallet i.wallet__tickets { order: 2 }
+
+/* ---- hint bar (60,1012), 32 px between hints */
+.tl .hint-bar.tl-hints { left: 60px; top: 1012px; bottom: auto; height: 28px; gap: 32px }
+
+/* ---- Profile / Inventory placeholder (content TBD 60,150 1800 x 828) */
+.tl-tbd { position: absolute; left: 60px; top: 150px; width: 1800px; height: 828px; background: rgb(0 0 0 / .55); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08) }
+.tl-tbd h2 { position: absolute; left: 0; right: 0; top: 338px; margin: 0; text-align: center; font: 400 48px/44px var(--font-display); text-transform: uppercase; color: #fff }
+.tl-tbd p { position: absolute; left: 0; right: 0; top: 439px; letter-spacing: -.25px; margin: 0; text-align: center; font: 500 20px/28px var(--font-ui); color: #8a8a8a }
+
+/* =========================================================== HUB */
+/* style switcher (slanted slices) 60,150 1800 x 96 */
+.tl-sw { position: absolute; left: 60px; top: 150px; width: 1800px; height: 96px; overflow: hidden; background: rgb(11 13 18 / .92) }
+.tl-sw__icon { position: absolute; left: 300px; top: -70px; width: 240px; height: 240px; opacity: .18 }
+.tl-sw__name { position: absolute; left: 29px; top: 10px; height: 88px; display: flex; align-items: center; font: 700 58px/1 var(--font-ui); text-transform: uppercase; color: #f6f1eb; white-space: nowrap }
+.tl-sw__req { position: absolute; left: 31px; top: 66px; font: 600 14px/1 var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
+.tl-slices { position: absolute; left: 900px; top: 0; height: 96px; display: flex }
+.tl-slice { position: relative; flex: none; width: 150px; height: 96px; margin-right: -22px; transition: width .2s ease;
+  clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%) }   /* contents never spill onto the next slice while it resizes */
+.tl-slice__shape { position: absolute; inset: 0; background: rgb(255 255 255 / .1); clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); opacity: 0; transition: opacity .2s ease }
+.tl-slice__icon { position: absolute; left: 53px; top: 26px; width: 44px; height: 44px; transition: left .2s ease, top .2s ease, width .2s ease, height .2s ease }
+.tl-slice__icon img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .2s ease }
+.tl-slice__icon img.is-sel { opacity: 0 } .tl-slice.is-sel .tl-slice__icon img.is-sel { opacity: 1 }
+.tl-slice__name { position: absolute; left: 120px; top: 33px; height: 30px; font: 700 20px/30px var(--font-ui); text-transform: uppercase; white-space: nowrap; color: #f6f1eb; opacity: 0; transition: opacity .12s ease }
+.tl-slice__lock { position: absolute; left: 108px; top: 10px; width: 12px; height: 16px; transition: left .2s ease }
+.tl-slice.is-locked .tl-slice__icon { opacity: .35 }
+.tl-slice.is-sel { width: 330px }
+.tl-slice.is-sel .tl-slice__shape { opacity: 1 }
+.tl-slice.is-sel .tl-slice__icon { left: 46px; top: 18px; width: 60px; height: 60px }
+.tl-slice.is-sel .tl-slice__name { opacity: 1; transition-delay: .18s }
+.tl-slice.is-sel .tl-slice__lock { left: 288px }
+
+.tl-vl { position: absolute; margin-top: 5px; font: 700 28px/42px var(--font-ui); text-transform: uppercase; white-space: nowrap }
+.tl-vl small { display: block; margin-top: 2px; font: 600 14px/21px var(--font-ui); letter-spacing: 1px; color: #acacbb }
+.tl-hub.is-locked .tl-hub__body { opacity: .35 }
+
+/* perk diamond cluster (top / right / left / bottom centres) */
+.tl-pc { position: absolute; transform: translate(-50%, -50%) }
+.tl-pc > img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+
+/* =========================================================== D-pad cluster (sub: 250,169 563 x 640, hub: scale .72) */
+.tl-cl { position: absolute; width: 563px; height: 640px; transform-origin: 0 0 }
+.tl-cl__dpad { position: absolute; left: 119px; top: 119px; width: 325px; height: 325px }
+.tl-key { position: absolute; width: 38px; height: 38px; display: grid; place-items: center; background: #fff; color: #000; font: 800 24px/1 var(--font-ui) }
+.tl-slot { position: absolute; width: 188px; height: 188px }
+.tl-slot > img, .tl-slot > svg { position: absolute; left: 0; top: 0; width: 188px; height: 188px; overflow: visible }
+.tl-slot > .tl-ring, .tl-slot > .tl-dim { display: none; pointer-events: none }
+.tl-slot.is-focused > .tl-ring { display: block }
+.tl-cl.is-choosing .tl-slot:not(.is-focused) > .tl-dim { display: block }
+
+/* =========================================================== submenu */
+.tl-head { position: absolute; top: 112px; height: 24px; display: flex; gap: 16px; align-items: baseline; white-space: nowrap; text-transform: uppercase; letter-spacing: 1px }
+.tl-head[hidden] { display: none }
+.tl-head b { font: 700 16px/24px var(--font-ui); color: #f6f1eb } .tl-head span { font: 600 14px/21px var(--font-ui); color: #acacbb }
+
+/* perk slot list 60,150: 4 cards 942 x 198, 12 px apart */
+.tl-list { position: absolute; left: 60px; top: 150px; width: 942px; height: 828px }
+.tl-card { position: absolute; left: 0; width: 942px; height: 198px; background: rgb(0 0 0 / .72); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); transition: opacity .15s }
+.tl-card.is-empty { background: rgb(0 0 0 / .45) }
+.tl-list.is-choosing .tl-card:not(.is-target) { opacity: .35 }
+.tl-card__art { position: absolute; left: 99px; top: 99px }
+.tl-card__art > img { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) }
+.tl-card__kind { position: absolute; left: 212px; top: 16px; font: 600 12px/18px var(--font-ui); letter-spacing: 1.5px; text-transform: uppercase }
+.tl-card__name { position: absolute; left: 212px; top: 31px; font: 700 28px/42px var(--font-ui); text-transform: uppercase; white-space: nowrap }
+.tl-card__rule { position: absolute; left: 212px; top: 68px; width: 684px; height: 1px; background: rgb(255 255 255 / .15) }
+.tl-card__fx { position: absolute; left: 212px; top: 79px; width: 684px; margin: 0; font: 600 15px/20px var(--font-ui); letter-spacing: -.2px; color: #acacbb }
+.tl-card__draw { position: absolute; left: 212px; top: 153px; letter-spacing: -.2px; margin: 0; font: 600 14px/21px var(--font-ui); color: #ff4060; white-space: nowrap }
+/* empty slot (MTX / Perk Empty Slot 726:41350): 14 px hatch, 5 px #151515 inner edge, plus in a diamond */
+.tl-empty { position: absolute; inset: 0; overflow: hidden;
+  background: repeating-linear-gradient(-45deg, transparent 0 8.9px, rgb(255 255 255 / .05) 8.9px 10.3px); box-shadow: inset 0 0 0 5px #151515 }
+.tl-empty__slot { position: absolute; left: 24px; top: 23px; font: 600 11px/17px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
+.tl-empty__box { position: absolute; left: 425px; top: 12px; width: 92px; height: 92px }
+.tl-empty__box::before { content: ""; position: absolute; left: 50%; top: 50%; width: 64.5px; height: 64.5px; border: 2px solid #6e6e7a; transform: translate(-50%, -50%) rotate(45deg) }
+.tl-empty__box::after { content: ""; position: absolute; left: 50%; top: 50%; width: 39.6px; height: 39.6px; background: rgb(147 147 147 / .4); transform: translate(-50%, -50%) rotate(45deg) }
+.tl-empty__plus { position: absolute; left: 459px; top: 46px; width: 24px; height: 24px; z-index: 1;
+  background: linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .55)) center/2.88px 24px no-repeat, linear-gradient(rgb(255 255 255 / .55), rgb(255 255 255 / .55)) center/24px 2.88px no-repeat }
+.tl-empty__t { position: absolute; left: -2px; right: -2px; top: 104px; text-align: center; font: 700 24px/36px var(--font-ui); letter-spacing: 3px; text-transform: uppercase; color: #6e6e7a }
+.tl-empty__h { position: absolute; left: -2px; right: -2px; top: 142px; text-align: center; font: 600 14px/21px var(--font-ui); color: #6e6e7a }
+
+/* focus ring (225:146406): 2 px Selected Prismatic, 6 px outside, r 3 */
+.tl-focus { position: absolute; pointer-events: none; z-index: 4; border-radius: 3px; padding: 2px; background: var(--prism);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+/* 2 px ring + the global focus gap (--focus-gap, user 2026-11-24) */
+.tl-focus--card, .tl-focus--cell { inset: calc((2px + var(--focus-gap)) * -1) }
+/* slot being filled (Choosing): 3 px prismatic edge + 6 px bar + tag */
+.tl-target { position: absolute; inset: 0; pointer-events: none; z-index: 3 }
+.tl-target::before { content: ""; position: absolute; inset: 0; padding: 3px; background: var(--prism);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+.tl-target::after { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: linear-gradient(#f3eed0, #e4b996 25%, #766ab2 50%, #5a8dc2 75%, #8bcab2) }
+.tl-target__tag { position: absolute; left: 812px; top: 12px; width: 118px; height: 26px; display: grid; place-items: center; background: #f4dd2f; font: 700 12px/18px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #16181f }
+
+/* grid 1032,150: 5 x 5 cells 156 px, 12 px gaps */
+.tl-grid { position: absolute; left: 1032px; top: 150px; width: 828px; height: 828px; transition: opacity .15s }
+.tl-grid.is-idle { opacity: .4 }
+.tl-cell { position: absolute; width: 156px; height: 156px }
+.tl-cell__base { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(154 158 168 / .27), rgb(154 158 168 / 0) 95%), #000; box-shadow: inset 0 0 0 1px #9a9ea8 }
+.tl-cell__corner { position: absolute; left: 1px; top: 80px; width: 154px; height: 48px }
+.tl-cell__bar { position: absolute; left: 1px; bottom: 1px; width: 154px; height: 28px; display: grid; place-items: center; background: #141619; border-radius: 0;
+  font: 700 12px/15px var(--font-ui); text-transform: uppercase; color: #f6f1eb; white-space: nowrap; overflow: hidden }
+.tl-cell__eq { position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--tc, #f4dd2f) }
+.tl-cell__art { position: absolute; left: 78px; top: 64px }
+.tl-cell__art > img { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) }
+.tl-cell__move { position: absolute; left: 30px; top: 14px; width: 96px; height: 96px }
+.tl-cell__num { width: 32px; height: 32px; left: 116px; top: 8px; font-size: 20px }
+.tl-cell__dim { position: absolute; inset: 0; background: rgb(0 0 0 / .5) }
+.tl-cell__lock { position: absolute; left: 122px; top: 10px; width: 24px; height: 28px }
+.tl-cell.is-locked .tl-cell__art, .tl-cell.is-locked .tl-cell__move { opacity: .4 }
+.tl-cell--null { background: rgb(0 0 0 / .28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) }
+
+/* move detail (60,750 942 x 228) */
+.tl-detail { position: absolute; left: 60px; top: 750px; width: 942px; height: 228px; background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 18%, transparent), transparent 60%), rgb(0 0 0 / .72);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08) }
+.tl-detail img { position: absolute; left: 24px; top: 44px; width: 140px; height: 140px }
+.tl-detail h3 { position: absolute; left: 190px; top: 58px; margin: 0; font: 700 42px/63px var(--font-ui); text-transform: uppercase; white-space: nowrap }
+.tl-detail p { position: absolute; left: 190px; top: 117px; margin: 0; font: 600 16px/24px var(--font-ui); color: #acacbb }
+
+/* perk info card (MTX / Perk Info Card 719:89368), 16 px left of the focused cell; reuses .skill-detail */
+.tl .skill-detail.tl-info { top: 117px; z-index: 6; --style-color: var(--tc); --style-fg: #16181f; animation: none }
+.tl-info::before { content: ""; position: absolute; inset: 0; background: #060606 }
+.tl-info::after { content: ""; position: absolute; inset: 1px; background: var(--tex-scratch) center/cover; opacity: .25; box-shadow: inset 0 0 0 2px #d4d4d4; pointer-events: none }
+.tl-info .skill-detail__kind, .tl-info .skill-detail__card { z-index: 1 }
+.tl-info .skill-detail__kind { left: 35px; top: 32px; color: #cecece; background: none; -webkit-text-fill-color: currentColor }
+.tl-info .skill-detail__card { background: #0b1018 }
+.tl-info .skill-detail__card::before { content: ""; position: absolute; left: 1px; top: -107px; width: 486px; height: 817px; background: var(--tex-scratch) center/cover; opacity: .25; box-shadow: inset 0 0 0 2px #999; pointer-events: none }
+.tl-info .skill-detail__art { left: 7px; top: -30px; width: 474px; height: 266px; overflow: visible }
+.tl-info .skill-detail__art > img { box-shadow: inset 0 0 0 3px #5b5b5b; outline: 3px solid #5b5b5b; outline-offset: -3px }
+.tl-info .skill-detail__art .slash { display: none }
+.tl-info .skill-detail__score { right: 16px; top: 256px; gap: 6px; padding: 0 7px 0 6px; font-size: 17px }
+.tl-info .skill-detail__score b { font-weight: 800; font-size: 16px }
+.tl-info .skill-detail__title { left: 24px; top: 300px }
+.tl-info .skill-detail__desc { left: 22px; top: 448px; padding: 0 }
+.tl-lv { position: absolute; left: 21px; top: 14px; display: flex; gap: 4px }
+.tl-lv span { width: 64px; height: 28px; display: grid; place-items: center; box-shadow: inset 0 0 0 1px #acacbb; font: 700 11px/17px var(--font-ui); text-transform: uppercase; color: #acacbb }
+.tl-lv span.is-on { background: #f4dd2f; box-shadow: none; color: #16181f }
+.tl-lv__sr { position: absolute; left: 311px; top: 6px; display: flex; align-items: center; gap: 19px; font: 700 13px/20px var(--font-ui); text-transform: uppercase; color: #acacbb }
+.tl-lv__sr .glyph { --g: 25px; margin: 0 }
+.tl-info .skill-detail__desc p.tl-info__fx { position: absolute; left: 21px; top: 59px; width: 360px; letter-spacing: -.2px; font: 400 15px/20px var(--font-ui); text-transform: none; color: #c1c1c1 }
+.tl-info .skill-detail__desc p.tl-info__draw { position: absolute; left: 21px; top: 130px; font: 700 13px/20px var(--font-ui); text-transform: none; color: #ff4060; margin: 0 }
+.tl-info .skill-detail__actions { top: 645px; gap: 18px }
+.tl-info__equip { position: relative; width: 158px; height: 39px; display: flex; align-items: center; background: #16181f; box-shadow: inset 0 0 0 1px #3a3d4f; border-radius: 19px }
+.tl-info__equip i { position: absolute; left: 5px; top: 5px; width: 29px; height: 29px; border-radius: 50%; background: #2a2c33 url(../assets/svg/icon-check-light.svg) center/15px no-repeat }
+.tl-info__equip span { position: absolute; left: 41px; right: 12px; text-align: center; font: 400 19px/22px var(--font-display); text-transform: uppercase; color: #acacbb }
+.tl-info .hint-inline { display: flex; align-items: center; gap: 8px; font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
+
+/* ---- transitions (screen-loadout.js animate): page / tab slide, hub -> submenu, slots <-> grid, info card */
+@keyframes tl-x { from { opacity: 0 } }
+@keyframes tl-in { from { opacity: 0 } }
+@keyframes tl-fade { from { opacity: .55 } }
+@keyframes tl-pop { from { opacity: 0 } }
+@keyframes tl-card { from { opacity: 0 } }
+.tl-anim-x :is(.tl-tbd, .tl-hub, .tl-list, .tl-grid, .tl-cl, .tl-detail, .tl-head, .tl-crumb) { animation: tl-x .2s ease-out both }
+.tl-anim-in :is(.tl-list, .tl-grid, .tl-cl, .tl-detail, .tl-head, .tl-crumb, .tl-tabs) { animation: tl-in .2s ease-out both }
+.tl-anim-mode :is(.tl-grid, .tl-list, .tl-cl, .tl-detail) { animation: tl-fade .15s ease-out both }
+.tl-anim-mode :is(.tl-focus, .tl-target, .tl-slot.is-focused > .tl-ring) { animation: tl-pop .12s ease-out both }
+.tl .skill-detail.tl-info.is-in { animation: tl-card .18s ease-out both }
+.tl-hints .hint { transition: opacity .15s }
+@media (prefers-reduced-motion: reduce) { .tl *, .tl-slice, .tl-slice * { animation: none !important; transition: none !important } }
+
+/* persistent info card: lerps to the focused cell, text crossfades on a new item, effect crossfades on a new level */
+.tl .skill-detail.tl-info { transition: left .22s cubic-bezier(.2, .8, .2, 1) }
+@keyframes tl-swap { from { opacity: 0 } }
+.tl-info.is-swap :is([data-i], .tl-lv, .skill-detail__art img) { animation: tl-swap .2s ease-out both }
+.tl-info.is-lv :is([data-i="fx"], [data-i="draw"]) { animation: tl-swap .16s ease-out both }
+.tl-info [hidden] { display: none !important }
+.tl-info__equip.is-off { opacity: .4 }
+
+/* 2026-11-12: effect numbers coloured; move detail panel gets the Flower Thai tile (228 px, opacity .07) */
+.tl .tl-num { font-weight: inherit; color: var(--status-buff) } .tl .tl-num--cond { color: #ffb547 }
+.tl-detail::before { content: ""; position: absolute; inset: 0; background: url(../assets/svg/loadout/flower-thai-tile.svg) 0 0 / 228px 228px repeat-x; opacity: .07; pointer-events: none }
+
+/* =========================================================== PROFILE (view only)
+   Figma Profile v2 C+ 727:82180, placed in the shell 719:28883 as 727:83049. Text boxes = Figma text node boxes. */
+.tl-pf { position: absolute; inset: 0; pointer-events: none }
+.tl-anim-x .tl-pf { animation: tl-x .2s ease-out both }
+.tl-pf__fighter { position: absolute; left: 668px; top: 149px; width: 584px; height: 1076px; object-fit: cover; object-position: top }
+.tl-pf__card, .tl-pf__panel { position: absolute; top: 150px; height: 828px; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
+.tl-pf__card { left: 60px; width: 460px; background: rgb(0 0 0 / .5) }
+.tl-pf__panel { left: 1360px; width: 500px; background: rgb(0 0 0 / .45) }
+.tl-pf__tex { position: absolute; inset: 0; width: 100%; height: 100% }
+.tl-pf__rule { position: absolute; height: 1px; background: rgb(255 255 255 / .12) }
+.tl-pf__t { position: absolute; white-space: nowrap; color: #f6f1eb; font: 600 13px/13px var(--font-ui); text-transform: uppercase }
+.tl-pf__t.is-r { text-align: right } .tl-pf__t.is-c { text-align: center }
+.tl-pf__lbl { color: #9aa3ad }
+.tl-pf__name { font: 400 64px/45px var(--font-display); height: 46px }
+.tl-pf__title { font: 500 14px/22px var(--font-ui); letter-spacing: 2px; color: #9aa3ad }
+.tl-pf__ovr { font: 700 180px/190px var(--font-ui); background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .1)), linear-gradient(100deg, #f2df57 0%, #f3ad3b 82%, #f2df57 98%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.tl-pf__v24 { font: 700 24px/38px var(--font-ui); text-transform: none }
+.tl-pf__v32 { font: 700 32px/38px var(--font-ui) }
+.tl-pf__v22 { font: 700 22px/38px var(--font-ui) }
+.tl-pf__lv { font: 700 36px/42px var(--font-ui) }
+.tl-pf__head { font: 700 24px/13px var(--font-ui); color: #f5f5f5 }
+.tl-pf__rk.is-lg, .tl-pf__bl { font-size: 15px }
+/* style levels: segmented strip with E / S / R chips (727:82976) */
+.tl-pf__strip { position: absolute; left: 84px; top: 626px; width: 412px; height: 72px; background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18) }
+.tl-pf__chip { position: absolute; top: 644px; width: 36px; height: 36px; display: grid; place-items: center; font: 600 22px/1 var(--font-ui); font-style: normal; color: #f6f1eb }
+.tl-pf__chip.is-light { color: #16181f }
+.tl-pf__div { position: absolute; top: 640px; width: 1px; height: 44px; background: rgb(255 255 255 / .18) }
+/* championship belts: 74 px slots, belt bar 53 x 13 */
+.tl-pf__belt { position: absolute; top: 880px; width: 74px; height: 74px; background: rgb(0 0 0 / .25); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
+.tl-pf__belt b { position: absolute; left: 10px; top: 30px; width: 53px; height: 13px }
+.tl-pf__badge { position: absolute; top: 396px; width: 64px; height: 64px; object-fit: contain }
+.tl-pf__ach { position: absolute; top: 526px; width: 76px; height: 76px }
+/* last fight card */
+.tl-pf__last { position: absolute; left: 1384px; top: 840px; width: 452px; height: 124px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
+.tl-pf__last img { position: absolute; inset: 0; width: 100%; height: 100% }
+.tl-pf__lhead { font: 600 12px/18px var(--font-ui); color: #9aa3ad }
+.tl-pf__win { font: 600 38px/57px var(--font-ui); color: #f4dd2f }
+.tl-pf__ml { font: 600 11px/17px var(--font-ui); color: #9aa3ad }
+.tl-pf__mv { font: 600 18px/27px var(--font-ui) }
+/* Industry sits about .155 em higher in the browser than in Figma (measured on every text box); Modi Thorson matches */
+.tl-pf__t:not(.tl-pf__name) { padding-top: .155em } .tl-pf__chip { padding-top: 7px }
+
+/* =========================================================== HUB B (TSP Hub B 740:109350): categories picked on the hub
+   Left: Special 168,290 / Decisive 583,290 (D-pad clusters at .72), Signature 2,533, Perk 398,572.
+   Right: grid header 1032,262, grid 1032,296 (5 x 5 cells, 3 rows visible, scrolls), panel 1032,800. */
+.tl-numpad, .tl-sg, .tl-dring { position: absolute }
+.tl-numpad { pointer-events: none }
+.tl-dring { z-index: 3; pointer-events: none; overflow: visible }
+.tl-hub .tl-slot, .tl-pc, .tl-sg { cursor: pointer }
+.tl-vl--sg { font-size: 24px; line-height: 36px }
+.tl-vl--pk small { margin-top: -4px }
+.tl-head.tl-ghead { left: 1032px; top: 262px }
+/* grid viewport: 6 px margin all round so the focus ring (5 px out) is not clipped; 2 rows of scroll */
+.tl-gv { position: absolute; left: 1026px; top: 290px; width: 840px; height: 504px; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain }
+.tl-gv::-webkit-scrollbar { display: none }
+.tl-gv > .tl-grid { position: relative; left: auto; top: auto; margin: 6px }
+.tl-gv.is-idle { opacity: .4 }
+.tl .scrollbar.tl-gsb { z-index: 2 }
+.tl-cell__pad { position: absolute; left: 120px; top: 12px }
+/* perk panel = the list card at 828 / 942 */
+.tl-ppanel { position: absolute; left: 1032px; top: 800px; width: 942px; height: 198px; transform: scale(.87898); transform-origin: 0 0 }
+.tl-ppanel .tl-card { top: 0 }
+/* move panel (detail 740:119765 / 740:118193): 18 % glow in the category colour, Flower Thai tile .07 */
+.tl-mdet { position: absolute; left: 1032px; top: 800px; width: 828px; height: 200px; overflow: hidden;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 18%, transparent), transparent 60%), rgb(0 0 0 / .72); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08) }
+.tl-mdet::before { content: ""; position: absolute; inset: 0; background: url(../assets/svg/loadout/flower-thai-tile.svg) 0 0 / 200px 200px repeat-x; opacity: .07; pointer-events: none }
+.tl-mdet img { position: absolute; left: 21px; top: 39px; width: 123px; height: 123px }
+.tl-mdet h3 { position: absolute; left: 167px; top: 45px; margin: 0; padding-top: .155em; font: 700 36.92px/55.74px var(--font-ui); text-transform: uppercase; white-space: nowrap; color: #f6f1eb }
+.tl-mdet p { position: absolute; left: 167px; top: 101px; margin: 0; padding-top: .155em; font: 600 14.06px/21.24px var(--font-ui); color: #acacbb; white-space: nowrap }
+/* transitions: opacity only, only when the view changes */
+.tl-anim-cat :is(.tl-ghead, .tl-gv, .tl-ppanel, .tl-mdet) { animation: tl-x .18s ease-out both }
+.tl-anim-mode :is(.tl-gv, .tl-ppanel, .tl-mdet, .tl-dring) { animation: tl-fade .15s ease-out both }
+/* info card Equip = Accept Button / 06 Pill Primary 280 x 48 (740:114191), Close hint 20 px right of it */
+.tl-info .skill-detail__actions { gap: 20px }
+.tl-info .btn-cta--detail { --cta-h: 48px; width: 280px; min-width: 280px; margin-top: -4px }
+.tl-info .btn-cta.is-off { opacity: .4 }
+.tl-info .btn-cta--detail .btn-cta__label { font-size: 30px }
+.tl-sdim { position: absolute; z-index: 2; background: rgb(0 0 0 / .7); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: none }
+/* group first, then slot (741:60422): level 1 group ring, levels 2-3 fade the other groups to 30 % */
+.tl-grp { position: absolute; inset: 0; pointer-events: none; transition: opacity .15s ease-out }
+.tl-grp > * { pointer-events: auto }
+.tl-grp.is-faded { opacity: .3 }
+.tl-gring { z-index: 3 }
+/* focus ring move = Skill Tree focus (.tnode__focus, screens.css): new ring grows 90 -> 100 % + fades in, old one fades out, .14 s */
+@keyframes tl-ring-in { from { opacity: 0; transform: scale(.9) } }
+@keyframes tl-ring-out { to { opacity: 0; transform: scale(.9) } }
+.tl-dring, .tl-focus { transform-origin: 50% 50% }
+.tl-dring.is-in, .tl-focus.is-in { animation: tl-ring-in .14s ease-out both }
+.tl-dring.is-out, .tl-focus.is-out { animation: tl-ring-out .14s ease-out forwards; pointer-events: none }
+/* equipped slot tag on grid cells (user 2026-11-13): which slot the item sits in, in the category colour */
+.tl-tag { position: absolute; left: 116px; top: 8px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center;
+  background: #0b0d12; box-shadow: inset 0 0 0 2px var(--tc) }
+.tl-tag .glyph { --g: 24px; margin: 0 }
+.tl-tag__key { font: 800 18px/1 var(--font-ui); color: #fff }
+.tl-cell.is-locked .tl-tag { opacity: .6 }
+/* signature slot keys on the hub (face button / keyboard I U L K) */
+.tl-sgkey { position: absolute; z-index: 1; transform: translate(-50%, -50%); pointer-events: none; display: grid; place-items: center }
+.tl-sgkey .glyph { --g: 26px; margin: 0 }
+.tl-sgkey .tl-tag__key { width: 26px; height: 26px; display: grid; place-items: center; background: #f6f1eb; color: #16181f; font-size: 16px }
+/* Signature centre = face buttons in a diamond (replaces the per-slot keys) */
+.tl-facekeys { width: 88px; height: 88px }
+.tl-fk { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center }
+.tl-fk .glyph { --g: 26px; margin: 0 }
+.tl-fk .tl-tag__key { width: 26px; height: 26px; display: grid; place-items: center; background: #f6f1eb; color: #16181f; font-size: 16px }
+/* slot tags = shared key-hint glyphs (white cut-out), no own chip (overrides the earlier .tl-tag box) */
+.tl-tag { left: 118px; top: 8px; width: 30px; height: 30px; background: none; box-shadow: none }
+.tl-tag .glyph, .tl-fk .glyph { --g: 26px; margin: 0 }
+
+/* focus frame: same flowing colours as every focus ring (base.css ring-flow, user 2026-11-24) */
+.tl-focus { background: var(--grad-focus-flow); background-size: 200% 100%; animation: ring-flow var(--focus-flow-s) linear infinite }
+.tl-focus.is-in { animation: tl-ring-in .14s ease-out both, ring-flow var(--focus-flow-s) linear infinite }
+.tl-focus.is-out { animation: tl-ring-out .14s ease-out forwards, ring-flow var(--focus-flow-s) linear infinite }
+@media (prefers-reduced-motion: reduce) { .tl-focus { animation: none } }
+
+/* ==== Status text colours: OFF for now (user, 2026-12-03) ====
+   Only #3fd28b numbers stay; the condition colour is off (remove this block to turn it back on). Drawback (flaw) text is white. */
+.tl .tl-num--cond { color: inherit }
+.tl-info .skill-detail__desc p.tl-info__draw { color: #fff }
+/* condition values ([[ ]] in the data): underline instead of a colour */
+.tl .tl-num--cond { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* condition values ([[ ]] in the data = the bracketed part): bold + underlined (user, 2026-12-04) */
+.tl .tl-num--cond { font-weight: 700 }
+
+/* =========================================================== HUB B v2 = "TSP Hub B flow 1 Left slot selected" 1174:118308 (2026-12-04)
+   Four equal clusters in one row (loadout summary 1174:118478, centres y 459.6), grid strip below (grid-col 1174:122215:
+   13 x 2 visible at 60,700, 128 px Skill Slot cells), sub header 60,667.5, scrollbar 1870,700. No side panel. */
+/* style switcher: scratch texture (bg-texture, screen 20 %), flat white slice fills, style keys at both ends of the slices */
+.tl-sw::before { content: ""; position: absolute; left: 0; top: -165px; width: 1800px; height: 1012px; background: var(--tex-scratch) center/cover; mix-blend-mode: screen; opacity: .2; pointer-events: none }
+.tl-slice__shape { opacity: 1; background: rgb(255 255 255 / .12); transition: background-color .2s ease }
+.tl-slice.is-locked .tl-slice__shape { background: rgb(255 255 255 / .07) }
+.tl-slice.is-sel .tl-slice__shape { background: rgb(255 255 255 / .1) }
+.tl-sw__key { position: absolute; top: 36px; width: 42px; height: 24px; display: grid; place-items: center; z-index: 1 }
+.tl-sw__key.is-l { left: 846px } .tl-sw__key.is-r { left: 1742px }
+.tl-sw__key .glyph { --g: 28px; margin: 0 }
+/* Perk Frame (pf2-*): Base box B x B, parts placed in B units by screen-loadout.js pfArt() */
+.tl-pf2 { position: absolute; display: block; pointer-events: none }
+.tl-pf2__p { position: absolute; max-width: none }
+.tl-pf2__plus { position: absolute; left: 50%; top: 50%; width: calc(var(--b) * .2435); height: calc(var(--b) * .2435); transform: translate(-50%, -50%);
+  background: linear-gradient(#6e6e7a, #6e6e7a) center / 100% calc(var(--b) * .0403) no-repeat, linear-gradient(#6e6e7a, #6e6e7a) center / calc(var(--b) * .0403) 100% no-repeat }
+.tl-pc { width: 0; height: 0 }
+.tl-pc > .tl-pf2 { pointer-events: auto; cursor: pointer }
+/* grid sub header: names the selected group (PERK 24 px, cap top at 667.5) */
+.tl-ghead { position: absolute; left: 60px; top: 663px; height: 30px; font: 700 24px/30px var(--font-ui); text-transform: uppercase; color: #fff; white-space: nowrap }
+/* grid viewport: 6 px margin all round for the focus ring; 2 rows visible, the third scrolls in */
+.tl-gv { left: 54px; top: 694px; width: 1812px; height: 291px }
+.tl-gv > .tl-grid { width: 1800px }
+.tl-gv .tl-cell { width: 128px; height: 128px }
+.tl-gv .tl-cell__base { background: #0b0d12; box-shadow: inset 0 0 0 1px #29292e }
+.tl-gv .tl-cell__bar { left: 1px; top: 104px; bottom: auto; width: 126px; height: 23px; background: #141619; font: 700 9.8px/12.3px var(--font-ui); padding-top: 3.5px }
+.tl-gv .tl-cell__dim { background: rgb(0 0 0 / .5) }
+.tl-gv .tl-cell__lock { left: 100px; top: 8px; width: 19.7px; height: 23px }
+.tl-gv .tl-cell__move { left: 24.6px; top: 12.6px; width: 78.7px; height: 78.7px }
+.tl-gv .tl-cell.is-locked .tl-pf2 { opacity: .4 }
+.tl-gv .tl-cell--null { background: rgb(0 0 0 / .28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) }
+/* equipped = the slot's number key (MTX / Number Key 740:120705, 24.6 px at 6.6,6.6) */
+.tl-gv .tl-tag { left: 6.6px; top: 6.6px; width: 24.6px; height: 24.6px }
+.tl-gv .tl-tag .glyph { --g: 21.3px }
+/* perk dim = the Perk Frame Base shape, not a sharp diamond (user 2026-12-04: black diamonds stuck out round the perk slots) */
+.tl-sdim.is-perk { clip-path: none; -webkit-mask: url(../assets/svg/loadout/pf2-base.svg) center/100% 100% no-repeat; mask: url(../assets/svg/loadout/pf2-base.svg) center/100% 100% no-repeat }
+/* slice fills: selected / unlocked / locked clearly apart (user 2026-12-04; Figma 10 / 12 / 7 % read too alike) */
+.tl-slice__shape { background: rgb(255 255 255 / .08) }
+.tl-slice.is-locked .tl-slice__shape { background: rgb(255 255 255 / .025) }
+.tl-slice.is-sel .tl-slice__shape { background: rgb(255 255 255 / .22) }
+/* perk slots not being filled while choosing in the grid: whole Perk Frame (figure included) darkened like the 70 % dims */
+.tl-pc.is-dim > .tl-pf2 { filter: brightness(.3) }

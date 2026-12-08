@@ -41,8 +41,8 @@
 
   function renderHints(empty) {
     const bar = api.screens.charselect.querySelector(".hint-bar");
-    const data = empty ? { b: "Back", "lt+rt": "Character" } : { b: "Back", x: "Remove", "lt+rt": "Character" };
-    bar.innerHTML = window.MTX_UI.hintItems(data);
+    const id = empty ? "charselect.empty" : "charselect.filled";   // data/hints.js
+    bar.innerHTML = window.MTX_UI.hintItems(id); bar.dataset.hintSet = id;
     const g = bar.querySelector('.glyph[data-btn="x"]');
     if (g) { g.dataset.kb = "I"; if (api.getDevice?.() === "kb") g.textContent = "I"; }
   }

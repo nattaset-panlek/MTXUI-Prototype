@@ -51,7 +51,7 @@
   const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);   // 0 shows as plain 0
   const visible = () => matches.filter(m => tab === "all" || m.mode === tab);
-  const methodText = m => m.method === "Decision" ? "Decision" : `${m.method} · R${m.round}`;
+  const methodText = m => m.method === "Decision" ? "Decision" : `${m.method} R${m.round}`;
   const rpText = m => m.mode === "casual" ? "" : signed(m.rp);          // casual: no RP, nothing shown
   const rankOf = rp => api.getScreen?.("leaderboard")?.rankOf?.(rp);
   // casual rows keep no RP change; their opponent still has a standing (the demo rows store 0 -> a stable value)
@@ -101,15 +101,15 @@
     const r = rankOf(oppRp(m));         // casual opponents show their rank too
     api.bind("mhBadge").src = `mtx/assets/img/badges/${r ? r.img : "ring-warrior-3"}.webp`;
     fitName(api.bind("mhName"), m.opp);
-    api.bind("mhStyle").textContent = `Opponent · ${m.style}`;
+    api.bind("mhStyle").textContent = `Opponent ${m.style}`;
     api.bind("mhTier").textContent = r ? r.label : "";
     const verb = m.result === "WIN" ? "Won" : m.result === "LOSS" ? "Lost" : "Drew";
-    api.bind("mhHow").textContent = `${verb} by ${m.method === "Decision" ? "decision" : m.method} · Round ${m.round} of ${ROUNDS} · ${m.time}`;
+    api.bind("mhHow").textContent = `${verb} by ${m.method === "Decision" ? "decision" : m.method} Round ${m.round} of ${ROUNDS} ${m.time}`;
     const res = api.bind("mhResult");
     res.textContent = m.result;
     res.dataset.result = m.result.toLowerCase();
     api.bind("mhRp").textContent = m.mode === "casual" ? "No RP" : `${signed(m.rp)} RP`;
-    api.bind("mhWhen").textContent = `${fmtDate(m.date)} · ${modeName(m)}`;
+    api.bind("mhWhen").textContent = `${fmtDate(m.date)} ${modeName(m)}`;
     api.bind("mhStrikes").textContent = `${m.landed}/${m.thrown}`;
     api.bind("mhScore").textContent = scoreText(m);
     api.bind("mhDamage").textContent = m.damage;

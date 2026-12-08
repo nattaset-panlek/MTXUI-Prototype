@@ -8,25 +8,25 @@
   //#region [Data] st: match · online · away · offline
   const IMG = "mtx/assets/img/";
   const FRIENDS = [
-    { n: "Thanawat Kiatyod", av: "cc-avatar-1.webp", st: "match", w: "Ranked · Round 2", b: "ring-warrior-4", t: "Ring Warrior IV", p: "Xbox" },
-    { n: "Mika Laine", av: "cc-avatar-3.webp", st: "match", w: "Casual · Round 1", b: "gym-apprentice-2", t: "Gym Apprentice II", p: "PC" },
+    { n: "Thanawat Kiatyod", av: "cc-avatar-1.webp", st: "match", w: "Ranked Round 2", b: "ring-warrior-4", t: "Ring Warrior IV", p: "Xbox" },
+    { n: "Mika Laine", av: "cc-avatar-3.webp", st: "match", w: "Casual Round 1", b: "gym-apprentice-2", t: "Gym Apprentice II", p: "PC" },
     { n: "Ploy Wongsakul", av: "cc-avatar-f.webp", st: "online", w: "Main menu", b: "the-challenger-2", t: "The Challenger II", p: "PS5" },
     { n: "Saenchai Fairtex", av: "manager-kamol.webp", st: "online", w: "Training mode", b: "national-icon", t: "National Icon", p: "PS5" },
     { n: "Kaito Morinaga", av: "cc-avatar-2.webp", st: "online", w: "Store", b: "rookie-fighter-3", t: "Rookie Fighter III", p: "PC" },
-    { n: "Diego Alvarez", av: "cc-avatar-4.webp", st: "away", w: "Away · 12 min", b: "elbow-specialist-1", t: "Elbow Specialist I", p: "Xbox" },
+    { n: "Diego Alvarez", av: "cc-avatar-4.webp", st: "away", w: "Away 12 min", b: "elbow-specialist-1", t: "Elbow Specialist I", p: "Xbox" },
     { n: "Buakaw Banchamek", av: "manager-justin.webp", st: "offline", w: "Last seen 2 h ago", b: "muay-thai-god", t: "Muay Thai God", p: "PS4" },
     { n: "Nam Nguyen", av: "post-avatar.webp", st: "offline", w: "Last seen yesterday", b: "ring-warrior-2", t: "Ring Warrior II", p: "PC" },
     { n: "Rafael Costa", av: "manager-nattapong.webp", st: "offline", w: "Last seen 3 days ago", b: "the-challenger-1", t: "The Challenger I", p: "Xbox" },
   ];
   const RECENT = [
-    { n: "Somchai Sor.Thanikul", av: "cc-avatar-2.webp", st: "online", w: "10 min ago · You won", b: "ring-warrior-3", t: "Ring Warrior III", p: "PS5" },
-    { n: "Liam Clarke", av: "cc-avatar-4.webp", st: "online", w: "1 h ago · You lost", b: "the-challenger-1", t: "The Challenger I", p: "PC" },
-    { n: "Bao Tran", av: "cc-avatar-3.webp", st: "match", w: "2 days ago · You won", b: "gym-apprentice-3", t: "Gym Apprentice III", p: "PS4" },
-    { n: "Hiro Tanabe", av: "cc-avatar-1.webp", st: "offline", w: "Yesterday · Draw", b: "rookie-fighter-4", t: "Rookie Fighter IV", p: "Xbox" },
+    { n: "Somchai Sor.Thanikul", av: "cc-avatar-2.webp", st: "online", w: "10 min ago You won", b: "ring-warrior-3", t: "Ring Warrior III", p: "PS5" },
+    { n: "Liam Clarke", av: "cc-avatar-4.webp", st: "online", w: "1 h ago You lost", b: "the-challenger-1", t: "The Challenger I", p: "PC" },
+    { n: "Bao Tran", av: "cc-avatar-3.webp", st: "match", w: "2 days ago You won", b: "gym-apprentice-3", t: "Gym Apprentice III", p: "PS4" },
+    { n: "Hiro Tanabe", av: "cc-avatar-1.webp", st: "offline", w: "Yesterday Draw", b: "rookie-fighter-4", t: "Rookie Fighter IV", p: "Xbox" },
   ];
   const REQUESTS = [
-    { n: "Arjun Mehta", av: "cc-avatar-2.webp", st: "online", w: "Sent you a request · 2 h ago", b: "rookie-fighter-2", t: "Rookie Fighter II", p: "PC" },
-    { n: "Sofia Rossi", av: "cc-avatar-f.webp", st: "offline", w: "Sent you a request · 1 day ago", b: "gym-apprentice-1", t: "Gym Apprentice I", p: "PS5" },
+    { n: "Arjun Mehta", av: "cc-avatar-2.webp", st: "online", w: "Sent you a request 2 h ago", b: "rookie-fighter-2", t: "Rookie Fighter II", p: "PC" },
+    { n: "Sofia Rossi", av: "cc-avatar-f.webp", st: "offline", w: "Sent you a request 1 day ago", b: "gym-apprentice-1", t: "Gym Apprentice I", p: "PS5" },
   ];
   const BLOCKED = [
     { n: "Jake Turner", av: "cc-avatar-4.webp", st: "offline", w: "Blocked 5 days ago", b: "rookie-fighter-1", t: "Rookie Fighter I", p: "Xbox" },
@@ -46,7 +46,7 @@
   //#endregion
 
   //#region [State / helpers]
-  const LOBBY = window.MTX_LOBBY = { in: false, n: 3, max: 8, toggle() { this.in = !this.in; act = 0; window.MTX?.api?.toast?.(this.in ? `Lobby created · ${this.n} / ${this.max}` : "Left the lobby"); render(); } };
+  const LOBBY = window.MTX_LOBBY = { in: false, n: 3, max: 8, toggle() { this.in = !this.in; act = 0; window.MTX?.api?.toast?.(this.in ? `Lobby created ${this.n} / ${this.max}` : "Left the lobby"); render(); } };
   let root = null, open = false, tab = 0, focus = 0, sel = -1, act = 0;
   const invited = new Set(), sent = new Set();
   const api = () => window.MTX?.api;
@@ -66,17 +66,20 @@
 
   //#region [Actions] one row per action of MTX / Player Actions. An action that does not apply right now is left out
   // (no locked / disabled rows, no notes): Invite only while you are in a lobby and the player is online, Spectate only in a match
-  function actions(f) {
+  // platform preset (data/platform.js): pf = a feature id; rows of the other platform are left out
+  const actions = f => window.MTX_PLATFORM ? window.MTX_PLATFORM.filter(actionsAll(f), a => a.pf) : actionsAll(f);
+  const platProfile = () => ({ id: "platprofile", k: "profile", label: "View platform profile", pf: "platformProfile" });
+  function actionsAll(f) {
     const invite = () => (LOBBY.in && f.st !== "offline" ? [{ id: "invite", k: "invite", label: "Invite to lobby" }] : []);
     if (tab === 0) return [
-      { id: "profile", k: "profile", label: "View profile" }, ...invite(),
+      { id: "profile", k: "profile", label: "View profile" }, platProfile(), ...invite(),
       ...(f.st === "match" ? [{ id: "spectate", k: "spectate", label: "Spectate match" }] : []),
       { id: "remove", k: "remove", label: "Remove friend", warn: true },
       { id: "block", k: "block", label: "Block player", warn: true },
       { id: "report", k: "report", label: "Report player", warn: true }];
     if (tab === 1) return [
       sent.has(f.n) ? { id: "cancel", k: "remove", label: "Cancel request" } : { id: "add", k: "add", label: "Add friend" },
-      { id: "profile", k: "profile", label: "View profile" }, ...invite(),
+      { id: "profile", k: "profile", label: "View profile" }, platProfile(), ...invite(),
       { id: "block", k: "block", label: "Block player", warn: true },
       { id: "report", k: "report", label: "Report player", warn: true }];
     if (tab === 2) return [
@@ -91,10 +94,11 @@
   function run(f, a) {
     api()?.rumble?.(50, .25);
     switch (a.id) {
-      case "profile": return toast(`${f.n} · profile`);
+      case "profile": return toast(`${f.n} profile`);
+      case "platprofile": return toast(`${f.n} - platform profile (system overlay)`);
       case "invite": invited.add(f.n); render(); return toast(`Lobby invite sent to ${f.n}`);
-      case "spectate": return toast(`Spectate ${f.n} · not in this prototype`);
-      case "report": return toast(`${f.n} reported · thanks`);
+      case "spectate": return toast(`Spectate ${f.n} not in this prototype`);
+      case "report": return toast(`${f.n} reported thanks`);
       case "add": sent.add(f.n); render(); return toast(`Friend request sent to ${f.n}`);
       case "cancel": sent.delete(f.n); render(); return toast(`Request to ${f.n} cancelled`);
       case "remove": drop(FRIENDS, f); deselect(); render(); return toast(`${f.n} removed from friends`);
@@ -117,10 +121,10 @@
   function render() {
     if (!root || !open) return;
     const O = ordered(); let i = 0;
-    const grid = O.length ? groups().map(([g, l]) => l.length ? `<p class="fz-group">${esc(g)} · ${l.length}</p><div class="fz-cards">${l.map(f => card(f, i++)).join("")}</div>` : "").join("")
+    const grid = O.length ? groups().map(([g, l]) => l.length ? `<p class="fz-group">${esc(g)} ${l.length}</p><div class="fz-cards">${l.map(f => card(f, i++)).join("")}</div>` : "").join("")
       : `<p class="fz-empty">${["No friends yet", "No recent players", "No friend requests", "Nobody is blocked"][tab]}</p>`;
     const acts = sel >= 0 ? actions(O[sel]) : [];
-    const hints = sel < 0 ? { b: "Back", a: "Select", y: "Search", view: "Close" } : { b: "Deselect", a: "Confirm", ls: "Choose", view: "Close" };
+    const hints = sel < 0 ? "friends.browse" : "friends.selected";   // data/hints.js
     root.innerHTML = `<div class="fz__bg" aria-hidden="true"></div><div class="fz__safe">
       <h1 class="page-title tex-text fz__title">Friends</h1>
       <nav class="fz__tabs" role="tablist" aria-label="Friends">${G("lt")}${TABS.map(([t, l], k) =>
@@ -175,7 +179,8 @@
     }
     if (a === "back") return close();
     if (/^(up|down|left|right)$/.test(a)) return move(a);
-    if (a === "y") return toast("Search · not in this prototype");
+    if (a === "y") return toast("Search not in this prototype");
+    if (a === "x" && window.MTX_PLATFORM?.has("platformInvite")) return toast("Invite platform friends - system overlay, not in this prototype");
     if (a === "a" && O[focus]) { sel = focus; act = 0; api()?.rumble?.(50, .25); return render(); }
   }
   //#endregion
@@ -202,6 +207,7 @@
     if (!root) return; open = false; root.hidden = true; sel = -1;
     if (!window.MTX_OPTIONS?.isOpen?.() && !window.MTX_SETTINGS?.isOpen?.() && !window.MTX_CLOBBY?.isOpen?.()) document.getElementById("stage")?.classList.remove("ovl-open");
   }
+  document.addEventListener("mtx:platform", () => { if (open) { act = 0; render(); } });
   window.MTX_FRIENDS = { open: show, close, toggle: () => (open ? close() : show()), isOpen: () => open, input, render };
   // main menu "Create Lobby" card toggles the lobby (data-fn="toggleLobby")
   window.MTX_SCREENS = window.MTX_SCREENS || {};

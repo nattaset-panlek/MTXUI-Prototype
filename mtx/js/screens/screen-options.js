@@ -8,10 +8,11 @@
     { id: "profile", title: "Profile", sub: "Fighter card, belts and achievements" },
     { id: "settings", title: "Settings", sub: "Gameplay, controls, audio, graphics" },
     { id: "main", title: "Main menu", sub: "Log out and go back to the login page" },
-    { id: "exit", title: "Exit game", sub: "Close Muay Thai Xtreme" },
+    { id: "exit", title: "Exit game", sub: "Close Muay Thai Xtreme", pf: "exitGame" },   // pf: MTX_PLATFORM feature id (data/platform.js)
   ];
   let root = null, open = false, focus = 0, hideT = 0;
-  const items = () => window.MTX_PREGAME?.() ? ITEMS.filter(it => it.id === "settings" || it.id === "exit")
+  const items = () => (P => P ? P.filter(itemsAll(), it => it.pf) : itemsAll())(window.MTX_PLATFORM);
+  const itemsAll = () => window.MTX_PREGAME?.() ? ITEMS.filter(it => it.id === "settings" || it.id === "exit")
     : api()?.getCur?.() === "charselect" ? ITEMS.filter(it => it.id !== "profile") : ITEMS;   // Character Select: no fighter picked yet, so no Profile   // before login: no Profile / Main menu
   const SLIDE_OUT_MS = 180;   // .op.is-closing in screens.css
   const api = () => window.MTX?.api;
@@ -27,7 +28,7 @@
         <div class="op__rail" aria-hidden="true"><span class="op__mark">Options</span></div>
         <h1 class="op__title">Options</h1>
         <nav class="op__list" role="menu" aria-label="Options">${(L => L.slice(0, -1).map(row).join("") + `<i class="op__rule"></i>` + row(L[L.length - 1], L.length - 1))(items())}</nav>
-        ${window.MTX_UI.hintBar({ b: "Back", a: "Select", ls: "Move", menu: "Close", ...(window.MTX_PREGAME?.() ? {} : { view: "Friends" }) }, { cls: "op__hints" })}
+        ${window.MTX_UI.hintBar("options", { cls: "op__hints", patch: window.MTX_PREGAME?.() ? { view: null } : null })}
       </div>`;
   }
 
@@ -40,7 +41,7 @@
     if (it.id === "profile") { close(); return window.MTX_SCREENS?.customize?.show?.(0); }
     if (it.id === "settings") { close(); return window.MTX_SETTINGS?.open?.({ onClose: () => show() }); }
     if (it.id === "main") { const go = () => { if (api()?.getCur?.() !== "main") api()?.show?.("main"); window.MTX_LOGOUT?.(); }; close(); if (window.MTX_FIND_LEAVE?.(() => { window.MTX_MODE_CARD?.stopFind(false); go(); })) return; go(); return; }   // back to the Login page (logs out)
-    if (it.id === "exit") return api()?.toast?.("Exit game · not in this prototype");
+    if (it.id === "exit") return api()?.toast?.("Exit game not in this prototype");
   }
 
   function input(a) {
@@ -76,5 +77,6 @@
     clearTimeout(hideT); hideT = setTimeout(() => { root.hidden = true; root.classList.remove("is-closing"); }, SLIDE_OUT_MS);
     if (!window.MTX_FRIENDS?.isOpen?.() && !window.MTX_SETTINGS?.isOpen?.()) document.getElementById("stage")?.classList.remove("ovl-open");
   }
+  document.addEventListener("mtx:platform", () => { if (open) render(); });
   window.MTX_OPTIONS = { open: show, close, toggle: () => (open ? close() : show()), isOpen: () => open, input, render };
 })();

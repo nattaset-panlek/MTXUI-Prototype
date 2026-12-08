@@ -22,17 +22,17 @@
     { no: "0001", name: "MTX Arena", type: "public", pl: [1, 3], sp: [0, 4], ping: 32, st: "Open" },
     { no: "1209", name: "Ruamchok Arena", type: "private", pin: "0067", pl: [2, 3], sp: [1, 4], ping: 67, st: "Open" },
     { no: "6767", name: "Rajadamnern Clash", type: "public", pl: [1, 3], sp: [2, 4], ping: 130, st: "Open" },
-    { no: "2546", name: "Golden Monkol", type: "private", pin: "1111", pl: [3, 3], sp: [4, 4], ping: 48, st: "Full", note: "Full · 3 / 3 players" },
-    { no: "0412", name: "Friday Night Fights", type: "public", pl: [3, 3], sp: [1, 4], ping: 55, st: "In match", note: "In progress · Round 2" },
+    { no: "2546", name: "Golden Monkol", type: "private", pin: "1111", pl: [3, 3], sp: [4, 4], ping: 48, st: "Full", note: "Full 3 / 3 players" },
+    { no: "0412", name: "Friday Night Fights", type: "public", pl: [3, 3], sp: [1, 4], ping: 55, st: "In match", note: "In progress Round 2" },
     { no: "7781", name: "Elbow Club", type: "private", pin: "2468", pl: [2, 3], sp: [0, 4], ping: 67, st: "Open" },
     { no: "3388", name: "Siam Fight Club", type: "private", pin: "3388", pl: [2, 3], sp: [1, 4], ping: 74, st: "Open" },
     { no: "9021", name: "Lumpinee Night", type: "public", pl: [2, 3], sp: [0, 4], ping: 121, st: "Open" },
     { no: "1450", name: "Chiang Mai Clinch", type: "public", pl: [1, 3], sp: [1, 4], ping: 88, st: "Open" },
     { no: "5120", name: "Phuket Beach Bouts", type: "private", pin: "5120", pl: [1, 3], sp: [0, 4], ping: 96, st: "Open" },
     { no: "3071", name: "Iron Shin Gym", type: "public", pl: [2, 3], sp: [3, 4], ping: 41, st: "Open" },
-    { no: "8264", name: "Sunday Sparring", type: "public", pl: [3, 3], sp: [2, 4], ping: 59, st: "In match", note: "In progress · Round 4" },
+    { no: "8264", name: "Sunday Sparring", type: "public", pl: [3, 3], sp: [2, 4], ping: 59, st: "In match", note: "In progress Round 4" },
     { no: "6190", name: "Tiger Muay Thai", type: "private", pin: "6190", pl: [1, 3], sp: [2, 4], ping: 112, st: "Open" },
-    { no: "4733", name: "Knee Strike Kings", type: "public", pl: [3, 3], sp: [4, 4], ping: 70, st: "Full", note: "Full · 3 / 3 players" },
+    { no: "4733", name: "Knee Strike Kings", type: "public", pl: [3, 3], sp: [4, 4], ping: 70, st: "Full", note: "Full 3 / 3 players" },
     { no: "2905", name: "Isan Fight Night", type: "public", pl: [2, 3], sp: [1, 4], ping: 135, st: "Open" },
     { no: "7316", name: "Rookie Corner", type: "public", pl: [1, 3], sp: [0, 4], ping: 37, st: "Open" },
   ];
@@ -70,7 +70,7 @@
   const type = t => `<span class="cl-type">${ico(t)}${t === "public" ? "Public" : "Private"}</span>`;
   const cta = (b, label, sec, showKey) => `<span class="btn-cta${sec ? " btn-cta--secondary" : ""}${showKey ? " btn-cta--key" : ""}" data-cl-btn="${b}"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${showKey ? G(b) : ""}<span class="btn-cta__label">${esc(label)}</span></span>`;
   // Tab / F work on every lobby view (app.js), so every hint bar lists them
-  const hints = (data, launcher = true) => window.MTX_UI.hintBar(data, { cls: "cl-hints", launcher, itemAttrs: b => `data-cl-hint="${b}"`, after: '<i class="cl-hold" aria-hidden="true"></i>' });
+  const hints = (data, launcher = true, set) => window.MTX_UI.hintBar(data, { cls: "cl-hints", launcher, set, itemAttrs: b => `data-cl-hint="${b}"`, after: '<i class="cl-hold" aria-hidden="true"></i>' });
   const card = (title, sub, { focused, locked, id } = {}) => `<a class="mode-card tex focus-ring focus-ring--out${focused ? " is-focused" : ""}${locked ? " is-locked" : ""}"${id ? ` data-cl-card="${id}"` : ""}>
       <h3 class="mode-card__title">${esc(title)}</h3><p class="mode-card__sub">${esc(sub)}</p>
       ${focused && !locked ? `<span class="mode-card__fx"><img class="mode-card__fist" src="${IMG}fist.webp" alt=""></span>` : ""}
@@ -98,7 +98,7 @@
           <span class="c-pl">${ico("players")}${l.pl[0]} / ${l.pl[1]}</span><span class="c-ping">${ping(l.ping)}</span></div>`).join("")}</div>
         <i class="cl-scroll"><em></em></i></section>
       ${social()}
-      ${hints({ b: "Back", a: "Join", y: "Create", lb: "Refresh", rb: "Find" })}`;
+      ${hints("lobby.browse")}`;
   }
   //#endregion
 
@@ -151,10 +151,10 @@
     const R = S.room; rumble(50, .25);
     const done = msg => { S.menu = null; render(); toast(msg); };
     switch (a.id) {
-      case "profile": return done(`${t.name} · profile`);
-      case "style": return done("Edit style preset · not in this prototype");
+      case "profile": return done(`${t.name} profile`);
+      case "style": return done("Edit style preset not in this prototype");
       case "add": return done(`Friend request sent to ${t.name}`);
-      case "report": return done(`${t.name} reported · thanks`);
+      case "report": return done(`${t.name} reported thanks`);
       case "invite": S.menu = null; render(); return window.MTX_FRIENDS?.open?.();   // invite from the Friends player menu
       case "host": R.host = "opp"; return done(`${t.name} is now the host`);
       case "toSpec": R.specs.push(oppName()); R.opp = false; R.ready.opp = false; R.oppName = null; S.zone = 1; S.spec = R.specs.length - 1; return done(`${t.name} moved to spectators`);
@@ -186,12 +186,11 @@
     const R = S.room, both = R.ready.me && R.ready.opp && R.opp, iAmHost = R.host === "me", m = !!S.modal;
     const sel = ["ls", "Select"];
     // ready = locked in: the only key left is Unready (nothing else can be pressed until you unready)
-    const keys = R.ready.me && !S.menu ? [["x", "Unready"]]
-      : S.menu ? [["b", "Close"], ["a", "Confirm"], ["ls", "Choose"]]
-      : R.side === "spec" ? [["a", "Actions"], sel, ...(iAmHost ? [["rb", "Edit"]] : []), ["b", "Leave"]]   // spectating: no ready / preset / start
-      : iAmHost
-      ? [["a", "Actions"], sel, ["x", R.ready.me ? "Unready" : "Ready"], ["y", "Preset"], ["rb", "Edit"], ["b", "Leave"]]
-      : [["a", "Actions"], sel, ["x", R.ready.me ? "Unready" : "Ready"], ["y", "Preset"], ["b", "Leave"]];
+    // data/hints.js lobby.room*: the set by state, + the selection key of the focused zone (sel)
+    const set = R.ready.me && !S.menu ? "lobby.room.ready" : S.menu ? "lobby.room.menu" : R.side === "spec" ? "lobby.room.spec" : iAmHost ? "lobby.room.host" : "lobby.room";
+    const patch = set === "lobby.room.ready" || set === "lobby.room.menu" ? null
+      : { [sel[0]]: sel[1], ...(set === "lobby.room.spec" ? (iAmHost ? { rb: "Edit" } : {}) : { x: R.ready.me ? "Unready" : "Ready" }) };
+    const keys = window.MTX_UI.hintSet(set, patch);   // spectating: no ready / preset / start
     const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title };
     const seat = (label, c) => R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
     return `<h1 class="page-title tex-text cl-title">Lobby</h1>
@@ -206,7 +205,7 @@
       ${playerMenuHtml()}
       ${social()}
       ${iAmHost && both && !S.menu && S.view === "waiting" ? `<div class="cl-start">${cta("a", "Start", false, true)}</div>` : ""}
-      ${hints(!S.menu && R.type === "private" ? [...keys, ["lb", S.pinShown ? "Hide PIN" : "Show PIN"]] : keys)}`;
+      ${hints(!S.menu && R.type === "private" ? [...keys, ["lb", S.pinShown ? "Hide PIN" : "Show PIN"]] : keys, true, set)}`;
   }
   //#endregion
 
@@ -236,7 +235,7 @@
       <section class="cl-res">${statRow(SCORE[0], "Score", SCORE[1], " cl-res__row--score")}${STATS.map(([a, k, b]) => statRow(roundVal(a, 0), k, roundVal(b, 1))).join("")}
         <div class="cl-res__dec"><p><b>${ME.name}</b><small class="is-win">Winner</small></p><h2 class="tex-text">Decision</h2><p class="is-r"><b>${OPP.name}</b><small>Defeated</small></p></div></section>
       <div class="cl-res__btns">${cta("a", "Continue", false, true)}</div>
-      ${hints({ a: "Continue", "lb+rb": "Round" }, false)}`;   // Statistics: no Friends / Options
+      ${hints("lobby.stats", false)}`;   // Statistics: no Friends / Options
   //#endregion
 
   //#region [Modals]
@@ -266,7 +265,7 @@
       <div class="cl-md__top"><h2>${esc(md.title)}</h2><p>${esc(md.body)}</p></div>
       <div class="cl-md__bot"><div class="cl-md__foot${md.second ? "" : " is-one"}">${md.second ? cta(md.key2, md.second, true) : ""}${cta("a", md.primary)}</div></div></section></div>`;
   const presetPicker = md => `<div class="cl-md"><div class="cl-md__scrim"></div><section class="cl-md__panel cl-md__panel--preset">
-      <div class="cl-md__bot"><h2 class="cl-pp__title">Style preset</h2><p class="cl-pp__sub">Pick the preset you fight with in this match. Create or edit presets in Character Customization · Style preset.</p>
+      <div class="cl-md__bot"><h2 class="cl-pp__title">Style preset</h2><p class="cl-pp__sub">Pick the preset you fight with in this match. Create or edit presets in Character Customization Style preset.</p>
         <div class="cl-pp__rows">${md.list.map((p, i) => `<div class="cl-pp__row${i === md.focus ? " is-focused" : ""}${p.set ? "" : " is-off"}" data-cl-pp="${i}" style="--st:${p.color}">
           <img src="mtx/assets/svg/style-${p.id}-sel.svg" alt=""><span class="cl-pp__name"><b>${esc(p.title)}</b><small>${esc(p.region || "")}</small></span>
           <span class="cl-pp__state">${p.set && myPreset()?.id === p.id ? "<em>Selected</em>" : ""}</span></div>`).join("")}</div>
@@ -274,8 +273,8 @@
   const modalBody = () => !S.modal ? "" : S.modal.type === "preset" ? presetPicker(S.modal) : S.modal.type === "msg" ? msgModal(S.modal) : (S.modal.type === "find" || S.modal.type === "pin") ? entryModal(S.modal) : settingsModal(S.modal);
   // CTAs carry no key: the keys of the modal's buttons float as text just under the panel (like the Campaign window)
   const modalHtml = () => { const h = modalBody(); if (!h) return h;
-    const keys = window.MTX_UI.hintItems([...h.matchAll(/data-cl-btn="([a-z+]+)"[^>]*>(?:<span class="btn-cta__(?:grad|tex|hold-bar)"><\/span>)*(?:<span class="glyph[^>]*>[^<]*<\/span>)?<span class="btn-cta__label">([^<]*)</g)].map(m => [m[1], m[2]]).concat(S.modal.type === "find" || S.modal.type === "pin" ? [["du+dd", "Digit"]] : S.modal.rows?.()[S.modal.focus]?.field ? [["dr", "Keyboard"], ...(S.modal.rows()[S.modal.focus].secret ? [["y", S.pinShown ? "Hide PIN" : "Show PIN"]] : [])] : []), { itemAttrs: b => `data-cl-hint="${b}"` });
-    return h.replace('<section class="cl-md__panel', '<div class="cl-md__wrap"><section class="cl-md__panel').replace(/<\/section><\/div>\s*$/, `</section><nav class="cl-md__keys">${keys}</nav></div></div>`); };
+    const keys = window.MTX_UI.hintItems([...h.matchAll(/data-cl-btn="([a-z+]+)"[^>]*>(?:<span class="btn-cta__(?:grad|tex|hold-bar)"><\/span>)*(?:<span class="glyph[^>]*>[^<]*<\/span>)?<span class="btn-cta__label">([^<]*)</g)].map(m => [m[1], m[2]]).concat(S.modal.type === "find" || S.modal.type === "pin" ? [["du+dd", "Digit"]] : S.modal.rows?.()[S.modal.focus]?.field ? [["dr", "Keyboard"], ...(S.modal.rows()[S.modal.focus].secret ? [["y", S.pinShown ? "Hide PIN" : "Show PIN"]] : [])] : []), { itemAttrs: b => `data-cl-hint="${b}"` });   // data/hints.js "lobby.modal" (keys come from the modal's buttons)
+    return h.replace('<section class="cl-md__panel', '<div class="cl-md__wrap"><section class="cl-md__panel').replace(/<\/section><\/div>\s*$/, `</section><nav class="cl-md__keys" data-hint-set="lobby.modal">${keys}</nav></div></div>`); };
 
   //#region [Visual keyboard] Text rows of the create / edit form. D / D-pad right opens it; md.vk holds its state.
   // Pad: A key · B cancel · X delete · Y space · LB shift · Menu done. Physical keyboard: every key types (so D is a letter here),
@@ -365,7 +364,11 @@
   const SB_TIME = 25, SB_FINAL = 5, SB_OPP_READY_AT = 6, SB_LOAD_MS = 4000;
   const SB_IMG = IMG + "standby/";
   const SB_STYLES = [{ id: "phranakhon", title: "Phranakhon" }, { id: "south", title: "Chaiya" }, { id: "isan", title: "Korat" }, { id: "north", title: "Thasao" }, { id: "west", title: "Lopburi" }];
-  const SB_MOVES = [["Decisive move", "dec"], ["Signature move", "hex"], ["Special move", "hex"], ["Active perk", "hex"]];
+  // slot art = Skill Frame standard (components/skill-frame.js): Move Slot per type, Active perk = Perk Frame (tier = slot, mock)
+  const SB_MOVES = [["Decisive move", "decisive"], ["Signature move", "signature"], ["Special move", "special"], ["Active perk", "perk"]];
+  const sbSlotArt = (kind, n) => kind === "perk"
+    ? window.MTX_SKILL_FRAME.html({ type: "perk", tier: ((n - 1) % 3) + 1, size: 44, cls: "cl-pd-sf", icon: `mtx/assets/svg/loadout/pf2-icon-${n}.svg` })
+    : window.MTX_SKILL_FRAME.html({ type: kind, size: 52, cls: "cl-pd-sf" });
   const sbAttr = (overall, attacking, defending, striking, agility, endurance) => [["Overall", overall], ["Attacking", ...attacking], ["Defending", ...defending], ["Striking arts", ...striking], ["Agility", ...agility], ["Endurance", ...endurance]];
   const SB_ME = { record: "20-15-12", winRate: "80%", ovr: 88, flag: "th", style: 0, attr: sbAttr(88, [90, 3], [70], [90], [98, 18], [96]) };
   const SB_OPP = { record: "15-10-10", winRate: "75%", ovr: 88, flag: "th", style: 2, attr: sbAttr(88, [87], [78, 8], [97, 7], [80], [99, 3]) };
@@ -427,12 +430,12 @@
       ${row("row1", 428, 72, L.record, "Win / Loss / KO-TKO", Rt.record, "", true)}${row("row2", 510, 72, L.winRate, "Win rate", Rt.winRate, "", true)}
       ${row("rowovr", 592, 83, L.ovr, "OVR", Rt.ovr, " is-ovr", true)}${row("row4", 685, 72, SB_STYLES[L.style].title, "Style", SB_STYLES[Rt.style].title)}
       ${row("rownat", 767, 74, sbFlag(L), "Nationality", sbFlag(Rt), " is-nat")}
-      ${hints(B.me ? [] : [["x", "Hold to ready"], ["y", "Player detail"]], false)}`;
+      ${hints(B.me ? [] : "lobby.standby", false)}`;
   }
   function sbCard(f, right) {
     const st = SB_STYLES[f.style], side = right ? "r" : "l";
     const stats = f.attr.map(([k, v, d], i) => `<p class="cl-pd-stat" style="top:${[10, 86, 161, 236, 311, 386][i]}px"><span class="k">${k}</span>${d ? `<span class="d"><i></i><span data-sb-num="pd${side}${i}d">${d}</span></span>` : ""}<b class="${i === 0 ? "" : d ? "is-up" : "is-low"}" data-sb-num="pd${side}${i}">${v}</b></p>`).join("");
-    const moves = SB_MOVES.map(([t, kind], i) => `<div class="cl-pd-group" style="top:${[0, 122, 243, 364][i]}px"><h3>${t}</h3>${[1, 2, 3, 4].map(n => `<span class="cl-pd-slot${kind === "dec" ? " is-dec" : ""}"><img src="${SB_IMG}${kind}${n}.png" alt=""></span>`).join("")}</div>`).join("");
+    const moves = SB_MOVES.map(([t, kind], i) => `<div class="cl-pd-group" style="top:${[0, 122, 243, 364][i]}px"><h3>${t}</h3>${[1, 2, 3, 4].map(n => `<span class="cl-pd-slot">${sbSlotArt(kind, n)}</span>`).join("")}</div>`).join("");
     return `<section class="cl-pd-card cl-pd-card--${side}" data-style="${st.id}"><img class="cl-pd-art" src="${SB_IMG}pd_card_${side}.webp" alt=""><span class="cl-pd-clip"><img class="cl-pd-emblem" src="mtx/assets/svg/style-${st.id}-sel.svg" alt=""></span>
       <div class="cl-pd-stats">${stats}${[61, 136, 211, 286, 361].map(y => `<i style="top:${y}px"></i>`).join("")}</div><div class="cl-pd-moves">${moves}</div>
       <img class="cl-pd-plate" src="${SB_IMG}pd_plate_${side}.webp" alt=""><b class="cl-pd-name" data-sb-fit>${esc(f.plate)}</b><small class="cl-pd-sub">${esc(f.title)}</small>
@@ -442,7 +445,7 @@
     const [L, Rt] = sbFighters(true);
     return `${sbMatch()}<img class="cl-pd-ring${L.me ? "" : " is-r"}" src="${SB_IMG}focus-ring.webp" alt="">
       ${sbCard(L, false)}${sbCard(Rt, true)}
-      ${hints({ b: "Back", a: "Save", "lb+rb": "Change style" }, false)}`;
+      ${hints("lobby.detail", false)}`;
   }
   // 3D Mockup: the two character hosts live outside the re-rendered markup so the WebGL canvas survives each render
   let sb3d = null;
@@ -544,7 +547,7 @@
       if (a === "up" || a === "down") { md.focus = (md.focus + (a === "up" ? -1 : 1) + md.list.length) % md.list.length; rumble(20, .1); return render(); }
       if (a === "a") {
         const p = md.list[md.focus];
-        if (!p.set) { rumble(80, .2); return toast(`No ${p.title} preset yet · create it in Character Customization`); }
+        if (!p.set) { rumble(80, .2); return toast(`No ${p.title} preset yet create it in Character Customization`); }
         S.room.preset = p.id; closeModal(); return toast(`${p.title} preset selected`);
       }
       return;
@@ -629,7 +632,7 @@
         return;
       }
       if (a === "view") return window.MTX_FRIENDS?.open?.();   // F / Select: Friends over the lobby; Invite is in its player menu
-      if (a === "y") { if (!presets().some(p => p.set)) return toast("No style preset yet · create one in Character Customization"); return openModal(presetModal()); }
+      if (a === "y") { if (!presets().some(p => p.set)) return toast("No style preset yet create one in Character Customization"); return openModal(presetModal()); }
       if (R.host !== "me") return;
       if (a === "rt") return openModal(lobbyForm("edit"));
       return;

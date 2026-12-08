@@ -28,7 +28,8 @@
   const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
   const G = b => window.MTX_UI?.glyph ? window.MTX_UI.glyph(b) : `<span class="glyph" data-btn="${b}"></span>`;
   const cta = (label, primary) => `<span class="btn-cta btn-cta--key${primary ? "" : " btn-cta--secondary"} mres__cta"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${G("a")}<span class="btn-cta__label">${label}</span></span>`;
-  const hints = data => window.MTX_UI?.hintBar ? window.MTX_UI.hintBar(data, { cls: "mres__hints", launcher: false }) : "";
+  // data/hints.js "matchResult"; a = the label of A when a page is done (Next / Continue)
+  const hints = a => window.MTX_UI?.hintBar ? window.MTX_UI.hintBar("matchResult", { cls: "mres__hints", launcher: false, patch: a ? { a } : null }) : "";
   const FX = `<div class="mres__fx" aria-hidden="true"><i class="mres__grunge"></i><img class="mres__tag" src="mtx/assets/svg/fx-tag.svg" alt=""></div>`;
 
   let root = null, S = null, timers = [];
@@ -81,7 +82,7 @@
     root.className = "mres is-" + page;
     const tabs = `<div class="mres-tabs">${S.pages.map(p => `<span class="mres-tab${p === page ? " is-on" : ""}" data-mres-tab="${p}">${TAB[p]}</span>`).join("")}</div>`;
     root.innerHTML = `<div class="mres__bg"></div>${FX}<h1 class="page-title tex-text mres__title">${PAGE[page]}</h1>${tabs}
-      ${{ rank: rankHtml, level: levelHtml, quest: questHtml }[page]()}${cta("Skip")}${hints({ a: "Skip", "lb+rb": "Tabs" })}`;
+      ${{ rank: rankHtml, level: levelHtml, quest: questHtml }[page]()}${cta("Skip")}${hints()}`;
     enter();
     if (instant) { S.instant = true; ({ rank: () => { rpStep(1); rpStep(2); rpStep(3); }, level: lvEnd, quest: qEnd })[page](); S.instant = false; return; }
     ({ rank: startRp, level: () => later(700, () => lvRun(0)), quest: () => later(700, () => qRun(0)) })[page]();
@@ -89,7 +90,7 @@
   function pageDone() {
     S.done = true; S.played.add(S.page);
     const last = S.pages.indexOf(S.page) === S.pages.length - 1;
-    setCta(last ? "Continue" : "Next", true, { a: last ? "Continue" : "Next", "lb+rb": "Tabs" });
+    setCta(last ? "Continue" : "Next", true, last ? "Continue" : "Next");
   }
 
   //#region Rank page (R1-R3): TOTAL RP counts up, then counts down while the white gain fill grows, then the green fill catches up
@@ -98,7 +99,7 @@
     return `<div class="mres-hero"><img class="mres-hero__emblem" src="mtx/assets/svg/rank-badge.svg" alt="">
       <p class="mres-hero__label">${RANK.name}</p><p class="mres-hero__big"><b>+0</b><small>RP</small></p>
       <div class="mres-bar mres-hero__bar"><i class="mres-bar__old" style="width:${at}%"></i><i class="mres-bar__new" style="left:${at}%"></i></div>
-      <p class="mres-hero__ends"><span>${RANK.lo}</span><span class="mres-hero__val">${RANK.from} / ${RANK.hi}</span><span>${RANK.next} · ${RANK.hi}</span></p></div>`;
+      <p class="mres-hero__ends"><span>${RANK.lo}</span><span class="mres-hero__val">${RANK.from} / ${RANK.hi}</span><span>${RANK.next} ${RANK.hi}</span></p></div>`;
   };
   function startRp() {
     $(".mres-hero__big b")._v = 0; $(".mres-hero__val")._v = RANK.from;
@@ -130,7 +131,7 @@
     const d = S.lv[t], x = XP[t], up = d.after.level > d.level;
     const old = d.xp / d.need * 100, now = up ? d.after.xp / d.after.need * 100 : d.after.xp / d.need * 100;
     return `<div class="mres-lv" data-t="${t}" style="--c:${x.c};--open:${95 + x.src.length * 28 + 20}px" data-state="wait">
-      <b class="mres-lv__k">${t.toUpperCase()}</b><span class="mres-lv__name">Level <i class="mres-lv__num">${d.level}</i><em> · Up</em></span>
+      <b class="mres-lv__k">${t.toUpperCase()}</b><span class="mres-lv__name">Level <i class="mres-lv__num">${d.level}</i><em> Up</em></span>
       <div class="mres-bar mres-lv__bar"><i class="mres-bar__old" style="width:${old}%"></i><i class="mres-bar__new" style="left:${up ? 0 : old}%" data-w="${Math.max(0, now - (up ? 0 : old))}"></i></div>
       <b class="mres-lv__gain">+0</b>
       <ul class="mres-lv__src">${x.src.map(([a, v]) => `<li><span>${a}</span><b>+${fmt(v)}</b></li>`).join("")}</ul></div>`;

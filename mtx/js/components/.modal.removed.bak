@@ -32,6 +32,7 @@
     root = document.createElement("div");
     root.id = "globalModal"; root.className = "mm"; root.hidden = true;
     document.getElementById("stage").appendChild(root);
+    window.MTX_POINTER?.hoverPick?.(root, "[data-mm-b]", el => { const m = top(); if (m && m.focus !== +el.dataset.mmB) { m.focus = +el.dataset.mmB; render(); } });   // hover = focus ring (see dialog.js)
     root.addEventListener("click", e => {
       const m = top(); if (!m) return;
       if (e.target.closest(".mm__scrim")) return back();
@@ -53,13 +54,13 @@
     const body = m.body ? `<div class="mm-body">${m.icon ? `<span class="mm-body__ico mm-tone--${m.tone || "warn"}">${icon(m.icon)}</span>` : ""}<p>${esc(m.body)}</p></div>` : "";
     const btns = m.buttons ? `<div class="mm-btns">${m.buttons.map((b, i) =>
       `<span class="mm-btn mm-btn--${b.tone || "plain"}${i === m.focus ? " is-focused" : ""}" data-mm-b="${i}" role="button"><span>${esc(b.label)}</span></span>`).join("")}</div>` : "";
-    const hints = window.MTX_UI.hintItems(m.items ? { b: "Back", a: "Select" } : { b: "Cancel", a: "Confirm" });
+    const hints = window.MTX_UI.hintItems(m.items ? "modal.list" : "modal.confirm");
     root.className = `mm mm--${m.items ? "list" : "confirm"}${m.tone ? " mm--" + m.tone : ""}`;
     root.innerHTML = `<div class="mm__scrim" aria-hidden="true"></div>
       <section class="mm__panel" role="dialog" aria-modal="true" aria-label="${esc(m.title)}">
         <i class="mm__accent" aria-hidden="true"></i>
         <header class="mm__head">${m.kicker ? `<p class="mm__kicker">${esc(m.kicker)}</p>` : ""}<h2 class="mm__title">${esc(m.title)}</h2>
-          ${m.player ? `<span class="mm__player"><img src="mtx/assets/img/avatar.webp" alt=""><b>SX.MTX</b><small>Ring Warrior III · Lv 25</small></span>` : ""}</header>
+          ${m.player ? `<span class="mm__player"><img src="mtx/assets/img/avatar.webp" alt=""><b>SX.MTX</b><small>Ring Warrior III Lv 25</small></span>` : ""}</header>
         ${list}${body}${btns}
       </section>
       <footer class="mm__foot">${hints}</footer>`;
@@ -74,7 +75,7 @@
   function back() { const m = top(); if (!m) return; close(); m.onClose?.("back"); }
   function open(opts) {
     mount();
-    stack.push({ focus: 0, ...opts });
+    stack.push({ focus: !opts.items && window.MTX_POINTER?.isMouse?.() ? -1 : 0, ...opts });   // mouse-opened confirm: nothing picked (see dialog.js)
     render(); api()?.rumble?.(60, .25);
     return { close };
   }
@@ -84,7 +85,8 @@
     if (a === "back" || (a === "menu" && m.menuCloses)) { back(); return true; }
     const n = m.items ? m.items.length : m.buttons.length;
     const prev = m.items ? "up" : "left", next = m.items ? "down" : "right";
-    if (a === prev || a === next) { m.focus = (m.focus + (a === prev ? -1 : 1) + n) % n; api()?.rumble?.(20, .1); render(); return true; }
+    if (a === prev || a === next) { m.focus = m.focus === -1 ? (a === prev ? 0 : n - 1) : (m.focus + (a === prev ? -1 : 1) + n) % n; api()?.rumble?.(20, .1); render(); return true; }
+    if (a === "a" && m.focus === -1) { m.focus = 0; render(); return true; }
     if (a === "a") { choose(); return true; }
     const hot = m.items?.findIndex(it => it.key && it.key === a);   // a row's own shortcut works while the menu is open
     if (hot >= 0) { m.focus = hot; render(); choose(); return true; }

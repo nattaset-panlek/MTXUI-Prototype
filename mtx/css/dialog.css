@@ -23,3 +23,6 @@
 #stage > :not(#dialog){transition:filter .18s ease-out}
 /* a backdrop-filter inside a blurred layer stops the layer's filter from rendering (Chrome): switch them off while a dialog is up */
 #stage.dlg-open > :not(#dialog) *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Modal hints (2026-12-04, docs/pc-hintbar-hide.md): mouse mode hides the key hints of confirm dialogs, a key press brings them back.
+   visibility keeps the layout still. Hold dialogs keep them (holding is keys only). Delete the rule below to undo. */
+body.input-mouse .dlg:not(.is-hold) .dlg__keys{visibility:hidden}

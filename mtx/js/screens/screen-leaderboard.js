@@ -204,6 +204,9 @@
 
   function setBoard(id, sound) {
     board = id;
+    // hint set per board (data/hints.js): Personal has its own id, so the PC hide list can drop Profile there only
+    const bar = api.$("#s-leaderboard .hint-bar[data-hints]"), set = id === "personal" ? "leaderboard.personal" : "leaderboard";
+    if (bar && bar.dataset.hints !== set) { bar.dataset.hints = set; window.MTX_UI.renderHintBars(bar.parentElement); }
     render();
     const target = api.$('#s-leaderboard [data-id="lbYou"]') || api.$("#s-leaderboard .lb-row");
     if (target) { api.setFocus(target); reveal(target); }
@@ -306,7 +309,7 @@
       lbNextTab() { step(1); },
       openFighter(el) {
         const name = el?.dataset?.name || "Fighter";
-        api.toast(`${name} · fighter profile is not in this prototype`);
+        api.toast(`${name} fighter profile is not in this prototype`);
       }
     }
   };

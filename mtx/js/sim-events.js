@@ -138,6 +138,7 @@
       choose(kind, card) {
         active = null;
         const id = kind === "mgr" ? card.id : `${card.id}|${card.tier}|${card.li}`;
+        const snap = RESULT()?.snapshot();
         if (kind === "mgr") {
           const previous = host.currentManagerName?.() || "";
           const mgr = host.hireManager(id);
@@ -147,6 +148,7 @@
             : previous ? `Manager kept: ${mgr.name}` : `Manager hired: ${mgr.name}`;
           api.toast(msg);
           api.log(`${msg} (${mgr.role})`, "action");
+          showResult("manager", id, {}, snap, keepBg(api.$("#modalOffer"), "flex"));
         } else {
           const res = host.signSponsor(id);
           if (!res) return;
@@ -157,6 +159,7 @@
             : previous ? `Sponsor renewed: ${spon.name}` : `Sponsor signed: ${spon.name}`;
           api.toast(msg);
           api.log(`${msg} (Tier ${spon.tier})`, "action");
+          showResult("sponsor", id, {}, snap, keepBg(api.$("#modalOffer"), "flex"));
         }
         api.rumble(100, 0.4);
       },
@@ -436,7 +439,7 @@
         offer.open(type, encounter === undefined ? host.encounter(type) : encounter);
         return;
       }
-      if (type === "post") api.getScreen("media")?.prepareMention?.();
+      if (type === "post") mention = api.getScreen("media")?.prepareMention?.() || null;
       if (type === "interview") renderInterview();
       if (type === "social" && !renderHand(typeof encounter === "string" ? { kind: "normal", hand: [encounter] } : encounter || generate())) { active = null; normalDay(); return; }
       api.$$(ITEMS[type]).forEach(c => c.classList.remove("is-flipped"));
@@ -464,13 +467,88 @@
       api.rumble(60, 0.25);
     }
 
+    // ---------------------------------------------------------------- Simulate Day Result (components/sim-result.js)
+    // every choice returns its type + id here; the result page reads the type, picks its format and plays the numbers into the Hub
+    const RESULT = () => window.MTX_SIM_RESULT;
+    // under = the choice page: it stays on screen with only its background (class sr-under), the result plays over it
+    function keepBg(el, disp) {
+      if (!el) return null;
+      el.classList.remove("sr-handoff", "is-leaving", "is-entering");
+      el.style.display = disp || "flex";
+      el.classList.add("sr-under");
+      return el;
+    }
+    function showResult(type, id, ctx, snap, under) {
+      if (!RESULT()) { if (under) { under.style.display = "none"; under.classList.remove("sr-under"); } return; }
+      active = "result";
+      const ok = RESULT().show({ type, id, ctx, snap }, { under, onClose: () => { if (active === "result") active = null; } });
+      if (!ok) active = null;
+    }
+
+    // ---------------------------------------------------------------- Y = card details (Figma 1126:84470, table 1127:85852)
+    // Random Event / Interview / Social mention: Y opens a blurred overlay with the focused card's data (components/compare-table.js).
+    // Left / right = the other cards (the focus behind moves too), B or Y = close (focus stays on that card), A does nothing.
+    const DETAIL = [];   // Y details off for now (user 2026-12-03); was ["social", "interview", "post"]
+    let detailOpen = false;
+    let mention = null;   // the Social mention on screen (screen-media.js prepareMention)
+    const detailEl = () => api.$("#evCompare");
+    function detailModel() {
+      const el = items()[index], C = window.MTX_COMPARE;
+      if (!el) return null;
+      if (active === "social") {
+        const h = hand[+el.dataset.i];
+        if (!h) return null;
+        const t = window.MTX_EVENT_CARD.TYPE[h.ev.type] || {};
+        const v = h.variant || h.ev.variants?.[0];
+        const num = x => (x.value > 0 ? "+" : x.value < 0 ? "-" : "") + Math.abs(x.value).toLocaleString("en-US") + (x.unit === "%" ? "%" : x.unit === "Days" ? " days" : "");
+        const rows = [...(v?.instant || []), ...(v?.continuous || [])].map(x => x.kind === "text"
+          ? C.row("Effect", x.text) : C.row(x.label, num(x) + (x.days ? ` for ${x.days} days` : "")));
+        return { chip: t.chip || h.ev.type, color: t.color, name: h.ev.name, rows };
+      }
+      if (active === "interview") {
+        const tone = el.dataset.flowId;
+        const typical = (DATA.interview.results[tone] || []).slice().sort((a, b) => b.w - a.w)[0]?.lines || [];
+        return { chip: tone, color: TONE[tone]?.acc, name: `\u201C${question?.answers?.[tone] || ""}\u201D`, rows: typical.map(C.parseLine) };
+      }
+      if (active === "post") {
+        const r = mention?.replies?.[+el.dataset.flowId];
+        if (!r) return null;
+        const tone = el.querySelector(".iv-choice__tag")?.textContent || r.tone;
+        const lines = String(r.effect || "").split("\u00B7").map(s => s.trim()).filter(Boolean);   // the data joins effects with a middle dot
+        return { chip: tone, color: r.color, name: `\u201C${String(r.text || "").replace(/<[^>]*>/g, "")}\u201D`, rows: lines.map(C.parseLine) };
+      }
+      return null;
+    }
+    function renderDetail() {
+      const box = detailEl()?.querySelector(".ev-compare__body"), m = detailModel();
+      if (box && m) box.innerHTML = window.MTX_COMPARE.html(m);
+    }
+    function openDetail() {
+      if (!DETAIL.includes(active) || inIntro() || !detailEl() || !items().length) return false;
+      hold.cancel();
+      detailOpen = true;
+      renderDetail();
+      detailEl().hidden = false;
+      api.rumble(40, 0.2);
+      return true;
+    }
+    function closeDetail() {
+      if (!detailOpen) return;
+      detailOpen = false;
+      if (detailEl()) detailEl().hidden = true;
+      items()[index]?.focus();
+    }
+
     function close() {
+      closeDetail();
       if (!active) return;
+      if (active === "result") { RESULT().close(true); active = null; return; }
+      if (active === "handoff") return;
       if (OFFER.includes(active)) { offer.close(); active = null; index = 0; return; }
       hold.cancel();
       declineHold.cancel();
       const target = api.$(MODALS[active]);
-      if (target) { target.style.display = "none"; target.classList.remove("is-entering", "is-intro"); }
+      if (target) { target.style.display = "none"; target.classList.remove("is-entering", "is-intro", "sr-handoff"); }
       introUntil = 0;
       active = null;
       index = 0;
@@ -505,8 +583,10 @@
     }
 
     function flip() {
-      if (!FLIPPABLE.includes(active)) return false;
       const card = items()[index];
+      // Random Event cards (Silver Flip, the only style) turn over in 3D (screens.css .evc--flip)
+      if (active === "social" && card?.classList.contains("evc--flip")) { card.classList.toggle("is-flipped"); api.rumble(50, 0.2); return true; }
+      if (!FLIPPABLE.includes(active)) return false;
       if (!card || !card.querySelector(".ev-back")) return false;
       card.classList.toggle("is-flipped");
       card.classList.remove("is-flipping");
@@ -518,10 +598,17 @@
 
     function handleNav(dir) {
       if (!active) return false;
+      if (active === "handoff") return true;
+      if (active === "result") return RESULT().nav(dir);   // D-pad / L-stick up / down = scroll the result list
       if (OFFER.includes(active)) return offer.handleNav(dir);
       if (inIntro()) return true;
       const list = items();
       if (!list.length) return false;
+      if (detailOpen) {   // details: left / right = the other cards
+        const d = { left: -1, right: 1 }[dir];
+        if (d) { index = (index + d + list.length) % list.length; focusItem(); renderDetail(); }
+        return true;
+      }
       const vertical = false;   // interview + mention answers are one row (left / right)
       const d = vertical ? { up: -1, down: 1 }[dir] : { left: -1, right: 1 }[dir];
       if (!d) return true;
@@ -532,8 +619,10 @@
 
     function handleConfirm() {
       if (!active) return false;
+      if (active === "handoff") return true;
+      if (active === "result") return RESULT().press("a");
       if (OFFER.includes(active)) return offer.handleConfirm();
-      if (inIntro()) return true;
+      if (inIntro() || detailOpen) return true;   // no A while the details are open
       if (isSelectHoldReady()) {
         if (!hold.active) api.toast(HOLD_CARD.includes(active) ? "Hold to answer" : "Hold to select");
         return true;
@@ -545,7 +634,10 @@
     // Back = decline, after a dialog; Cancel (or B again) stays on the cards
     function handleCancel() {
       if (!active) return false;
+      if (active === "handoff") return true;
+      if (active === "result") return RESULT().press("b");
       if (OFFER.includes(active)) return offer.handleCancel();
+      if (detailOpen) { closeDetail(); return true; }
       if (active === "interview" || active === "post" || active === "social") return true;   // forced: no Back / decline (Random Event = Figma 1094:93450, hint A only)
       hold.cancel();
       declineHold.cancel();
@@ -562,7 +654,12 @@
     // Y = flip the focused card, X = hold to decline the offer (manager / sponsor; let go = cancelDeclineHold)
     function handleAux(btn) {
       if (!active) return false;
+      if (active === "handoff") return true;
+      if (active === "result") return RESULT().press(btn);
       if (OFFER.includes(active)) return offer.handleAux(btn);
+      if (btn === "y" && detailOpen) { closeDetail(); return true; }
+      if (btn === "y" && DETAIL.includes(active)) { openDetail(); return true; }
+      if (detailOpen) return true;
       if (btn === "y") return flip() || true;
       if (btn === "x") startDeclineHold();
       return true;
@@ -571,7 +668,7 @@
     // ---------------------------------------------------------------- hold to select / decline
     function isSelectHoldReady() {
       if (OFFER.includes(active)) return offer.canHold();
-      return HOLD_SELECT.includes(active);
+      return HOLD_SELECT.includes(active) && !detailOpen;
     }
 
     function startSelectHold(source) {
@@ -610,25 +707,44 @@
       const el = items()[index];
       if (!el) return;
       const id = el.dataset.flowId;
+      const snap = RESULT()?.snapshot();   // Hub values before anything is applied (the result ticks from them)
+      const cardHtml = el.outerHTML;
+      const kind = active, src = api.$(MODALS[kind]);
+      const disp = src ? getComputedStyle(src).display : "flex";
+      if (src && animated()) {
+        active = "handoff";
+        hold.cancel();
+        src.classList.add("sr-handoff");
+        setTimeout(() => { active = kind; pick(); }, 280);
+      } else pick();
+      api.rumble(100, 0.4);
 
+      function pick() {
       if (active === "interview") {
         // tone result rolled from the sheet's weighted table (Level 1)
         const rows = DATA.interview.results[id] || [];
-        const res = rows.length ? weighted(rows, r => r.w).lines.map(resultText).join(" · ") : "Confirmed";
+        const rolled = rows.length ? weighted(rows, r => r.w).lines : [];
+        const res = rolled.length ? rolled.map(resultText).join(", ") : "Confirmed";
+        const q = question ? question.q : "";
         window.MTX_UI?.personality?.record(id);   // Social personality: Professional / Controversy / Boastful / Cold
         host.nextDay(0);
         close();
-        api.toast(`Interview · ${id}: ${res}`);
-        api.log(`Interview "${question ? question.q : ""}" answered ${id}: ${res}`, "action");
+        api.log(`Interview "${q}" answered ${id}: ${res}`, "action");
+        showResult("interview", id, { lines: rolled, cardHtml, question: q }, snap, keepBg(src, disp));
       } else if (active === "post") {
+        const reply = mention?.replies?.[+id];
+        const postHtml = api.$("#modalSocialPost .sp-post")?.outerHTML || "";
+        const tone = el.querySelector(".iv-choice__tag")?.textContent || reply?.tone || "";
         const res = api.getScreen("media")?.replyToMention?.(+id);
         if (res) window.MTX_UI?.personality?.record(+id);   // reply slots 0-3 = Professional / Boastful / Controversy / Cold
         host.nextDay(0);
         close();
         if (res) {
-          const gain = res.followers ? ` · ${res.followers > 0 ? "+" : ""}${res.followers.toLocaleString("en-US")} followers` : "";
-          api.toast(`Replied to @${res.handle} (${res.tone})${gain}`);
-          api.log(`Social reply to @${res.handle}: ${res.tone}`, "action");
+          const gain = res.followers ? `, ${res.followers > 0 ? "+" : ""}${res.followers.toLocaleString("en-US")} fans` : "";
+          api.log(`Social reply to @${res.handle}: ${res.tone}${gain}`, "action");
+          const fx = reply?.fx || [0, 0];
+          const lines = [`${fx[0] < 0 ? "-" : "+"}${Math.abs(fx[0])} Fans`, `${fx[1] < 0 ? "-" : "+"}${Math.abs(fx[1])} RXP`];
+          showResult("post", id, { lines, cardHtml, postHtml, tone, applied: true }, snap, keepBg(src, disp));
         }
       } else if (active === "social") {
         const h = hand[+el.dataset.i];
@@ -638,16 +754,51 @@
         host.seenEvent?.(ev.id);   // Collection, Random Event
         host.nextDay(0);
         close();
-        api.toast(`${ev.name}${fx ? ": " + fx : ""}`);
         api.log(`Random event picked ${v?.id || ev.id} "${ev.name}" (${ev.type}): ${fx || "no effect"}`, "action");
+        showResult("event", ev.id, { ev, variant: v }, snap, keepBg(src, disp));
       }
-      api.rumble(100, 0.4);
+      }
     }
 
     // ---------------------------------------------------------------- mouse / touch (delegated: cards are re-rendered)
     function bind() {
       offer.bind();
+      // details overlay, mouse: the card under the pointer (seen through the blur) becomes the shown one; a click outside the table closes
+      const det = detailEl();
+      if (det) {
+        const cardAt = e => document.elementsFromPoint(e.clientX, e.clientY).find(n => active && n.matches?.(ITEMS[active]));
+        det.addEventListener("mousemove", e => {
+          if (!detailOpen || !document.body.classList.contains("input-mouse") || e.target.closest(".cmp")) return;
+          det.style.pointerEvents = "none";
+          const card = cardAt(e);
+          det.style.pointerEvents = "";
+          const i = card ? items().indexOf(card) : -1;
+          if (i >= 0 && i !== index) { index = i; focusItem(); renderDetail(); }
+        });
+        det.addEventListener("mousedown", e => {
+          if (e.button !== 0 || !detailOpen) return;
+          e.stopPropagation();
+          if (!e.target.closest(".cmp, .hint-bar")) closeDetail();
+        });
+        det.addEventListener("click", e => {
+          const h = e.target.closest(".hint[data-hint-key]");
+          if (!h || !detailOpen) return;
+          e.stopPropagation();
+          const k = h.dataset.hintKey;
+          if (k === "b") closeDetail(); else if (k === "dl+dr") handleNav(e.offsetX < 30 ? "left" : "right");
+        });
+      }
       bindDevRe();
+      // Simulate-day event pages (Sponsor / Manager offer, Random Event, Social Media post, Interview): Options and Friends
+      // can not open there (app.js), so their social bar buttons are not shown either: #stage.no-social (user 2026-12-04)
+      const stage = api.$("#stage");
+      if (stage) {
+        const NO_MENU = ["sponsor", "manager", "social", "post", "interview"];
+        const sync = () => stage.classList.toggle("no-social", NO_MENU.includes(active));
+        const mo = new MutationObserver(sync);
+        stage.querySelectorAll(":scope > .flow-modal").forEach(m => mo.observe(m, { attributes: true, attributeFilter: ["style", "class"] }));
+        sync();
+      }
       HOLD_SELECT.forEach(type => {
         const root = api.$(MODALS[type]);
         const btn = api.$(CONFIRM_BTN[type]);
@@ -686,8 +837,10 @@
     }
 
     return {
-      advance, rollType, rollOffer, force, open, close, bind, flip, openRandomEvent, generate,
+      advance, rollType, rollOffer, force, open, close, bind, flip, openRandomEvent, generate, openDetail, closeDetail,
+      isDetailOpen: () => detailOpen,
       isOpen: () => active !== null,
+      activeType: () => active,
       handleNav, handleConfirm, handleCancel, handleAux,
       isSelectHoldReady, startSelectHold, cancelSelectHold, startDeclineHold, cancelDeclineHold
     };

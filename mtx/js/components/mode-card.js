@@ -52,7 +52,7 @@
     others.forEach(c => c.classList.add(lockOthers ? "is-find-off" : "is-disabled"));
     const hintBar = bg ? null : scope.querySelector(".hint-bar");
     const savedHints = hintBar?.innerHTML;
-    if (hintBar) hintBar.innerHTML = window.MTX_UI.hintItems({ "b+a": "Cancel match find" });
+    if (hintBar) hintBar.innerHTML = window.MTX_UI.hintItems("modeCard.finding");
     const started = Date.now();
     const badge = showStrip(mode, est);
     // #23: the card already counts the time, so the strip shows only while another screen is open (scope = the card's screen)

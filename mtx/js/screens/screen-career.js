@@ -11,8 +11,8 @@
       title: "Rank Mode",
       badge: "Competitive",
       sub: "Counts for progression: earns Level XP, quest progress and rank points",
-      toast: "Rank Mode active · Earns Level XP, quest progress and rank points",
-      fightToast: "Next Fight · Starting Rank Mode match!"
+      toast: "Rank Mode active Earns Level XP, quest progress and rank points",
+      fightToast: "Next Fight Starting Rank Mode match!"
     },
     casual: {
       id: "casual",
@@ -21,8 +21,8 @@
       title: "Casual Mode",
       badge: "Exhibition",
       sub: "Exhibition only: no Level XP, quest progress or rank points",
-      toast: "Casual Mode active · Exhibition only, no XP or quest progress",
-      fightToast: "Next Fight · Starting Casual exhibition match!"
+      toast: "Casual Mode active Exhibition only, no XP or quest progress",
+      fightToast: "Next Fight Starting Casual exhibition match!"
     }
   };
   const ORDER = ["rank", "casual"];
@@ -107,7 +107,7 @@
     // prototype: a Rank fight resolves instantly with a random result; it feeds the sponsor challenges
     const win = Math.random() < .7;
     const r = { win, fans: 250 + Math.round(Math.random() * 350), strikes: 10 + Math.round(Math.random() * 14), head: 4 + Math.round(Math.random() * 6) };
-    api.toast(`Rank fight · ${win ? "Win" : "Loss"} · ${r.strikes} strikes, +${r.fans} fans`);
+    api.toast(`Rank fight ${win ? "Win" : "Loss"} ${r.strikes} strikes, +${r.fans} fans`);
     api.log(`Rank fight: ${win ? "win" : "loss"} (${r.strikes} strikes, ${r.head} head, +${r.fans} fans)`, "action");
     api.getScreen?.("management")?.recordFight?.(r);
     api.getScreen?.("history")?.addFight?.(r);   // Match History (Profile)

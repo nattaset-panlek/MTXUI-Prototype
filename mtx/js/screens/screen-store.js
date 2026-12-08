@@ -32,7 +32,7 @@
   ].map(s => ({ ...s, items: s.ids.map(id => DB.get(id)).sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity)) }));
   // MTX Points tab (Figma 980:96561): same screen, other list + preview (mode "points")
   const POINTS = [
-    { title: "MTX Points", count: "Pay with platform", ids: ["pts_500", "pts_1100", "pts_2400", "pts_5000", "pts_10500", "pts_21000"] },
+    { title: "MTX Points", count: () => window.MTX_PLATFORM?.text("pointsPay") || "Pay with platform", ids: ["pts_500", "pts_1100", "pts_2400", "pts_5000", "pts_10500", "pts_21000"] },
     { title: "Limited offers", ids: ["pts_first", "pts_weekly", "pts_champion", "pts_season", "pts_tickets"] }
   ].map(s => ({ ...s, items: s.ids.map(id => DB.get(id)) }));
   // Rewards tab: the Style Level lists of the style picked on the Tactical screen (MTX_ITEMS.rewardIds), rebuilt on "mtx:style".
@@ -175,6 +175,10 @@
     renderWallet();
     bindScroller();
     document.querySelectorAll("#s-store [data-rw-tab]").forEach(t => t.addEventListener("click", () => goTab(t.dataset.rwTab)));
+    document.addEventListener("mtx:platform", () => {   // platform preset: MTX Points "Pay with ..." line (data/platform.js pointsPay)
+      if (mode !== "points") return;
+      const n = api.$("#s-store [data-pf-count]"); if (n) n.textContent = window.MTX_PLATFORM.text("pointsPay");
+    });
     document.addEventListener("mtx:style", () => {   // Tactical style changed: other Rewards lists
       if (mode !== "rewards" || api.getCur() !== "store") return;
       applyMode("rewards");
@@ -285,7 +289,7 @@
   const fmtEnds = s => `Ends in ${Math.floor(s / 86400)}D ${String(Math.floor(s % 86400 / 3600)).padStart(2, "0")}H`;
   function sectionCount(sec) {
     const t = sec.items.filter(i => i.timer).map(timeLeft);
-    if (sec.count) return sec.count;
+    if (sec.count) return typeof sec.count === "function" ? sec.count() : sec.count;
     return t.length && (sec.title === "Featured" || t.length === sec.items.length) ? fmtEnds(Math.min(...t)) : `${sec.items.length} items`;
   }
 
@@ -301,7 +305,7 @@
       }
       // Store tab: one grid per card shape (2:1 banners, then 1:1, then 1:2), so mixed shapes leave no holes (user 2026-11-26)
       const groups = mode === "store" ? ["2:1", "1:1", "1:2"].map(r => sec.items.filter(it => (it.ratio || "1:1") === r)).filter(g => g.length) : [sec.items];
-      return `<section class="st-section"><h2 class="st-section__title">${sec.title}<span>${sectionCount(sec)}</span></h2>` +
+      return `<section class="st-section"><h2 class="st-section__title">${sec.title}<span${typeof sec.count === "function" ? " data-pf-count" : ""}>${sectionCount(sec)}</span></h2>` +
         groups.map(g => `<div class="st-grid">${g.map(it => cardHtml(it)).join("")}</div>`).join("") + "</section>";
     }).join("");
     host.dataset.y = 0;
@@ -410,7 +414,7 @@
   function openBuy(item, el) {
     if (item.usd) {
       window.MTX_UI.dialog.open({
-        title: `Purchase ${item.name}?`, body: "Paid through your platform store (prototype: no real payment)",
+        title: `Purchase ${item.name}?`, body: window.MTX_PLATFORM?.text("pointsBuyMsg") || "Paid through your platform store (prototype: no real payment)",
         primary: { html: `<span class="dlg-price"><span>${fmtUsd(item.usd)}</span></span>` }, secondary: "Cancel",
         onPrimary: () => buyPlatform(item, el)
       });

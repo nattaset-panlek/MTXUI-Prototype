@@ -24,8 +24,10 @@
     const v = VIEWS[S.view], fx = rows()[S.focus];
     const fields = v.fields.map(([id, type, ph]) =>
       `<label class="login__field focus-ring${fx === "f:" + id ? " is-focused" : ""}" data-login-row="f:${id}"><input data-login-field="${id}" type="${type}" placeholder="${ph}" autocomplete="off" spellcheck="false"></label>`).join("");
-    const platforms = `<div class="login__platforms"><img src="${IMG}steam.png" alt="Steam" data-login-row="cta"><img src="${IMG}epic.png" alt="Epic Games Store" data-login-row="cta"></div>`;
-    const or = `<div class="login__or"><i></i><span>or</span><i></i></div>`;
+    // platform preset: Steam / Epic sign-in + the or line are PC only (data/platform.js loginStoreSso)
+    const sso = window.MTX_PLATFORM ? window.MTX_PLATFORM.has("loginStoreSso") : true;
+    const platforms = !sso ? "" : `<div class="login__platforms"><img src="${IMG}steam.png" alt="Steam" data-login-row="cta"><img src="${IMG}epic.png" alt="Epic Games Store" data-login-row="cta"></div>`;
+    const or = !sso ? "" : `<div class="login__or"><i></i><span>or</span><i></i></div>`;
     const actions = `<div class="login__actions">
         <span class="btn-cta focus-ring${fx === "cta" ? " is-focused" : ""}" data-login-row="cta"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__label">${v.cta}</span></span>
         <span class="login__cancel focus-ring${fx === "cancel" ? " is-focused" : ""}" data-cl-btn="b" data-login-row="cancel"><span>Cancel</span></span>
@@ -39,7 +41,7 @@
         ${body}
         <p class="login__legal">© SQUADX. ALL RIGHTS RESERVED. DATES AND CONTENT SUBJECT TO CHANGE. GAME IS NOT YET RATED.<br>SQUADX, THE SQUADX LOGO, MUAY THAI XTREME AND THE MTX LOGO ARE AMONG THE TRADEMARKS OF SQUADX CO., LTD.</p>
       </aside>
-      ${window.MTX_UI.hintBar({ b: S.view === "login" ? "Quit" : "Back", a: "Select" }, { cls: "login__hints" })}`;
+      ${window.MTX_UI.hintBar(S.view === "login" ? "login.login" : "login.signup", { cls: "login__hints" })}`;
   }
 
   function render(keep) {
@@ -64,7 +66,7 @@
 
   function submit() {
     const user = root.querySelector('[data-login-field="user"]')?.value.trim() || "SX.MTX";
-    window.MTX?.api?.toast?.(S.view === "login" ? `Logged in as ${user}` : `Account created · ${user}`);
+    window.MTX?.api?.toast?.(S.view === "login" ? `Logged in as ${user}` : `Account created ${user}`);
     try { localStorage.setItem(KEY, JSON.stringify({ user, at: Date.now() })); } catch (e) {}
     swallowKeyUp();
     close(); S.onDone?.(user);
@@ -121,5 +123,6 @@
     leaveT = setTimeout(() => { root.hidden = true; root.classList.remove("is-leaving"); }, 360);   // .login.is-leaving in login.css
   }
 
+  document.addEventListener("mtx:platform", () => { if (S.open) render(); });   // platform preset: Quit hint
   window.MTX_LOGIN = { open, close, isOpen: () => S.open, input, keyInField, isLoggedIn, logout };
 })();

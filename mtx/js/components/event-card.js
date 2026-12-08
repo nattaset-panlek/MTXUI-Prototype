@@ -1,11 +1,10 @@
-/* Event Card = Figma COMPONENT_SET "Event Card" 1109:113474 (Type = All Negative | All Positive | Trade Off | Appear Random |
-   Manager Special), 430 x 601. One renderer for every Random Event hand (sim-events.js).
+/* Random Event card, Silver Flip (the only style, user 2026-12-04), 430 x 601. One renderer for every Random Event hand
+   (sim-events.js), the day result (sim-result.js) and the Collection (screen-manager.js).
      MTX_EVENT_CARD.html(ev, variant, attrs) -> card markup (variant = the outcome shown; Appear Random = the rolled one)
+     MTX_EVENT_CARD.locked(ev, attrs)        -> Collection placeholder for a card not collected yet (type icon + "???")
      MTX_EVENT_CARD.pickVariant(ev, rng)   -> one variant by Variant Weight
      MTX_EVENT_CARD.stats(variant)         -> [{ k, v, good }] as the card shows them
-   Parts (Figma px): photo 430x305 (per-type art, mtx/assets/img/events/random-event/type/<pool>.webp), title row at 24,318
-   (type chip + event title in the type colour), quote at 24,349, stats rows of 3 (118 wide, 14 gap) from the bottom (24, 27).
-   CSS: screens.css block "Event Card (event-card.js)". */
+   Art per type: mtx/assets/img/events/random-event/type/<pool>.webp. CSS: screens.css "Event Card" blocks (.evc--flip). */
 (function () {
   const TYPE = {
     "All Negative": { pool: "an", chip: "Negative", color: "#ff6078" },
@@ -40,23 +39,64 @@
   // the card's picture (per type for now); also the Random Event page background (sim-events.js setHandArt)
   const art = ev => `${ART}${(TYPE[ev?.type] || TYPE["Trade Off"]).pool}.webp`;
 
-  function html(ev, variant, attrs = "") {
+  // ---- One card style only (user 2026-12-04): Silver Flip. Front = Figma mockups "Mockup - Random Event - Front - <Type>"
+  // 1171:115356 / 115388 / 115420 / 115452 / 115484 (never expands), back = "Random Event Card Silver Foil Scratch/Back"
+  // 1164:113016 (Instant / Over N days list with row rules). Both faces carry the "Track Background" group (1173:116713,
+  // baked into event-card-silver-face-track.webp). Y or a right click flips the card; "Y Flip" sits under the focused card.
+  // The old Original / Stats B / Silver styles and the Dev Tools style picker are gone.
+  try { localStorage.removeItem("mtx.re.cardStyle"); } catch (e) {}
+  const fmt = x => (x.value > 0 ? "+" : x.value < 0 ? "-" : "") + Math.abs(x.value).toLocaleString("en-US") + (x.unit === "%" ? "%" : x.unit === "Days" ? " days" : "");
+  const good = x => (x.good != null ? !!x.good : x.value >= 0);
+  const nameOf = x => (x.kind === "text" ? x.text : x.label);
+  function flipCard(ev, v, attrs) {
     const t = TYPE[ev.type] || TYPE["Trade Off"];
-    const v = variant || ev.variants?.[0];
-    const quote = (v?.quote || ev.description || "").replace(/"([^"]*)"/g, "“$1”");
-    const list = stats(v);
-    const rows = [];
-    for (let i = 0; i < list.length; i += 3) rows.push(list.slice(i, i + 3));
-    return `<div class="evc focus-ring" tabindex="0" style="--evc-acc:${t.color}" data-type="${esc(ev.type)}" data-rows="${rows.length}" ${attrs}>
-        <div class="evc__img"><img src="${art(ev)}" alt=""></div>
-        <div class="evc__text">
-          <div class="evc__head"><span class="evc__chip">${esc(t.chip)}</span><b class="evc__title">${esc(ev.name)}</b></div>
-          <p class="evc__quote">${esc(quote)}</p>
+    const quote = (v?.quote || ev.description || "").replace(/"([^"]*)"/g, "\u201C$1\u201D");
+    const inst = v?.instant || [], cont = v?.continuous || [], all = [...inst, ...cont];
+    const uniq = a => [...new Set(a)];
+    const gains = uniq(all.filter(good).map(nameOf)), losses = uniq(all.filter(x => !good(x)).map(nameOf));
+    const val = x => x.kind === "text" ? "" : fmt(x);
+    const li = (k, x) => `<div class="evc__li"><span class="evc__lk">${esc(k)}</span><span class="evc__lv evc__lv--${good(x) ? "pos" : "neg"}">${esc(val(x))}</span></div>`;
+    function groups() {
+      const g = [];
+      if (inst.length) g.push(["Instant", inst]);
+      for (const d of uniq(cont.map(x => x.days || 0))) g.push([d ? `Over ${d} days` : "Over time", cont.filter(x => (x.days || 0) === d)]);
+      return g;
+    }
+    const sumHtml = () => [gains.length ? `<p class="evc__sumrow evc__sumrow--pos">${esc(gains.join(", "))}</p>` : "",
+      losses.length ? `<p class="evc__sumrow evc__sumrow--neg">${esc(losses.join(", "))}</p>` : ""].join("");
+    // back list = Figma Back "Group 1244834769": uppercase section titles, 33 px rows with a 1 px #454545 rule
+    const back = groups().map(([h, rows]) => `<div class="evc__grp"><p class="evc__gh">${esc(h)}</p>${rows.map(x => li(nameOf(x), x)).join("")}</div>`).join("");
+    return `<div class="evc evc--flip focus-ring" tabindex="0" style="--evc-acc:${t.color}" data-type="${esc(ev.type)}" data-rows="${all.length}" ${attrs}>
+        <div class="evc__flipper">
+          <div class="evc__face evc--silver">
+            <div class="evc__img"><img src="${art(ev)}" alt="" loading="lazy"></div>
+            <div class="evc__text"><div class="evc__titlerow"><i class="evc__type evc__lock-icon--${t.pool}" role="img" aria-label="${esc(t.chip)}"></i><b class="evc__title">${esc(ev.name)}</b></div><p class="evc__quote">${esc(quote)}</p></div>
+            <div class="evc__sum">${sumHtml()}</div>
+          </div>
+          <div class="evc__face evc__face--back evc--silver" aria-hidden="true"><div class="evc__list">${back}</div></div>
         </div>
-        <div class="evc__stats">${rows.map(r => `<div class="evc__row">${r.map(s =>
-          `<div class="evc__stat"><span class="evc__k">${esc(s.k)}</span><span class="evc__v evc__v--${s.good ? "pos" : "neg"}">${esc(s.v)}</span></div>`).join("")}</div>`).join("")}</div>
+        <span class="mgmt-keys evc__keys" aria-hidden="true">${window.MTX_UI?.hintItems?.("management.flip") || ""}</span>
+      </div>`;
+  }
+  // a card not collected / met yet (Collection list and group): same placeholder as a locked manager / sponsor (dark face,
+  // icon, "???"); the icon is the card TYPE (Figma "Random Event" icons 1170:115355, assets/svg/event-type/<pool>.svg); no art, no name
+  function locked(ev, attrs = "") {
+    const t = TYPE[ev.type] || TYPE["Trade Off"];
+    return `<div class="evc evc--flip evc--locked focus-ring" tabindex="0" data-type="${esc(ev.type)}" data-rows="0" aria-label="${esc(t.chip)} card, not collected yet" ${attrs}>
+        <div class="col-lock evc__lock"><i class="evc__lock-icon evc__lock-icon--${t.pool}" aria-hidden="true"></i>
+          <p class="col-lock__name">???</p></div>
       </div>`;
   }
 
-  window.MTX_EVENT_CARD = { html, art, pickVariant, stats, TYPE };
+  const html = (ev, variant, attrs = "") => flipCard(ev, variant || ev.variants?.[0], attrs);
+
+  // Silver Flip: a right click turns the card over too, anywhere it is shown (pick page, Collection); not in any hint (user 2026-12-04)
+  document.addEventListener("contextmenu", e => {
+    const c = e.target.closest?.(".evc--flip");
+    if (!c) return;
+    e.preventDefault();
+    c.classList.toggle("is-flipped");
+  });
+
+  window.MTX_EVENT_CARD = { html, locked, art, pickVariant, stats, TYPE };
 })();

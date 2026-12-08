@@ -139,7 +139,7 @@
 .tl-cell__num { width: 32px; height: 32px; left: 116px; top: 8px; font-size: 20px }
 .tl-cell__dim { position: absolute; inset: 0; background: rgb(0 0 0 / .5) }
 .tl-cell__lock { position: absolute; left: 122px; top: 10px; width: 24px; height: 28px }
-.tl-cell.is-locked .tl-cell__art, .tl-cell.is-locked .tl-cell__move { opacity: .4 }
+.tl-cell.is-locked .tl-cell__art { opacity: .4 }   /* moves / perks: Skill Frame is-locked dims itself */
 .tl-cell--null { background: rgb(0 0 0 / .28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) }
 
 /* move detail (60,750 942 x 228) */
@@ -200,7 +200,7 @@
 .tl-info__equip.is-off { opacity: .4 }
 
 /* 2026-11-12: effect numbers coloured; move detail panel gets the Flower Thai tile (228 px, opacity .07) */
-.tl .tl-num { font-weight: inherit; color: #3fd28b } .tl .tl-num--cond { color: #ffb547 }
+.tl .tl-num { font-weight: inherit; color: var(--status-buff) } .tl .tl-num--cond { color: #ffb547 }
 .tl-detail::before { content: ""; position: absolute; inset: 0; background: url(../assets/svg/loadout/flower-thai-tile.svg) 0 0 / 228px 228px repeat-x; opacity: .07; pointer-events: none }
 
 /* =========================================================== PROFILE (view only)
@@ -316,3 +316,59 @@
 .tl-focus.is-in { animation: tl-ring-in .14s ease-out both, ring-flow var(--focus-flow-s) linear infinite }
 .tl-focus.is-out { animation: tl-ring-out .14s ease-out forwards, ring-flow var(--focus-flow-s) linear infinite }
 @media (prefers-reduced-motion: reduce) { .tl-focus { animation: none } }
+
+/* ==== Status text colours: OFF for now (user, 2026-12-03) ====
+   Only #3fd28b numbers stay; the condition colour is off (remove this block to turn it back on). Drawback (flaw) text is white. */
+.tl .tl-num--cond { color: inherit }
+.tl-info .skill-detail__desc p.tl-info__draw { color: #fff }
+/* condition values ([[ ]] in the data): underline instead of a colour */
+.tl .tl-num--cond { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* condition values ([[ ]] in the data = the bracketed part): bold + underlined (user, 2026-12-04) */
+.tl .tl-num--cond { font-weight: 700 }
+
+/* =========================================================== HUB B v2 = "TSP Hub B flow 1 Left slot selected" 1174:118308 (2026-12-04)
+   Four equal clusters in one row (loadout summary 1174:118478, centres y 459.6), grid strip below (grid-col 1174:122215:
+   13 x 2 visible at 60,700, 128 px Skill Slot cells), sub header 60,667.5, scrollbar 1870,700. No side panel. */
+/* style switcher: scratch texture (bg-texture, screen 20 %), flat white slice fills, style keys at both ends of the slices */
+.tl-sw::before { content: ""; position: absolute; left: 0; top: -165px; width: 1800px; height: 1012px; background: var(--tex-scratch) center/cover; mix-blend-mode: screen; opacity: .2; pointer-events: none }
+.tl-slice__shape { opacity: 1; background: rgb(255 255 255 / .12); transition: background-color .2s ease }
+.tl-slice.is-locked .tl-slice__shape { background: rgb(255 255 255 / .07) }
+.tl-slice.is-sel .tl-slice__shape { background: rgb(255 255 255 / .1) }
+.tl-sw__key { position: absolute; top: 36px; width: 42px; height: 24px; display: grid; place-items: center; z-index: 1 }
+.tl-sw__key.is-l { left: 846px } .tl-sw__key.is-r { left: 1742px }
+.tl-sw__key .glyph { --g: 28px; margin: 0 }
+/* Perk Frame = Skill Frame (css/skill-frame.css): Base box B x B placed by screen-loadout.js pfArt() */
+.tl-pf2 { position: absolute }
+.tl-slot > .tl-slot__art { position: absolute; left: 0; top: 0 }
+.tl-pc { width: 0; height: 0 }
+.tl-pc > .tl-pf2 { pointer-events: auto; cursor: pointer }
+/* grid sub header: names the selected group (PERK 24 px, cap top at 667.5) */
+.tl-ghead { position: absolute; left: 60px; top: 663px; height: 30px; font: 700 24px/30px var(--font-ui); text-transform: uppercase; color: #fff; white-space: nowrap }
+/* grid viewport: 6 px margin all round for the focus ring; 2 rows visible, the third scrolls in */
+.tl-gv { left: 54px; top: 694px; width: 1812px; height: 291px }
+.tl-gv > .tl-grid { width: 1800px }
+.tl-gv .tl-cell { width: 128px; height: 128px }
+.tl-gv .tl-cell__base { background: #0b0d12; box-shadow: inset 0 0 0 1px #29292e }
+.tl-gv .tl-cell__bar { left: 1px; top: 104px; bottom: auto; width: 126px; height: 23px; background: #141619; font: 700 9.8px/12.3px var(--font-ui); padding-top: 3.5px }
+.tl-gv .tl-cell__dim { background: rgb(0 0 0 / .5) }
+.tl-gv .tl-cell__lock { left: 100px; top: 8px; width: 19.7px; height: 23px }
+.tl-gv .tl-cell__move { left: 24.6px; top: 12.6px; width: 78.7px; height: 78.7px }
+.tl-gv .tl-cell--null { background: rgb(0 0 0 / .28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) }
+/* equipped = the slot's number key (MTX / Number Key 740:120705, 24.6 px at 6.6,6.6) */
+.tl-gv .tl-tag { left: 6.6px; top: 6.6px; width: 24.6px; height: 24.6px }
+.tl-gv .tl-tag .glyph { --g: 21.3px }
+/* perk dim = the Perk Frame Base shape, not a sharp diamond (user 2026-12-04: black diamonds stuck out round the perk slots) */
+.tl-sdim.is-perk { clip-path: none; -webkit-mask: url(../assets/svg/loadout/pf2-base.svg) center/100% 100% no-repeat; mask: url(../assets/svg/loadout/pf2-base.svg) center/100% 100% no-repeat }
+/* slice fills: selected / unlocked / locked clearly apart (user 2026-12-04; Figma 10 / 12 / 7 % read too alike) */
+.tl-slice__shape { background: rgb(255 255 255 / .08) }
+.tl-slice.is-locked .tl-slice__shape { background: rgb(255 255 255 / .025) }
+.tl-slice.is-sel .tl-slice__shape { background: rgb(255 255 255 / .22) }
+/* perk slots not being filled while choosing in the grid: whole Perk Frame (figure included) darkened like the 70 % dims */
+.tl-pc.is-dim > .tl-pf2 { filter: brightness(.3) }
+/* mouse (user 2026-12-04): group hit area = its 390 focus diamond under the slots; cells and slots take clicks */
+.tl-ghit { position: absolute; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); cursor: pointer }
+.tl-gv .tl-cell, .tl-hub .tl-slot { cursor: pointer }
+
+/* Save hint (user 2026-12-04): 40% when the loadout has no unsaved change, 100% once something changed (press to save), back to 40% after saving */
+.tl-hints .hint[data-tl-save] { transition: opacity .2s ease }
+.tl-hints .hint[data-tl-save].is-off { opacity: .4 }

@@ -1,0 +1,147 @@
+/* Skill tree node detail card (Figma Node Detail · Pack I 833:93841), markup: js/components/node-detail.js.
+   Card 513x846 at the old .skill-detail spot; inner coordinates = Figma card frame (13,121) offsets. */
+/* Background = Figma layer stack (SVG export of 833:93771), bottom to top:
+     frame fill #000 40% · "before" #060606 513x846 · group 25%: scratch image STRETCH (x 31.1%-74.2% of the image) 70% + stroke #d4d4d4 2 px
+     inner "before" #060606 488x819 at (13,14) · group 25%: same image 70% (486x817 at (14,15)) + stroke #696969 2 px centred on it */
+.nd { --tc: #e5e5e5; --nd-tex: url(../assets/img/node-detail-scratch.jpg); background: #060606; overflow: hidden }
+.nd::before, .nd::after { content: ""; position: absolute; pointer-events: none }
+.nd::before { inset: 0; opacity: .25; box-shadow: inset 0 0 0 2px #d4d4d4;
+  background: linear-gradient(rgb(6 6 6 / .3), rgb(6 6 6 / .3)), var(--nd-tex) -370px 0 / 1190px 846px no-repeat }
+.nd::after { left: 13px; top: 14px; width: 488px; height: 819px; background: #060606 }
+.nd__card::before { content: ""; position: absolute; left: 1px; top: -106px; width: 486px; height: 817px; opacity: .25; pointer-events: none;
+  box-shadow: 0 0 0 1px #696969, inset 0 0 0 1px #696969;
+  background: linear-gradient(rgb(6 6 6 / .3), rgb(6 6 6 / .3)), var(--nd-tex) -350.7px 0 / 1127.6px 817px no-repeat }
+.nd > * { z-index: 1 }
+.nd [hidden] { display: none !important }
+
+.nd__kind { position: absolute; left: 31px; top: 20px; margin: 0; font: 400 30px/25px var(--font-display); text-transform: uppercase; color: var(--tc) }
+.nd__card { position: absolute; left: 13px; top: 121px; width: 488px; height: 711px }
+
+/* art 454x274 at card (18,-67); type frame 200x200 at card (145,-30), icon centred on it */
+.nd__art { position: absolute; left: 18px; top: -67px; width: 454px; height: 274px }
+.nd__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+/* Figma: card-art image FILL + #000 70%, stroke #1f1f1f 3 px inside */
+.nd__art::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .7); box-shadow: inset 0 0 0 3px #1f1f1f; pointer-events: none }
+.nd__art > :not(.nd__bg) { z-index: 1 }
+.nd__frame { position: absolute; left: 127px; top: 37px; width: 200px; height: 200px; object-fit: contain }
+.nd[data-kind="perk"] .nd__frame { top: 40px; height: 194px }
+.nd__icon { position: absolute; left: 163px; top: 69px; width: 128px; height: 136px; object-fit: contain }
+.nd__video { position: absolute; left: 341px; top: 16px; height: 34px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 17px; background: rgb(0 0 0 / .7);
+  font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
+.nd__video .glyph { --g: 25px; font-size: 12px; margin: 0 }
+
+.nd__title { position: absolute; left: 18px; top: 217px; width: 454px; height: 55px; display: flex; align-items: center }
+.nd__title h2 { width: 440px; margin: 0; font: 400 40px/38px var(--font-display); text-transform: uppercase; white-space: nowrap; overflow: hidden }
+
+/* level tabs: LB | 3 tabs | RB, 454x29 at card (18,283) */
+.nd__tabs { position: absolute; left: 18px; top: 283px; width: 454px; height: 29px; display: flex; align-items: center; justify-content: space-between }
+.nd__tabs .glyph { --g: 29px; margin: 0; font-size: 13px }
+/* tabs: stroke #acacbb 50% 1 px inside; Lv tabs 86.67 wide gap 9 (pager 278), Tier tabs 96 gap 8 (304); viewing = fill #f4dd2f */
+.nd__pager { display: flex; gap: 9px }
+.nd__pager.is-wide { gap: 8px }
+.nd__pager span { width: 86.67px; height: 28px; display: grid; place-items: center; box-sizing: border-box; box-shadow: inset 0 0 0 1px rgb(172 172 187 / .5);
+  font: 700 20px/22px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb; cursor: pointer }
+.nd__pager.is-wide span { width: 96px }
+.nd__pager span.is-on { background: #f4dd2f; box-shadow: none; color: #16181f }
+body.input-mouse .nd__pager span:not(.is-on):hover { color: #f4dd2f; box-shadow: inset 0 0 0 1px #f4dd2f }
+.nd__pager span.is-eq:not(.is-on) { color: #f4dd2f; box-shadow: inset 0 0 0 1px #f4dd2f }   /* equipped level = the hover look (user 2026-11-18) */
+/* + check mark before the label on the equipped tab (thread #9); currentColor = dark on the yellow tab shown */
+.nd__pager span.is-eq { display: flex; align-items: center; justify-content: center; gap: 6px }
+.nd__eq { display: block; width: 16px; height: 16px; flex: none; margin-top: -2px }
+.nd__eq svg { display: block; width: 100%; height: 100% }
+.nd__cta[hidden] { display: none }
+
+/* info panel 454 wide at card (18,276) h340; with tabs (18,329) h287 */
+.nd__panel { position: absolute; left: 18px; top: 276px; width: 454px; height: 340px; box-sizing: border-box; padding: 20px 20px 0;
+  background: rgb(22 24 31 / .47); box-shadow: inset 0 0 0 1px #454545; overflow: hidden }
+.nd.has-tabs .nd__panel { top: 329px; height: 287px; padding-top: 8px }
+.nd__stack { display: flex; flex-direction: column; gap: 12px; width: 414px }
+.nd-div { display: block; height: 1px; background: #3a3d4f }
+.nd-desc, .nd-fx p { margin: 0; font: 600 15px/20px var(--font-ui); color: #c1c1c1 }
+.nd-row { display: flex; justify-content: space-between; align-items: center; min-height: 20px; font: 600 15px/20px var(--font-ui); color: #8a8f9c }
+.nd-row b { font-weight: 600; color: #e5e5e5; text-align: right }
+.nd-row--keys b { display: flex; align-items: center; gap: 6px; color: #e6e6e6 }
+.nd-row--keys .glyph { --g: 29px; margin: 0; font-size: 12px }
+.nd-row--keys i { font-style: normal }
+.nd-fx { display: flex; flex-direction: column; align-items: flex-start; gap: 9px }
+.nd-fx__tag { padding: 2px 8px 1px; font: 600 17px/17px var(--font-ui); letter-spacing: -.37px; text-transform: uppercase; color: #16181f; background: var(--status-buff) }
+.nd-fx--flaw .nd-fx__tag { background: var(--status-flaw-tag) }
+.nd-fx--flaw p { color: #ff8a9b }
+.nd-fx .nd-num { font-weight: inherit; color: var(--status-buff) }
+.nd-fx .nd-num--cond { color: #f4dd2f }
+/* thread #32: trigger condition = yellow; thread #31: abnormal statuses, own colour each (PLACEHOLDER palette) */
+.nd-fx .nd-kw { font-weight: 700; color: #f4dd2f }
+.nd-fx .nd-st { font-weight: 700 }
+.nd-st--guard-break { color: #ff5fd2 } .nd-st--stagger { color: #ff9f43 } .nd-st--stun { color: #ffc53d }
+.nd-st--vulnerable { color: #b98cff } .nd-st--slow { color: #5ec8ff } .nd-st--bleed { color: #ff3b3b } .nd-st--crit { color: #ff6a3d }
+.nd-fx .nd-st .nd-num, .nd-fx .nd-kw .nd-num { color: inherit }
+/* cooldown in the BUFF block's bottom-right corner (thread #10), replaces the Cooldown row */
+.nd-fx__cd { align-self: flex-end; display: flex; align-items: center; gap: 5px; margin-top: -4px; font: 600 15px/20px var(--font-ui); color: #e5e5e5; white-space: nowrap }
+.nd-fx__cd img { position: relative; top: -1.5px; width: 12px; height: 12px; filter: invert(.9) }   /* icon-clock.svg is black; 12 px + lifted = same height and centre as the digits (cap 11 px) */
+/* why the skill can't be unlocked yet (thread #7): red text under the Cost row */
+/* long cards (6+ rows, or a warn line) close up so the Cost row + warn still fit the panel (Signature = longest card) */
+.nd__stack:has(.nd-warn), .nd__stack:has(> :nth-child(12)) { gap: 8px }
+.nd-warn { margin: 0; font: 600 15px/20px var(--font-ui); color: #ff6078 }
+
+/* actions at card (22,645): CTA + hints, gap 20 */
+.nd__actions { position: absolute; left: 22px; top: 645px; display: flex; align-items: center; gap: 20px }
+/* CTA = Accept Button / 06 Pill Primary 210x45 (label Modi 22.5); owned Attribute = Style=Done 240x45 */
+/* fills: #f6df2f · linear #f2df57 0 / #f3ad3b 82% / #f2df57 98% (handle 36,785 -> 164,889) · #000 10%; stroke #000 0.75 inside; no radius */
+.nd__cta { min-width: 210px; width: 210px; --cta-h: 45px; height: 45px; border-radius: 0; box-shadow: inset 0 0 0 .75px #000 }
+.nd__cta .btn-cta__grad { border-radius: 0; background: linear-gradient(rgb(0 0 0 / .1), rgb(0 0 0 / .1)), linear-gradient(129.5deg, #f2df57 0%, #f3ad3b 82%, #f2df57 98%), #f6df2f }
+.nd__cta .btn-cta__tex { display: none }
+.nd__cta .btn-cta__label { color: #141415; text-shadow: none }
+.nd__cta.btn-cta--detail .btn-cta__label, .nd__cta.btn-cta--detail.is-done .btn-cta__label, .nd__cta.btn-cta--detail.is-locked .btn-cta__label { font-size: 22.5px; letter-spacing: .45px }
+/* Style=Done: fill #16181f, stroke #3a3d4f 1 px, 240x45 */
+.nd__cta.is-done, .nd__cta.is-locked { min-width: 240px; width: 240px; border-radius: 0; background: #16181f; box-shadow: inset 0 0 0 1px #3a3d4f }
+.nd__hints { display: flex; align-items: center; gap: 20px }
+.nd__hints .hint-inline { display: flex; align-items: center; gap: 8px; font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
+.nd__hints .glyph { --g: 25px; font-size: 12px; margin: 0 }
+
+/* Skill video, side panel variant (Figma 863:75488 V3 · Separate panel; Dev Tools > Skill video = Side panel).
+   Full card height (846) next to the card with an 18 px gap, from a 60 px left margin (the Figma group is wider than
+   the screen); bg #060606 + stroke #d4d4d4 25 % 2 px; player inset 45 px, stroke #5b5b5b 3 px; time pill 34 px high,
+   25 / 26 px from the player's bottom-left. Slides out from behind the card: transform + opacity only. */
+.nd-vside { position: absolute; left: 60px; top: 117px; width: 1269px; height: 846px; z-index: 4; box-sizing: border-box;
+  background: #060606; box-shadow: inset 0 0 0 2px rgb(212 212 212 / .25); pointer-events: none;
+  opacity: 0; transform: translateX(320px); transition: transform .18s cubic-bezier(.7, 0, .84, 0), opacity .18s ease-in }
+.nd-vside.is-in { opacity: 1; transform: none; transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease-out }
+.nd-vside .nd-video__player { position: absolute; left: 45px; top: 45px; width: 1179px; height: 756px; overflow: hidden }
+.nd-vside .nd-video__player > img, .nd-vside .nd-video__player > video { width: 100%; height: 100%; object-fit: cover; display: block }
+.nd-vside .nd-video__player::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #5b5b5b; pointer-events: none }
+/* time pill = Figma "drawer time" 182x34, r15, #000 70 %, Industry Medium 24 centred; 25 px from the player's left, 26 px
+   from its bottom (top / width / padding of the popup pill are reset) */
+.nd-vside .nd-video__time { position: absolute; left: 25px; top: auto; bottom: 26px; width: 182px; height: 34px; padding: 0; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; border-radius: 15px; background: rgb(0 0 0 / .7);
+  font: 500 24px/1 var(--font-ui); color: #fff; white-space: nowrap }
+
+/* Video Skill Preview (Figma 837:100435), 912x581 centred on a 80% black screen:
+   title Modi 24/25 #cecece at (0,0) · player 912x513 at (0,34), stroke #5b5b5b 3 px inside · time pill 120x30 r15 #000 70% at (16,503) · hint at (0,556) */
+.nd-video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 9000; background: rgb(0 0 0 / .8); animation: nd-vid-in .16s ease-out }
+@keyframes nd-vid-in { from { opacity: 0 } }
+.nd-video__panel { position: absolute; left: 504px; top: 250px; width: 912px; height: 581px }
+.nd-video__title { position: absolute; left: 0; top: 0; margin: 0; font: 400 24px/25px var(--font-display); text-transform: uppercase; color: #cecece }
+.nd-video__player { position: absolute; left: 0; top: 34px; width: 912px; height: 513px; overflow: hidden }
+.nd-video__player > img, .nd-video__player > video { width: 100%; height: 100%; object-fit: cover; display: block }
+.nd-video__player::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px #5b5b5b; pointer-events: none }
+.nd-video__time { position: absolute; left: 16px; top: 469px; width: 120px; height: 30px; box-sizing: border-box; padding-left: 23px; display: flex; align-items: center;
+  border-radius: 15px; background: rgb(0 0 0 / .7); font: 500 15px/1 var(--font-ui); color: #fff }
+.nd-video__hints { position: absolute; left: 0; top: 556px; display: flex; gap: 20px }
+.nd-video__hints .hint-inline { display: flex; align-items: center; gap: 8px; font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5; cursor: pointer }
+.nd-video__hints .glyph { --g: 25px; font-size: 12px; margin: 0 }
+/* Damage Part "Knee 40% / Punch 30%": the "/" separators in grey (user 2026-11-18) */
+.nd-sep { font-style: normal; color: var(--text-dim) }
+
+/* ==== Status text colours: OFF for now (user, 2026-12-03) ====
+   Only #3fd28b (numbers) and #ff8a9b stay in use. Status / keyword / condition colours (pink, yellow, orange, purple,
+   blue, red) are switched off here, not deleted: remove this block to turn them back on. FLAW text is white. */
+.nd-fx .nd-st, .nd-fx .nd-kw, .nd-fx .nd-num--cond { color: inherit }
+.nd-fx--flaw p { color: #fff }
+/* condition values (in brackets): underline instead of a colour */
+.nd-fx .nd-num--cond { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* text in brackets: bold + underlined (user, 2026-12-04) */
+.nd-fx .nd-paren { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* Lv / Tier tab label centred on the tab's axis by its cap height, not by line-height (user 2026-12-04, memory
+   chip-text-axis-centre); -1px right margin cancels the trailing 1px letter-spacing so the label sits on the middle */
+.nd__pager span { display: flex; align-items: center; justify-content: center }
+.nd__tab-t { display: block; font: inherit; line-height: 1; text-box: trim-both cap alphabetic; margin-right: -1px }

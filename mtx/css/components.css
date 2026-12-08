@@ -37,9 +37,10 @@ body[data-device="ps"] .glyph[data-btn="a"]{--c:#7c9cf0} body[data-device="ps"] 
 body[data-device="ps"] .glyph[data-btn="x"]{--c:#e48ad0} body[data-device="ps"] .glyph[data-btn="y"]{--c:#3ec4a0}
 body[data-device="ps"] .glyph[data-btn="lt"],body[data-device="ps"] .glyph[data-btn="rt"]{border-radius:3px 3px 9px 9px;font-size:11px}
 /* Keyboard: square keycaps, sticks become arrow/letter keys */
-/* keyboard keycaps: plain white text, no controller button colours */
+/* keyboard keycaps: plain white text, no controller button colours.
+   padding-top .18em: Industry has no descender ink, so the caps sit ~.09em above the box centre; this centres them on the key axis */
 body[data-device="kb"] .glyph[data-btn]{--c:var(--text-1);--tick:transparent}
-body[data-device="kb"] .glyph{border-radius:4px;padding:0 6px;font:700 11px/1 var(--font-ui);letter-spacing:.02em;box-shadow:inset 0 0 0 1px var(--line-2),inset 0 -2px 0 var(--line-1)}
+body[data-device="kb"] .glyph{border-radius:4px;padding:.18em 6px 0;font:700 11px/1 var(--font-ui);letter-spacing:.02em;box-shadow:inset 0 0 0 1px var(--line-2),inset 0 -2px 0 var(--line-1)}
 body[data-device="kb"] .glyph[data-btn="ls"],body[data-device="kb"] .glyph[data-btn="rs"]{margin:0;--g:24px}
 body[data-device="kb"] .glyph[data-btn="ls"]::before,body[data-device="kb"] .glyph[data-btn="ls"]::after,
 body[data-device="kb"] .glyph[data-btn="rs"]::before,body[data-device="kb"] .glyph[data-btn="rs"]::after{display:none}
@@ -50,6 +51,8 @@ body[data-device="kb"] .glyph--md{--g:26px}
 .hint-bar{position:absolute;left:59px;bottom:23px;height:44px;display:flex;align-items:center;gap:41px}
 .hint{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--font-ui);text-transform:uppercase;color:var(--text-1);white-space:nowrap}
 .hint--pair{gap:11px}
+/* label caps on the hint axis (trim to cap height): with line-height 1 the caps sat 1.5px above the key centre */
+.hint > span:not(.glyph):not(.hint__glyphs){text-box:trim-both cap alphabetic}
 .hint__glyphs{display:flex;gap:11px}
 
 /* ---------- Social bar (Figma "Group 1244834110", bottom-right) ---------- */
@@ -490,6 +493,29 @@ html body[data-device="kb"] .btn-cta .glyph {
 .hint, .social-bar__btn, [data-cl-btn] { cursor: pointer }
 .hint.is-off { cursor: default }
 .hint:active { opacity: .7 }
+/* Back hint (B) hover = "can be clicked" ring, PC only, mouse only (Figma MTX / Hint State=Hover, ring 1127:107568:
+   13 / 6 / 12 / 7 outside the hint, 1px, r3, tone colour). Hover visual only: the hint itself does not change or move. */
+/* Every hint a click acts on gets the same hover as Back (user 2026-12-04): the keys app.js HINT_KEY presses, plus the "B Close" on the skill card (.nd__hints).
+   Display-only hints (D-pad Move, 1-4, ...) and .is-off hints keep no hover. */
+body[data-platform="pc"] :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
+  [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off) { position: relative }
+/* fade in / out, not instant: the ring is always there at opacity 0 */
+body[data-platform="pc"] :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
+  [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off)::after {
+  content: ""; position: absolute; inset: -6px -12px -7px -13px; border: 1px solid currentColor; border-radius: 3px; pointer-events: none;
+  opacity: 0; transition: opacity .15s ease }
+body[data-platform="pc"].input-mouse :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
+  [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off):hover::after { opacity: 1 }
+/* ...and the outlined keycap turns filled (Stroke > Fill, Figma Key fill #fff + text #000) with the same fade; solid pad glyphs keep their look.
+   !important: key-glyphs.css draws kb keycaps with !important (outline in --key-tone); the outline stays, hidden under the same-colour fill */
+html body[data-platform="pc"][data-device="kb"] :is(.hint, .nd__hints .hint-inline):not(.is-off) .glyph[data-btn] { transition: background-color .15s ease, color .15s ease }
+html body[data-platform="pc"][data-device="kb"].input-mouse :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
+  [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off):hover .glyph[data-btn] {
+  background: var(--key-tone, #fff) !important; color: #000 !important }
 
 /* Shop button in place of the news stack (Figma 388:143767, menu button 1:854: 440 × 80 dark, scratched, grey label) */
 .news-stack--shop{height:auto;background:none}
@@ -558,6 +584,35 @@ body.input-mouse .shop-btn:hover .shop-btn__go,.shop-btn.is-focused .shop-btn__g
 .btn-cta__grad{background:linear-gradient(rgb(0 0 0 / .1),rgb(0 0 0 / .1)),linear-gradient(129.5deg,#f2df57 6.8%,#f3ad3b 77.6%,#f2df57 91.5%),#f6df2f;box-shadow:inset 0 0 0 1px #000}
 .btn-cta__tex{display:none}
 .btn-cta::after{inset:-4px -5px}
+
+/* ================= CTA rework 2026-12-04: Figma "Accept Button / 06 Pill" (225:145953), final =================
+   Every .btn-cta in the prototype picks this up. Revert: delete this block and cta-scratch.webp (docs/cta-rework.md).
+   texture   assets/img/cta-scratch.webp (Figma Texture layer), blend SCREEN:
+             Primary 50 %, Secondary / Ghost / Done / Locked 20 %, Disabled 10 % (halved 2026-12-04: "too heavy"; Figma keeps 100 / 40 / 20)
+   Primary   gold gradient (unchanged), 1 px #000 edge, label #141415
+   Secondary #16181f, 1 px #8a8d99 inside, 3 px #0f0f0f ring outside, label #f6f1eb
+   Ghost     #16181f, 2 px #787878 @ 60 % outside, label #f6f1eb
+   Done / Locked  #16181f, 1 px #3a3d4f, icon circle #2a2c33 with 1 px #4b4f63, label #acacbb
+   Disabled  #16181f, 1 px #2e3039, 4 px black @ 30 % inner ring, label #5b5e69, key 40 %
+   focus / hold: the prismatic Hold Fill ring (.btn-cta::after, --grad-focus colours) stays as it was */
+.btn-cta .btn-cta__tex{display:block;inset:0;padding:0;-webkit-mask:none;mask:none;border-radius:0;
+  background:url(../assets/img/cta-scratch.webp) center/cover;mix-blend-mode:screen;opacity:.5}
+.btn-cta__grad{box-shadow:inset 0 0 0 1px #000}
+.btn-cta.btn-cta--secondary .btn-cta__tex,.btn-cta.btn-cta--ghost .btn-cta__tex{display:block;opacity:.2}
+.btn-cta.btn-cta--ghost{box-shadow:0 0 0 2px rgb(120 120 120 / .6)}
+html body .btn-cta.is-done .btn-cta__tex,html body .btn-cta.is-locked .btn-cta__tex{display:block!important;opacity:.2}
+.btn-cta.is-done .btn-cta__check,.btn-cta.is-locked::before{box-shadow:inset 0 0 0 1px #4b4f63}
+/* disabled: .is-disabled, [disabled] or aria-disabled="true" */
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"]){background:#16181f;box-shadow:inset 0 0 0 1px #2e3039,inset 0 0 0 4px rgb(0 0 0 / .3)!important;outline:none;cursor:default;filter:none!important;transform:none!important}
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"]) .btn-cta__grad{display:none}
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"]) .btn-cta__tex{display:block;opacity:.1}
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"]) .btn-cta__label{color:#5b5e69}
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"]) .glyph{opacity:.4}
+.btn-cta:is(.is-disabled,:disabled,[aria-disabled="true"])::after{display:none}
+/* hover (mouse only) and pressed, for the live styles; done / locked / disabled stay still */
+.btn-cta{transition:filter .12s ease,transform .08s ease}
+body.input-mouse .btn-cta:not(.is-done):not(.is-locked):not(.is-disabled):not(:disabled):not(.is-holding):hover{filter:brightness(1.08)}
+.btn-cta:not(.is-done):not(.is-locked):not(.is-disabled):not(:disabled):is(:active,.is-pressed){transform:scale(.98)}
 
 /* ---------- Load screen (Figma 638:70485, components/loading.js) ---------- */
 @keyframes mtx-load-in { from { opacity: 0 } }

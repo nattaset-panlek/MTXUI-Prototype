@@ -167,7 +167,12 @@
       // technique families of the Mastery Skill tree (screen-skilltree.js), so the skill panel can show each one
       moves: ["Finesse Counter", "Restorative Breath", "Triple Rhythm Press", "Fluid Evasion", "Tiger Trap", "Counter-Catch Pivot", "Relentless Assault", "Steadfast Focus", "Defensive Breaker", "Three-Step Pacing"] }
   ];
-  const moveIcon = (cat, i) => cat.id === "decisive" ? `${MOVES}move-tile-${i + 1}.svg` : `${MOVES}move-hex-${((i + cat.hex) % 4) + 1}.svg`;
+  // move / perk art = Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md): Move Slot of the type,
+  // Active perk = Perk Frame Lv 1 with the Loadout perk figure (pf2-icon); size = the old icon box
+  const SF = window.MTX_SKILL_FRAME;
+  const moveIcon = (cat, i, size, locked) => cat.id === "perk"
+    ? SF.html({ type: "perk", tier: 1, size: size * .85, state: locked ? "locked" : "filled", icon: `mtx/assets/svg/loadout/pf2-icon-${(i % 15) + 1}.svg` })
+    : SF.html({ type: cat.id, size, state: locked ? "locked" : "filled" });
   // In-fight input of each equipped slot (slot 1-4 of a move type), shown on the selected tile's corner.
   // PLACEHOLDER until the combat control scheme is final: one held modifier per move type + Y / B / A / X.
   const SLOT_KEYS = {
@@ -278,7 +283,7 @@
       const st = L[picker.i];
       if (st.id !== editSid && isDirty()) api.toast?.("Unsaved changes discarded");
       editPreset(st.id); picker.open = false; focusIdx = 0; render();
-      announce(state.presets[st.id] ? `${st.title} preset` : `${st.title} · no preset yet`);
+      announce(state.presets[st.id] ? `${st.title} preset` : `${st.title} no preset yet`);
       api.rumble?.(60, .25);
     }
   }
@@ -561,7 +566,7 @@
     const i = el && /^peAch/.test(el.dataset.kind || "") ? +el.dataset.val : state.profile.ach.find(x => x >= 0);
     const a = ACHIEVEMENTS[i];
     host.innerHTML = a ? `<img src="${MOVES}ach-${a.icon}.svg" alt="">
-      <b class="pe-detail__name">${esc(a.name)}</b><span class="pe-detail__tier" style="color:${TIER_COLOR[a.tier]}">${a.tier} tier${a.own ? "" : " · locked"}</span>
+      <b class="pe-detail__name">${esc(a.name)}</b><span class="pe-detail__tier" style="color:${TIER_COLOR[a.tier]}">${a.tier} tier${a.own ? "" : " locked"}</span>
       <p class="pe-detail__desc">${esc(a.desc)}</p>` : "";
   }
 
@@ -627,12 +632,11 @@
     const eq = draft[cat.id];
     const unlocked = 4;
     // left panel: every move type with its equipped slots; the active type (Z / C) is the one shown in the grid
-    const slotIcon = (c, m) => c.id === "decisive" ? `${MOVES}move-decisive-${(m % 3) + 1}.svg` : moveIcon(c, m);
     const rows = MOVE_CATS.map((c, ci) => `<div class="cc-sp__row${ci === moveCat ? " is-active" : ""}" data-cat="${ci}">
         <h4>${c.label}</h4>
         <div class="cc-sp__slots">${Array.from({ length: c.slots }, (_, i) => {
           const m = draft[c.id][i];
-          return `<span class="cc-sp__slot${c.id === "decisive" ? " is-decisive" : ""}">${m != null ? `<img src="${slotIcon(c, m)}" alt="${esc(c.moves[m])}">` : ""}</span>`;
+          return `<span class="cc-sp__slot${c.id === "decisive" ? " is-decisive" : ""}">${m != null ? moveIcon(c, m, c.id === "decisive" ? 74 : 66).replace("<span ", `<span role="img" aria-label="${esc(c.moves[m])}" `) : ""}</span>`;
         }).join("")}</div>
       </div>`).join("");
     const list = cat.moves.map((m, i) => [m, i]).filter(([, i]) => !state.showOwned || i < unlocked);
@@ -640,8 +644,8 @@
     const keysOf = i => (SLOT_KEYS[cat.id]?.[eq.indexOf(i)] || "").split("+").filter(Boolean);
     const selected = () => `<span class="cc-move__sel" aria-hidden="true">Selected</span>`;
     const tiles = list.map(([m, i]) => i < unlocked
-      ? `<div class="cc-item cc-move${eq.includes(i) ? " is-selected" : ""}" data-kind="move" data-val="${i}" data-movename="${esc(m)}" data-equipped="${eq.includes(i)}" role="option" aria-selected="${eq.includes(i)}" aria-label="${esc(m)}${eq.includes(i) ? `, equipped, input ${keysOf(i).join(" plus ")}` : ""}"><img src="${moveIcon(cat, i)}" alt="">${eq.includes(i) ? selected(i) : ""}</div>`
-      : `<div class="cc-item cc-move is-locked" data-kind="locked" data-movename="${esc(m)} (locked)" role="option" aria-disabled="true" aria-label="${esc(m)}, locked"><img src="${moveIcon(cat, i)}" alt=""><i class="cc-lock" aria-hidden="true"></i></div>`).join("");
+      ? `<div class="cc-item cc-move${eq.includes(i) ? " is-selected" : ""}" data-kind="move" data-val="${i}" data-movename="${esc(m)}" data-equipped="${eq.includes(i)}" role="option" aria-selected="${eq.includes(i)}" aria-label="${esc(m)}${eq.includes(i) ? `, equipped, input ${keysOf(i).join(" plus ")}` : ""}">${moveIcon(cat, i, 104)}${eq.includes(i) ? selected(i) : ""}</div>`
+      : `<div class="cc-item cc-move is-locked" data-kind="locked" data-movename="${esc(m)} (locked)" role="option" aria-disabled="true" aria-label="${esc(m)}, locked">${moveIcon(cat, i, 104, true)}<i class="cc-lock" aria-hidden="true"></i></div>`).join("");
     const nameLines = (NAME_LINES[sid] || st.title).split("\n").map(esc).join("<br>");
     const art = sid === "phranakhon" ? `${IMG}cc-tactical-phranakhon.webp` : `${IMG}style-tactical-art.png`;
     return `<div class="cc-style" style="--st:${st.color};--st-dark:${st.dark}">
@@ -663,7 +667,7 @@
       </div>
       <aside class="cc-sp__tac cc-sp__skill" aria-label="Mastery skill" aria-live="polite">
         <h3 class="cc-sp__tac-title">Mastery skill</h3>
-        <div class="cc-sp__tac-art"><img src="${art}" alt=""><img class="cc-sp__skill-move" data-cc-skill="move" src="" alt=""></div>
+        <div class="cc-sp__tac-art"><img src="${art}" alt=""><span class="cc-sp__skill-move" data-cc-skill="move"></span></div>
         <svg class="cc-sp__tac-slash" viewBox="0 0 354 64" preserveAspectRatio="none" aria-hidden="true">
           <path d="M286 64 L354 14 V64 Z" fill="var(--st-dark)"/><path d="M0 26 H300 C318 26 330 20 354 0 V38 L322 64 H0 Z" fill="var(--st)"/>
         </svg>
@@ -876,7 +880,7 @@
     const el = items()[focusIdx];
     if (!el) return;
     const kind = el.dataset.kind, val = +el.dataset.val;
-    if (kind === "locked") { api.toast?.("Locked · unlock it in the Store or through Mastery"); announce("Locked"); return; }
+    if (kind === "locked") { api.toast?.("Locked unlock it in the Store or through Mastery"); announce("Locked"); return; }
     if (kind === "edit") { enterCustomization(); return; }
     // profile showcase -> the matching Edit profile section
     if (kind === "pfBelt") { openEdit(1); return; }
@@ -888,13 +892,13 @@
     if (kind === "peBelt") {
       const sl = state.profile.belts, at = sl.indexOf(val);
       if (at >= 0) sl[at] = -1;
-      else { const free = sl.indexOf(-1); if (free < 0) { api.toast?.("Showcase is full · remove a belt first"); return; } sl[free] = val; }
+      else { const free = sl.indexOf(-1); if (free < 0) { api.toast?.("Showcase is full remove a belt first"); return; } sl[free] = val; }
       save(); rerender(); announce(`${BELTS[val].name} ${at >= 0 ? "removed" : "added to showcase"}`); api.rumble?.(60, .25); return;
     }
     if (kind === "peAch") {
       const sl = state.profile.ach, at = sl.indexOf(val);
       if (at >= 0) sl[at] = -1;
-      else { const free = sl.indexOf(-1); if (free < 0) { api.toast?.("Showcase is full · remove an achievement first"); return; } sl[free] = val; }
+      else { const free = sl.indexOf(-1); if (free < 0) { api.toast?.("Showcase is full remove an achievement first"); return; } sl[free] = val; }
       save(); rerender(); announce(`${ACHIEVEMENTS[val].name} ${at >= 0 ? "removed" : "added to showcase"}`); api.rumble?.(60, .25); return;
     }
     if (kind === "peBg") { state.profile.bg = val; save(); rerender(); announce(`Background ${BACKGROUNDS[val].name}`); api.rumble?.(60, .25); return; }
@@ -909,14 +913,14 @@
     if (kind === "country") {
       state.country = el.dataset.val; countryView = false; focusIdx = 3; save(); render();
       const name = (COUNTRIES.find(c => c[0] === state.country) || [])[1];
-      api.toast?.("Country · " + name); announce("Country " + name);
+      api.toast?.("Country " + name); announce("Country " + name);
       return;
     }
     if (kind === "move") {
       const cat = MOVE_CATS[moveCat], eq = draft[cat.id];
       if (eq.includes(val)) { eq.splice(eq.indexOf(val), 1); announce(`${cat.moves[val]} unequipped`); }
       else if (eq.length < cat.slots) { eq.push(val); announce(`${cat.moves[val]} equipped`); }
-      else { api.toast?.(`${cat.label} slots are full · unequip one first`); announce("Slots full"); return; }
+      else { api.toast?.(`${cat.label} slots are full unequip one first`); announce("Slots full"); return; }
       rerender(); api.rumble?.(60, .25); return;   // saved by Save / Create preset
     } else if (kind === "tattoo") {
       const slot = viewId();
@@ -1104,6 +1108,8 @@
     if (e.target && /input|select|textarea/i.test(e.target.tagName)) return;
     if (e.key === "Tab") {
       e.preventDefault();
+      // Simulate-day event pages: no Options over them (user 2026-12-04); app.js drops the key too
+      if ((window.MTX_SCREENS?.management || window.MTX_SCREENS?.simulation)?.isEventPageOpen?.()) return;
       e.stopImmediatePropagation();
       if (!e.repeat) { api.setDevice?.("kb"); handle("menu"); }
       return;
@@ -1202,16 +1208,18 @@
     const cat = MOVE_CATS[moveCat], i = +el.dataset.val || [...el.parentElement.children].indexOf(el);
     const name = cat.moves[i] ?? el.dataset.movename;
     const m = api.getScreen?.("skilltree")?.getMastery?.(cat.id, name, i);
-    q("move").src = el.querySelector("img")?.getAttribute("src") || "";
+    // big art = the focused tile's Skill Frame redrawn at 150 (perk Base 127.5)
+    const sf = el.querySelector(".sf");
+    q("move").innerHTML = sf ? sf.outerHTML.replace(/--sf:[0-9.]+px/, `--sf:${sf.classList.contains("sf--perk") ? 127.5 : 150}px`) : "";
     q("name").textContent = m ? m.name : name;
-    q("kind").textContent = m ? [cat.id === "perk" ? cat.label : m.kind, m.code].filter(Boolean).join(" · ") : cat.label;
+    q("kind").textContent = m ? [cat.id === "perk" ? cat.label : m.kind, m.code].filter(Boolean).join(" ") : cat.label;
     q("tier").textContent = !m ? "Not in this Mastery tree"
-      : m.tiers > 1 ? (m.owned ? `Tier ${["", "I", "II", "III"][m.owned]} · ${m.owned} / ${m.tiers} tiers` : `0 / ${m.tiers} tiers unlocked`)
+      : m.tiers > 1 ? (m.owned ? `Tier ${["", "I", "II", "III"][m.owned]} ${m.owned} / ${m.tiers} tiers` : `0 / ${m.tiers} tiers unlocked`)
       : (m.owned ? "Slot unlocked" : "Slot not unlocked");
     q("pips").innerHTML = m ? Array.from({ length: m.tiers }, (_, k) => `<b class="${k < m.owned ? "is-on" : ""}"></b>`).join("") : "";
     q("desc").textContent = m ? m.desc : "This move is not part of the current style's Mastery Skill tree.";
-    q("stats").textContent = m ? m.stats.map(([k, v]) => `${v} ${k}`).join("  ·  ") : "";
-    q("next").textContent = el.classList.contains("is-locked") ? "Locked · unlock in the Store or through Mastery" : (m ? m.next : "");
+    q("stats").textContent = m ? m.stats.map(([k, v]) => `${v} ${k}`).join(" ") : "";
+    q("next").textContent = el.classList.contains("is-locked") ? "Locked unlock in the Store or through Mastery" : (m ? m.next : "");
     panel.classList.toggle("is-empty", !m);
   }
 

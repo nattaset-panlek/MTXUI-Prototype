@@ -32,13 +32,11 @@
   const TYPE_COLOR = { root: "#ed153f", stat: "#3fd28b", tier: "#e5e5e5", perk: "#e5e5e5", dsm: "#ff4060", sgm: "#4da3ff", spe: "#c7f029" };
   // perk kind by wiki tag (same names / colours as the Tactical Loadout info card)
   const PERK_KIND = { defend: ["Defend perk", "#4da3ff"], attack: ["Attack perk", "#ff4060"], sustain: ["Sustain perk", "#3fd28b"] };
-  // perk frame per level = MTX / Perk Frame 719:80514 (1 silver 719:80512, 2 copper 719:80511, 3 gold 719:80513), grid sizes from the loadout
-  const LO = "mtx/assets/svg/loadout/";
-  // level -> frame file: Lv 1 copper (perk-frame-2), Lv 2 silver (perk-frame-1), Lv 3 gold (perk-frame-3)
-  const LV_FRAME = { 1: 2, 2: 1, 3: 3 };
-  const PERK_FRAME = { 1: [122, 122, 96, 94], 2: [119, 116, 96, 94], 3: [128, 124, 84, 82] };   // by frame file
-  const PERK_SCALE = 0.74;
-  const PERK_FRAME_SVG = { 1: [124, 122], 2: [120, 117], 3: [129, 124] };   // svg viewBox sizes of perk-frame-N (detail card)
+  // owned faces = Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md; Figma Perk Frame 1007:83007):
+  // perk = Perk Frame at Base 88 (Lv 1 Bronze, Lv 2 Silver, Lv 3 Gold), moves = Move Slot at 84
+  const LO = "mtx/assets/svg/loadout/", SF = window.MTX_SKILL_FRAME;
+  const PERK_BASE = 88, MOVE_SIZE = 84;
+  const MV_TYPE = { dsm: "decisive", spe: "special", sgm: "signature" };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   let skillTotal = 10;
@@ -407,7 +405,7 @@
     const { id } = viewTarget(), n = TN.get(id);
     if (!canLevelUp(id)) {
       api.rumble(120, 0.2);
-      api.toast("Locked · unlock a connected skill first");
+      api.toast("Locked unlock a connected skill first");
       return false;
     }
     if (skillPts < costOf(n, lvOf(id) + 1)) {
@@ -511,11 +509,11 @@
   function detailPrimary() {
     const { id, lv: want } = viewTarget(), n = TN.get(id), lv = lvOf(id);
     if (n.base && !n.granted) {
-      api.toast(coreName + " · always unlocked");
+      api.toast(coreName + " always unlocked");
       return;
     }
     if (want <= lv) {
-      if (n.kind === "attribute") { api.toast(`${n.name} · passive, always active`); return; }
+      if (n.kind === "attribute") { api.toast(`${n.name} passive, always active`); return; }
       // Equip / Equipped (thread #4): open the Tactical Loadout on this style with the skill's group (Perk / Special /
       // Decisive / Signature) selected; the player picks the slot and the skill there. Nothing is equipped from here.
       // (Was: auto-equip into the first free slot, LOADOUT().equipNode, still in the Loadout API.)
@@ -527,12 +525,12 @@
     }
     if (want > lv + 1) {
       api.rumble(120, 0.2);
-      api.toast(`Locked · unlock Lv ${want - 1} first`);
+      api.toast(`Locked unlock Lv ${want - 1} first`);
       return;
     }
     if (!canLevelUp(id)) {
       api.rumble(120, 0.2);
-      api.toast("Locked · unlock a connected skill first");
+      api.toast("Locked unlock a connected skill first");
       return;
     }
     const cost = costOf(n, lv + 1);
@@ -569,7 +567,7 @@
     renderDetail();
     api.rumble(60, 0.2);
     const pts = back + extra;
-    api.toast(`${nodeLabel(n)} ${n.levels && lv > 1 ? `down to Lv ${lv - 1}` : "removed"} · ${pts} point${pts === 1 ? "" : "s"} refunded`);
+    api.toast(`${nodeLabel(n)} ${n.levels && lv > 1 ? `down to Lv ${lv - 1}` : "removed"} ${pts} point${pts === 1 ? "" : "s"} refunded`);
   }
 
   function detailSecondary() {
@@ -595,13 +593,13 @@
       ? `<a class="tnode tnode--root" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y) + ROOT_DY}px;--fs:url(../assets/svg/style-node-${coreStyle}-shape.svg)">
           <span class="tnode__focus" aria-hidden="true"></span><span class="node-core"><span class="node-core__circle"></span><img class="node-core__emblem" data-bind="coreEmblem" src="mtx/assets/svg/style-node-${coreStyle}.svg" alt=""></span>
           <span class="tnode__label">${esc(n.name)}</span></a>`
-      : `<a class="tnode tnode--${n.type}" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y)}px${moveArt(n) ? `;--fm:url(${moveArt(n).replace(LO, "../assets/svg/loadout/")})` : ""}">
+      : `<a class="tnode tnode--${n.type}" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y)}px${MV_TYPE[n.type] ? ";--fm:url(../assets/svg/skill-frame/move-shape.svg)" : ""}">
           <span class="tnode__focus" aria-hidden="true"></span>
           <span class="tnode__lock"></span>
           <span class="tnode__star"><i class="glow"></i><i class="edge"></i><i class="fill"></i></span>
           <span class="node"><span class="node__glow"></span><span class="node__shape"></span><span class="node__ring"></span><span class="node__lock"></span><span class="node__figure"></span></span>
-          ${moveArt(n) ? `<span class="tnode__move"><img src="${moveArt(n)}" alt=""></span>` : ""}
-          ${n.levels ? `<span class="tnode__perk"><img class="tnode__perk-frame" src="${LO}perk-frame-2.svg" alt=""><img class="tnode__perk-icon" src="${LO}perk-icon-${perkIcon(n)}.svg" alt=""></span>` : ""}
+          ${MV_TYPE[n.type] ? `<span class="tnode__move">${SF.html({ type: MV_TYPE[n.type], size: MOVE_SIZE })}</span>` : ""}
+          ${n.levels ? `<span class="tnode__perk">${perkFace(n, 1)}</span>` : ""}
           <span class="tnode__label">${esc(nodeLabel(n))}${n.levels ? ' <em class="tnode__lv"></em>' : ""}</span></a>`).join("");
 
     const octi = (p, q) => {
@@ -634,25 +632,16 @@
     if (rail) rail.innerHTML = GATES.map((y, i) => `<i style="top:${DY(y) / (maxY + 60) * 620 - 6}px"></i>`).join("") + "<b></b>";
   }
 
-  // DSM / SPE owned face = the Tactical Loadout D-pad slot art (Decisive dc-slot, Special sp-slot); a / b art alternate
-  const ofType = t => TREE.nodes.filter(n => n.type === t);
-  function moveArt(n) {
-    if (n.type === "dsm") return `${LO}dc-slot-${/salabfanpla|dsmb$/.test(n.family || "") ? "b" : "a"}.svg`;
-    if (n.type === "spe") return `${LO}sp-slot-${ofType("spe").indexOf(n) % 2 ? "b" : "a"}.svg`;
-    if (n.type === "sgm") return `${LO}sg-slot-${ofType("sgm").indexOf(n) % 2 ? "b" : "a"}.svg`;
-    return "";
-  }
-
   // perk art: the loadout's 10 perk icons, in tree order (perks 11-14 reuse them; mock art)
-  const perkIcon = n => Math.max(0, TREE.nodes.filter(x => x.levels).indexOf(n)) % 10 + 1;   // shown style's perks (was fixed to PN: perk-icon-0 404)
+  // perk figure = the Loadout's masked perk icons (pf2-icon-1..15, Mask Clip), in tree order (mock art)
+  const perkIcon = n => Math.max(0, TREE.nodes.filter(x => x.levels).indexOf(n)) % 15 + 1;
+  const perkFace = (n, lv) => SF.html({ type: "perk", tier: Math.max(1, lv), size: PERK_BASE, icon: `${LO}pf2-icon-${perkIcon(n)}.svg` });
 
   // owned perk face = MTX / Perk Frame of its level; the label shows "Lv N"
   function setPerkFace(t, n, lv) {
-    const fr = t.querySelector(".tnode__perk-frame"), ic = t.querySelector(".tnode__perk-icon"), tag = t.querySelector(".tnode__lv");
-    const fk = LV_FRAME[Math.max(1, lv)], [fw, fh, iw, ih] = PERK_FRAME[fk];
-    t.style.setProperty("--fm", "url(../assets/svg/loadout/perk-frame-2.svg)");   // ring = plain frame outline for every level (url from mtx/css/)   // resolved from mtx/css/
-    if (fr) { fr.src = `${LO}perk-frame-${fk}.svg`; fr.width = Math.round(fw * PERK_SCALE); fr.height = Math.round(fh * PERK_SCALE); }
-    if (ic) { ic.width = Math.round(iw * PERK_SCALE); ic.height = Math.round(ih * PERK_SCALE); }
+    const pk = t.querySelector(".tnode__perk"), tag = t.querySelector(".tnode__lv");
+    t.style.setProperty("--fm", "url(../assets/svg/skill-frame/perk-base.svg)");   // focus ring = Perk Frame Base outline (url from mtx/css/)
+    if (pk && pk.firstElementChild?.dataset.tier !== String(Math.max(1, lv))) pk.innerHTML = perkFace(n, lv);
     t.dataset.lv = lv;
     // equipped level (Loadout) -> data-eq-lv for the tag look (no text on the node, user 2026-11-18; tag design pending)
     const eq = lv ? eqLevel(n.id) : 0;
@@ -679,8 +668,8 @@
     api.bind("tiReq").innerHTML = n.base ? '<li class="is-met">Starting node</li>'
       : ps.map(p => `<li class="${owned.has(p) ? "is-met" : ""}">${esc(nodeLabel(TN.get(p)))}</li>`).join("") +
         (ps.length > 1 ? `<li style="color:var(--text-dim)">${unlockRule === "all" ? "Needs all of these" : (ready ? "Requirement met (connected)" : "Needs any one connected")}</li>` : "");
-    api.bind("tiAction").textContent = n.base ? "Always unlocked" : own ? "A · Remove (refunds this and dependent skills)"
-      : ready ? (skillPts ? `A · Unlock (1 point, ${skillPts} left)` : "No skill points left") : "Unlock the required skills first";
+    api.bind("tiAction").textContent = n.base ? "Always unlocked" : own ? "A Remove (refunds this and dependent skills)"
+      : ready ? (skillPts ? `A Unlock (1 point, ${skillPts} left)` : "No skill points left") : "Unlock the required skills first";
   }
 
   // Dev tools: ornament offset in tree px (store treeYanX / treeYanY, default 0 / +50; user 2026-11-18). Moves the strip's box,
@@ -763,7 +752,7 @@
       return {
         kind: "Perk", name: p.name, desc: p.levels[Math.max(0, lv - 1)].desc, code: "", icon: p.icon,
         tiers: maxLv(p), owned: lv, level: lv, levels: p.levels, stats: p.cooldown ? [["Cooldown", p.cooldown + "s"]] : [],
-        next: lv >= maxLv(p) ? "Fully unlocked" : canLevelUp(p.id) ? `Lv ${lv + 1} ready to unlock in Mastery Skill` : "Locked · unlock earlier skills first"
+        next: lv >= maxLv(p) ? "Fully unlocked" : canLevelUp(p.id) ? `Lv ${lv + 1} ready to unlock in Mastery Skill` : "Locked unlock earlier skills first"
       };
     }
     let nodes = [];
@@ -789,7 +778,7 @@
       tiers: nodes.length,
       owned: ownedN.length,
       stats: stats.filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]),
-      next: next ? (canUnlock(next.id) ? "Ready to unlock in Mastery Skill" : "Locked · unlock earlier skills first") : "Fully unlocked"
+      next: next ? (canUnlock(next.id) ? "Ready to unlock in Mastery Skill" : "Locked unlock earlier skills first") : "Fully unlocked"
     };
   }
 
@@ -893,6 +882,8 @@
       else S.detailPrimary?.();
       return true;
     }
+    // "B Close" on the card: a click closes it, as B does (user 2026-12-04; Loadout's card does the same)
+    if (e.target.closest(".skill-detail .nd__hints .hint-inline")?.querySelector('.glyph[data-btn="b"]')) { S.closeDetail?.(); return true; }
     const lvTab = e.target.closest(".skill-detail [data-lv-tab]");
     if (lvTab) { S.setViewLevel?.(+lvTab.dataset.lvTab); return true; }
     const bump = e.target.closest(".skill-detail .nd__bump");
@@ -950,16 +941,16 @@
       toggleSkill(el) { openDetail(el.dataset.id); },
       toggleSkillDirect(el) {
         const id = el.dataset.id, n = TN.get(id);
-        if (n.base) { api.toast(coreName + " · always unlocked"); return; }
+        if (n.base) { api.toast(coreName + " always unlocked"); return; }
         // direct mode: A buys the next level; a maxed node is taken down one level
         if (lvOf(id) >= maxLv(n)) { removeLevel(id); return; }
         if (!canLevelUp(id)) {
           api.rumble(120, 0.2);
           return;
         }
-        if (skillPts < costOf(n, lvOf(id) + 1)) { api.rumble(120, 0.2); api.toast("No skill points left · remove a skill"); return; }
+        if (skillPts < costOf(n, lvOf(id) + 1)) { api.rumble(120, 0.2); api.toast("No skill points left remove a skill"); return; }
         owned.set(id, lvOf(id) + 1); yantraRipple(id); updateTree(); api.rumble(90, 0.4);
-        api.toast(`${nodeLabel(n)}${n.levels ? " Lv " + lvOf(id) : ""} unlocked · ${skillPts} point${skillPts === 1 ? "" : "s"} left`);
+        api.toast(`${nodeLabel(n)}${n.levels ? " Lv " + lvOf(id) : ""} unlocked ${skillPts} point${skillPts === 1 ? "" : "s"} left`);
       },
       prevGate() { jumpGate(-1); },
       nextGate() { jumpGate(1); },
@@ -967,7 +958,7 @@
         const tactical = api.getScreen("tactical");
         const curStyle = tactical?.getSelStyle() || "phranakhon";
         const styles = tactical?.getStyles() || {};
-        api.toast((styles[curStyle]?.title || "Style") + " core · always unlocked");
+        api.toast((styles[curStyle]?.title || "Style") + " core always unlocked");
       }
     }
   };

@@ -25,6 +25,10 @@
 .nd__art > :not(.nd__bg) { z-index: 1 }
 .nd__frame { position: absolute; left: 127px; top: 37px; width: 200px; height: 200px; object-fit: contain }
 .nd[data-kind="perk"] .nd__frame { top: 40px; height: 194px }
+/* Skill Frame standard (css/skill-frame.css): move slot 200 on the frame spot, perk Base 160 centred on 227,137 */
+.nd__sf { position: absolute; left: 127px; top: 37px; width: 200px; height: 200px; pointer-events: none }
+.nd__sf[hidden] { display: none }
+.nd__sf > .sf--perk { position: absolute; left: 20px; top: 20px }
 .nd__icon { position: absolute; left: 163px; top: 69px; width: 128px; height: 136px; object-fit: contain }
 .nd__video { position: absolute; left: 341px; top: 16px; height: 34px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 17px; background: rgb(0 0 0 / .7);
   font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
@@ -64,10 +68,10 @@ body.input-mouse .nd__pager span:not(.is-on):hover { color: #f4dd2f; box-shadow:
 .nd-row--keys .glyph { --g: 29px; margin: 0; font-size: 12px }
 .nd-row--keys i { font-style: normal }
 .nd-fx { display: flex; flex-direction: column; align-items: flex-start; gap: 9px }
-.nd-fx__tag { padding: 2px 8px 1px; font: 600 17px/17px var(--font-ui); letter-spacing: -.37px; text-transform: uppercase; color: #16181f; background: #3fd28b }
-.nd-fx--flaw .nd-fx__tag { background: #ff4060 }
+.nd-fx__tag { padding: 2px 8px 1px; font: 600 17px/17px var(--font-ui); letter-spacing: -.37px; text-transform: uppercase; color: #16181f; background: var(--status-buff) }
+.nd-fx--flaw .nd-fx__tag { background: var(--status-flaw-tag) }
 .nd-fx--flaw p { color: #ff8a9b }
-.nd-fx .nd-num { font-weight: inherit; color: #3fd28b }
+.nd-fx .nd-num { font-weight: inherit; color: var(--status-buff) }
 .nd-fx .nd-num--cond { color: #f4dd2f }
 /* thread #32: trigger condition = yellow; thread #31: abnormal statuses, own colour each (PLACEHOLDER palette) */
 .nd-fx .nd-kw { font-weight: 700; color: #f4dd2f }
@@ -97,6 +101,7 @@ body.input-mouse .nd__pager span:not(.is-on):hover { color: #f4dd2f; box-shadow:
 .nd__hints { display: flex; align-items: center; gap: 20px }
 .nd__hints .hint-inline { display: flex; align-items: center; gap: 8px; font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
 .nd__hints .glyph { --g: 25px; font-size: 12px; margin: 0 }
+body.input-mouse .nd__hints .hint-inline { cursor: pointer }   /* B Close on the card takes a click (Skill Tree, Loadout) */
 
 /* Skill video, side panel variant (Figma 863:75488 V3 · Separate panel; Dev Tools > Skill video = Side panel).
    Full card height (846) next to the card with an 18 px gap, from a 60 px left margin (the Figma group is wider than
@@ -131,3 +136,17 @@ body.input-mouse .nd__pager span:not(.is-on):hover { color: #f4dd2f; box-shadow:
 .nd-video__hints .glyph { --g: 25px; font-size: 12px; margin: 0 }
 /* Damage Part "Knee 40% / Punch 30%": the "/" separators in grey (user 2026-11-18) */
 .nd-sep { font-style: normal; color: var(--text-dim) }
+
+/* ==== Status text colours: OFF for now (user, 2026-12-03) ====
+   Only #3fd28b (numbers) and #ff8a9b stay in use. Status / keyword / condition colours (pink, yellow, orange, purple,
+   blue, red) are switched off here, not deleted: remove this block to turn them back on. FLAW text is white. */
+.nd-fx .nd-st, .nd-fx .nd-kw, .nd-fx .nd-num--cond { color: inherit }
+.nd-fx--flaw p { color: #fff }
+/* condition values (in brackets): underline instead of a colour */
+.nd-fx .nd-num--cond { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* text in brackets: bold + underlined (user, 2026-12-04) */
+.nd-fx .nd-paren { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+/* Lv / Tier tab label centred on the tab's axis by its cap height, not by line-height (user 2026-12-04, memory
+   chip-text-axis-centre); -1px right margin cancels the trailing 1px letter-spacing so the label sits on the middle */
+.nd__pager span { display: flex; align-items: center; justify-content: center }
+.nd__tab-t { display: block; font: inherit; line-height: 1; text-box: trim-both cap alphabetic; margin-right: -1px }

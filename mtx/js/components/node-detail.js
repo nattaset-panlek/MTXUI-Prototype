@@ -31,11 +31,11 @@
   const CHECK = '<svg viewBox="0 0 25 25"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 0C19.4036 0 25 5.59635 25 12.5C25 19.4036 19.4036 25 12.5 25C5.59635 25 0 19.4036 0 12.5C0 5.59635 5.59635 0 12.5 0ZM6.64896 13.2422L10.2089 16.5115C10.7281 16.9896 11.5318 16.9641 12.0203 16.4604L18.3714 10.3797C18.888 9.88281 18.9036 9.06094 18.4068 8.54479C17.9099 8.02812 17.088 8.0125 16.5719 8.50937L11.0703 13.776L8.40781 11.3307C7.88021 10.8453 7.05833 10.8792 6.57292 11.4068C6.08698 11.9349 6.12135 12.7562 6.64896 13.2422Z" fill="currentColor"/></svg>';
 
   function html({ attrs = "", cls = "" } = {}) {
-    return `<aside class="skill-detail nd${cls ? " " + cls : ""}" ${attrs} data-figma="833:93841 Node Detail · Pack I">
+    return `<aside class="skill-detail nd${cls ? " " + cls : ""}" ${attrs} data-figma="833:93841 Node Detail Pack I">
       <p class="nd__kind" data-nd="kind"></p>
       <div class="nd__card">
         <div class="nd__art"><img class="nd__bg" src="${IMG}card-art.webp" alt="">
-          <img class="nd__frame" data-nd="frame" alt=""><img class="nd__icon" data-nd="icon" alt="">
+          <img class="nd__frame" data-nd="frame" alt=""><span class="nd__sf" data-nd="sf" hidden></span><img class="nd__icon" data-nd="icon" alt="">
           <span class="nd__video" data-nd="video">${glyph("y")}<span>Video</span></span></div>
         <div class="nd__title"><h2 class="tex-text" data-nd="name"></h2></div>
         <div class="nd__tabs" data-nd="tabs">${glyph("lt", "nd__bump")}<div class="nd__pager" data-nd="pager"></div>${glyph("rt", "nd__bump")}</div>
@@ -71,6 +71,11 @@
     const fr = q("frame");
     fr.src = m.frame?.src || `${ND}frame-${art}.svg`;
     fr.style.cssText = m.frame ? `left:${227 - m.frame.w / 2}px;top:${137 - m.frame.h / 2}px;width:${m.frame.w}px;height:${m.frame.h}px` : "";
+    // Perk / Special / Decisive / Signature = Skill Frame standard (components/skill-frame.js, Figma Perk Frame 1007:83007):
+    // perk = Perk Frame of the level tab (Base 160 centred on 227,137), moves = Move Slot 200 on the type frame spot
+    const sf = q("sf"), SF = window.MTX_SKILL_FRAME, std = SF && !m.frame && SF_KINDS.includes(m.kind);
+    fr.hidden = !!std; sf.hidden = !std;
+    sf.innerHTML = !std ? "" : m.kind === "perk" ? SF.html({ type: "perk", tier: m.lv || 1, size: 160 }) : SF.html({ type: m.kind, size: 200, icon: false });
     q("icon").src = `${ND}icon-${art}.svg`;
     q("video").hidden = !m.video;
     const vl = q("video").querySelector("span:last-child");
@@ -80,7 +85,7 @@
     el.classList.toggle("has-tabs", !!m.tabs);
     if (m.tabs) {
       q("pager").innerHTML = m.tabs.labels.map((t, k) =>
-        `<span data-lv-tab="${k + 1}" class="${k + 1 === m.tabs.view ? "is-on" : ""} ${(Array.isArray(m.tabs.owned) ? m.tabs.owned[k] : k + 1 <= m.tabs.owned) ? "is-owned" : ""}${k + 1 === m.tabs.eq ? " is-eq" : ""}">${k + 1 === m.tabs.eq ? `<i class="nd__eq" title="Equipped">${CHECK}</i>` : ""}${esc(t)}</span>`).join("");
+        `<span data-lv-tab="${k + 1}" class="${k + 1 === m.tabs.view ? "is-on" : ""} ${(Array.isArray(m.tabs.owned) ? m.tabs.owned[k] : k + 1 <= m.tabs.owned) ? "is-owned" : ""}${k + 1 === m.tabs.eq ? " is-eq" : ""}">${k + 1 === m.tabs.eq ? `<i class="nd__eq" title="Equipped">${CHECK}</i>` : ""}<b class="nd__tab-t">${esc(t)}</b></span>`).join("");
       q("pager").classList.toggle("is-wide", m.tabs.labels.some(t => t.length > 4));
     }
     // dividers between rows (and after the last); a warn line sits right under the row before it, no divider
@@ -124,7 +129,7 @@
     }
     videoClose(true);
     vidMode = "side";
-    host.insertAdjacentHTML("beforeend", `<div class="nd-vside" data-kind="${kind}" data-figma="863:75488 V3 · Separate panel">
+    host.insertAdjacentHTML("beforeend", `<div class="nd-vside" data-kind="${kind}" data-figma="863:75488 V3 Separate panel">
       <div class="nd-video__player">${media(src)}<span class="nd-video__time"></span></div></div>`);
     vid = host.lastElementChild;
     startClock(vid, length);
@@ -172,7 +177,7 @@
   //   opts = { lv: perk level tab shown (default: equipped, else owned, else 1), cta, hints, videoOn }
   // Content per kind = the Skill Tree card (Figma Node Detail · Pack I 833:93841). Screens add their own CTA / hints.
   const KIND_LABEL = { core: "Style core", attribute: "Attribute", perk: "Perk", decisive: "Decisive Move", signature: "Signature Move", special: "Special Move" };
-  const LO = "mtx/assets/svg/loadout/", LV_FRAME = { 1: 2, 2: 1, 3: 3 }, PERK_FRAME_SVG = { 1: [124, 122], 2: [120, 117], 3: [129, 124] };
+  const SF_KINDS = ["perk", "special", "decisive", "signature"];
   // thread #31: abnormal statuses in their own colour (PLACEHOLDER palette until the game sets one); thread #32: trigger
   // conditions ("successful block", "Perfect Hop" ...) highlighted yellow. Applied to BUFF and FLAW text.
   const STATUS = [["guard-break", /Guard Break/g], ["stagger", /Stagger(?:s|ed)?(?![a-z])/g], ["stun", /Stun(?:s|ned)?(?![a-z])/g], ["vulnerable", /Vulnerable/g],
@@ -180,7 +185,9 @@
   const KEYWORDS = /successful(?:ly)? (?:block|Perfect Hop|Leg Catch|landing a DSM)|after a successful block|Perfect Hop|Guard Cancel|Leg Catch|3rd hit in the same combo|heavy move|in the Clinch|while guarding|mistime the Hop|finishing move misses/gi;
   const marks = h => STATUS.reduce((s, [k, re]) => s.replace(re, w => `<b class="nd-st nd-st--${k}">${w}</b>`), h)
     .replace(KEYWORDS, w => `<b class="nd-kw">${w}</b>`);
-  const fxHtml = t => marks(esc(t)).replace(/\([^)]*\)|[+-]?\d+(?:\.\d+)?%?/g, m => m[0] === "(" ? m.replace(/\d+(?:\.\d+)?%?/g, d => `<b class="nd-num nd-num--cond">${d}</b>`) : `<b class="nd-num">${m}</b>`);
+  // text in brackets, e.g. (Guard Break) or (Base Damage 13 or higher): bold + underlined, the brackets stay plain
+  const paren = h => h.replace(/\(([^()]*)\)/g, (m, c) => `(<span class="nd-paren">${c}</span>)`);
+  const fxHtml = t => paren(marks(esc(t)).replace(/\([^)]*\)|[+-]?\d+(?:\.\d+)?%?/g, m => m[0] === "(" ? m.replace(/\d+(?:\.\d+)?%?/g, d => `<b class="nd-num nd-num--cond">${d}</b>`) : `<b class="nd-num">${m}</b>`));
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
   const lvOf = (sid, id) => window.MTX_SKILLSTATE?.level(sid, id) || 0;
   // value colours by meaning (thread #30): good for you = green, a cost / downside = red, plain facts stay white
@@ -223,9 +230,8 @@
       const v = Math.min(3, Math.max(1, o.lv || eq || own || 1)), L = n.levels[v - 1];
       m.lv = v;
       m.tabs = { labels: n.levels.map(l => "Lv " + l.lv), view: v, owned: own, eq };   // eq = equipped level: its tab is outlined yellow
-      const fk = LV_FRAME[v], [fw, fh] = PERK_FRAME_SVG[fk], k = 194 / 124;   // frame follows the tab: Lv 1 copper, Lv 2 silver, Lv 3 gold
-      m.frame = { src: `${LO}perk-frame-${fk}.svg`, w: Math.round(fw * k), h: Math.round(fh * k) };
-      m.rows = [{ t: "effect", tag: "buff", html: fxHtml(L.buff), cd: n.cooldown ? n.cooldown + "s" : "" }, ...(L.flaw ? [{ t: "effect", tag: "flaw", html: marks(esc(L.flaw)) }] : [])];
+      // frame follows the tab (Skill Frame tier = Lv: 1 Bronze, 2 Silver, 3 Gold), drawn by render() from m.lv
+      m.rows = [{ t: "effect", tag: "buff", html: fxHtml(L.buff), cd: n.cooldown ? n.cooldown + "s" : "" }, ...(L.flaw ? [{ t: "effect", tag: "flaw", html: paren(marks(esc(L.flaw))) }] : [])];
     } else if (n.kind === "decisive") {
       // Loadout: one item per family -> Tier tabs (Tier 1-3, owned / equipped like the perk Lv tabs); the Skill Tree shows no tabs
       if (hit.fam && o.tierTabs) {
