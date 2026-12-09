@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MTX Transition Library</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../mtx/css/tokens.css">
+<link rel="stylesheet" href="transitions.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="top">
+    <div class="top__title">TRANSITION LIBRARY</div>
+    <div class="top__sub">Project MTX</div>
+    <div class="top__hints">
+      <span><span class="gl gl--sq">Up</span><span class="gl gl--sq">Down</span>Choose</span>
+      <span><span class="gl gl--a">A</span>Play</span>
+      <span><span class="gl gl--x">X</span>Replay</span>
+      <span><span class="gl gl--y">Y</span>Reverse</span>
+      <span><span class="gl">LB</span><span class="gl">RB</span>Speed</span>
+      <span><span class="gl">Menu</span>Copy</span>
+    </div>
+  </div>
+
+  <nav class="list" id="list"></nav>
+
+  <div class="vp"><div class="vp__scale" id="scene"></div></div>
+  <div class="vp__tag" id="vptag"></div>
+
+  <aside class="meta">
+    <div>
+      <div class="meta__grp" id="mGroup"></div>
+      <div class="meta__name" id="mName"></div>
+    </div>
+    <div class="meta__ref" id="mRef"></div>
+    <div><div class="meta__k">Duration</div><div class="meta__big" id="mDur"></div></div>
+    <div><div class="meta__k">Easing</div><div id="mEase"></div></div>
+    <div><div class="meta__k">Use for</div><div class="meta__ref" id="mUse"></div></div>
+  </aside>
+
+  <div class="ctl">
+    <button class="btn btn--main" id="bPlay"><span class="gl gl--a">A</span>Play</button>
+    <button class="btn" id="bReplay"><span class="gl gl--x">X</span>Replay</button>
+    <button class="btn" id="bRev"><span class="gl gl--y">Y</span>Reverse</button>
+    <label class="speed"><span class="gl">LB</span>
+      <input type="range" id="speed" min="0.25" max="2" step="0.05" value="1">
+      <span class="gl">RB</span><span class="speed__v" id="speedV">1x</span></label>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <div class="steps" id="steps"></div>
+  <div class="code"><button class="btn code__copy" id="bCopy"><span class="gl">Menu</span>Copy CSS JS</button><pre id="code"></pre></div>
+  <div class="toast" id="toast">Copied</div>
+</div>
+<script src="library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

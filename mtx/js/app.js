@@ -843,6 +843,18 @@
       toast(`Mastery unlock: ${unlockInputSel.value === "confirm" ? "modal confirm" : "hold"}`);
     });
   }
+  // Dev > Skill tree > Equipped tag: Skill Frame flag (default) or Edge label "LV 01" (Figma 1214:167292): body.tag-edge
+  const equipTagSel = $("#equipTag");
+  const applyEquipTag = v => document.body.classList.toggle("tag-edge", v === "edge");
+  if (equipTagSel) {
+    equipTagSel.value = store.get("equipTag", "flag");
+    applyEquipTag(equipTagSel.value);
+    equipTagSel.addEventListener("change", () => {
+      store.set("equipTag", equipTagSel.value);
+      applyEquipTag(equipTagSel.value);
+      toast(`Equipped tag: ${equipTagSel.value === "edge" ? "edge label" : "flag"}`);
+    });
+  }
   // Dev > Skill tree > Skill video: popup (current, centred, blocks input) or side panel (Figma 863:75488 V3)
   const skillVideoSel = $("#skillVideo");
   if (skillVideoSel) {

@@ -46,6 +46,16 @@
     currentMode = api.store.get("career_mode", "rank");
     if (!MODES[currentMode]) currentMode = "rank";
     renderMode(false);
+    // mouse wheel on the Next Fight card switches Rank / Casual, like Q / E (same as the Quick Fight card on Main)
+    let wheelAt = 0;
+    document.addEventListener("wheel", e => {
+      if (!e.target.closest?.('#s-career [data-id="next"]')) return;
+      if (window.MTX_MODE_CARD?.isFinding?.() || Math.abs(e.deltaY) < 4) return;
+      e.preventDefault();
+      if (performance.now() - wheelAt < 250) return;
+      wheelAt = performance.now();
+      stepMode(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
   }
 
   function enter() {
@@ -123,6 +133,7 @@
     const data = MODES[currentMode] || MODES.rank;
     const card = nextCard();
     if (card) {
+      if (card.dataset.careerMode !== currentMode) card.dataset.hit = card.dataset.hit === "1" ? "0" : "1";   // replay the art hit (mode-card-art.css)
       card.dataset.careerMode = currentMode;
       card.querySelector(".mode-card__title").textContent = data.cardTitle;
       card.querySelector(".mode-card__sub").textContent = data.sub;

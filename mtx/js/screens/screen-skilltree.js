@@ -661,12 +661,15 @@
     const sf = t.querySelector(".tnode__perk > .sf, .tnode__move > .sf");
     if (!sf) return;
     let fl = sf.querySelector(":scope > .sf__flag");
-    if (!num) { fl?.remove(); return; }
+    const el = sf.querySelector(":scope > .sf__elab");
+    if (!num) { fl?.remove(); el?.remove(); return; }
     if (fl && fl.dataset.n === String(num)) return;
     const tmp = document.createElement("div");
     tmp.innerHTML = SF.html({ type: "special", equip: num, equipLabel: num === "E" ? "Equipped" : `Equipped at Lv ${num}` });
     const nf = tmp.querySelector(".sf__flag"); nf.dataset.n = num;
     if (fl) fl.replaceWith(nf); else sf.prepend(nf);
+    const ne = tmp.querySelector(".sf__elab");   // Edge Label twin (Dev tools > Equipped tag)
+    if (el) el.replaceWith(ne); else nf.after(ne);
   }
   const perkFace = (n, lv) => SF.html({ type: "perk", tier: Math.max(1, lv), size: PERK_BASE, icon: `${LO}pf2-icon-${perkIcon(n)}.svg` });
 

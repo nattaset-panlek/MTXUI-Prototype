@@ -68,17 +68,23 @@
     const cls = ["sf", isPerk ? "sf--perk" : "sf--move sf--" + type, "is-" + state, o.selected ? "is-selected" : "", o.cls || ""].filter(Boolean).join(" ");
     // equip: level 1-3 or "E" (equipped, no level) -> Equipment Chip flag hanging under the frame (1201:126755 Lv 1-2 #FFF7E1,
     // 1201:126780 Lv 3 gold); true = equipped with no level = "E" too; equipLabel = its aria-label
-    const flag = o.equip == null || o.equip === false ? "" : `<span class="sf__flag${+o.equip >= 3 ? " is-gold" : ""}"${o.equipLabel ? ` role="img" aria-label="${o.equipLabel}" title="${o.equipLabel}"` : ""}><svg viewBox="0 0 36 128.73" aria-hidden="true"><use href="#sf-flag"/></svg><b class="sf__flag-n">${+o.equip >= 3 ? `<svg aria-hidden="true"><text x="50%" y="50%" fill="url(#sf-flag-gold-t)">${o.equip}</text></svg>` : o.equip === true ? "E" : o.equip}</b></span>`;
+    // no level (equip true or "E") reads "Equip" (user 2026-12-09, was "E")
+    const noLv = o.equip === true || o.equip === "E";
+    const flag = o.equip == null || o.equip === false ? "" : `<span class="sf__flag${+o.equip >= 3 ? " is-gold" : ""}"${o.equipLabel ? ` role="img" aria-label="${o.equipLabel}" title="${o.equipLabel}"` : ""}><svg viewBox="0 0 36 128.73" aria-hidden="true"><use href="#sf-flag"/></svg><b class="sf__flag-n${noLv ? " is-word" : ""}">${+o.equip >= 3 ? `<svg aria-hidden="true"><text x="50%" y="50%" fill="url(#sf-flag-gold-t)">${o.equip}</text></svg>` : noLv ? "Equip" : o.equip}</b></span>`;
+    // Edge Label (Figma 1214:167292 Option G): "LV 01" in Modi Thorson along the top right edge, outside the frame; shown in
+    // place of the flag when Dev tools > Skill tree > Equipped tag = Edge label (body.tag-edge)
+    const elabT = noLv ? "Equip" : "LV " + String(o.equip).padStart(2, "0");
+    const elab = flag && `<b class="sf__elab${+o.equip >= 3 ? " is-gold" : ""}" aria-hidden="true">${+o.equip >= 3 ? `<svg><text x="50%" y="50%" fill="url(#sf-flag-gold-t)">${elabT}</text></svg>` : ""}<i>${elabT}</i></b>`;
     let inner;
     if (isPerk) {
       const tier = state === "empty" ? 0 : state === "locked" ? (o.tier || SPEC.perk.lockedTier) : Math.min(3, Math.max(1, o.tier || 1));
-      inner = flag + `<img class="sf__frame" src="${ASSET}perk-t${tier}.svg" style="${box(SPEC.perk.art[tier])}" alt="">`;
+      inner = flag + elab + `<img class="sf__frame" src="${ASSET}perk-t${tier}.svg" style="${box(SPEC.perk.art[tier])}" alt="">`;
       if (state === "empty") inner += `<i class="sf__plus"></i>`;
       else if (o.icon) inner += `<img class="sf__icon" src="${o.icon}" style="${box(SPEC.perk.icon)}" alt="">`;
       return `<span class="${cls}" data-tier="${tier}" style="--sf:${n1(size)}px;${o.style || ""}" ${o.attrs || ""}>${inner}</span>`;
     }
     const ring = state === "empty" ? SPEC.move.empty : (o.color || SPEC.move.color[type] || SPEC.move.color.special);
-    inner = flag + `<svg class="sf__svg" viewBox="0 0 135 135" aria-hidden="true"><use href="#sf-move"/>` +
+    inner = flag + elab + `<svg class="sf__svg" viewBox="0 0 135 135" aria-hidden="true"><use href="#sf-move"/>` +
       (state === "empty" ? `<use href="#sf-move-plus"/>` : o.icon === false || o.icon ? "" : `<use href="#sf-move-fig"/>`) + `</svg>`;
     if (state !== "empty" && o.icon) inner += `<img class="sf__icon" src="${o.icon}" alt="">`;
     return `<span class="${cls}" style="--sf:${n1(size)}px;--sf-ring:${ring};${o.style || ""}" ${o.attrs || ""}>${inner}</span>`;

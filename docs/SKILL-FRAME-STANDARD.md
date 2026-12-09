@@ -37,9 +37,11 @@ Size 64 rows (1007:83051) are the same art at half size: use `size: 64`.
 | Flag | pennant 36 x 128.7 at 49, 38.5 of the 135 slot (left 36.3 %, top 28.5 %, w 26.7 %, h 95.35 % of `--sf`), drawn behind the frame so only the tip shows under it | Equipment Chip 1201:126755 in Special - Filled 1174:121373 |
 | Fill | #0B090D (board adds bg-texture 10 % lighten, not drawn) | Union 1201:126750 |
 | Stroke | 2 inside. Lv 1-2 and E: #FFF7E1. Lv 3: linear #F2DF57 > #F3AD3B (.82) > #F2DF57 (.98) | 1201:126772 (cream), 1201:126780 (gold) |
-| Text | the equipped level 1-3, or "E" when the skill has no level (Special / Signature / Decisive). Industry Bold 20, same colour as the stroke, centred at 18, 61 of the chip | 1201:126778, 1201:126786 |
+| Text | the equipped level 1-3, or "Equip" when the skill has no level (Special / Signature / Decisive; user 2026-12-09, was "E"), at 25cqw so it fits the pennant. Industry Bold 20, same colour as the stroke, centred at 18, 61 of the chip | 1201:126778, 1201:126786 |
 Same ratios on perks (Base box). Option `equip: 1-3 | "E" | true` (true = equipped with no level, shows "E" like `"E"`), `equipLabel` for the aria label.
 Long flag (user 2026-12-09, Figma 1201:126772): pennant 36 x 128.7, lengthened 44.5 upward behind the frame (top 28.5 % of the Base), so the tip under the frame looks the same as before and no gap shows when it slides down on hover. Lv 3 perk: the Gold ring point would cover the text, so the flag drops to top 40 %. The Lv 3 number is SVG text filled with `#sf-flag-gold-t` (CSS background-clip text broke up under the hover scale and drop-shadow).
+
+Edge Label (user 2026-12-09, Figma 1214:167292 Option G): "LV 01" to "LV 03" or "Equip", Modi Thorson 11 of the 135 slot, rotated 45 deg along the top right edge, 8.5 outside it (centre 78.9 %, 21.4 %; perks 82 %, 18.3 %; Lv 3 perk 86 %, 14.3 %). Same colours as the flag (Lv 3 gold as SVG text). Every `equip` render outputs both `.sf__flag` and `.sf__elab`; Dev tools > Skill tree > Equipped tag picks Flag (default) or Edge label, stored as `equipTag`, applied as `body.tag-edge`.
 
 ## Usage
 ```js

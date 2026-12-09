@@ -1,0 +1,60 @@
+/* Mode card art (Figma "Mode Cards - Art" 1225:173262, 2026-12-09).
+   Focused / hover: yellow card bg (mode-bg.webp) + the card's art as its own layer (.mode-card__fx::before, the card ::after is the focus ring, art-*.webp, 882x350 with alpha),
+   so the art can punch in. Default (dark) state is unchanged. Cards without art keep the gold gradient + fist.
+   Quick card pages: 0 Quick Fight = Beat Up art, 1 Training, 2 Tutorial (screen-main.js sets data-mode-page).
+   Career Next Fight card: data-career-mode rank / casual (screen-career.js). data-hit flips on a page change to replay the hit. */
+.mode-card[data-id="ultimate"]{--mode-fg:url(../assets/img/modes/art-ultimate-fight.webp)}
+.mode-card[data-id="lobby"]{--mode-fg:url(../assets/img/modes/art-create-lobby.webp)}
+.mode-card[data-id="quick"][data-mode-page="0"]{--mode-fg:url(../assets/img/modes/art-beat-up.webp)}
+.mode-card[data-id="quick"][data-mode-page="1"]{--mode-fg:url(../assets/img/modes/art-training.webp)}
+.mode-card[data-id="quick"][data-mode-page="2"]{--mode-fg:url(../assets/img/modes/art-tutorial.webp)}
+.mode-card[data-id="setup"]{--mode-fg:url(../assets/img/modes/art-tournament.webp?v=2)}
+.mode-card[data-id="tactical"]{--mode-fg:url(../assets/img/modes/art-tactical-style.webp)}
+.mode-card[data-id="manage"]{--mode-fg:url(../assets/img/modes/art-management.webp)}
+.mode-card[data-id="next"][data-career-mode="rank"]{--mode-fg:url(../assets/img/modes/art-rank.webp?v=4)}
+.mode-card[data-id="next"][data-career-mode="casual"]{--mode-fg:url(../assets/img/modes/art-casual.webp?v=3)}
+.mode-card[data-id="leaderboard"]{--mode-fg:url(../assets/img/modes/art-leaderboard.webp)}
+
+/* every card that has art */
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]){--has-art:1}
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]) .mode-card__fist{display:none}
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]) .mode-card__fx::before{
+  content:"";position:absolute;inset:0;pointer-events:none;background:var(--mode-fg) center/100% 100% no-repeat;
+  opacity:0;transition:opacity .12s ease;transform-origin:78% 55%}
+/* art sits behind the title and description (fx layer goes under the text, inside the card stacking context) */
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]) .mode-card__fx{z-index:-1}
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]):not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover){
+  background:url(../assets/img/modes/mode-bg.webp) center/100% 100% no-repeat;--tex-o:0}
+.mode-card:is([data-id="ultimate"],[data-id="lobby"],[data-id="quick"],[data-id="setup"],[data-id="tactical"],[data-id="manage"],[data-id="next"],[data-id="leaderboard"]):not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover) .mode-card__fx::before{
+  opacity:1;animation:mcArtHitA 1.4s cubic-bezier(.16,1,.3,1) both}
+.mode-card[data-hit="1"]:not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover) .mode-card__fx::before{animation-name:mcArtHitB}
+
+/* art: one hard hit from the right (short blur + flash), a small recoil, then a slow push-in. Never translate left of 0 or scale under 1: the art is cut at the card edge (Figma clip), a gap would show. No bounce or spin (user: not cartoony) */
+@keyframes mcArtHitA{
+  0%  {opacity:0;transform:translateX(70px) scale(1.06);filter:blur(5px) brightness(1.6)}
+  16% {opacity:1;transform:translateX(0) scale(1.035);filter:blur(0) brightness(1.25)}
+  30% {transform:translateX(0) scale(1);filter:none}
+  100%{opacity:1;transform:translateX(0) scale(1.02);filter:none}}
+@keyframes mcArtHitB{
+  0%  {opacity:0;transform:translateX(70px) scale(1.06);filter:blur(5px) brightness(1.6)}
+  16% {opacity:1;transform:translateX(0) scale(1.035);filter:blur(0) brightness(1.25)}
+  30% {transform:translateX(0) scale(1);filter:none}
+  100%{opacity:1;transform:translateX(0) scale(1.02);filter:none}}
+
+/* Tournament: the belt hits first, then after a short beat the blood splatter slaps onto it (Figma art 2, own layer) (user 2026-12-09) */
+.mode-card[data-id="setup"] .mode-card__fx::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(../assets/img/modes/art-tournament-blood.webp?v=1) center/100% 100% no-repeat;opacity:0;transform-origin:78% 55%}
+.mode-card[data-id="setup"]:not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover) .mode-card__fx::after{
+  animation:mcBloodHit .85s cubic-bezier(.2,.9,.3,1) .55s both}
+@keyframes mcBloodHit{
+  0%  {opacity:0;transform:scale(1.38);filter:blur(3px)}
+  35% {opacity:1;transform:scale(1);filter:blur(0)}
+  60% {transform:scale(1.03)}
+  100%{opacity:1;transform:scale(1.02);filter:none}}   /* ends at 1.02 = the belt push-in, so the blood stays on the belt */
+
+@media (prefers-reduced-motion:reduce){
+  .mode-card__fx::before,.mode-card__fx::after{animation:none!important}
+  .mode-card[data-id="setup"]:is(.is-focused,body.input-mouse :hover) .mode-card__fx::after{opacity:1}}
+
+/* Main menu: every description starts on the same line (top 123 px), even under a one-line title like TOURNAMENT (user 2026-12-09) */
+#s-main .mode-card__sub{position:absolute;left:24px;right:47px;top:123px}

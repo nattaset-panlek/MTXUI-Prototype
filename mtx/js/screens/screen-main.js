@@ -15,6 +15,11 @@
       sub: "Practice combos and hone your techniques",
       toast: "Training Mode sparring & combo practice",
     },
+    {
+      title: "Tutorial",
+      sub: "Learn moves, combos and defense",
+      toast: "Tutorial starts here",
+    },
   ];
   let quickModeIdx = 0;
   //#endregion
@@ -99,7 +104,7 @@
 
   function startQuickFight() {
     const card = api.$('[data-id="quick"]', api.screens.main);
-    if (quickModeIdx !== 0) { api.toast(QUICK_MODES[quickModeIdx].toast); return; }   // Training Mode has no matchmaking
+    if (quickModeIdx !== 0) { api.toast(QUICK_MODES[quickModeIdx].toast); return; }   // Training Mode and Tutorial have no matchmaking
     api.rumble(100, 0.5);
     if (window.MTX_MODE_CARD.isFinding()) { window.MTX_MODE_CARD.cancelFind(); api.toast("Match find cancelled"); return; }   // A on the searching card cancels
     // background find: Shop / Event / Profile / Settings stay usable; the other mode cards ask first (is-find-off)
@@ -115,6 +120,8 @@
     if (titleEl) titleEl.textContent = data.title;
     if (subEl) subEl.textContent = data.sub;
     card.dataset.toast = data.toast;
+    if (card.dataset.modePage !== String(quickModeIdx)) card.dataset.hit = card.dataset.hit === "1" ? "0" : "1";   // replay the art hit on a page change
+    card.dataset.modePage = quickModeIdx;   // each page shows its own art (mode-card-art.css)
     const dots = card.querySelectorAll(".mode-card__pager i");
     dots.forEach((dot, idx) => {
       dot.classList.toggle("is-active", idx === quickModeIdx);
