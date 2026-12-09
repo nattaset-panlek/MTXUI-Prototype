@@ -1,3 +1,8 @@
+## Skill tree: not enough points = disabled + red flash (2026-12-09, not committed)
+- screen-skilltree.js: isShort(id) = next level open (canLevelUp) but skillPts < cost. updateTree adds .tnode.is-short (not on the core). Card CTA shows "Unlock" in the locked (dark) state when short. Unlock tried anyway (hold A / Space / pad, mouse down on CTA, confirm-mode A, direct mode) -> denyFlash(id): .is-denied on the node and the CTA for 650 ms + existing rumble / "No skill points left" toast; CTA click no longer adds the "Hold A" toast when short (MTX_SCREENS.skilltree.isShortView).
+- screens.css end block "Skill tree: not enough Skill points": unowned short node face grey + .55 opacity (focus scale / sf__flag untouched); owned perks that can't afford the next Lv keep their look (no "+" already). Keyframes tnode-deny, tnode-deny-ring, cta-deny.
+- ?v= ...-short1 on screens.css and screen-skilltree.js. Backups: mtx/js/screens/.screen-skilltree.pre-short.bak, mtx/css/.screens.pre-short.bak, .index.pre-short.bak.
+
 ## Loadout: skill video (side) + card (2026-12-04, not committed)
 - Video open: the skill card moves to x 1347 (right of .nd-vside, 18 px gap), video stays left. While the video is open, D-pad / mouse hover / click on another skill do not change the selection; B (or Y) closes the video first, a click on a cell only closes it. Tab hint (LT RT Tab) removed from the Loadout bar (tab row shows the keys). screen-loadout.js?v=...-vid1.
 
@@ -555,3 +560,11 @@ Page Prototype 387:41901. Switcher = Tactical Style (1 preset per style; locked 
 - 2026-11-18 (3): Decisive equips by tier (EQ_LV[sid][familyId]); equipping another tier swaps it, tree tag only on that tier. Tree Equip with full slots auto-replaces the last slot (MTX_LOADOUT.lastReplaced in toast). Loadout grid: skill card always shown (no Y); Y = Video Panel for moves; detail CTA text plain Equip/Equipped/Locked; equipped Lv tab outlined yellow.
 - 2026-11-18 (4): Loadout card: Decisive family has Tier 1-3 tabs (model opts.tierTabs); Q/E (lt/rt) switch Lv/Tier tab in the grid (RS still works); card CTA click fixed (removed sdPrimary hook from the Loadout card, app.js skips tree routing while Loadout is open).
 
+
+## Prototype: Tactical style lock (2026-12-09, not committed)
+- Store: localStorage `mtx.style` (chosen style, written by screen-tactical applyStyle) + `mtx.styleUnlockAll` ("1" = unlocked, default locked). Event `mtx:style` on change.
+- Readers: getSelStyle() in skilltree / attributes / quests / rewards / store / customize / player.js (per-style E/S/R swap) / style-dev.js (Dev Style dropdown). Loadout has its own STYLES list; its isLocked now = `req` OR tactical isLocked. Profile / Character Select do not read the style (Profile is static "phranakhon").
+- Rule: first entry / any save = Phranakhon pre-selected (chosen is always true now). Saved locked style is ignored while locked. Other styles: marker + panel get a "Locked" tag (lock icon), Select = `.btn-cta.is-locked` "Locked", not a nav stop, A hint "Locked" .is-off, no hold (isHoldReady false), A / click toast "Locked". setSelStyle (Dev dropdown, #style=) refuses locked styles.
+- Dev tools header: "Unlock all Tactical styles" (#devStyleUnlock), wired in screen-tactical init -> setUnlockAll(on). Off again: a locked selection goes back to Phranakhon.
+- Files: screen-tactical.js v=404-lock2, screen-loadout.js (one line, v=...flag2-lock1), screens.css st162 (Locked tag CSS after `#s-tactical .style-panel .btn-cta.focus-ring::after`), index.html (toggle + ?v=).
+- Tested on 8765: old save "isan" -> Phranakhon; locked hold by Space and mouse does nothing; toggle on -> hold selects isan; toggle off -> back to Phranakhon; Loadout slices 1-4 locked; no console errors.

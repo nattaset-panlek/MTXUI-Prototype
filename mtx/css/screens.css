@@ -867,6 +867,62 @@ body.input-mouse .style-marker:hover:not(.is-selected) .style-marker__icon {
   scale: 1
 }
 
+/* Locked styles (screen-tactical.js isLocked; Dev tools > Unlock all Tactical styles): the node and the panel stay
+   browsable, a "Locked" tag (lock icon + label) marks them, Select is the dark .btn-cta.is-locked (components.css) */
+.style-marker__lock,
+.style-panel__lock {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  height: 28px;
+  border-radius: 2px;
+  background: rgb(20 20 21 / .88);
+  box-shadow: inset 0 0 0 1px #3a3d4f;
+  color: #acacbb;
+  font: 700 15px/1 var(--font-ui);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none
+}
+.style-marker__lock svg,
+.style-panel__lock svg {
+  width: 15px;
+  height: 15px;
+  flex: none
+}
+.style-marker__lock b,
+.style-panel__lock b {
+  font-weight: inherit;
+  padding-top: 2px
+}
+#s-tactical .style-marker.is-locked .style-marker__lock {
+  display: flex;
+  position: absolute;
+  left: 0;
+  top: 80px;
+  transform: translateX(-50%)
+}
+#s-tactical .style-marker.is-locked.is-focused .style-marker__lock,
+#s-tactical .style-marker.is-locked.is-viewing .style-marker__lock {
+  color: #f6f1eb
+}
+#s-tactical .style-marker.is-locked .style-marker__icon {
+  opacity: .55
+}
+#s-tactical .style-marker.is-locked:is(.is-focused, .is-viewing) .style-marker__icon {
+  opacity: .85
+}
+#s-tactical.is-preview-locked .style-panel__lock {
+  display: flex;
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  color: #f6f1eb
+}
+
 /* ---- Zoom: the screen opens on the whole map with no panel (#s-tactical without .is-zoomed);
    A on a style zooms in to the Figma framing and slides the panel in. Markers counter-scale so they stay readable. ---- */
 /* transform is driven by screen-tactical.js (camera lerp; ZOOM_OUT / FOCUS_AT there); markers scale with the map */
@@ -2903,19 +2959,6 @@ html body .attr__trigger .glyph[data-btn] {
 
 .xprofile__counts b { font-weight: 700; color: var(--text-1) }
 
-.xprofile__rep { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-1) }
-
-.xprofile__rep-head {
-  display: flex;
-  justify-content: space-between;
-  font: 600 14px/1 var(--font-ui);
-  text-transform: uppercase;
-  color: var(--text-1)
-}
-
-.xprofile__rep-head span + span { font-weight: 500; color: var(--text-muted) }
-.xprofile__rep-bar { height: 4px; margin-top: 10px; border-radius: 2px; background: #000 }
-.xprofile__rep-bar i { display: block; width: var(--p); height: 100%; border-radius: 2px; background: var(--yellow-3) }
 
 .xnav__badge {
   min-width: 20px;
@@ -2966,7 +3009,7 @@ html body .attr__trigger .glyph[data-btn] {
 }
 .xfeed__view::-webkit-scrollbar { display: none }
 .xfeed__list { padding-bottom: 56px }
-.xfeed__scroll { top: 70px; bottom: 12px; right: 7px }
+.xfeed__scroll { }   /* placed by syncScrollbar side "right": outside the panel edge */
 #s-media .xp__act--bookmark { display: none }
 
 .xp {
@@ -3861,6 +3904,13 @@ body.input-mouse .tnode:hover .tnode__label {
 .tnode--perk.is-equipped[data-eq-lv]::after { right: -3px; top: -3px; width: 11px; height: 11px; box-sizing: border-box; border: 2px solid #f3c23f; background: #050505 }
 .tnode--perk.is-equipped[data-eq-lv="2"]::after { padding: 2px; background: var(--grad-gold) content-box, #050505 }
 .tnode--perk.is-equipped[data-eq-lv="3"]::after { border-color: #f2df57; background: var(--grad-gold) }
+/* perk / move faces: the Equipment Chip flag under the face replaces the diamond tag (Skill Frame, user 2026-12-09) */
+.tnode--perk.is-owned.is-equipped::after, .tnode--dsm.is-owned.is-equipped::after, .tnode--spe.is-owned.is-equipped::after, .tnode--sgm.is-owned.is-equipped::after { content: none }
+/* the flag keeps its size when the face scales 1.18 on focus / hover: counter-scaled from its top, so it only slides down with
+   the face edge, then 27 % of its height more so its text clears the focus ring point; the flag top runs up behind the
+   frame so no gap shows (user 2026-12-09) */
+.tnode .sf__flag { transform-origin: 50% 0; transition: transform .14s ease-out }
+.tnode.is-focused>span:is(.tnode__perk, .tnode__move) .sf__flag, body.input-mouse .tnode:hover>span:is(.tnode__perk, .tnode__move) .sf__flag { transform: translateY(27%) scale(calc(1 / 1.18)) }
 
 
 /* Main Screen Hold to Simulate CTA */
@@ -5544,9 +5594,8 @@ body.input-mouse .mq-row:hover, .mq-row.is-focused {
   width: 7px;
   height: 840px
 }
-.cc-scroll::before { content:""; position:absolute; left:2px; top:0; bottom:0; width:3px; border-radius:0; background:var(--line-2) }
 
-.cc-scroll i { position: absolute; left: 0; width: 7px; border-radius: 0; background: var(--yellow-2); transition: top .2s ease, height .2s ease }
+.cc-scroll i { position: absolute; left: 0; transition: top .2s ease, height .2s ease }
 
 .cc-heading {
   margin: 18px 0 16px;
@@ -6225,8 +6274,7 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 .cc-sp__sort i { width: 15px; height: 13px; background: var(--yellow-2); clip-path: polygon(0 0, 100% 0, 50% 100%) }
 .cc-sp__grid { position: absolute; left: 47px; top: 75px; display: grid; grid-template-columns: repeat(4, 128px); gap: 41px 45px }
 .cc-sp__scroll { position: absolute; left: 739px; top: 75px; width: 7px; height: 470px }
-.cc-sp__scroll::before { content:""; position:absolute; left:2px; top:0; bottom:0; width:3px; border-radius:0; background:var(--line-2) }
-.cc-sp__scroll i { position: absolute; left: 0; top: 0; width: 7px; height: 65px; background: #f2df57 }
+.cc-sp__scroll i { position: absolute; left: 0; top: 0; height: 65px }
 .cc-sp__name { position: absolute; left: 47px; right: 95px; bottom: 16px; margin: 0; display: flex; align-items: center; gap: 16px; font: 400 18px/1 var(--font-display); text-transform: uppercase; color: var(--yellow-2) }
 .cc-sp__name > span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
 .cc-sp__equip { display: inline-flex; align-items: center; gap: 8px; font: 700 15px/1 var(--font-ui); color: var(--text-muted) }
@@ -6680,10 +6728,9 @@ body[data-device="xbox"] .cc-key--view, body[data-device="ps"] .cc-key--view { b
 .pe-panel { left: 227px; top: 257px; width: 779px; height: 554px; background: rgb(0 0 0 / .6) }
 .pe-panel > * { position: absolute }
 .pe-scroll { left: 732.5px; top: 65px; width: 7px; height: 389px }
-.pe-scroll::before { content:""; position:absolute; left:2px; top:0; bottom:0; width:3px; border-radius:0; background:var(--line-2) }
 .pe-scroll[hidden], .pe[data-sec="info"] .pe-scroll { display: none }
 .pe-grid { padding: 3px }
-.pe-scroll i { position: absolute; left: 0; top: 0; width: 7px; height: 70px; background: #f2df57 }
+.pe-scroll i { position: absolute; left: 0; top: 0; height: 70px }
 .pe-count { right: 40px; bottom: 24px; margin: 0; font: 700 20px/1 var(--font-ui); text-transform: uppercase; color: #f6f1eb }
 .pe-count b { color: #f2df57 }
 .pe-owned { left: 227px; top: 823px; display: flex; align-items: center; gap: 10px; font: 700 16px/23px var(--font-ui); text-transform: uppercase; color: #f6f1eb; cursor: pointer }
@@ -7257,7 +7304,7 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .st-slider em { position: absolute; top: 4px; bottom: 4px; width: 2px; margin-left: 7px; background: #fff6e2 }
 .st-row.is-off { color: #6c6c6c; cursor: default }
 .st-scroll { position: absolute; left: 932px; top: 23px; width: 3px; height: 648px; background: #3a3a3a }
-.st-scroll em { position: absolute; left: -1px; top: 0; width: 5px; height: 300px; background: #f4dd2f }
+.st-scroll em { position: absolute; left: -1px; top: 0; height: 300px }
 .st-desc { position: absolute; left: 1180px; top: 280px; width: 600px; color: #f6f1eb }
 .st-desc h2 { margin: 0 0 30px; font: 700 40px/1.1 var(--font-ui); text-transform: uppercase }
 .st-desc p { margin: 0 0 30px; font: 600 26px/33px var(--font-ui); text-transform: uppercase }
@@ -7456,8 +7503,7 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .st-slider__track em { position: absolute; right: -1px; top: -1.5px; bottom: auto; left: auto; width: 1px; height: 16px; margin: 0; background: #fff7e1 }
 .st-row.is-off .st-slider__track i, .st-row.is-off .st-slider__track em { background: #6c6c6c }
 .st-scroll { left: 921px; top: 14px; width: 7px; height: 712px; background: none }
-.st-scroll::before { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 100%; border-radius: 0; background: #4e4e4e }
-.st-scroll em { left: 0; width: 7px; border-radius: 0; background: #f2df57 }
+.st-scroll em { left: 0 }
 .st-desc { left: 1152px; top: 274px; width: 506px }
 .st-desc h2 { margin: 0; font: 600 32px/48px var(--font-ui) }
 .st-desc__rule { display: block; width: 506px; height: 1px; margin: 21px 0 26px; background: #f6f1eb }
@@ -7520,8 +7566,7 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .cl-bars b { width: 7px; background: #4e4e4e } .cl-bars b:nth-child(1) { height: 8px } .cl-bars b:nth-child(2) { height: 15px } .cl-bars b:nth-child(3) { height: 22px }
 .cl-ping--3 .cl-bars b.on { background: #00fd86 } .cl-ping--2 .cl-bars b.on { background: #f4dd2f } .cl-ping--1 .cl-bars b.on { background: #ff6b5e }
 .cl-scroll { position: absolute; right: 24px; top: 70px; width: 7px; height: 490px }
-.cl-scroll::before { content: ""; position: absolute; left: 2px; top: 0; width: 3px; height: 100%; border-radius: 0; background: #4e4e4e }
-.cl-scroll em { position: absolute; left: 0; top: 0; width: 7px; height: 360px; border-radius: 0; background: #f2df57 }
+.cl-scroll em { position: absolute; left: 0; top: 0; height: 360px }
 /* waiting room */
 .cl-corner { position: absolute; top: 170px; width: 520px; height: 790px; overflow: hidden }
 .cl-corner--red { left: 60px } .cl-corner--blue { left: 1340px; text-align: right }
@@ -8525,7 +8570,7 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 #s-rewards .reward-group__title { padding-left: 12px; border-left: 4px solid var(--sub); color: color-mix(in srgb, var(--sub) 45%, #fff) }
 
 /* ---- Rewards = Figma "Rewards - store layout" 980:96284 (section 980:96283, user 2026-11-26), Figma frame px = stage px.
-   Tabs top left (Store | Rewards | MTX Points), Style Level list on the left (Item Slot Corner 156 px, 12 px gap, 20 px between groups),
+   Tabs top left (Store | Rewards | MTX Credit), Style Level list on the left (Item Slot Corner 156 px, 12 px gap, 20 px between groups),
    scrollbar x652, preview art x1017, rarity + type + name under it at x715 y836. No description / CTA (A = Unlock in the hint bar).
    Margins of 0 cancel the no-brand shift (no-brand.css). */
 #s-rewards > .screen__safe > .rewards__title,
@@ -8590,7 +8635,7 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 .item-card .item-label { justify-content: flex-start }
 #s-store .item-card--wide .item-card__timer { left: auto; right: 10px }   /* banner name owns the top left */
 
-/* ---- MTX Points tab = Store screen in mode "points" (Figma 980:96561): coins card with the amount and a bonus tag,
+/* ---- MTX Credit tab = Store screen in mode "points" (Figma 980:96561): coins card with the amount and a bonus tag,
    $ price on the dark Quantity chip, preview = coins at 963,260 600 x 560, "Best value" yellow tag with black text */
 .item-card__amount { position: absolute; z-index: 2; left: calc(var(--k) * 10); right: calc(var(--k) * 10); top: calc(var(--k) * 90); height: calc(var(--k) * 30);
   display: flex; align-items: center; justify-content: center; font: 800 calc(var(--k) * 26)/1 var(--font-ui); color: #fff; pointer-events: none; text-box: trim-both cap alphabetic }
@@ -8612,7 +8657,7 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 /* rarity chip on a light colour (Normal grey, Standard lime, Legendary gold, tags): black text, user 2026-11-26 */
 #s-store .rw-meta__rarity.is-light, #s-rewards .rw-meta__rarity.is-light { color: #000 }
 
-/* list fade top and bottom (user 2026-11-26): Rewards grid and the Store / MTX Points list */
+/* list fade top and bottom (user 2026-11-26): Rewards grid and the Store / MTX Credit list */
 #s-rewards > .screen__safe > .reward-grid, #s-store > .screen__safe > .st-view {
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%) }
@@ -8624,7 +8669,7 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 
 /* Store tab = 4 columns so the 2:1 Featured banners sit side by side (user 2026-11-26). The list frame is one column wider
    on every tab (so nothing jumps when switching); scrollbar and preview move right by one column (168 px).
-   Rewards and MTX Points keep 3 columns (Figma). */
+   Rewards and MTX Credit keep 3 columns (Figma). */
 #s-store > .screen__safe > .st-view { width: 696px }
 #s-store:not(.store--points):not(.store--rewards) .st-grid { grid-template-columns: repeat(4, 156px) }
 #s-store .store__scroll { left: 820px }
@@ -8636,7 +8681,7 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 /* Store tab: shape groups inside a section (2:1 / 1:1 / 1:2), same 12 px gap between them as between cards */
 #s-store .st-section > .st-grid + .st-grid { margin-top: 12px }
 
-/* list panel as wide as the grid of the current tab (Store 4 columns, Rewards / MTX Points 3), user 2026-11-26 */
+/* list panel as wide as the grid of the current tab (Store 4 columns, Rewards / MTX Credit 3), user 2026-11-26 */
 #s-store > .screen__safe > .st-view { width: max-content }
 
 /* Store (all tabs): skins / people always show the Fighter Model image, whatever Dev Tools sets (3D / 2D / Video), user 2026-11-26.
@@ -8677,9 +8722,10 @@ body.input-mouse #s-mastery .tab-card:hover .tab-card__art::after { opacity: .2 
 .ev-card.is-flipped > .ev-back.mc { display: block }
 
 /* front */
-.mc-photo { left: 24px; top: 48px; width: 336px; height: 406px; object-fit: cover; object-position: top }
-/* Photo Mask (Figma 1047:83553): linear fade, solid at card y 209, clear at y 428 (= photo y 161 / 380) */
-.mc-photo, .mc-lock__photo { -webkit-mask-image: linear-gradient(#000 161px, transparent 380px); mask-image: linear-gradient(#000 161px, transparent 380px) }
+/* photo fills the whole card and is cut by the card shape (.mc overflow: hidden = Figma Card Front Mask Shape), user 2026-12-08 */
+.mc-photo { left: 0; top: 0; width: 383px; height: 544px; object-fit: cover; object-position: top }
+/* Photo Mask (Figma 1047:83553): linear fade over the card, solid at y 209, clear at y 428 */
+.mc-photo, .mc-lock__photo { -webkit-mask-image: linear-gradient(#000 209px, transparent 428px); mask-image: linear-gradient(#000 209px, transparent 428px) }
 .mc-logo { left: 30px; top: 137px; width: 323px; height: 160px; object-fit: contain }
 /* Hover / focus: the photo (Manager) or logo (Sponsor) grows a little inside its box (user 2026-12-01).
    Photo: scale from the top centre + a clip-path that shrinks by the same amount, so the visible box (and its mask fade)
@@ -8778,7 +8824,7 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 /* Collection lock: silhouette of the card art + tier tag */
 .mc-lock { --tier-hi: #4e4e4e; --tier-lo: #373737; overflow: hidden }
 .mc-lock .mc-tier { position: absolute }
-.mc-lock__photo { left: 24px; top: 48px; width: 336px; height: 406px; object-fit: cover; object-position: top }
+.mc-lock__photo { left: 0; top: 0; width: 383px; height: 544px; object-fit: cover; object-position: top }
 .mc-lock__logo { left: 30px; top: 137px; width: 323px; height: 160px }
 
 /* ================= Simulate Day Choose page: Manager / Sponsor offers (offer-page.js, Figma 1025:86991) ================= */
@@ -8799,7 +8845,7 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 /* A Choose / Y Flip under the selected card: pad / keyboard only (mouse clicks the card instead) */
 .offer__keys { left: 0; right: 0; top: calc(100% + 26px); position: absolute; display: none; justify-content: center; gap: 28px }
 .offer__slot.is-focused .offer__keys { display: flex }
-body.input-mouse .offer__keys .hint:not([data-hint-key="y"]) { display: none }   /* mouse: only Flip, as a right click (see .mgmt-keys) */
+body.input-mouse .offer__keys .hint:not([data-hint-key="y"]) { display: none }   /* mouse: only Flip, as Y Flip (see .mgmt-keys) */
 /* Figma 1025:87005 / 87007: gym photo blurred, scrim clear at the top to black at the bottom */
 .offer .bg-gym img { filter: blur(14px); transform: scale(1.06) }
 .offer .bg-scrim { background: linear-gradient(rgb(0 0 0 / .35), #000) !important }
@@ -8914,9 +8960,8 @@ body.input-mouse .offer__keys .hint:not([data-hint-key="y"]) { display: none }  
 #managementCards .col-link { bottom: -61px }
 .mgmt-keys { position: absolute; left: 0; right: 0; top: calc(100% + 22px); display: none; justify-content: center; pointer-events: none }
 #managementCards .sim-card.is-focused .mgmt-keys { display: flex }
-/* Mouse: the Flip key under the card stays (Management: "Y Flip", no right-click icon, user 2026-12-04 docs/pc-hintbar-hide.md; Offer page keeps the icon); its other keys stay hidden */
+/* Mouse: the Flip key under the card stays (Management and Offer page / Personal Manager: "Y Flip", no right-click icon, user 2026-12-04 / 12-08 docs/pc-hintbar-hide.md); its other keys stay hidden */
 body.input-mouse .mgmt-keys .hint:not([data-hint-key="y"]) { display: none }
-body.input-mouse .offer__keys .glyph[data-btn="y"] { min-width: 16px; width: 16px; height: 22px; padding: 0; border-radius: 0; box-shadow: none; font-size: 0; color: transparent; background: url("../assets/svg/glyph-mouse-right.svg") center / contain no-repeat !important }   /* !important: the kb glyph rule clears backgrounds with !important */
 /* Management background = Figma 1082:84025 screen__bg (Mastery), visible layers bottom to top (2026-12-02):
    store-bg (1082:84028, scaled 108% from the centre so its blurred edges fall outside the screen) | bg-texture (1082:84029, exported with its opacity)
    | bg-scrim black 35% (1082:84030) | bg-scrim gradient, clear at the top to black 80% at the bottom (1082:84357). blue tint and bg-gym are hidden in Figma. */
@@ -9414,6 +9459,7 @@ body.input-mouse #s-quests .qs-tab:not(.is-active):hover { box-shadow: inset 0 0
 #s-quests .qs-row__bar::after { content: ""; position: absolute; top: 0; left: calc(3.5px + var(--p, 0) * 5.93px - 1px); width: 2px; height: 20px; background: #fff7e1 }   /* Figma progress tick */
 #s-quests .qs-row__count { right: 20px; top: 44px; height: 48px; display: flex; align-items: flex-end; gap: 0; white-space: nowrap }
 #s-quests .qs-row__count b { font: 400 64px/48px var(--font-display); color: #c9c6b1 }   /* Figma Quest Row count value, user 2026-12-04 */
+#s-quests .qs-row__count b.tex-scratched { mask-image: -webkit-cross-fade(url(../assets/img/tex-scratch-white.webp), linear-gradient(#fff, #fff), 75%); mask-size: 960px auto; mask-repeat: repeat }   /* lighter scratch on the count: 75% plain white mixed into the texture (user 2026-12-09). Single layer on purpose: Chrome ignores the 2-layer --scratch-floor in .tex-scratched */
 #s-quests .qs-row__count small { min-width: 63px; text-align: right; font: 700 22px/26px var(--font-ui); color: #acacbb }   /* Figma count total: 63 px box, right */
 /* Tracked: ribbon 30 x 50 at the top right, notched bottom (Figma 1174:117152 Tracker_badge_new) */
 #s-quests .qs-row__tag { left: 842px; top: 0; width: 30px; height: 50px; background: #f4dd2f;   /* one colour for every style, user 2026-12-04 */
@@ -9460,3 +9506,17 @@ body.input-mouse #s-quests .qs-tab:not(.is-active):hover { box-shadow: inset 0 0
 @keyframes qs-text-in { from { opacity: 0; margin-top: 14px } to { opacity: 1; margin-top: 0 } }   /* margin, not transform: a transform can stop the textured (background-clip: text) digits painting */
 @keyframes qs-row-in { from { opacity: 0; transform: translateX(calc(var(--qs-dir, 1) * 36px)) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { #s-quests.qs-swap :is(.qs-panel__level, .qs-panel__count, .qs-panel__rank, .qs-panel__done, .qs-row) { animation: none } }
+/* Tier strip follows the card's rounded bottom corners (user 2026-12-08: square strip poked past the radius). Clip the pieces, not the card: the focus ring sits outside it. */
+.item-card__line { border-bottom-left-radius: inherit }
+.item-card__corner { border-bottom-right-radius: inherit; overflow: hidden }
+.item-card__flow { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; overflow: hidden }
+/* Skill tree: not enough Skill points (user 2026-12-09). is-short = next level open but too few points: an unowned node shows
+   disabled (grey, dim; focus scale untouched). is-denied = unlock tried anyway: face + focus ring + card CTA flash red twice. */
+#s-skilltree .tnode.is-short:not(.is-owned)>span:is(.node, .tnode__perk, .tnode__move) { filter: grayscale(1) brightness(.6); opacity: .55 }
+#s-skilltree .tnode.is-denied>span:is(.node, .tnode__perk, .tnode__move) { animation: tnode-deny .6s ease-out }
+#s-skilltree .tnode.is-denied>span.tnode__focus { animation: tnode-deny-ring .6s ease-out }
+@keyframes tnode-deny { 0%, 45% { opacity: 1; filter: grayscale(1) brightness(.7) sepia(1) saturate(9) hue-rotate(-45deg) drop-shadow(0 0 6px #ff2d4a) } 22%, 70% { opacity: 1; filter: grayscale(1) brightness(1.1) sepia(1) saturate(12) hue-rotate(-45deg) drop-shadow(0 0 10px #ff2d4a) } }
+@keyframes tnode-deny-ring { 0%, 70% { opacity: 1; filter: sepia(1) saturate(12) hue-rotate(-45deg) } }
+#s-skilltree .nd__cta.is-denied { animation: cta-deny .6s ease-out }
+@keyframes cta-deny { 0%, 45% { background: #5a0f1c; box-shadow: inset 0 0 0 1px #ff2d4a } 22%, 70% { background: #8a1428; box-shadow: inset 0 0 0 2px #ff2d4a, 0 0 12px rgb(255 45 74 / .5) } }
+@media (prefers-reduced-motion: reduce) { #s-skilltree .tnode.is-denied>span, #s-skilltree .nd__cta.is-denied { animation-duration: .01s } }

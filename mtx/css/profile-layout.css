@@ -1,0 +1,206 @@
+/* Tactical Loadout overlay, Profile tab: container layout + Edit Layout (screen-profile-layout.js).
+   Figma group "Profile Edit Layout - flow" 1184:131999. Panels 590 x 850, gap 10, at x 77 / 1253, y 140. */
+.pl { position: absolute; inset: 0; pointer-events: none }
+.pl * { pointer-events: auto }
+/* page enter (user 2026-12-09): the panels slide in from their own side, top block first, and the fighter rises into place */
+@keyframes pl-enter-l { from { opacity: 0; transform: translateX(-28px) } }
+@keyframes pl-enter-r { from { opacity: 0; transform: translateX(28px) } }
+@keyframes pl-enter-f { from { opacity: 0; transform: translateY(24px) scale(.97) } }
+.tl-anim-x .pl-panel[data-pl-panel="L"] > .pl-slot { animation: pl-enter-l .36s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--sy, 0) * .22ms) }
+.tl-anim-x .pl-panel[data-pl-panel="R"] > .pl-slot { animation: pl-enter-r .36s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(60ms + var(--sy, 0) * .22ms) }
+.tl-anim-x .pl-fighter { animation: pl-enter-f .45s cubic-bezier(.2, .8, .2, 1) both }
+@media (prefers-reduced-motion: reduce) { .tl-anim-x .pl :is(.pl-slot, .pl-fighter) { animation: tl-x .2s ease-out both } }
+.pl-fighter { position: absolute; left: 630px; top: 124px; width: 660px; height: 1040px; pointer-events: none; transition: opacity .2s }
+/* same fighter as Main (character3d.js): 2D art in the Main box, the 3D canvas or video clip fill the host once live */
+.pl-char__2d { position: absolute; left: 58px; top: 25px; width: 544px; height: 1024px; object-fit: cover }
+.pl-char.is-live .pl-char__2d, .pl-char[data-mode="2d"] :is(.char3d__canvas, .char3d__video) { display: none !important }
+.pl-char[data-mode="video"] .char3d__canvas, .pl-char:not([data-mode="video"]) .char3d__video { display: none !important }   /* three.js sets an inline display on its canvas */
+.pl.is-edit .pl-fighter { opacity: .3 }
+.pl-scrim { position: absolute; inset: 0; background: rgb(11 16 24 / .45); pointer-events: none }
+.tl:has(.pl.is-edit) .tl-tabs { opacity: .35 }
+
+/* panels: free placement, every block at its own y (user 2026-12-08) */
+.pl-panel { position: absolute; width: 590px; height: 850px }
+.pl-slot { position: absolute; left: 0; width: 590px }
+.pl-slot.is-fixed { transition: opacity .2s }
+.pl.is-edit .pl-slot.is-fixed { opacity: .45 }   /* Identity: locked */
+.pl.is-edit .pl-slot[data-pl-stop], .pl-add { cursor: pointer }
+.pl .focus-ring.is-sel::after { opacity: .5 }
+
+/* content art (Figma export without the data texts) + text boxes in card px */
+.pl-art { position: absolute; left: 0; top: 0; width: 590px; display: block; pointer-events: none }
+.pl-art.is-body { clip-path: inset(14px 0 0 0) }   /* its own header row is replaced by .pl-head */
+.pl-belt { position: absolute; object-fit: contain; pointer-events: none }   /* Championship belts: belts from the showcase */
+.pl-t { position: absolute; white-space: nowrap; line-height: 1; pointer-events: none }
+.pl-t.is-r { text-align: right }
+.pl-t.is-c { text-align: center }
+.pl-head { position: absolute; left: 0; top: 0; width: 590px; height: 13px; display: flex; align-items: center; gap: 10px }
+.pl-head b { font: 700 13px/13px var(--font-ui); color: #afafaf; text-transform: uppercase; white-space: nowrap }
+.pl-head i { flex: 1; height: 1px; background: rgb(255 255 255 / .12) }
+.pl-box { position: absolute; background: rgb(0 0 0 / .62) }
+.pl-box::before { content: ""; position: absolute; inset: 0; background: var(--tex-scratch) center/cover; opacity: .3; pointer-events: none }   /* Texture / Scratch 1181:125749 = 30% */
+.pl-name { font: 400 64px/45px var(--font-display); color: #fff7e1 }
+.pl-aka { font: 600 20px/25px var(--font-ui); color: #f2df57 }
+.pl-id { font: 500 18px/27px var(--font-ui); color: #acacbb }
+.pl-ovr { font: 600 40px/53px var(--font-ui); background: linear-gradient(90deg, #f2df57, #f3ad3b, #f2df57); -webkit-background-clip: text; background-clip: text; color: transparent }
+.pl-v40 { font: 600 40px/38px var(--font-ui); color: #e0deda }
+.pl-v32 { font: 600 32px/38px var(--font-ui); color: #e0deda }   /* Identity win/loss (Figma 1191:165802) */
+/* Identity (Figma 1191:165767, char select card look) */
+.pl-name42 { font: 400 42px/36px var(--font-display); color: #fff7e1 }
+.pl-ovr50 { font: 600 50px/50px var(--font-ui); background: linear-gradient(90deg, #f2df57, #f3ad3b 82%, #f2df57 98%); -webkit-background-clip: text; background-clip: text; color: transparent }
+.pl-v26 { font: 600 26px/26px var(--font-ui); color: #e0deda }
+.pl-lv.pl-lv-w { color: #f6f1eb }
+.pl-lv { font: 600 15px/15px var(--font-ui); color: #fff7e1; letter-spacing: -.3px }
+.pl-song { font: 700 15px/15px var(--font-ui); color: #f6f1eb }
+.pl-song2 { font: 700 12px/12px var(--font-ui); color: #746e65 }
+.pl-win { font: 400 64px/43px var(--font-display); color: #00fd86 }
+.pl-mode { font: 600 18px/27px var(--font-ui); color: #f6f1eb }
+.pl-opp { font: 600 32px/23px var(--font-ui); color: #fff7e1 }
+.pl-opp2 { font: 700 12px/16px var(--font-ui); color: #acacbb; text-transform: uppercase }
+.pl-time { font: 400 40px/40px var(--font-display); color: #fff7e1 }
+.pl-meth { font: 600 18px/27px var(--font-ui); color: #f6f1eb }
+.pl-sv { font: 600 20px/27px var(--font-ui); color: #f6f1eb; text-transform: uppercase }
+.pl-badge { position: absolute; left: 10px; top: 6px; width: 52px; height: 52px; object-fit: contain }
+.pl-badge.is-bare { top: 24px; width: 64px; height: 64px }   /* Competitive rank: bare badges, Figma 1180:95547 */
+.pl-rk15, .pl-rk13, .pl-sub13 { font: 600 15px/13px var(--font-ui); color: #f6f1eb; text-transform: uppercase; white-space: nowrap }
+.pl-rk13 { font-size: 13px }
+.pl-sub13 { font-size: 13px; color: #9aa3ad }
+.pl-rk { font: 600 20px/22px var(--font-ui); color: #fff7e1 }
+.pl-sub { font: 700 12px/16px var(--font-ui); color: #acacbb; text-transform: uppercase }
+.pl-bl { font: 600 18px/22px var(--font-ui); color: #acacbb }
+.pl-bv { font: 400 28px/28px var(--font-display); color: #fff7e1 }
+
+/* Empty Ghost (set 1184:131996): near invisible in normal view, dashed + label in edit mode */
+.pl-ghost { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 4px }   /* normal view: nothing shows (scratch op 0) */
+.pl-ghost::before { content: ""; position: absolute; inset: 0; background: var(--tex-scratch) center/cover; opacity: 0; pointer-events: none }
+.pl-ghost b, .pl-ghost span { visibility: hidden }
+.pl.is-edit .pl-ghost { background: rgb(255 255 255 / .04); outline: 2px dashed rgb(255 255 255 / .35); outline-offset: -2px }
+.pl.is-edit .pl-ghost::before { opacity: .06 }   /* Figma 1184:131345: scratch instance 20% x component 30% */
+.pl-ghost b, .pl-ghost span { position: relative }
+.pl.is-edit .pl-ghost b, .pl.is-edit .pl-ghost span { visibility: visible }
+.pl-ghost b { font: 600 13px/16px var(--font-ui); color: #8a8d99; letter-spacing: 1px; text-transform: uppercase }
+.pl-ghost span { font: 500 12px/16px var(--font-ui); color: #6b6b6b }
+
+/* free space as S blocks 590 x 90 (edit mode only) */
+.pl-add { position: absolute; left: 0; width: 590px; display: grid; place-items: center; outline: 2px dashed rgb(255 255 255 / .18); outline-offset: -2px }
+.pl-add b { font: 600 16px/16px var(--font-ui); color: #8a8d99; letter-spacing: 1px; text-transform: uppercase }
+.pl-add.is-focused b { color: #f6f1eb }
+
+/* slot picker (Figma 1184:132995, Swap 1184:133924): card row at the bottom, a plain scroll box x 70..1849 (no edge fade, user 2026-12-09).
+   Card 380 x 132, gap 17, icon box 100 (icon max 72), text at x 132. Shown content (here or in another slot) = yellow icon,
+   others = cream at 80%. No chips: A reads Swap on a shown card. */
+.plk-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .25), #000); pointer-events: none }
+.plk { position: absolute; left: 70px; top: 817px; width: 1779px; height: 160px; overflow: auto hidden; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .25) transparent }   /* plain scroll box (user 2026-12-09) */
+/* browse: the kept scroll box glides with scrollTo smooth (screen-profile-layout.js restorePicker) */
+.plk-row { display: flex; gap: 17px; padding: 8px; width: max-content }
+.plk-card { position: relative; flex: none; width: 380px; height: 132px; cursor: pointer;
+  background: linear-gradient(rgb(11 16 24 / .82), rgb(11 16 24 / .82)), var(--tex-scratch) center/cover; box-shadow: inset 0 0 0 2px #1d1d1d }   /* Figma: #0b1018 + texture 40% lighten, group 50% */
+.plk-ic { position: absolute; left: 30px; top: 30px; width: 72px; height: 72px; overflow: hidden; background: #fff7e1; opacity: .8;
+  -webkit-mask: var(--ic) center/contain no-repeat; mask: var(--ic) center/contain no-repeat; isolation: isolate }
+.plk-ic.is-tall { top: 23px; height: 86px }
+.plk-ic::after { content: ""; position: absolute; inset: -44px; background: url(../assets/img/tex-scratch-bow.webp) center/160px; mix-blend-mode: multiply; opacity: .85 }
+.plk-card.is-shown .plk-ic { background: #f2df57; opacity: 1 }
+.plk-ct { position: absolute; left: 132px; top: 0; bottom: 0; width: 232px; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-transform: uppercase }
+.plk-ct b { font: 600 18px/20px var(--font-ui); color: #fff7e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.plk-ct span { font: 600 15px/20px var(--font-ui); color: #acacbb }
+.tl-hints .hint[data-pl-save].is-off { opacity: .4 }
+
+/* Edit Layout transitions (user 2026-12-08). The screen re-renders on every action, so these are one-shot keyframes
+   keyed by a class the script sets for that render only: fx-edit-in / fx-edit-out on .pl, fx-pk-in when the picker opens,
+   .is-out on the kept picker markup when it closes, [data-pl-fx] on slots whose content just changed, fx-reset for Reset. */
+@keyframes pl-fade { from { opacity: 0 } }
+@keyframes pl-fade-out { to { opacity: 0 } }
+@keyframes pl-undim { from { opacity: 1 } }
+@keyframes pl-redim-f { from { opacity: .3 } }
+@keyframes pl-redim-s { from { opacity: .45 } }
+@keyframes pl-up { from { opacity: 0; transform: translateY(28px) } }
+@keyframes pl-down-out { to { opacity: 0; transform: translateY(20px) } }
+@keyframes pl-swap { from { opacity: 0; transform: scale(.97) } 40% { opacity: 1 } }
+.pl.fx-edit-in :is(.pl-scrim, .pl-ghost, .pl-add) { animation: pl-fade .24s ease-out both }
+.pl.fx-edit-in :is(.pl-fighter, .pl-slot.is-fixed) { animation: pl-undim .24s ease-out both }
+.pl.fx-edit-out .pl-fighter { animation: pl-redim-f .24s ease-out both }
+.pl.fx-edit-out .pl-slot.is-fixed { animation: pl-redim-s .24s ease-out both }
+.pl.fx-pk-in .plk-scrim:not(.is-out) { animation: pl-fade .2s ease-out both }
+.pl.fx-pk-in .plk:not(.is-out) .plk-card { animation: pl-up .28s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k, 0) * 35ms) }
+.plk-scrim.is-out { animation: pl-fade-out .18s ease-in both }
+.plk.is-out { animation: pl-down-out .18s ease-in both; pointer-events: none }
+.pl-slot[data-pl-fx] { animation: pl-swap .3s cubic-bezier(.2, .8, .2, 1) both }
+.pl.fx-reset .pl-slot:not(.is-fixed), .pl.fx-reset .pl-add { animation: pl-fade .26s ease-out both }
+
+/* ---- Edit menu (user 2026-12-08): X opens a chooser in the look of Figma Encounter 1094:94387:
+   title Modi 60/43 at 70,76 + subtitle Industry Book 20/30 at 70,131; option cards 430 x 200 at 74,795, gap 17,
+   bg black 50% + scratch, border 2 px #454545, text at 24,24, stats row at 24,144. Manage content = MTX / Action Row list. */
+.tl:has(.pl.is-menu) .tl-tabs:not(.pmc-tabs) { opacity: 0; pointer-events: none }
+.pe-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .86), rgb(0 0 0 / .7) 45%, #000); backdrop-filter: blur(8px); z-index: 6 }
+.pe { position: absolute; inset: 0; z-index: 7 }
+.pe-head { position: absolute; left: 70px; top: 76px; width: 1145px }
+.pe-title { margin: 0; font: 400 60px/43px var(--font-display); color: #f6f1eb; text-transform: uppercase; letter-spacing: .02em }
+.pe-sub { margin: 12px 0 0; font: 400 20px/30px var(--font-ui); color: #f6f1eb; text-transform: uppercase }
+.pe-cards { position: absolute; left: 74px; top: 795px; display: flex; gap: 17px }
+.pe-card { position: relative; width: 430px; height: 200px; box-sizing: border-box; padding: 24px; cursor: pointer;
+  box-shadow: inset 0 0 0 2px #454545; opacity: .6; transition: opacity .15s }
+.pe-card.is-focused, .pe-card:hover { opacity: 1 }
+/* Figma 1186:95136 card bg: group op .5 = fill #0b1018 + texture op .4 lighten */
+.pe-card__bg { position: absolute; inset: 2px; opacity: .5; isolation: isolate; pointer-events: none; z-index: -1 }
+.pe-card__bg::before, .pe-card__bg::after { content: ""; position: absolute; inset: 0 }
+.pe-card__bg::before { background: #0b1018 }
+.pe-card__bg::after { background: var(--tex-scratch) center/cover; opacity: .4; mix-blend-mode: lighten }
+.pe-card__t { display: block; font: 600 24px/24px var(--font-ui); color: #f6f1eb; text-transform: uppercase; letter-spacing: .02em }
+.pe-card__b { margin: 10px 0 0; font: 600 16px/20px var(--font-ui); color: #acacbb; text-transform: uppercase }
+.pe-card__stats { position: absolute; left: 24px; right: 24px; top: 144px; display: flex; gap: 24px }
+.pe-card__stats span { display: flex; flex-direction: column; gap: 6px; font: 600 16px/16px var(--font-ui); color: #f6f1eb; text-transform: uppercase; white-space: nowrap }
+.pe-card__stats small { font: 600 12px/12px var(--font-ui); color: #8a8d99; letter-spacing: .04em }
+.pe-list { left: 74px; top: 708px; width: 640px }
+.pe-list::before { display: none }
+.pe-list .fz-act small { text-transform: uppercase }
+@keyframes pe-up { from { opacity: 0; transform: translateY(24px) } }
+.pl.fx-pe :is(.pe-scrim, .pe-head) { animation: pl-fade .22s ease-out both }
+.pl.fx-pe :is(.pe-card, .pe-list .fz-act) { animation: pe-up .28s cubic-bezier(.2, .8, .2, 1) both }
+.pl.fx-pe .pe-card:nth-child(2), .pl.fx-pe .pe-list .fz-act:nth-child(2) { animation-delay: 40ms }
+.pl.fx-pe .pe-list .fz-act:nth-child(3) { animation-delay: 80ms }
+.pl.fx-pe .pe-list .fz-act:nth-child(4) { animation-delay: 120ms }
+
+/* slot context menu (MTX / Player Actions 239:78396 rows): beside the focused slot, right of the left panel, left of the right one */
+.pl-menu { z-index: 5 }
+@keyframes pl-menu-in { from { opacity: 0; transform: translateX(-10px) } }
+.pl.fx-menu .pl-menu { animation: pl-menu-in .18s ease-out both }
+.pl.fx-menu .pl-menu.fz-menu--left { animation-name: pl-menu-in-l }
+@keyframes pl-menu-in-l { from { opacity: 0; transform: translateX(10px) } }
+
+/* Move: the block being moved stays in place, faded, until it is dropped */
+.pl-slot.is-carry { opacity: .3 }
+
+/* held element (picked from the picker or Move): at the landing spot in its real size, only the focus ring + the element
+   faded (user 2026-12-08: no coloured outline, fill or tags); where it does not fit it is fainter and A is off */
+.pl.is-moving .pl-panel { cursor: grabbing }
+.pl-hold { position: absolute; left: 0; width: 590px; z-index: 4; pointer-events: none }
+.pl-hold__art { position: absolute; inset: 0; overflow: hidden; opacity: .5 }
+.pl-hold.is-bad .pl-hold__art { opacity: .2 }
+.pl-hold.is-bad::after { opacity: .35 }
+
+/* free placement transitions (user 2026-12-08): the screen re-renders on every action, so these are one-shot keyframes.
+   held preview slides from its last spot (--y0) or fades in; a block that left a spot fades out in place (.is-leaving);
+   the block that landed pops in ([data-pl-fx]); + Add blocks fade in after a remove (fx-free) */
+@keyframes pl-hold-slide { from { transform: translateY(var(--y0)) } }
+@keyframes pl-hold-in { from { opacity: 0; transform: scale(.97) } }
+@keyframes pl-leave { to { opacity: 0; transform: scale(.97) } }
+.pl-hold.is-slide { animation: pl-hold-slide .2s cubic-bezier(.25, .8, .25, 1) }
+.pl-hold.is-in { animation: pl-hold-in .18s ease-out }
+.pl-slot.is-leaving { pointer-events: none; z-index: 1; animation: pl-leave .22s ease-in forwards }
+.pl.is-moving .pl-slot.is-leaving { opacity: .3 }
+.pl.fx-free .pl-add { animation: pl-fade .3s ease-out both }
+.pl-add { transition: opacity .15s }
+
+/* Walkout block player (user 2026-12-09): line + thumb = Figma 1180:95518 = Figma 1180:95528 at 1:1, play / pause on the art button 1180:95520 */
+.pl-wk-bar { position: absolute; left: 125px; top: 71px; width: 335px; height: 9px; pointer-events: none }
+.pl-wk-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 3px; background: #343738 }
+.pl-wk-bar__fill { position: absolute; left: 0; top: 3px; height: 3px; width: 0; background: #d9d9d9 }
+.pl-wk-bar__dot { position: absolute; left: 0; top: 0; width: 2px; height: 9px; background: #d9d9d9 }
+.pl-wk-bar.is-on .pl-wk-bar__fill { animation: plWkFill linear forwards }
+.pl-wk-bar.is-on .pl-wk-bar__dot { animation: plWkDot linear forwards }
+@keyframes plWkFill { to { width: 100% } }
+@keyframes plWkDot { to { left: calc(100% - 2px) } }
+.pl-wk-btn { position: absolute; left: 523px; top: 23px; width: 64px; height: 64px; display: grid; place-items: center; cursor: pointer }
+.pl-wk-btn svg { width: 32px; height: 32px; fill: #f6f1eb }
+.pl-wk-btn:hover svg { fill: #fff }

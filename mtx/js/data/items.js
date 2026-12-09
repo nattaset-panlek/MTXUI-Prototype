@@ -49,6 +49,8 @@
 
     // ---- Store: featured ----
     { id: "seux_shorts", name: "Seux Phen", type: "Collection, 3 items", img: "store-seuxphen", banner: "banner-seuxphen", ratio: "2:1", pos: "50% 82%", rarity: "legendary", prices: [cash(2400), r(500)], timer: 88801,
+      // Store hero banner (Figma 1198:170394): own art, struck old price, R +500 chip
+      title: "Seux Phen Collection", kind: "Fighter outfit bundle", heroArt: "img/store/hero-seuxphen.jpg", was: 3200, bonusR: 500, person: true,   // preview = Fighter Model (Figma 1198:170373)
       desc: "Collab drop with Seux Phen. Fight shorts, matching gloves and a cash bonus.",
       contents: [{ id: "seux_shorts_item" }, { id: "seux_gloves_item" }, { id: "cash_bonus_2500" }] },
     { id: "lumpinee_arena", name: "Lumpinee Night", type: "Arena, Fight night stage", img: "card-art", banner: "banner-lumpinee", ratio: "2:1", pos: "50% 45%", rarity: "legendary", prices: [cash(3200)], timer: 88801 },
@@ -134,22 +136,23 @@
     { id: "card_common", name: "Common Card", type: "Card", img: "skin-a", rarity: "normal" }
   ];
 
-  // ---- MTX Points (Store tab "MTX Points", Figma 980:96561): bought with real money through the platform (mock).
-  // All MTX Points items are Legendary (user 2026-12-01).
-  // usd = platform price; grantsCash = MTX Points added; bonus = tag on the card; tag = preview chip instead of the rarity.
+  // ---- MTX Credit (Store tab "MTX Credit", Figma 980:96561): bought with real money through the platform (mock).
+  // All MTX Credit items are Legendary (user 2026-12-01).
+  // usd = platform price; grantsCash = MTX Credit added; bonus = tag on the card; tag = preview chip instead of the rarity.
   const usd = (id, name, type, img, rarity, price, more) => ({ id, name, type, img, rarity, prices: [], usd: price, mock: true, ...more });
   LIST.push(
-    usd("pts_500", "500 MTX Points", "MTX Points", "coins", "legendary", 4.99, { qty: 500, grantsCash: 500 }),
-    usd("pts_1100", "1,100 MTX Points", "MTX Points", "coins", "legendary", 9.99, { qty: 1100, grantsCash: 1100, bonus: "+10%" }),
-    usd("pts_2400", "2,400 MTX Points", "MTX Points", "coins", "legendary", 19.99, { qty: 2400, grantsCash: 2400, bonus: "+20%" }),
-    usd("pts_5000", "5,000 MTX Points", "MTX Points", "coins", "legendary", 39.99, { qty: 5000, grantsCash: 5000, bonus: "+25%", tag: "Best value" }),
-    usd("pts_10500", "10,500 MTX Points", "MTX Points", "coins", "legendary", 79.99, { qty: 10500, grantsCash: 10500, bonus: "+31%" }),
-    usd("pts_21000", "21,000 MTX Points", "MTX Points", "coins", "legendary", 149.99, { qty: 21000, grantsCash: 21000, bonus: "+40%" }),
-    usd("pts_first", "First Top-up x2", "MTX Points, 1,000 for the price of 500", "coins", "legendary", 4.99, { qty: 1000, grantsCash: 1000, timer: 561600, desc: "One time only: double MTX Points on your first top-up." }),
-    usd("pts_weekly", "Weekly Points", "MTX Points, 300", "coins", "legendary", 2.99, { qty: 300, grantsCash: 300, timer: 561600 }),
+    usd("pts_500", "500 MTX Credit", "MTX Credit", "coins", "legendary", 4.99, { qty: 500, grantsCash: 500, coins: 1 }),
+    usd("pts_1100", "1,100 MTX Credit", "MTX Credit", "coins", "legendary", 9.99, { qty: 1100, grantsCash: 1100, bonus: "+10%", coins: 2 }),
+    usd("pts_2400", "2,400 MTX Credit", "MTX Credit", "coins", "legendary", 19.99, { qty: 2400, grantsCash: 2400, bonus: "+20%", coins: 3 }),
+    usd("pts_5000", "5,000 MTX Credit", "MTX Credit", "coins", "legendary", 39.99, { qty: 5000, grantsCash: 5000, bonus: "+25%", tag: "Best value", coins: 4 }),
+    usd("pts_10500", "10,500 MTX Credit", "MTX Credit", "coins", "legendary", 79.99, { qty: 10500, grantsCash: 10500, bonus: "+30%", coins: 5 }),
+    usd("pts_21000", "21,000 MTX Credit", "MTX Credit", "coins", "legendary", 149.99, { qty: 21000, grantsCash: 21000, bonus: "+40%", coins: 6 }),
+    usd("pts_first", "First Top-up x2", "MTX Credit, 1,000 for the price of 500", "coins", "legendary", 4.99, { qty: 1000, grantsCash: 1000, timer: 561600, desc: "One time only: double MTX Credit on your first top-up." }),
+    usd("pts_weekly", "Weekly Credit", "MTX Credit, 300", "coins", "legendary", 2.99, { qty: 300, grantsCash: 300, timer: 561600 }),
     usd("pts_season", "Season Pass", "Pass, Season 1", "news-season", "legendary", 9.99, { timer: 561600, owned: true }),
     usd("pts_tickets", "Ticket Stack", "Ticket, 5 tickets", "skin-b", "legendary", 1.99, { stack: 99, qty: 5, timer: 561600 }),
-    usd("pts_champion", "Champion Bundle", "Bundle, Robe + gloves + VFX", "char-lobby", "legendary", 24.99, { timer: 561600, ratio: "1:2" })
+    // MTX Credit bundle card (Figma 1199:98249): art store/bundle-seuxphen.jpg, +1,000 MTX Credit chip
+    usd("pts_champion", "Seux Phen Collection", "Bundle, Fighter outfit", "store-seuxphen", "legendary", 24.99, { timer: 561600, ratio: "1:2", bundleArt: "img/store/bundle-seuxphen.jpg", bonusCredit: 1000 })
   );
 
   // ---- Rewards per Tactical style (screen-tactical.js STYLES): 3 Style Levels x 5 items, same rarity / price / ratio slots

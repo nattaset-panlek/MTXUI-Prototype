@@ -31,6 +31,16 @@ Size 64 rows (1007:83051) are the same art at half size: use `size: 64`.
 - Figure (mock Mon Yan Lak) #E0DEDA, 43.2 x 72 at 45.7, 34.6. Same geometry for all three types; only the ring colour changes.
 - Focus mask shape: `move-shape.svg` (outer only).
 
+### Equipment Chip (equipped mark)
+| Part | Spec | Figma |
+|---|---|---|
+| Flag | pennant 36 x 128.7 at 49, 38.5 of the 135 slot (left 36.3 %, top 28.5 %, w 26.7 %, h 95.35 % of `--sf`), drawn behind the frame so only the tip shows under it | Equipment Chip 1201:126755 in Special - Filled 1174:121373 |
+| Fill | #0B090D (board adds bg-texture 10 % lighten, not drawn) | Union 1201:126750 |
+| Stroke | 2 inside. Lv 1-2 and E: #FFF7E1. Lv 3: linear #F2DF57 > #F3AD3B (.82) > #F2DF57 (.98) | 1201:126772 (cream), 1201:126780 (gold) |
+| Text | the equipped level 1-3, or "E" when the skill has no level (Special / Signature / Decisive). Industry Bold 20, same colour as the stroke, centred at 18, 61 of the chip | 1201:126778, 1201:126786 |
+Same ratios on perks (Base box). Option `equip: 1-3 | "E" | true` (true = equipped with no level, shows "E" like `"E"`), `equipLabel` for the aria label.
+Long flag (user 2026-12-09, Figma 1201:126772): pennant 36 x 128.7, lengthened 44.5 upward behind the frame (top 28.5 % of the Base), so the tip under the frame looks the same as before and no gap shows when it slides down on hover. Lv 3 perk: the Gold ring point would cover the text, so the flag drops to top 40 %. The Lv 3 number is SVG text filled with `#sf-flag-gold-t` (CSS background-clip text broke up under the hover scale and drop-shadow).
+
 ## Usage
 ```js
 MTX_SKILL_FRAME.html({ type: "perk", tier: 2, size: 128, icon: "mtx/assets/svg/loadout/pf2-icon-3.svg" })
@@ -39,7 +49,7 @@ MTX_SKILL_FRAME.html({ type: "decisive", size: 135 })              // filled, mo
 MTX_SKILL_FRAME.html({ type: "special", state: "empty", size: 84 })
 MTX_SKILL_FRAME.html({ type: "signature", size: 200, icon: false }) // ring only (own icon on top)
 ```
-Options: `type` perk | special | decisive | signature, `state` filled | empty | locked, `tier` 1-3 (perk), `size` px,
+Options: `type` perk | special | decisive | signature, `state` filled | empty | locked, `tier` 1-3 (perk), `size` px, `equip` level or "E" + `equipLabel` (Equipment Chip),
 `icon` (perk figure src; for moves an image src replaces the mock figure, `false` hides it), `cls`, `style`, `attrs`, `selected` (adds `is-selected`, the screen draws its own focus ring).
 Output: `span.sf.sf--perk|sf--move.sf--<type>.is-<state>` with `--sf` (and `--sf-ring` for moves). Position it from the screen's CSS.
 Don't add frames by hand: new screens call the component. If the board changes, re-export the Usage Frame Art nodes into `assets/svg/skill-frame/` and the move paths into `skill-frame.js`.
@@ -51,6 +61,8 @@ Don't add frames by hand: new screens call the component. If the board changes, 
 | Loadout grid perk cells | same, Base 76.8 | Perk, Base 76.8, locked = Silver .4 |
 | Loadout move slots (clusterHtml) | `sp/dc/sg-slot-a/b.svg`, `sp-slot-empty.svg` 188 | Move, 188 in the .72 cluster = 135 on screen |
 | Loadout grid move cells | `sp/dc/sg-tile-a/b.svg` 78.7 | Move, 78.7 |
+| Loadout grid equipped mark | slot key glyph top left (D-pad / 1-4, `.tl-tag`) | Equipment Chip flag: perk = equipped level, moves = E; Swap logic unchanged |
+| Skill tree equipped mark (perk / moves) | 7 px gold diamond / perk nested diamond top right | Equipment Chip flag under the face: perk = equipped level (`MTX_LOADOUT.equippedLevel`), moves = E; other node types keep the diamond; on focus / hover the face scales 1.18 but the flag keeps its size and slides down 27 % of its height so the text clears the focus ring |
 | Skill tree owned perk | `perk-frame-1/2/3.svg` (old MTX / Perk Frame 719:80514, Lv 1 copper / 2 silver / 3 gold, x .74) + `perk-icon-N` | Perk, Base 88, tier = level, pf2 icons; focus mask `perk-base.svg` |
 | Skill tree owned moves | `dc/sp/sg-slot-a/b.svg` 84 | Move, 84; focus mask `move-shape.svg` |
 | Node Detail card | `node-detail/frame-<kind>.svg` 200; perk `perk-frame-N` x 194/124 | Move 200 (icon: false, card icon on top); Perk Base 160 centred 227,137, tier = Lv tab |

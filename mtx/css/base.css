@@ -78,8 +78,9 @@ body:not(.cmt-on):not(.layout-editing):not(.nav-editing):not(.text-editing):not(
   -webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---- Scratched display headers (components/tex-headers.js adds the class to Modi text >= 24px; user 2026-11-24) ----
-   the white scratch texture as a LUMINANCE mask: white = text shows, dark scratches wear through; keeps the text colour. */
-.tex-scratched{mask-image:var(--tex-white);mask-mode:luminance;mask-size:960px auto;mask-repeat:repeat;mask-position:center}
+   the white scratch texture as a LUMINANCE mask: white = text shows, dark scratches wear through; keeps the text colour.
+   --scratch-floor = how much of the text stays where a scratch is (0 = cut fully, 1 = no effect); softer than full cut (user 2026-12-08). */
+.tex-scratched{--scratch-floor:.5;mask-image:var(--tex-white),linear-gradient(rgb(255 255 255/var(--scratch-floor)),rgb(255 255 255/var(--scratch-floor)));mask-mode:luminance;mask-size:960px auto,100% 100%;mask-repeat:repeat,no-repeat;mask-position:center;mask-composite:add}
 
 /* ---- Overlays ---- */
 #start{position:absolute;inset:0;display:grid;place-items:center;background:rgb(0 0 0 / .72);z-index:50;cursor:pointer}

@@ -12,3 +12,17 @@
 .sf__svg { inset: 0; width: 100%; height: 100% }
 .sf--move > .sf__icon { left: 50%; top: 50%; width: 64%; height: 64%; transform: translate(-50%, -50%); object-fit: contain }
 .sf--move.is-locked > .sf__svg, .sf--move.is-locked > .sf__icon { opacity: .4 }
+/* Equipment Chip (Move Slot 1201:126755): pennant 36 x 128.7 at 49,38.5 (Figma 1201:126772: lengthened 44.5 upward behind the frame, so the tip under the frame is unchanged and no gap shows when it slides down on hover) of the 135 slot, behind the frame, so only the tip
+   with the text shows under it. Fill #0B090D, stroke 2 inside, text Industry Bold 20 centred at 18,104 of the chip = the level
+   ("E" when the skill has no level). Lv 1-2 / E: stroke + text #FFF7E1 (1201:126772); Lv 3: gold #F2DF57 > #F3AD3B > #F2DF57
+   (1201:126780). Same ratios for perks (Base box). */
+.sf > .sf__flag { position: absolute; display: block; left: 36.3%; top: 28.5%; width: 26.67%; height: 95.35%; container-type: inline-size }
+/* Lv 3 perk: the Gold ring-outer / ring-band-2 point covers the text, so the flag drops 11.5 % of the Base (user 2026-12-09) */
+.sf--perk[data-tier="3"] > .sf__flag { top: 40% }
+.sf__flag > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.sf__flag-n { position: absolute; left: 0; right: 0; top: 76.1%; height: 10.8%; display: grid; place-items: center;
+  font: 700 55.6cqw/1 var(--font-ui); color: #fff7e1; font-style: normal }
+.sf__flag.is-gold { --sf-flag-stroke: url(#sf-flag-gold) }
+/* gold number = SVG text filled with the gold gradient (CSS background-clip text broke up under the hover scale / drop-shadow) */
+.sf__flag-n > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.sf__flag-n > svg > text { font: inherit; text-anchor: middle; dominant-baseline: central }

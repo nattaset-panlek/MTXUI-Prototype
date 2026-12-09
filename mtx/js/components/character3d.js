@@ -71,6 +71,7 @@
     const on = (m === "3d" && frames > 0) || (m === "video" && videoReady);
     hosts.forEach(h => h.closest(".screen")?.classList.toggle("has-char3d", on));
     hosts.forEach(h => { h.hidden = m === "2d"; h.dataset.mode = m; });
+    if (ext?.video) { ext.left.dataset.mode = m; ext.left.classList.toggle("is-live", on); }   // overlay host (Profile): its own 2D art hides once the clip or model shows
   }
   //#endregion
 
@@ -90,7 +91,7 @@
   // Video mode: one shared <video> moves to the visible host, like the 3D canvas.
   function syncVideo() {
     const target = modeOf() === "video" && !document.hidden && !overlayOnTop()
-      ? hosts.find(h => !h.hasAttribute("data-char3d-off") && h.closest(".screen")?.classList.contains("is-active")) : null;
+      ? ext?.video ? ext.left : hosts.find(h => !h.hasAttribute("data-char3d-off") && h.closest(".screen")?.classList.contains("is-active")) : null;
     if (!target) { wantVideo = false; video?.pause(); return; }
     if (!video) {
       video = Object.assign(document.createElement("video"), { className: "char3d__video", muted: true, loop: true, playsInline: true, preload: "auto" });
@@ -265,8 +266,8 @@
   window.MTX_CHARACTER3D = {
     state: () => ({ mode: modeOf(), video: video ? { ready: videoReady, paused: video.paused, host: video.parentNode?.closest?.(".screen")?.id || null } : null, running: !!raf, loaded: !!mixer, failed, frames, clip: current?.id || null, clips: actions.map(a => a.id), host: host?.closest(".screen")?.id || null }),
     next: () => { if (mixer) playNext(); },
-    attach(left, right) {   // show the model in an overlay host; an optional second host copies each frame
-      if (ext && ext.left === left && ext.right === right) { if (!raf) sync(); return; }
+    attach(left, right, opts) {   // show the model in an overlay host; an optional second host copies each frame; opts.video: the video clip moves there too
+      if (ext && ext.left === left && ext.right === right && !!ext.video === !!opts?.video) { if (!raf) sync(); return; }
       const copy = el => el.querySelector("canvas:not(.char3d__canvas)");
       copy(left)?.remove();
       let mirror = null;
@@ -274,10 +275,11 @@
         mirror = copy(right);
         if (!mirror) { mirror = document.createElement("canvas"); right.appendChild(mirror); }
       }
-      ext = { left, right, mirror };
+      ext = { left, right, mirror, video: !!opts?.video };
+      markScreens();
       sync();
     },
-    detach() { if (!ext) return; ext = null; sync(); },
+    detach() { if (!ext) return; ext.left.classList.remove("is-live"); ext = null; sync(); },
     refresh: () => sync(),   // after a screen toggles data-char3d-off on its host
     setColor(hex, metalness = 0.05) {
       if (!material) return;

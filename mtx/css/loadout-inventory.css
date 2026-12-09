@@ -7,49 +7,52 @@
 .tl-anim-x .tl-inv { animation: tl-x .2s ease-out both }
 .tl-inv__t { padding-top: .155em; white-space: nowrap }
 
-/* ---- category tabs 787:80690 (92,149): LB 92,156 / Consumables 168 / Collectable 416 / RB 616,156 */
-.tl-inv__cats { position: absolute; left: 92px; top: 149px; width: 566px; height: 33px }
-.tl-inv__cats > .glyph { position: absolute; top: 7px; --g: 24px }
-.tl-inv__cats > .glyph:first-child { left: 0 } .tl-inv__cats > .glyph:last-child { left: 524px }
-.tl-inv__cat { position: absolute; top: 0; height: 33px; font: 700 22px/33px var(--font-ui); text-transform: uppercase; color: #acacbb; cursor: pointer }
-.tl-inv__cat:nth-child(2) { left: 76px } .tl-inv__cat:nth-child(3) { left: 324px }
-.tl-inv__cat.is-active, .tl-inv__cat:hover { color: #f6f1eb }
-.tl-inv__cat.is-focus { color: #f4dd2f }
+/* ---- sub category rail 1196:169917: Z glyph 99.5,169 21 px / slots 74, 202 + i * 84, 72 px, r4 / C glyph under the last slot (12 px gap) */
+.tl-inv__rail { position: absolute; left: 74px; top: 169px; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 12px }
+.tl-inv__rail > .tl-inv__rk:first-child { margin-bottom: 0 }
+.tl-inv__rk { height: 21px; display: flex; align-items: center; justify-content: center }
+.tl-inv__rk .glyph { --g: 21px }
+.tl-inv__rs { position: relative; width: 72px; height: 72px; box-sizing: border-box; border-radius: 4px; background: #16181f; box-shadow: inset 0 0 0 1px #4e4e4e; color: #8a8d99; cursor: pointer; transition: background-color .12s ease-out, color .12s ease-out }
+.tl-inv__rs + .tl-inv__rs { margin-top: 0 }
+.tl-inv__rs:hover { color: #f6f1eb }
+.tl-inv__rs.is-active { background: #f4dd2f; box-shadow: none; color: #16181f }
+.tl-inv__rs.is-focus { background: #262a35; box-shadow: inset 0 0 0 2px #f6f1eb; color: #f6f1eb }
+.tl-inv__rs.is-active.is-focus { background: #f4dd2f; box-shadow: inset 0 0 0 2px #f6f1eb; color: #16181f }
+.tl-inv__ri { position: absolute; left: 18px; top: 18px; width: 36px; height: 36px; background: currentColor;
+  -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat }
+/* mask-image is set inline (a url in a custom property resolves against this CSS file, not the page).
+   slots sit 84 px apart (72 + 12) and the first one at 202: glyph 21 + gap 12 = 33 from 169 */
 
-/* ---- Filter row 787:80691 (X 92,212 21 px, label 124,211.5 Bold 14 ls 1) + divider 787:80919 (92,252 896 x 1) */
-.tl-inv__filter { position: absolute; left: 92px; top: 211.5px; height: 21.5px; display: flex; align-items: center; gap: 11px; color: #f6f1eb }
-.tl-inv__filter .glyph { --g: 21px }
-.tl-inv__filter span { font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase }
-.tl-inv__div { position: absolute; left: 92px; top: 252px; width: 896px; height: 1px; background: #4e4e4e }
+/* ---- label 1196:169856 (174,176, Industry Demi 14 ls .6 #8a8d99) */
+.tl-inv__lab { position: absolute; left: 174px; top: 176px; height: 17px; font: 600 14px/17px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #8a8d99 }
 
-/* ---- grid 787:80716 (92,276): 6 columns x 4 visible rows, 156 px cells, 12 px gap; scrollbar 787:80041 (1112,272 7 x 664) */
-/* viewport grows by --inv-room on every side (padding) so the selected card's ring is never clipped; the cells stay at 92,276 */
-.tl-inv__gv { position: absolute; left: calc(92px - var(--inv-room)); top: calc(276px - var(--inv-room)); width: calc(996px + var(--inv-room) * 2); height: calc(660px + var(--inv-room) * 2); padding: var(--inv-room); overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain }
+/* ---- grid 1196:169857 (174,202): 6 columns x 4 visible rows, 156 px cells, 12 px gap; scrollbar 1196:169908 (1194,202 7 x 594) */
+/* viewport grows by --inv-room on every side (padding) so the selected card's ring is never clipped; the cells stay at 174,202 */
+.tl-inv__gv { position: absolute; left: calc(174px - var(--inv-room)); top: calc(202px - var(--inv-room)); width: calc(996px + var(--inv-room) * 2); height: calc(660px + var(--inv-room) * 2); padding: var(--inv-room); overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain }
 .tl-inv__gv::-webkit-scrollbar { display: none }
 .tl-inv__grid { display: grid; grid-template-columns: repeat(6, 156px); grid-auto-rows: 156px; gap: 12px }
 .tl-inv__cell { position: relative; width: 156px; height: 156px; cursor: pointer }
-.tl-inv__cell.is-empty { background: rgb(22 24 31 / .9); box-shadow: inset 0 0 0 1px #2c2f38; cursor: default }
+.tl-inv__cell.is-empty { background: rgb(22 24 31 / .9); box-shadow: inset 0 0 0 1px #2c2f38; opacity: .4; cursor: default }
 .tl-inv__cell .item-card { width: 156px; height: 156px; border-radius: 0 }
-.tl .scrollbar.tl-inv__sb { left: 1112px; top: 272px; height: 664px; z-index: 2 }
+.tl .scrollbar.tl-inv__sb { left: 1194px; top: 202px; height: 594px; z-index: 2 }
 
-/* ---- detail panel 787:80721: sheet 1160,124 700 x 856 black 72 %; children in panel px (Figma x - 1160, y - 124) */
-.tl-inv__sheet { position: absolute; left: 1160px; top: 124px; width: 700px; height: 856px; background: rgb(0 0 0 / .72); pointer-events: none }
-.tl-inv__detail { position: absolute; left: 1160px; top: 124px; width: 700px; height: 856px; color: #f6f1eb }
+/* ---- detail 1196:169909: children in panel px (Figma x - 1253, y - 186), panel 590 x 700 */
+.tl-inv__detail { position: absolute; left: 1253px; top: 186px; width: 590px; height: 700px; color: #f6f1eb }
 .tl-inv__detail > * { position: absolute }
-.tl-inv__prev, .tl-inv__desc, .tl-inv__foot { background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px #2c2f38 }
-.tl-inv__lbl { position: absolute; left: 16px; height: 20px; font: 600 13px/20px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #6e6e7a; padding-top: 0 }
-.tl-inv__lbl.tl-inv__t { padding-top: .155em }
-.tl-inv__prev { left: 24px; top: 24px; width: 156px; height: 156px; overflow: hidden }
-.tl-inv__prev .tl-inv__lbl { top: 10px; z-index: 1 }
-.tl-inv__art { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: contain }
-.tl-inv__kind { left: 204px; top: 29.5px; height: 21px; font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
-.tl-inv__name { left: 204px; top: 49.5px; height: 45px; max-width: 472px; overflow: hidden; text-overflow: ellipsis; font: 700 30px/45px var(--font-ui); text-transform: uppercase; color: #f6f1eb }
-.tl-inv__tier { left: 204px; top: 103.5px; height: 21px; font: 700 14px/21px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb }
-.tl-inv__tier b { color: #f6f1eb }
-.tl-inv__detail > .tl-inv__div--d { left: 24px; top: 204px; width: 652px }
-.tl-inv__desc { left: 24px; top: 221px; width: 652px; height: 523px }
-.tl-inv__desc .tl-inv__lbl { top: 8px }
-.tl-inv__p { position: absolute; left: 16px; right: 16px; top: 40px; margin: 0; font: 500 18px/27px var(--font-ui); color: #f6f1eb }
-.tl-inv__foot { left: 24px; top: 760px; width: 652px; height: 72px }
-.tl-inv__foot .tl-inv__lbl { top: 10px }
-.tl-inv__fv { position: absolute; left: 16px; top: 36px; height: 24px; font: 700 16px/24px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #f6f1eb }
+.tl-inv__detail > .tl-inv__dcard { left: 24px; top: 24px; width: 160px; height: 160px; border-radius: 0; pointer-events: none }
+.tl-inv__dcard.is-empty { background: rgb(22 24 31 / .9); box-shadow: inset 0 0 0 1px #2c2f38 }
+.tl-inv__name { left: 208px; top: 28px; height: 28px; max-width: 358px; overflow: hidden; text-overflow: ellipsis; font: 600 28px/28px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #f6f1eb }
+.tl-inv__chip { left: 208px; top: 68px; height: 24px; padding: 0 8px; border-radius: 2px; background: var(--chip); font: 600 16px/24px var(--font-ui); letter-spacing: -.3px; text-transform: uppercase; color: #f6f1eb }
+.tl-inv__chip.tl-inv__t { padding-top: 0 }
+.tl-inv__chip.is-dark { color: #16181f }   /* Standard chip is lime #c3fd0b: dark text for contrast (user 2026-12-09) */
+.tl-inv__p { left: 24px; top: 208px; width: 542px; margin: 0; font: 600 16px/22px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb }
+
+/* ---- sort label, top-right of the grid (right edge 1170 = 174 + 996, baseline with the label at 176); X steps the mode (user 2026-12-08) */
+.tl-inv__sort { position: absolute; right: calc(1920px - 1170px); top: 172px; height: 24px; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap }
+.tl-inv__sort .glyph { --g: 21px }
+.tl-inv__sl { height: 17px; font: 600 14px/17px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #8a8d99 }
+.tl-inv__sv { display: inline-block; height: 17px; font: 700 14px/17px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #f6f1eb }
+.tl-inv__sort:hover .tl-inv__sv { color: #f4dd2f }
+.tl-inv__sv.is-swap { animation: tl-inv-sort .2s ease-out both }
+@keyframes tl-inv-sort { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .tl-inv__sv.is-swap { animation: none } }

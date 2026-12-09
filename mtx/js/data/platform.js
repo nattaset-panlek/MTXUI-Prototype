@@ -48,12 +48,14 @@
     "mastery":     { a: true },                         // Mode / Style hub (Attributes, Mastery, Reward, Quest cards): Space Confirm
     "attributes":  { "dl+dr": true },                   // Attributes: A/D Adjust
     "rewards":     { a: true },                         // Rewards page: Space Unlock
-    "store":       { a: true },                         // Store (Buy), its Rewards tab (Unlock) and MTX Points tab (Purchase)
+    "store":       { a: true },                         // Store (Buy), its Rewards tab (Unlock) and MTX Credit tab (Purchase)
     "quests":      { a: true },                         // Quests: Space Track
     "tactical":    { a: ["Choose", "Choose style"] },   // Change Style window: Space Choose style (Hold to enter / select stays)
     "collection":  { a: true },                         // Collection: Space Flip
     "leaderboard.personal": { a: true },                // Leaderboard, Personal tab: Profile
-    "loadout.inventory": { a: true },                    // Tactical Loadout, Inventory tab: Space Select (a click picks the item)
+    "loadout.inventory": { a: true },
+    "loadout.profile.edit": { a: true },                // Profile Edit Layout: Space Select (a click opens the picker)
+    "loadout.profile.picker": { a: true },              // Profile content picker: Space Place (a click places)                    // Tactical Loadout, Inventory tab: Space Select (a click picks the item)
   };
   //#endregion
 

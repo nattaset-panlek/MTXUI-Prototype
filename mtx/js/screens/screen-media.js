@@ -21,10 +21,8 @@
   // Starting timeline (newest first). Player replies from Mention events are prepended at runtime.
   const BASE_FEED = [
     { by: "official", time: "2h", text: "Who would you like to face next?\nDrop a message. The world is watching.\n#MTX #MuayThaiXtreme #NextFight", stats: [3200, 1600, 5600, 128000] },
-    { by: "me", time: "5h", text: "Knees from the clinch all morning. 300 reps, then pads with Kru. Saturday can't come soon enough.", media: IMG + "fighter-knee.webp", mediaFit: "contain", stats: [412, 96, 2840, 41000] },
     { by: "news", time: "8h", text: "Saturday's Lumpinee card is set. Rookie @sx_mtx steps up against @petchsangwan_sk over five rounds. The gamblers have it 3:1 against the newcomer.", media: IMG + "event-interview.webp", stats: [890, 2100, 7400, 210000] },
     { by: "fan", time: "12h", text: "Saw @sx_mtx doing roadwork at 5am past the temple. Stopped to wai the monks and kept running. #NakMuay", stats: [64, 31, 1290, 18000] },
-    { by: "me", time: "1d", text: "Season 1 starts now. From temple fairs to Lumpinee. Thank you to my Kru and my camp. #MTX #Season1", media: IMG + "news-season.webp", stats: [1100, 640, 9800, 156000] }
   ];
 
   const TRENDS = [
@@ -195,7 +193,7 @@
   }
 
   function syncScrollbar() {
-    window.MTX_UI.syncScrollbar(api.bind("feedView"), api.bind("feedScroll"), { thumb: api.bind("feedThumb") });
+    window.MTX_UI.syncScrollbar(api.bind("feedView"), api.bind("feedScroll"), { thumb: api.bind("feedThumb"), side: "right", gap: 12 });
   }
 
   function renderFeed() {
@@ -225,7 +223,7 @@
     api.$$("[data-rxp]").forEach(el => { el.textContent = `${fmt(r.xp)} / ${fmt(r.need)}`; });
     api.$$("[data-rxp-bar]").forEach(el => el.style.setProperty("--p", Math.min(100, r.xp / r.need * 100).toFixed(1) + "%"));
     api.$$("[data-rlevel]").forEach(el => { el.textContent = r.level; });
-    api.$$("[data-post-count]").forEach(el => { el.textContent = fmt(214 + myPosts.length); });
+    api.$$("[data-post-count]").forEach(el => { el.textContent = fmt(myPosts.length)   /* Posts = replies the player posted in Encounter / Social events */; });
   }
 
   // ---- Mention event (opened by screen-manager.js during Simulate day) ----
@@ -278,7 +276,7 @@
     P()?.addXp("r", r.fx[1]);   // RXP = R XP (level ups included)
     if (!/^\(.*\)$/.test(r.text)) {   // "(Mute and keep training)" is not a post
       myPosts.unshift({ by: "me", time: "now", replyTo: acc.handle, text: r.text, stats: [0, Math.round(r.fx[0] / 40), Math.round(r.fx[0] / 4), r.fx[0] * 6] });
-      myPosts = myPosts.slice(0, 20);
+      myPosts = myPosts.slice(0, 200);
     }
     api.store.set("social_followers", followers);
     api.store.set("social_my_posts", JSON.stringify(myPosts));

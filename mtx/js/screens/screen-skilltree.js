@@ -252,6 +252,21 @@
     return lv > 0 || canUnlock(id);
   }
 
+  // next level is open but the player has too few skill points: node shows disabled (user 2026-12-09)
+  function isShort(id) {
+    const n = TN.get(id);
+    return canLevelUp(id) && skillPts < costOf(n, lvOf(id) + 1);
+  }
+
+  // unlock tried without enough points: the node (and the card CTA) flash red once (user 2026-12-09)
+  function denyFlash(id) {
+    const els = [api.$(`#s-skilltree .tnode[data-id="${id}"]`), detailOpen ? api.bind("sdPrimary") : null].filter(Boolean);
+    els.forEach(el => {
+      el.classList.remove("is-denied"); void el.offsetWidth; el.classList.add("is-denied");
+      clearTimeout(el._denyT); el._denyT = setTimeout(() => el.classList.remove("is-denied"), 650);
+    });
+  }
+
   // removes nodes whose links are no longer met; returns the skill points refunded
   function pruneInvalid() {
     let changed = true, refunded = 0;
@@ -275,9 +290,11 @@
     api.$$("#s-skilltree .tnode").forEach(t => {
       const id = t.dataset.id, n = TN.get(id), lv = lvOf(id), own = lv > 0;
       t.classList.toggle("is-owned", own);
-      t.classList.toggle("is-equipped", own && isEquipped(id));   // yellow diamond tag, top right (user 2026-11-18)
+      t.classList.toggle("is-equipped", own && isEquipped(id));   // yellow diamond tag, top right (user 2026-11-18); perk / moves: Equipment Chip flag
+      setFlag(t, own ? flagText(id) : 0);
       t.classList.toggle("is-ready", !own && canUnlock(id));
       t.classList.toggle("is-upgradable", own && canLevelUp(id) && skillPts >= costOf(n, lv + 1));
+      t.classList.toggle("is-short", !n?.base && isShort(id));
       const nd = t.querySelector(".node");
       if (nd) nd.classList.toggle("is-owned", own);
       if (n?.levels) setPerkFace(t, n, lv);
@@ -410,6 +427,7 @@
     }
     if (skillPts < costOf(n, lvOf(id) + 1)) {
       api.rumble(120, 0.2);
+      denyFlash(id);
       api.toast("No skill points left");
       return false;
     }
@@ -442,7 +460,8 @@
       }
       return { label: isEquipped(id) ? "Equipped" : "Equip", state: isEquipped(id) ? "done" : "equip" };
     }
-    return lv === lvOf(id) + 1 && canLevelUp(id) ? { label: "Unlock", state: "ready" } : { label: "Locked", state: "locked" };
+    if (lv === lvOf(id) + 1 && canLevelUp(id)) return { label: "Unlock", state: isShort(id) ? "locked" : "ready" };   // too few points: disabled Unlock
+    return { label: "Locked", state: "locked" };
   }
 
   // every unlock / level up: a light ring spreads from the node through the tier ornament (masked to its lines; user 2026-11-17)
@@ -536,6 +555,7 @@
     const cost = costOf(n, lv + 1);
     if (skillPts < cost) {
       api.rumble(120, 0.2);
+      denyFlash(id);
       api.toast("No skill points left");
       return;
     }
@@ -635,13 +655,26 @@
   // perk art: the loadout's 10 perk icons, in tree order (perks 11-14 reuse them; mock art)
   // perk figure = the Loadout's masked perk icons (pf2-icon-1..15, Mask Clip), in tree order (mock art)
   const perkIcon = n => Math.max(0, TREE.nodes.filter(x => x.levels).indexOf(n)) % 15 + 1;
+  // Equipment Chip flag (Skill Frame, Figma 1201:126755) under the perk / move face: perk = equipped level, moves = "E"; 0 removes it
+  const flagText = id => !isEquipped(id) ? 0 : TN.get(id)?.levels ? LOADOUT()?.equippedLevel?.(styleId, id) || 1 : "E";
+  function setFlag(t, num) {
+    const sf = t.querySelector(".tnode__perk > .sf, .tnode__move > .sf");
+    if (!sf) return;
+    let fl = sf.querySelector(":scope > .sf__flag");
+    if (!num) { fl?.remove(); return; }
+    if (fl && fl.dataset.n === String(num)) return;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = SF.html({ type: "special", equip: num, equipLabel: num === "E" ? "Equipped" : `Equipped at Lv ${num}` });
+    const nf = tmp.querySelector(".sf__flag"); nf.dataset.n = num;
+    if (fl) fl.replaceWith(nf); else sf.prepend(nf);
+  }
   const perkFace = (n, lv) => SF.html({ type: "perk", tier: Math.max(1, lv), size: PERK_BASE, icon: `${LO}pf2-icon-${perkIcon(n)}.svg` });
 
   // owned perk face = MTX / Perk Frame of its level; the label shows "Lv N"
   function setPerkFace(t, n, lv) {
     const pk = t.querySelector(".tnode__perk"), tag = t.querySelector(".tnode__lv");
     t.style.setProperty("--fm", "url(../assets/svg/skill-frame/perk-base.svg)");   // focus ring = Perk Frame Base outline (url from mtx/css/)
-    if (pk && pk.firstElementChild?.dataset.tier !== String(Math.max(1, lv))) pk.innerHTML = perkFace(n, lv);
+    if (pk && pk.firstElementChild?.dataset.tier !== String(Math.max(1, lv))) { pk.innerHTML = perkFace(n, lv); if (lv) setFlag(t, flagText(n.id)); }
     t.dataset.lv = lv;
     // equipped level (Loadout) -> data-eq-lv for the tag look (no text on the node, user 2026-11-18; tag design pending)
     const eq = lv ? eqLevel(n.id) : 0;
@@ -878,7 +911,7 @@
       return true;
     }
     if (e.target.closest('[data-bind="sdPrimary"]')) {
-      if (S.isHoldToUnlockReady?.()) window.MTX?.api?.toast?.(`Hold ${window.MTX_UI?.keyLabel?.("a") || "A"} for 1.75s to unlock`);
+      if (S.isHoldToUnlockReady?.()) { if (!S.isShortView?.()) window.MTX?.api?.toast?.(`Hold ${window.MTX_UI?.keyLabel?.("a") || "A"} for 1.75s to unlock`); }
       else S.detailPrimary?.();
       return true;
     }
@@ -910,6 +943,7 @@
     isHoldingUnlock: isHoldingUnlockState,
     getHoldSource,
     isHoldToUnlockReady,
+    isShortView: () => { const { id, lv } = viewTarget(); return lv === lvOf(id) + 1 && isShort(id); },
     startUnlockHold,
     cancelUnlockHold,
     finishUnlockHold,
@@ -948,7 +982,7 @@
           api.rumble(120, 0.2);
           return;
         }
-        if (skillPts < costOf(n, lvOf(id) + 1)) { api.rumble(120, 0.2); api.toast("No skill points left remove a skill"); return; }
+        if (skillPts < costOf(n, lvOf(id) + 1)) { api.rumble(120, 0.2); denyFlash(id); api.toast("No skill points left remove a skill"); return; }
         owned.set(id, lvOf(id) + 1); yantraRipple(id); updateTree(); api.rumble(90, 0.4);
         api.toast(`${nodeLabel(n)}${n.levels ? " Lv " + lvOf(id) : ""} unlocked ${skillPts} point${skillPts === 1 ? "" : "s"} left`);
       },

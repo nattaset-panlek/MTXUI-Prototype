@@ -26,15 +26,15 @@
     root.querySelectorAll("*").forEach(tag);
   }
 
-  let queue = new Set(), timer = 0;
-  function flush() { timer = 0; const list = [...queue]; queue.clear(); list.forEach(n => n.isConnected && scan(n)); }
+  // tag inside the observer callback (a microtask, before the next paint): a debounce let re-rendered text paint
+  // once without the mask and then pop, which flickered on every UI interaction (user 2026-12-08)
 
   function boot() {
     const stage = document.getElementById("stage") || document.body;
     scan(stage);
     new MutationObserver(muts => {
-      for (const m of muts) m.addedNodes.forEach(n => { if (n.nodeType === 1) queue.add(n); else if (n.parentElement) queue.add(n.parentElement); });
-      if (queue.size && !timer) timer = setTimeout(flush, 120);
+      const seen = new Set();
+      for (const m of muts) m.addedNodes.forEach(n => { const el = n.nodeType === 1 ? n : n.parentElement; if (el && !seen.has(el)) { seen.add(el); if (el.isConnected) scan(el); } });
     }).observe(stage, { childList: true, subtree: true });
   }
 

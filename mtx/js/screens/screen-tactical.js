@@ -21,10 +21,13 @@
                   desc: "A defensive traditional fighting style built around tight guards, precise deflections, and effective counterattacks. Following the principles of \"Guard, Deflect, Cover, and Open,\" it excels in close-range combat using elbows and knees.",
                   traits: ["Defense", "Counterattacks", "Close Combat"] },
   };
-  let selStyle = "phranakhon";
-  // false until the player picks a style themselves (saved as mtx.style); until then selStyle is only
-  // the fallback other screens read and no node is marked as picked (no beam).
-  let chosen = false;
+  // Lock (user 2026-12-09): a new player always starts on Phranakhon, pre-selected. Every other style is Locked
+  // (browse and read only; Select disabled, no hold) until Dev tools > "Unlock all Tactical styles" (mtx.styleUnlockAll = "1").
+  const DEFAULT_STYLE = "phranakhon";
+  const UNLOCK_KEY = "styleUnlockAll";
+  let selStyle = DEFAULT_STYLE;
+  // the player's style is always set (Phranakhon on first entry), so its node is marked as picked (beam)
+  let chosen = true;
   let preview = "phranakhon";
   // The screen opens on the whole map (zoomed out, no panel). A on a style zooms in to the panel;
   // B / Y zooms back out first, a second B leaves. Changing style is a hold on A (or the mouse) for HOLD_MS.
@@ -53,7 +56,32 @@
     return STYLES;
   }
 
+  function isUnlockAll() {
+    return api?.store?.get(UNLOCK_KEY, "0") === "1";
+  }
+
+  function isLocked(styleId) {
+    return styleId !== DEFAULT_STYLE && !isUnlockAll();
+  }
+
+  // Dev tools toggle. Off again: a locked style the player had goes back to Phranakhon.
+  function setUnlockAll(on) {
+    api.store.set(UNLOCK_KEY, on ? "1" : "0");
+    if (!on && isLocked(selStyle)) {
+      selStyle = DEFAULT_STYLE;   // the panel keeps the style on view (now shown Locked)
+      applyStyle();
+    } else {
+      renderLocks();
+      renderPanel();
+    }
+  }
+
   function setSelStyle(styleId) {
+    if (STYLES[styleId] && isLocked(styleId)) {   // dev Style dropdown / #style= while locked: refuse, resync the dropdown
+      api.toast?.(STYLES[styleId].title + " is locked (Dev tools > Unlock all Tactical styles)");
+      document.dispatchEvent(new CustomEvent("mtx:style", { detail: { id: selStyle } }));
+      return;
+    }
     if (STYLES[styleId]) {
       selStyle = preview = styleId;
       chosen = true;
@@ -71,12 +99,22 @@
     api = coreApi;
     hold = makeHold();
     const saved = api.store.get("style", "");
-    chosen = !!STYLES[saved];
-    selStyle = chosen ? saved : "phranakhon";
+    // a saved style from older test runs only counts while it is unlocked
+    selStyle = STYLES[saved] && !isLocked(saved) ? saved : DEFAULT_STYLE;
+    chosen = true;
     preview = selStyle;
     applyStyle();
     bindMouse();
     moveCam(true);
+    // Dev tools header: "Unlock all Tactical styles" (default off = locked)
+    const unlockChk = document.getElementById("devStyleUnlock");
+    if (unlockChk) {
+      unlockChk.checked = isUnlockAll();
+      unlockChk.addEventListener("change", () => {
+        setUnlockAll(unlockChk.checked);
+        api.toast(unlockChk.checked ? "All Tactical styles unlocked" : "Tactical styles locked: Phranakhon only");
+      });
+    }
   }
 
   function enter() {
@@ -98,6 +136,7 @@
   function applyStyle() {
     api.$$("#s-tactical .style-marker").forEach(m => m.classList.toggle("is-selected", chosen && m.dataset.id === selStyle));
     api.screens?.tactical?.classList.toggle("has-style", chosen);
+    renderLocks();
     if (api.screens?.tactical?.dataset) api.screens.tactical.dataset.first = selStyle;
     const s = STYLES[selStyle];
     const name = api.bind("styleName");
@@ -133,13 +172,14 @@
     t.classList.toggle("is-zoomed", on);
     const btn = api.bind("selectBtn", t);
     // the Select button is only a focus stop while the panel is on screen
-    if (on) btn.setAttribute("data-nav", "");
+    if (on && !isLocked(preview)) btn.setAttribute("data-nav", "");
     else {
       btn.removeAttribute("data-nav");
       if (api.getFocused() === btn) api.setFocus(api.$(`#s-tactical .style-marker[data-id="${preview}"]`));
     }
     setHint("b", on ? "Zoom out" : "Back");
     setHint("a", on ? (isMine() ? "Hold to enter" : "Hold to select") : "Choose style");
+    setHintOff("a", false);
     renderPanel();
     moveCam();
   }
@@ -189,6 +229,27 @@
     window.MTX_UI?.markPcHide?.(g?.closest(".hint"));   // PC hide list (data/platform.js) depends on the label
   }
 
+  function setHintOff(btn, off) {
+    const h = api.$(`#s-tactical .hint-bar .glyph[data-btn="${btn}"]`)?.closest(".hint");
+    h?.classList.toggle("is-off", off);
+  }
+
+  // Locked tag (lock icon + "Locked") on each locked marker and on the panel art; made once, toggled by class
+  const LOCK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>`;
+  function lockTag(cls) {
+    const t = document.createElement("span");
+    t.className = cls;
+    t.innerHTML = LOCK_SVG + "<b>Locked</b>";
+    return t;
+  }
+  function renderLocks() {
+    api.$$("#s-tactical .style-marker").forEach(m => {
+      const on = isLocked(m.dataset.id);
+      m.classList.toggle("is-locked", on);
+      if (on && !m.querySelector(".style-marker__lock")) m.appendChild(lockTag("style-marker__lock"));
+    });
+  }
+
   // B / Y on this screen: zoom out first; the caller goes back only when this returns false
   function onBack() {
     if (!zoomed) return false;
@@ -204,7 +265,7 @@
   }
 
   function isHoldReady() {
-    if (api.getCur() !== "tactical" || !zoomed) return false;   // the player's own style: hold = Enter
+    if (api.getCur() !== "tactical" || !zoomed || isLocked(preview)) return false;   // the player's own style: hold = Enter; locked: no hold
     const f = api.getFocused();
     return !!f && (f.classList.contains("style-marker") || f === api.bind("selectBtn", api.screens.tactical));
   }
@@ -282,12 +343,25 @@
     if (d) d.textContent = s.desc;
     const tr = api.bind("traits", t);
     if (tr) tr.innerHTML = s.traits.map(x => `<span>${x}</span>`).join("");
+    const locked = isLocked(preview);
+    t.classList.toggle("is-preview-locked", locked);
+    const art = t.querySelector(".style-panel__art");
+    if (art && !art.querySelector(".style-panel__lock")) art.appendChild(lockTag("style-panel__lock"));
     const sel = api.bind("selectBtn", t);
     if (sel) {
-      // picked style: "Enter" (hold -> Ultimate Fight); any other: "Select" (hold -> pick it)
+      // picked style: "Enter" (hold -> Ultimate Fight); any other: "Select" (hold -> pick it); locked: disabled "Locked"
       sel.classList.remove("is-done");
-      sel.querySelector(".btn-cta__label").textContent = isMine() ? "Enter" : "Select";
-      if (zoomed) setHint("a", isMine() ? "Hold to enter" : "Hold to select");
+      sel.classList.toggle("is-locked", locked);
+      sel.setAttribute("aria-disabled", locked ? "true" : "false");
+      sel.querySelector(".btn-cta__label").textContent = locked ? "Locked" : isMine() ? "Enter" : "Select";
+      if (locked) {
+        cancelHold(false);
+        sel.removeAttribute("data-nav");
+      } else if (zoomed) sel.setAttribute("data-nav", "");
+      if (zoomed) {
+        setHint("a", locked ? "Locked" : isMine() ? "Hold to enter" : "Hold to select");
+        setHintOff("a", locked);
+      }
     }
   }
   //#endregion
@@ -304,6 +378,9 @@
     getPreviewStyle,
     getStyles,
     setSelStyle,
+    isLocked,
+    isUnlockAll,
+    setUnlockAll,
     onBack,
     isHoldReady,
     startHold,
@@ -319,11 +396,13 @@
           api.rumble(60, 0.25);
           return;
         }
-        if (isMine()) api.toast("Already your style");
+        if (isLocked(preview)) api.toast("Locked");
+        else if (isMine()) api.toast("Already your style");
       },
       confirmStyle() {
         if (performance.now() - holdDoneAt < 600) return;   // the click that ends a mouse hold
-        if (isMine()) api.toast("Already your style");
+        if (isLocked(preview)) api.toast("Locked");
+        else if (isMine()) api.toast("Already your style");
       }
     }
   };

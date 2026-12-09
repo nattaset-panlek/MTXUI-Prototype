@@ -36,11 +36,11 @@ window.MTX_HINTS = {
   "tactical":           { screen: "Tactical Style", keys: { b: "Back", a: "Choose", ls: "Move" } },
   "skilltree":          { screen: "Skill tree", keys: { b: "Back", "lt+rt": "Level", ls: "Move" } },   // no "A Details" (user 2026-12-04); A still opens the card
   "attributes":         { screen: "Attributes", keys: { b: "Back", "dl+dr": "Adjust" } },
-  "quests":             { screen: "Quests", keys: { b: "Back", a: "Track", "lt+rt": "Level", ls: "Move" } },
+  "quests":             { screen: "Quests", keys: { b: "Back", a: "Track", ls: "Move" } },
   //#endregion
 
   //#region Store
-  "store":              { screen: "Store", keys: { b: "Back", a: "Buy", ls: "Move" }, note: "A label follows the tab: Buy / Unlock (Rewards) / Purchase (MTX Points)" },
+  "store":              { screen: "Store", keys: { b: "Back", a: "Buy", ls: "Move" }, note: "A label follows the tab: Buy / Unlock (Rewards) / Purchase (MTX Credit)" },
   "pack":               { screen: "Pack", keys: { b: "Back", a: "Buy", ls: "Move" } },
   "rewards":            { screen: "Rewards", keys: { b: "Back", a: "Unlock", ls: "Move" } },
   //#endregion
@@ -49,7 +49,7 @@ window.MTX_HINTS = {
   "management":         { screen: "Management", keys: { b: "Back", ls: "Move" } },
   "management.socialCard": { screen: "Management", state: "Social card focused (joins the bar)", keys: { a: "View Social" } },
   "management.flip":    { screen: "Management", state: "Key under the focused card", keys: { y: "Flip" } },
-  "collection":         { screen: "Collection", keys: { b: "Back", a: "Flip", y: "Compare", "lt+rt": "Tabs", ls: "Move" } },
+  "collection":         { screen: "Collection", keys: { b: "Back", a: "Flip", y: "Compare", ls: "Move" } },
   "collection.compare": { screen: "Collection", state: "Compare", keys: { b: "Back", a: "Flip", y: "Close" } },
   "collection.group":   { screen: "Collection", state: "Random Event group", keys: { b: "Back", "dl+dr": "Cards" } },
   "event.interview":    { screen: "Interview event", keys: { a: "Hold Answer" } },   // Y Details off for now (user 2026-12-03)
@@ -85,6 +85,13 @@ window.MTX_HINTS = {
 
   //#region Loadout
   "loadout.hub":        { screen: "Loadout", state: "Hub", keys: { b: "Close", a: { label: "Select", off: true }, y: "History", x: { label: "Edit", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout.js (Figma order, not the standard sort)" },
+  "loadout.profile":    { screen: "Loadout", state: "Profile tab", keys: { b: "Close", a: { label: "Select", off: true }, y: "History", x: "Edit Profile", menu: "Options", view: "Friends" }, note: "built in screen-profile-layout.js (Figma 1184:127234)" },
+  "loadout.profile.choose": { screen: "Loadout", state: "Edit Profile menu", keys: { b: "Back", a: "Select" }, note: "screen-profile-layout.js: Layout or Manage content (look of Figma Encounter 1094:94387)" },
+  "loadout.profile.content": { screen: "Loadout", state: "Manage content tabs", keys: { b: "Back", a: "Pin / Place / Use / Edit", y: "Owned only", "lb+rb": "Tab" }, note: "screen-profile-content.js (Figma section 1188:165074): Name card, Achievements, Belts, Walkout, Background, Stickers" },
+  "loadout.profile.menu": { screen: "Loadout", state: "Profile slot actions", keys: { b: "Back", a: "Select" }, note: "screen-profile-layout.js: Change content, Move, Manage content, Remove (MTX / Player Actions rows)" },
+  "loadout.profile.move": { screen: "Loadout", state: "Profile move slot", keys: { b: "Cancel", a: "Place", dall: "Move" }, note: "screen-profile-layout.js: held element follows focus / mouse, preview in real size, red = no space" },
+  "loadout.profile.edit": { screen: "Loadout", state: "Profile Edit Layout", keys: { b: "Cancel", a: "Select", x: "Remove", y: "Reset", rs: "Save" }, note: "screen-profile-layout.js; pad Save = view (Figma 1184:127747)" },
+  "loadout.profile.picker": { screen: "Loadout", state: "Profile slot picker", keys: { b: "Back", a: "Pick / Move", dlr: "Browse" }, note: "screen-profile-layout.js (Figma 1184:132995, Swap 1184:133924). A reads Swap on content already shown in another slot." },
   "loadout.page":       { screen: "Loadout", state: "Second page", keys: { b: "Close", a: { label: "Select", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout.js" },
   "loadout.inventory":  { screen: "Loadout", state: "Inventory", keys: { b: "Close", a: "Select", y: { label: "Info", off: true }, x: { label: "Filter", off: true }, "lb+rb": "Category", rs: { label: "Level", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout-inventory.js (Figma 787:77133 order): B Back in the detail panel, Y / X / RS not built yet (greyed), no LB RB with the mouse" },
   "loadout.grid":       { screen: "Loadout", state: "Card grid", keys: { b: "Cancel", a: "Equip", dall: "Move", "lt+rt": "Level", y: "Video", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: Perk = LT RT Level; Moves = LT RT Tier (family) + Y Video / Hide video" },

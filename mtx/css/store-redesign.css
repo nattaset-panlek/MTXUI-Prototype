@@ -1,0 +1,107 @@
+/* Store + MTX Credit redesign = Figma section 1198:170363 (Store 1198:170364, MTX Credit 1198:170925), user 2026-12-09.
+   Loaded after screens.css; every rule is scoped to #s-store.store--main (Store tab) or #s-store.store--points (MTX Credit tab).
+   Rewards tab is untouched. Colours: light = "Not Yellow But White" #fff7e1, chips = paint style "Golden Card",
+   money = MTX Credit (black icon), real money = "4.99 USD". Card corners 3 px. */
+
+/* ---------- shared pieces ---------- */
+#s-store .st-tex { position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none;
+  background: url(../assets/img/item-card-tex.webp) 0 0/cover; mix-blend-mode: lighten; opacity: .1 }   /* Scath Texture 10 % lighten */
+#s-store .st-cchip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 9px; border-radius: 3px;
+  background: #fff7e1; color: #16181f; font: 700 24px/1 var(--font-ui) }
+#s-store .st-cchip b, #s-store .st-gchip b, #s-store .st-pack__head b, #s-store .st-pack__price b { display: block; line-height: 1; text-box: trim-both cap alphabetic }
+#s-store .st-cchip .st-ic-credit { width: 22px; height: 22px; flex: none }
+#s-store .st-gchip { position: absolute; z-index: 3; display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px;
+  background: linear-gradient(100deg, #f2df57 0%, #f3ad3b 82%, #f2df57 98%);   /* Golden Card */
+  font: 700 16px/1 var(--font-ui); text-transform: uppercase; color: #000 }
+#s-store.store--main .st-section__title, #s-store.store--points .st-section__title {
+  align-items: center; height: 51px; margin: 0 0 9px; font: 700 34px/51px var(--font-ui); letter-spacing: 4px; color: #fff7e1 }
+#s-store.store--main .st-section__title span { font: 600 16px/24px var(--font-ui); letter-spacing: 1px; color: #acacbb }
+#s-store.store--main .st-section + .st-section { margin-top: 26px }
+
+/* ---------- Store tab (Figma 1198:170364) ---------- */
+/* list x110 y146 (1180 wide, 5 cards of 218.4 with 22 gaps); scrollbar x76 y206 740 high; preview x1350 y149 493x876 */
+#s-store.store--main > .screen__safe > .st-view { left: 98px; top: 134px; width: 1204px; height: 870px }
+#s-store.store--main .st-list { padding: 12px }
+#s-store.store--main:not(.store--points):not(.store--rewards) .st-grid { grid-template-columns: repeat(5, 218.4px); grid-auto-rows: 218.4px; gap: 22px }
+#s-store.store--main > .screen__safe > .st-detail { display: none }
+#s-store.store--main > .screen__safe > .st-detail__hero, #s-store.store--main > .screen__safe > .st-detail__hero[data-ratio] {
+  left: 1350px; top: 149px; width: 493px; height: 876px; object-fit: contain; object-position: 50% 40%;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent) }
+#s-store.store--main.rewards--skin > .screen__safe > .st-detail__hero[data-ratio] { left: 1350px; object-fit: cover; object-position: 50% 0 }
+
+/* hero banner (Figma 1198:170394): 1180 x 520, art 424 high, name bar 96 high */
+#s-store .st-heroes { display: grid; gap: 22px }
+#s-store .st-hero { position: relative; display: block; width: 1180px; height: 520px; border-radius: 3px; background: #101114; cursor: pointer;
+  --focus-gap: 4px }
+#s-store .st-hero__art { position: absolute; left: 0; top: 0; width: 100%; height: 424px; object-fit: cover; border-radius: 3px 3px 0 0 }
+#s-store .st-hero__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; padding: 14px 24px 0; border-radius: 0 0 3px 3px; background: #fff7e1; color: #16181f }
+#s-store .st-hero__name { display: block; height: 42px; font: 900 28px/42px var(--font-ui); text-transform: uppercase }
+#s-store .st-hero__meta { display: flex; align-items: center; gap: 14px; height: 26px; font: 600 18px/1 var(--font-ui); letter-spacing: 1px; text-transform: uppercase }
+#s-store .st-hero__meta i { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; background: var(--rar); font: normal 700 16px/1 var(--font-ui); letter-spacing: 0; color: #fff7e1 }
+#s-store .st-hero__meta i b, #s-store .st-hero__meta > span { display: block; line-height: 1; text-box: trim-both cap alphabetic }
+/* R chip top left = Item Slot Corner Label R Point at 1.8x */
+#s-store .st-hero__r { position: absolute; z-index: 3; left: 24px; top: 24px; --k: 1.8 }
+#s-store .st-hero__r .item-label { position: static; display: inline-flex; align-items: center; height: 43.2px; padding: 0 14.4px 0 10.8px; gap: 9px; border-radius: 3.6px;
+  background: #f5e5b5; color: #16181f; font: 600 28.8px/1 var(--font-ui) }
+#s-store .st-hero__r .item-label__icon { width: 28.8px; height: 19.8px; fill: currentColor }
+#s-store .st-hero__r .item-label b { display: block; line-height: 1; text-box: trim-both cap alphabetic }
+/* price: dark chip 230 x 48 at the art's bottom right, old price struck, new price on a light MTX Credit chip */
+#s-store .st-hero__price { position: absolute; z-index: 3; right: 24px; top: 356px; display: flex; align-items: center; justify-content: flex-end; gap: 18px;
+  height: 48px; min-width: 230px; padding: 0 16px 0 12px; border-radius: 2px; background: #131417 }
+#s-store .st-hero__price s { font: 600 20px/1 var(--font-ui); letter-spacing: 1px; color: #acacbb; text-decoration-thickness: 2px }
+#s-store .st-hero > .item-state, #s-store .st-hero > .item-label { position: absolute; z-index: 3; right: 24px; top: 356px; height: 48px; padding: 0 14px;
+  display: inline-flex; align-items: center; gap: 8px; border-radius: 2px; background: #131417; color: #fff7e1; font: 700 20px/1 var(--font-ui); text-transform: uppercase }
+#s-store .st-hero > .item-state .item-state__icon { width: 20px; height: 16px }
+
+/* ---------- MTX Credit tab (Figma 1198:170925) ---------- */
+/* bundle 560 x 640 at x95 y262, packs 370 x 310 (3 x 2, 20 gaps), AVAILABLE chip 28 under the grid, no preview */
+#s-store.store--points > .screen__safe > .st-view { left: 83px; top: 250px; width: 1754px; height: 754px }
+#s-store.store--points .st-list { padding: 12px }
+#s-store.store--points > .screen__safe > .st-detail, #s-store.store--points > .screen__safe > .st-detail__hero,
+#s-store.store--points > .screen__safe > .st-detail__hero[data-ratio] { display: none !important }
+#s-store.store--points .st-section + .st-section { margin-top: 40px }
+#s-store .st-packs { display: grid; grid-template-columns: 560px repeat(3, 370px); grid-auto-rows: 310px; gap: 20px }
+#s-store .st-section--points + .st-section--points .st-packs { grid-template-columns: repeat(4, 370px) }
+#s-store .st-avail { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; padding-left: 0 }
+#s-store .st-avail > span:first-child { font: 600 18px/1 var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb; text-box: trim-both cap alphabetic }
+#s-store .st-avail .st-cchip { height: 29px; gap: 6px; padding: 0 10px 0 9px; border-radius: 2px; font-size: 19px }
+#s-store .st-avail .st-ic-credit { width: 18px; height: 18px }
+
+/* pack card = component "MTX / Credit Pack" 1202:126878 */
+#s-store .st-pack { position: relative; display: block; width: 370px; height: 310px; border-radius: 3px; background: #16181f; cursor: pointer;
+  box-shadow: inset 0 0 0 1px #4e4e4e; --focus-gap: 4px }
+#s-store .st-pack::before { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: 3px; box-shadow: inset 0 0 0 2px #fff7e1; pointer-events: none }   /* border on top */
+#s-store .st-pack__head { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 52px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 3px 3px 0 0; background: #fff7e1; color: #16181f; font: 700 20px/1 var(--font-ui); text-transform: uppercase }
+#s-store .st-pack__head .st-ic-credit { width: 24px; height: 24px; flex: none }
+#s-store .st-pack__art { position: absolute; left: 20px; top: 74px; width: 330px; height: 170px; object-fit: contain; object-position: 50% 100% }
+#s-store .st-pack:not(.st-pack--coins):not(.st-pack--bundle) .st-pack__art { left: 1px; top: 52px; width: 368px; height: 206px; object-fit: cover; object-position: 50% 30% }
+#s-store .st-pack .st-gchip { left: 0; top: 216px; min-width: 112px }
+#s-store .st-pack__price { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 52px; display: flex; align-items: center; justify-content: center;
+  border-radius: 0 0 3px 3px; background: #101114; color: #fff7e1; font: 600 22px/1 var(--font-ui); letter-spacing: 1px }
+#s-store .st-pack.is-claimed .st-pack__price { color: #acacbb }
+
+/* bundle (Figma 1199:98249): 560 x 640, name in the header, art 558 x 532, +credit chip at 20,72, timer chip at 20,538 */
+#s-store .st-pack--bundle { grid-row: span 2; width: 560px; height: 640px }
+#s-store .st-pack--bundle::before { box-shadow: none }
+#s-store .st-pack--bundle .st-pack__head { letter-spacing: 4px }
+#s-store .st-pack--bundle .st-pack__art { left: 1px; top: 52px; width: 558px; height: 532px; object-fit: cover; object-position: 50% 50% }
+#s-store .st-pack--bundle .st-pack__price { height: 56px }
+#s-store .st-pack--bundle .st-gchip { left: 20px; top: 538px; min-width: 150px }
+#s-store .st-pack__plus { position: absolute; z-index: 3; left: 20px; top: 72px; height: 44px; gap: 8px; padding: 0 14px 0 12px; font-size: 28px }
+#s-store .st-pack__plus .st-ic-credit { width: 28px; height: 28px }
+
+/* fixes after the first check: price chip = Figma 230 wide; Owned label sits where the price was (not the card-wide item-state) */
+#s-store .st-hero__price { width: 230px; min-width: 0; justify-content: space-between; gap: 0 }
+#s-store .st-hero > .item-state { inset: 356px 24px auto auto; width: auto; flex-direction: row; justify-content: center; background: #131417 }
+#s-store .st-hero > .item-state b { display: block; line-height: 1; text-box: trim-both cap alphabetic }
+#s-store .st-hero.is-claimed .st-hero__art { filter: brightness(.7) }
+#s-store .st-hero, #s-store .st-hero *, #s-store .st-pack, #s-store .st-pack *, #s-store .st-avail * { box-sizing: border-box }
+
+/* pack art = the item's own picture (items/pts_*.webp, square with its own padding): fill the art area between header and price bar */
+#s-store .st-pack .st-pack__art, #s-store .st-pack:not(.st-pack--coins):not(.st-pack--bundle) .st-pack__art { left: 60px; top: 52px; width: 250px; height: 206px; object-fit: contain; object-position: 50% 50% }
+#s-store .st-pack--bundle .st-pack__art { left: 1px; top: 52px; width: 558px; height: 532px; object-fit: cover }
+
+/* scrollbar: one place and one length on all 3 tabs (Store / Rewards / MTX Credit), Figma Store x76 y206 740 high (user 2026-12-09);
+   !important: screen-store.js updateScroller() sets left inline from the list width */
+#s-store .store__scroll, #s-store.store--main .store__scroll, #s-store.store--points .store__scroll, #s-store.store--rewards .store__scroll { left: 76px !important; top: 206px !important; height: 740px !important }

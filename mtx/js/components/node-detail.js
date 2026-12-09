@@ -110,7 +110,7 @@
   // No move clips yet: the player shows the card art and a running 0:00 / 0:12 clock (placeholder).
   // Dev Tools > Skill tree > Skill video: "popup" (this one, blocks input) or "side" (Figma 863:75488 V3: a panel that slides
   // out left from behind the card, full card height, 18 px gap; the tree stays live, B / Y close it).
-  let vid = null, vidTimer = 0, vidMode = "popup";
+  let vid = null, vidTimer = 0, vidMode = "popup", scrim = null;
   const videoMode = () => window.MTX?.api?.store?.get?.("skillVideo", "popup") === "side" ? "side" : "popup";
   function startClock(el, length) {
     clearInterval(vidTimer);
@@ -129,12 +129,15 @@
     }
     videoClose(true);
     vidMode = "side";
+    // everything behind the skill card blurs under a 40 % black scrim while the video is out (user 2026-12-09, every screen with the card)
+    host.insertAdjacentHTML("beforeend", `<div class="nd-vscrim" aria-hidden="true"></div>`);
+    scrim = host.lastElementChild; host.classList.add("has-vscrim");
     host.insertAdjacentHTML("beforeend", `<div class="nd-vside" data-kind="${kind}" data-figma="863:75488 V3 Separate panel">
       <div class="nd-video__player">${media(src)}<span class="nd-video__time"></span></div></div>`);
     vid = host.lastElementChild;
     startClock(vid, length);
     void vid.offsetWidth;                                   // start position painted, then slide in
-    vid.classList.add("is-in");
+    vid.classList.add("is-in"); scrim.classList.add("is-in");
   }
   function videoOpen(host, opts) {
     if (videoMode() === "side") return sideOpen(host, opts);
@@ -155,8 +158,9 @@
   // instant = no slide back (switching mode / reopening)
   function videoClose(instant = false) {
     clearInterval(vidTimer);
-    const el = vid;
-    vid = null;
+    const el = vid, sc = scrim;
+    vid = null; scrim = null;
+    if (sc) { sc.parentElement?.classList.remove("has-vscrim"); if (instant) sc.remove(); else { sc.classList.remove("is-in"); setTimeout(() => sc.remove(), 200); } }
     if (!el) return;
     if (instant || !el.classList.contains("nd-vside")) { el.remove(); return; }
     el.classList.remove("is-in");                          // slide back behind the card, then go

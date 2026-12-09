@@ -108,8 +108,15 @@ body.input-mouse .nd__hints .hint-inline { cursor: pointer }   /* B Close on the
    the screen); bg #060606 + stroke #d4d4d4 25 % 2 px; player inset 45 px, stroke #5b5b5b 3 px; time pill 34 px high,
    25 / 26 px from the player's bottom-left. Slides out from behind the card: transform + opacity only. */
 .nd-vside { position: absolute; left: 60px; top: 117px; width: 1269px; height: 846px; z-index: 4; box-sizing: border-box;
-  background: #060606; box-shadow: inset 0 0 0 2px rgb(212 212 212 / .25); pointer-events: none;
+  pointer-events: none;   /* no drawer bg (Figma 863:75490 hidden, user 2026-12-09): only the player shows, the screen stays visible behind */
   opacity: 0; transform: translateX(320px); transition: transform .18s cubic-bezier(.7, 0, .84, 0), opacity .18s ease-in }
+/* side video open: a full-screen scrim under the video and the card blurs everything behind them and darkens it 40 % (user 2026-12-09,
+   every screen with the skill card). Same z as .nd-vside, earlier in the DOM, so it sits under the video; the card (z 5 / 6) and the
+   screen hint bar stay on top. Fades with the slide. */
+.nd-vscrim { position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  pointer-events: none; opacity: 0; transition: opacity .18s ease-in }
+.nd-vscrim.is-in { opacity: 1; transition: opacity .2s ease-out }
+.has-vscrim .hint-bar { z-index: 6 }
 .nd-vside.is-in { opacity: 1; transform: none; transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease-out }
 .nd-vside .nd-video__player { position: absolute; left: 45px; top: 45px; width: 1179px; height: 756px; overflow: hidden }
 .nd-vside .nd-video__player > img, .nd-vside .nd-video__player > video { width: 100%; height: 100%; object-fit: cover; display: block }

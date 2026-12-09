@@ -218,11 +218,19 @@ body.input-mouse .mode-card__pager .glyph:hover{transform:scale(1.15);filter:bri
   font:600 15px/1 var(--font-ui);color:var(--text-1)}
 .is-done .level-ring{box-shadow:inset 0 0 0 3px var(--text-dim);color:var(--text-dim)}
 
-/* ---------- Scrollbar (Figma "Rectangle 11427/11428") ---------- */
+/* ---------- Scrollbar: MTX / Scrollbar (Figma 719:78179), 7 px wide ----------
+   track 3 px #4e4e4e centred, cut 4 px above and below the thumb (Figma "thumb mask subtact");
+   thumb 7 px var(--bar) #fff7e1, radius 1. The two track pieces hang off the thumb, so they follow it
+   whatever script sets its top / height; the bar clips them. With no thumb the bar shows the whole track.
+   Also used by the screen-only bars (cc / cc-sp / pe / st / cl / tr-sb): they keep their own place and size. */
 .scrollbar{position:absolute;width:7px}
-/* MTX / Scrollbar (Figma 719:78179): 7 px, square, 3 px track centred, 7 px thumb */
-.scrollbar::before{content:"";position:absolute;left:2px;top:0;bottom:0;width:3px;border-radius:0;background:var(--line-2)}
-.scrollbar__thumb{position:absolute;left:0;width:7px;height:99px;border-radius:0;background:var(--yellow-2);transition:top .15s}
+:is(.scrollbar,.cc-scroll,.cc-sp__scroll,.pe-scroll,.st-scroll,.cl-scroll,.tr-sb){overflow:hidden;background:none}
+:is(.scrollbar,.cc-scroll,.cc-sp__scroll,.pe-scroll,.st-scroll,.cl-scroll,.tr-sb):not(:has(> :is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i):not([hidden])))::before{content:"";position:absolute;left:2px;top:0;bottom:0;width:3px;background:var(--line-2)}
+.scrollbar__thumb{position:absolute;left:0;width:7px;height:99px;transition:top .15s}
+:is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i){width:7px;border-radius:1px;background:var(--bar);box-shadow:none}
+:is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i)::before,:is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i)::after{content:"";position:absolute;left:2px;width:3px;height:4000px;background:var(--line-2);pointer-events:none}
+:is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i)::before{bottom:calc(100% + 4px)}
+:is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i)::after{top:calc(100% + 4px)}
 
 /* ---------- Divider ---------- */
 .divider{height:1px;background:var(--line-3);border:0;margin:0}

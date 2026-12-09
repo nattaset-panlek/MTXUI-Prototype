@@ -23,8 +23,23 @@
   // role / sponsor focus -> track (Track Badge E / S / R). Money has no track in Figma: placeholder "$" badge, green chip.
   const TRACK = { "Match Analyst": "e", "Fight Tactician": "s", "Media Expert": "r", "Business Planner": "m", EXP: "e", SXP: "s", RXP: "r", Money: "m" };
   const TIER_NAME = ["", "Normal", "Standard", "Rare", "Epic", "Legendary"];
-  // real art; everyone else shows the placeholder art as is (user 2026-12-01: no black mask)
-  const PHOTOS = { MGR_93: IMG + "manager-thanong.webp" };
+  // Manager portraits (2026-12-08): MTX_Managers_MGR_001-112 PNGs (1792 x 2240) -> mtx/assets/img/managers/MGR_001.webp
+  // (672 x 840 = 2x the 336 x 406 photo box). Id MGR_1 -> MGR_001.webp. A missing file falls back to the placeholder (onerror).
+  // PHOTO_CROP: portraits where the person is small get a zoomed crop (2026-12-08): [face x %, face y %, zoom] of the image.
+  // It becomes object-view-box: inset(...) with the face in the upper third of the photo box; the rest show the whole image.
+  const MGR_PHOTO_COUNT = 112;
+  const PHOTO_CROP = {   // small-person portraits (13, picked from contact sheets)
+    MGR_28: [63, 13, 1.25], MGR_50: [37, 14, 1.2], MGR_54: [42, 11, 1.25], MGR_56: [40, 10, 1.25], MGR_57: [40, 10, 1.3], MGR_74: [46, 10, 1.35], MGR_75: [32, 9, 1.2], MGR_81: [35, 11, 1.3], MGR_82: [30, 11, 1.35], MGR_86: [40, 11, 1.25], MGR_90: [40, 16, 1.3], MGR_94: [42, 9, 1.35], MGR_97: [36, 10, 1.3]
+  };
+  function photoCropStyle(id) {
+    const c = PHOTO_CROP[id];
+    if (!c) return "";
+    const [fx, fy, z] = c, s = 1 / z, cl = (v, max) => Math.min(Math.max(v, 0), max);
+    const l = cl(fx / 100 - s / 2, 1 - s), t = cl(fy / 100 - s * .3, 1 - s);
+    const p = v => `${(v * 100).toFixed(2)}%`;
+    return `object-view-box:inset(${p(t)} ${p(1 - l - s)} ${p(1 - t - s)} ${p(l)})`;
+  }
+  const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp` : ""; };
   const LOGOS = { SPN_13: IMG + "sponsor-bronto.webp", SPN_2: SVG + "sponsor-beefybuff.svg", SPN_4: SVG + "sponsor-arken.svg", SPN_5: SVG + "sponsor-primehook.svg" };
   const PH_PHOTO = IMG + "manager-thanong.webp", PH_LOGO = IMG + "sponsor-bronto.webp";
 
@@ -50,7 +65,7 @@
     return (cache[id] = {
       kind: "mgr", id: m.id, name: m.name, role: m.role, track, tier: m.tier, special: m.special,
       desc: m.quote, quote: m.quote, req: m.req, challenge: m.challenge,
-      photo: PHOTOS[m.id] || PH_PHOTO, placeholder: !PHOTOS[m.id],
+      photo: photoOf(m.id) || PH_PHOTO, placeholder: !photoOf(m.id), photoPos: photoCropStyle(m.id),
       benefits: m.buffs.map(s => row(s, false)).concat(m.drawbacks.map(s => row(s, true))),
       conditions: m.drawbacks.map(s => row(s, true))
     });
@@ -102,7 +117,7 @@
     const live = c.kind === "spon";
     const active = live && o.state === "active";
     const art = c.kind === "mgr"
-      ? `<img class="mc-photo${c.placeholder ? " is-placeholder" : ""}" src="${c.photo}" alt="${c.placeholder ? "" : esc(c.name)}" loading="lazy" decoding="async">`
+      ? `<img class="mc-photo${c.placeholder ? " is-placeholder" : ""}" src="${c.photo}" alt="${c.placeholder ? "" : esc(c.name)}" loading="lazy" decoding="async"${c.photoPos ? ` style="${c.photoPos}"` : ""} onerror="this.onerror=null;this.src='${PH_PHOTO}'">`
       : `<img class="mc-logo${c.placeholder ? " is-placeholder" : ""}" src="${c.logo}" alt="${c.placeholder ? "" : esc(c.name)}" loading="lazy" decoding="async">`;
     const left = o.left ?? (active ? c.days : c.deadline);
     const chip = live ? `<span class="mc-days${active ? " is-active" : ""}">${CLOCK}<b>${active ? "Duration" : "Remaining"} ${days(left)}</b></span>` : "";
@@ -189,7 +204,7 @@
   // Collection card not unlocked yet: silhouette of its art + lock
   function locked(c) {
     const art = c.kind === "mgr"
-      ? `<img class="col-lock__art mc-lock__photo" src="${c.photo}" alt="" loading="lazy">`
+      ? `<img class="col-lock__art mc-lock__photo" src="${c.photo}" alt="" loading="lazy"${c.photoPos ? ` style="${c.photoPos}"` : ""} onerror="this.onerror=null;this.src='${PH_PHOTO}'">`
       : `<img class="col-lock__art mc-lock__logo" src="${c.logo}" alt="" loading="lazy">`;
     return `
           <div class="sim-card__face sim-card__face--front col-lock mc-lock" data-tier="${c.tier}">

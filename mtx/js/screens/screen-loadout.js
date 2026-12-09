@@ -189,7 +189,7 @@
       onClose: () => {}
     });
   }
-  const isLocked = s => !!s.req;
+  const isLocked = s => !!s.req || !!window.MTX_SCREENS?.tactical?.isLocked?.(s.id);   // + Tactical lock (Dev tools > Unlock all Tactical styles)
   const count = arr => arr.filter(v => v != null).length;
   const owned = (tid, i) => i >= 0 && i < itemCount(tid) && (tid === "perk" ? !PERKS[i].locked : !!MOVE_OWN[tid][i]);
   const itemCount = tid => tid === "perk" ? PERKS.length : MOVES[tid].length;
@@ -208,13 +208,13 @@
   // by Mask Clip (pf2-icon-N = the grid cell's masked perk-icon group). i = PERKS index (null = empty slot), B = Base size,
   // at = left / top of the Base box
   const SF = window.MTX_SKILL_FRAME;
-  function pfArt(i, B, at = "") {
+  function pfArt(i, B, at = "", eq = {}) {
     if (i == null) return SF.html({ type: "perk", state: "empty", size: B, cls: "tl-pf2", style: at });
     const p = PERKS[i];
-    return SF.html({ type: "perk", state: p.locked ? "locked" : "filled", tier: p.locked ? 2 : p.lv, size: B, cls: "tl-pf2", style: at, icon: `${LO}pf2-icon-${(i % 15) + 1}.svg` });
+    return SF.html({ type: "perk", state: p.locked ? "locked" : "filled", tier: p.locked ? 2 : p.lv, size: B, cls: "tl-pf2", style: at, icon: `${LO}pf2-icon-${(i % 15) + 1}.svg`, ...eq });
   }
   // move slot / grid tile = Skill Frame move slot (Move Slot 1174:121373 / 121391 / 121409, empty 1174:121379)
-  const mvArt = (tid, v, size, o = {}) => SF.html({ type: tid, state: v == null ? "empty" : o.locked ? "locked" : "filled", size, cls: o.cls || "", attrs: o.attrs || "" });
+  const mvArt = (tid, v, size, o = {}) => SF.html({ type: tid, state: v == null ? "empty" : o.locked ? "locked" : "filled", size, cls: o.cls || "", attrs: o.attrs || "", equip: o.equip, equipLabel: o.equipLabel });
 
   const PAGE_ORDER = [0, 2, 1];   // tab order (user 2026-11-13): Profile / Loadout / Inventory
   const stepPage = a => PAGE_ORDER[(PAGE_ORDER.indexOf(page) + (a === "lt" ? -1 : 1) + 3) % 3];
@@ -238,6 +238,7 @@
 
   // hint bar per state, as in the Hub B frames (Figma order, not the standard sort)
   function hintsHtml() {
+    if (page === 0) return PL().hints(plCtx());   // Profile tab: container layout + Edit Layout (screen-profile-layout.js)
     if (page === 1) return INV().hints(invCtx());   // Inventory tab: its own bar (screen-loadout-inventory.js, hint set loadout.inventory)
     const tabKeys = "lt+rt";
     let h;
@@ -274,6 +275,9 @@
 
   // Inventory tab (page 1) = screen-loadout-inventory.js (Figma 787:77060)
   const INV = () => window.MTX_LOADOUT_INV;
+  // Profile tab (page 0) = screen-profile-layout.js (Figma 1184:131999, user 2026-12-08)
+  const PL = () => window.MTX_PROFILE_LAYOUT;
+  const plCtx = () => ({ glyph, esc, rumble, device: device(), mouse: M(), render });
   let invOpened = false;   // set on open: the Inventory tab starts fresh (nothing picked by mouse) on every open
   const invCtx = (enter = false) => ({ glyph, esc, rumble, device: device(), mouse: M(), enter, render });
   function tbdHtml() {
@@ -415,10 +419,11 @@
   const PERK_POS = ["top", "right", "left", "bottom"];
   const PERK_KEY = [1, 2, 0, 3];   // perk slot -> DPAD index (left 1, up 2, right 3, down 4)
   const DIR_BTN = { up: "du", left: "dl", right: "dr", down: "dd" };   // D-pad glyphs of the hint bar component
-  function slotTag(tid, si) {
+  // equipped mark = Skill Frame Equipment Chip flag (1201:126755, was the slot key glyph, user 2026-12-09): perk = its equipped
+  // level (Lv 1-2 #FFF7E1, Lv 3 gold), moves have no level = "E"
+  function slotFlag(tid, si, i) {
     const k = tid === "perk" ? PERK_KEY[si] : si, dir = DPAD[k].dir;
-    const label = tid === "perk" ? `Perk slot ${si + 1} ${PERK_POS[si]}` : `${DIR_NAME[dir]} ${k + 1}`;
-    return `<span class="tl-tag" title="Equipped on ${label}" aria-label="Equipped on ${label}">${glyph(device() === "kb" ? String(k + 1) : DIR_BTN[dir])}</span>`;
+    return { equip: tid === "perk" ? PERKS[i].lv : "E", equipLabel: `Equipped on ${tid === "perk" ? `Perk slot ${si + 1} ${PERK_POS[si]}` : `${DIR_NAME[dir]} ${k + 1}`}` };
   }
 
   // cell = MTX / Skill Slot 1174:121871 at .82: flat base #0B0D12 / #29292E, name bar; perk = Perk Frame at Base 76.8
@@ -434,11 +439,12 @@
       const ring = choosing && ringCell() === i ? `<i class="tl-focus tl-focus--cell" data-k="c${type}-${i}"></i>` : "";
       if (i >= n) { cells += `<div class="tl-cell tl-cell--null" style="left:${x}px;top:${y}px" data-tl-cell="${i}">${ring}</div>`; continue; }
       const lock = !owned(tid, i), eq = loadout.indexOf(i);
-      const art = tid === "perk" ? pfArt(i, 76.8, "left:25.6px;top:13.6px") : mvArt(tid, i, 78.7, { cls: "tl-cell__move", locked: lock });
+      const fl = eq >= 0 ? slotFlag(tid, eq, i) : {};
+      const art = tid === "perk" ? pfArt(i, 76.8, "left:25.6px;top:13.6px", fl) : mvArt(tid, i, 78.7, { cls: "tl-cell__move", locked: lock, ...fl });
       cells += `<div class="tl-cell${lock ? " is-locked" : ""}" style="left:${x}px;top:${y}px" data-tl-cell="${i}">
         <i class="tl-cell__base"></i><span class="tl-cell__bar">${esc(itemName(tid, i))}</span>
         ${lock ? `<i class="tl-cell__dim"></i><img class="tl-cell__lock" src="${LO}pf2-lock.svg" alt="Locked">` : ""}${art}
-        ${eq >= 0 ? slotTag(tid, eq) : ""}${ring}</div>`;
+        ${ring}</div>`;
     }
     return `<div class="tl-grid" style="height:${N / GCOLS * GY - (GY - GCELL)}px">${cells}</div>`;
   }
@@ -515,14 +521,19 @@
     if (!root) return;
     syncLists();
     const hub = page === 2;
-    const body = tabsHtml(PAGES, page, x => x.w) + (page === 0 ? profileHtml() : page === 1 ? INV().html(invCtx(lastPage !== 1 || invOpened)) : hubHtml());
+    const body = tabsHtml(PAGES, page, x => x.w) + (page === 0 ? PL().html(plCtx()) : page === 1 ? INV().html(invCtx(lastPage !== 1 || invOpened)) : hubHtml());
     root.querySelector("[data-tl-hubart]").hidden = true;   // 1174:118308 has no big style icon / fighter behind the hub
+    // Loadout / Inventory use the Profile background the player picked (Manage content > Background, user 2026-12-08)
+    const pbg = window.MTX_PROFILE_CONTENT?.bgImg?.(), bgEl = root.querySelector(".tl-bg");
+    if (bgEl && pbg && bgEl.dataset.src !== pbg) { bgEl.dataset.src = pbg; bgEl.style.backgroundImage = `url("${pbg}")`; }
     const sw = root.querySelector("[data-tl-sw]");
     sw.hidden = !hub;
     if (hub && (!sw.firstChild || device() !== lastDevice)) sw.innerHTML = switcherHtml();   // style key glyphs follow the device
     const oldRings = ringSnapshot();
     root.querySelector("[data-tl-view]").innerHTML = body + hintsHtml();
     invOpened = false;
+    if (page === 0) PL().after(root.querySelector("[data-tl-view]"), plCtx());   // Profile: mouse hover, fighter
+    else PL().leave?.();
     if (page === 1) INV().after(root.querySelector("[data-tl-view]"), invCtx());   // Inventory: scroll, scrollbar, hover
     animateRings(oldRings);
     const prevType = lastType;
@@ -707,6 +718,7 @@
 
   const DIRS = ["up", "down", "left", "right"];
   function handle(a) {
+    if (page === 0 && PL().handle(a, plCtx())) { render(); return; }   // Profile: Edit Layout keys (X opens it; tabs locked while editing)
     if (a === "menu") { window.MTX_OPTIONS?.open?.(); return; }   // Start / Tab: Options, everywhere
     // View: keyboard F = Friends; controller Select = save the loadout (hub, when changed), nothing on the Profile pages (user 2026-12-04)
     if (a === "view") {
@@ -779,7 +791,19 @@
     const k = KEYMAP[e.key] || KEYMAP[e.key.toLowerCase?.()];
     if (!k || (e.repeat && !/^(up|down|left|right)$/.test(k))) return;
     api?.setDevice?.("kb");
+    // this capture listener runs before pointer-input.js and stops the event, so leave mouse mode here (real keys only;
+    // hint clicks send synthetic keys): else the selection stayed hidden for good after one mouse use (user 2026-12-08)
+    if (e.isTrusted && M()) { window.MTX_POINTER?.setKeys?.(); if (wake(k)) return; }
     handle(k);
+  }
+  // first key / pad press after the mouse only brings the selection back (nothing picked yet: slots / grid take the entry item)
+  function wake(a) {
+    if (!DIRS.includes(a)) return false;
+    if (page === 0) { PL().wake(); render(); return true; }
+    if (page === 1) { INV().wake(); render(); return true; }
+    if (page >= 2 && mode === "slots" && slot < 0) { slot = entrySlot(T().id); render(); return true; }
+    if (page >= 2 && mode === "grid" && cell < 0) { cell = 0; hov = -1; info = { lv: tabLv(0) }; render(); return true; }
+    hov = -1; render(); return true;
   }
   // gamepad (app.js press): b4 LB, b5 RB, b6 LT, b7 RT, b11 RS
   function pad(key, action) {
@@ -788,13 +812,7 @@
     const wasMouse = M();
     window.MTX_POINTER?.setKeys?.();
     const a = map[key] || action;
-    // first pad press after the mouse only brings the selection back (nothing picked yet: slots / grid take the entry item)
-    if (wasMouse && DIRS.includes(a)) {
-      if (page === 1) { INV().wake(); render(); return; }
-      if (page >= 2 && mode === "slots" && slot < 0) { slot = entrySlot(T().id); render(); return; }
-      if (page >= 2 && mode === "grid" && cell < 0) { cell = 0; hov = -1; info = { lv: tabLv(0) }; render(); return; }
-      hov = -1; render(); return;
-    }
+    if (wasMouse && wake(a)) return;
     handle(a);
   }
   function onClick(e) {
@@ -809,6 +827,7 @@
       if (e.target.closest(".nd__hints .hint-inline")?.querySelector(".glyph[data-btn=\"b\"]")) { handle("back"); return; }   // card Close
       return;
     }
+    if (page === 0 && PL().click(e, plCtx())) { render(); return; }   // Profile edit mode: slots, picker, locked tabs
     if (page === 1 && !e.target.closest("[data-tl-tab]") && INV().click(e, invCtx())) { render(); return; }   // Inventory: category tabs, grid cells
     const t = e.target.closest("[data-tl-tab],[data-tl-style],[data-tl-slot],[data-tl-cell],[data-tl-ghit]");
     if (!t) { if (mode === "grid" && pinned && page === 2) { closeVideo(); pinned = false; info = null; render(); } return; }   // empty space: card closes
@@ -860,6 +879,7 @@
       <div class="tl-bg"></div>
       <div class="tl-hubart" data-tl-hubart hidden><img class="tl-hubart__icon" data-tl-bgicon alt=""><img class="tl-hubart__fighter" src="${IMG}cc-character.webp" alt="Fighter"></div>
       <div class="tl-shade"></div>
+      <div class="tl-tex" aria-hidden="true"></div>
       <div data-tl-sw hidden></div>
       <div data-tl-view></div>${infoShellHtml()}`;
     mountWallet();
@@ -910,6 +930,7 @@
   function close() {
     open = false;
     closeVideo();
+    PL()?.leave?.();
     if (root) root.hidden = true;
     lastFocus?.focus?.();
     const cb = onCloseCb; onCloseCb = null;

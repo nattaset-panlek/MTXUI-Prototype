@@ -10,8 +10,9 @@
 .tl-up { text-transform: uppercase }
 
 /* ---- background: cc-style-bg + #0b1018 35 % + vertical shade, bottom shade (cc__bg / cc__shade) */
-.tl-bg { position: absolute; inset: 0; background: url(../assets/img/cc-style-bg.webp) center/cover }
+.tl-bg { position: absolute; inset: -24px; background: url(../assets/img/cc-style-bg.webp) center/cover; filter: blur(8px) }   /* blurred backdrop (user 2026-12-08, Figma menu scrim background_blur 8); inset -24 hides the soft blur edge */
 .tl-bg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#16181f, rgb(22 24 31 / .4) 30%, rgb(22 24 31 / .4) 70%, #16181f), rgb(11 16 24 / .35) }
+.tl-tex { position: absolute; inset: 0; background: var(--tex-scratch, url(../assets/img/tex-scratch.webp)) center/cover; opacity: .1; pointer-events: none }   /* texture overlay, Figma "texture overlay" op 0.1 */
 .tl-shade { position: absolute; left: -160px; top: 720px; width: 2240px; height: 360px; background: linear-gradient(rgb(21 23 30 / 0), rgb(21 23 30 / .95)) }
 .tl-hubart { position: absolute; inset: 0; pointer-events: none }
 .tl-hubart__icon { position: absolute; left: -620px; top: -14px; width: 1580px; height: 1580px; opacity: .1 }
@@ -372,3 +373,15 @@
 /* Save hint (user 2026-12-04): 40% when the loadout has no unsaved change, 100% once something changed (press to save), back to 40% after saving */
 .tl-hints .hint[data-tl-save] { transition: opacity .2s ease }
 .tl-hints .hint[data-tl-save].is-off { opacity: .4 }
+
+/* Loadout page enter (user 2026-12-09, same feel as the Profile page): the four groups drop into place one after another
+   (special, decisive, signature, perk), then the grid header and grid rise from below. Only on a page change (.tl-anim-x). */
+@keyframes tl-enter-g { from { opacity: 0; transform: translateY(-18px) scale(.96) } }
+@keyframes tl-enter-up { from { opacity: 0; transform: translateY(24px) } }
+.tl-anim-x .tl-hub { animation: none }
+.tl-anim-x .tl-hub__body > .tl-grp { animation: tl-enter-g .38s cubic-bezier(.2, .8, .2, 1) both }
+.tl-anim-x .tl-hub__body > .tl-grp:nth-child(2) { animation-delay: 50ms }
+.tl-anim-x .tl-hub__body > .tl-grp:nth-child(3) { animation-delay: 100ms }
+.tl-anim-x .tl-hub__body > .tl-grp:nth-child(4) { animation-delay: 150ms }
+.tl-anim-x .tl-hub :is(.tl-ghead, .tl-gv, .tl-gsb) { animation: tl-enter-up .36s cubic-bezier(.2, .8, .2, 1) 120ms both }
+@media (prefers-reduced-motion: reduce) { .tl-anim-x .tl-hub :is(.tl-grp, .tl-ghead, .tl-gv, .tl-gsb) { animation: tl-x .2s ease-out both } }

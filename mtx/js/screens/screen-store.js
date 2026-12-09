@@ -30,10 +30,10 @@
     { title: "Packs & bundles", ids: ["pack_legend", "pack_rookie", "bundle_season", "pack_gloves", "pack_ink", "pack_emote", "bundle_champion"] },
     { title: "Currency & tickets", ids: ["cash_pack", "r0_3", "r1_3", "r2_3", "ticket_1", "ticket_5"] }
   ].map(s => ({ ...s, items: s.ids.map(id => DB.get(id)).sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity)) }));
-  // MTX Points tab (Figma 980:96561): same screen, other list + preview (mode "points")
+  // MTX Credit tab (Figma 980:96561): same screen, other list + preview (mode "points")
   const POINTS = [
-    { title: "MTX Points", count: () => window.MTX_PLATFORM?.text("pointsPay") || "Pay with platform", ids: ["pts_500", "pts_1100", "pts_2400", "pts_5000", "pts_10500", "pts_21000"] },
-    { title: "Limited offers", ids: ["pts_first", "pts_weekly", "pts_champion", "pts_season", "pts_tickets"] }
+    { title: "MTX Credit", count: () => window.MTX_PLATFORM?.text("pointsPay") || "Pay with platform", points: true, ids: ["pts_champion", "pts_500", "pts_1100", "pts_2400", "pts_5000", "pts_10500", "pts_21000"] },
+    { title: "Limited offers", points: true, ids: ["pts_first", "pts_weekly", "pts_season", "pts_tickets"] }
   ].map(s => ({ ...s, items: s.ids.map(id => DB.get(id)) }));
   // Rewards tab: the Style Level lists of the style picked on the Tactical screen (MTX_ITEMS.rewardIds), rebuilt on "mtx:style".
   // Bought with R points; claimed set = "rewards_claimed" (also counts as owned in the Store).
@@ -47,7 +47,7 @@
     get rewards() { return rewardSections(); },
     points: POINTS
   };
-  const firstOf = m => m === "points" ? "pts_5000"   // Figma highlight
+  const firstOf = m => m === "points" ? "pts_champion"   // Figma 1198:170925: focus on the bundle
     : m === "rewards" ? (STORE.rewards[1]?.items.find(i => i.ratio === "1:2") || STORE.rewards[0].items[0]).id   // Figma highlight: Style Level 2, 1:2
     : SECTIONS[0].items[0].id;
   let mode = "store", pendingMode = null;
@@ -104,7 +104,7 @@
       : `<span class="st-chip"><i class="st-chip__cash"></i>${fmt(p.val)}</span>`).join("");
   }
 
-  const fmtUsd = v => `$${v.toFixed(2)}`;
+  const fmtUsd = v => `${v.toFixed(2)} USD`;   // real money: amount + currency code, no symbol (user 2026-12-09)
   function storeLabel(it) {
     if (it.usd) return isOwned(it) ? UI().itemLabel("status", "Owned") : UI().itemLabel("qty", fmtUsd(it.usd));
     return isOwned(it) ? UI().itemLabel("status", "Owned") : UI().itemPriceLabel(it, ["cash", "r"]);
@@ -126,11 +126,56 @@
     const pts = it.usd && it.grantsCash && /^[0-9]/.test(it.name) ? `<span class="item-card__amount">${fmt(it.grantsCash)}</span>` : "";
     const bonus = it.bonus ? `<span class="item-card__bonus"><b>${it.bonus}</b></span>` : "";
     return UI().itemCard(it, {
-      label: storeLabel(it) + timer + name,   // Figma MTX Points card: coin art + $ chip only
+      label: storeLabel(it) + timer + name,   // Figma MTX Credit card: coin art + $ chip only
       cls: isOwned(it) ? "is-claimed" : "",
       attrs: isPack(it) ? 'data-fn="openPack"' : "",
       badge: ""
     });
+  }
+
+  // ---- Figma redesign 2026-12-09 (section 1198:170363): Store hero banner, MTX Credit bundle + pack cards ----
+  const CREDIT = `<img class="st-ic-credit" src="mtx/assets/svg/icon-credit-dark.svg" alt="MTX Credit">`;
+  const creditChip = (v, cls = "") => `<span class="st-cchip ${cls}">${CREDIT}<b>${v}</b></span>`;
+  const goldChip = t => `<span class="st-gchip"><b>${t}</b></span>`;
+  const isCard = el => !!el?.matches?.(".item-card, .st-hero, .st-pack");
+  // after a purchase: redraw a hero / pack card (Owned state) and keep the focus on it
+  function refreshCard(item, card) {
+    if (!card?.matches?.(".st-hero, .st-pack") || !card.isConnected) return card;
+    const tpl = document.createElement("template");
+    tpl.innerHTML = (card.classList.contains("st-hero") ? heroCardHtml(item) : packCardHtml(item)).trim();
+    const next = tpl.content.firstElementChild;
+    card.replaceWith(next);
+    api.setFocus(next);
+    return next;
+  }
+
+  // Store Featured = full-width banner (Figma 1198:170394): art, name bar, R chip, old + new price
+  function heroCardHtml(it) {
+    const own = isOwned(it), c = cashOf(it), rar = DB.RARITY[it.rarity];
+    const price = own ? UI().itemLabel("status", "Owned")
+      : c ? `<span class="st-hero__price">${it.was ? `<s>${fmt(it.was)}</s>` : ""}${creditChip(fmt(c))}</span>` : UI().itemPriceLabel(it, ["r"]);
+    const pos = it.heroArt ? "50% 50%" : it.pos || "50% 50%";
+    return `<a class="st-hero focus-ring focus-ring--out${own ? " is-claimed" : ""}" data-nav data-id="${it.id}" ${isPack(it) ? 'data-fn="openPack"' : ""}>
+      <img class="st-hero__art" src="${DB.src(it.heroArt || it.banner || it.img)}" alt="" style="object-position:${pos}">
+      ${it.bonusR ? `<span class="st-hero__r">${UI().itemLabel("r", "+" + fmt(it.bonusR))}</span>` : ""}${price}
+      <span class="st-hero__bar"><b class="st-hero__name">${it.title || it.name}</b><span class="st-hero__meta"><i style="--rar:${rar.color}"><b>${rar.label}</b></i><span>${it.kind || it.type}</span></span></span>
+      <span class="st-tex" aria-hidden="true"></span></a>`;
+  }
+
+  // MTX Credit pack (Figma component "MTX / Credit Pack" 1202:126878): header amount, coin art, bonus / timer chip, price bar.
+  // Bundle (Figma 1199:98249) = the same card, big: name in the header, +credit chip top left. Other offers show their own art.
+  function packCardHtml(it) {
+    const own = isOwned(it), bundle = !!it.bundleArt;
+    const head = it.coins ? `${CREDIT}<b>${fmt(it.grantsCash)}</b>` : `<b>${it.name}</b>`;
+    const art = DB.src(it.bundleArt || it.img);   // each pack keeps its own art (assets/img/items/pts_*.webp: coins, stack, crate, chest, vault)
+    const chip = it.bonus ? goldChip(`${it.bonus.replace(/^\+/, "")} Bonus`) : it.timer ? goldChip(fmtEnds(timeLeft(it))) : "";
+    const cls = `${bundle ? " st-pack--bundle" : ""}${it.coins ? " st-pack--coins" : ""}${own ? " is-claimed" : ""}`;
+    return `<a class="st-pack focus-ring focus-ring--out${cls}" data-nav data-id="${it.id}">
+      <span class="st-pack__head">${head}</span>
+      <img class="st-pack__art" src="${art}" alt="">
+      ${it.bonusCredit ? creditChip("+" + fmt(it.bonusCredit), "st-pack__plus") : ""}${chip}
+      <span class="st-pack__price"><b>${own ? "Owned" : fmtUsd(it.usd)}</b></span>
+      <span class="st-tex" aria-hidden="true"></span></a>`;
   }
 
   // Right side: same preview as Rewards
@@ -175,7 +220,7 @@
     renderWallet();
     bindScroller();
     document.querySelectorAll("#s-store [data-rw-tab]").forEach(t => t.addEventListener("click", () => goTab(t.dataset.rwTab)));
-    document.addEventListener("mtx:platform", () => {   // platform preset: MTX Points "Pay with ..." line (data/platform.js pointsPay)
+    document.addEventListener("mtx:platform", () => {   // platform preset: MTX Credit "Pay with ..." line (data/platform.js pointsPay)
       if (mode !== "points") return;
       const n = api.$("#s-store [data-pf-count]"); if (n) n.textContent = window.MTX_PLATFORM.text("pointsPay");
     });
@@ -183,19 +228,19 @@
       if (mode !== "rewards" || api.getCur() !== "store") return;
       applyMode("rewards");
       render();
-      const first = api.$(`#s-store .item-card[data-id="${firstOf("rewards")}"]`);
+      const first = api.$(`#s-store [data-nav][data-id="${firstOf("rewards")}"]`);
       if (first) api.setFocus(first);   // setFocus runs focus() (the detail) itself
     });
     const host = api.bind("storeList");
     host?.addEventListener("click", e => {
-      const card = e.target.closest(".item-card");
+      const card = e.target.closest(".item-card, .st-hero, .st-pack");
       if (!card || isPack(DB.get(card.dataset.id))) return;
       if (api.getFocused() !== card) api.setFocus(card);   // app.js pointerdown usually focused it already
       startHold(card);
     });
   }
 
-  // ---- tabs: Store | Rewards | MTX Points (Figma lb-tabs). Store and MTX Points are this screen in two modes. ----
+  // ---- tabs: Store | Rewards | MTX Credit (Figma lb-tabs). Store and MTX Credit are this screen in two modes. ----
   const TABS = ["store", "rewards", "points"];
   function applyMode(m) {
     mode = m;
@@ -203,6 +248,7 @@
     scr.dataset.first = firstOf(m);
     scr.classList.toggle("store--rewards", m === "rewards");
     scr.classList.toggle("store--points", m === "points");
+    scr.classList.toggle("store--main", m === "store");
     scr.querySelectorAll("[data-rw-tab]").forEach(t => {
       const on = t.dataset.rwTab === m;
       t.classList.toggle("is-active", on);
@@ -215,7 +261,7 @@
     if (m === mode) return;
     applyMode(m);
     render();
-    const first = api.$(`#s-store .item-card[data-id="${firstOf(m)}"]`);
+    const first = api.$(`#s-store [data-nav][data-id="${firstOf(m)}"]`);
     if (first) api.setFocus(first);   // setFocus runs focus() (the detail) itself
     api.rumble(50, 0.2);
   }
@@ -303,6 +349,15 @@
         return `<section class="st-section st-section--rewards"><h2 class="st-section__title">${sec.title}<span data-level="${si}">${got}/${sec.items.length} Unlocked</span></h2>` +
           `<div class="st-grid">${sec.items.map(it => rewardCardHtml(it, it.ratio === "1:2" ? 3 : (n++ % 2) + 1)).join("")}</div></section>`;
       }
+      // MTX Credit (Figma 1198:170925): bundle + 3 x 2 packs, no title, AVAILABLE balance under the grid; other offers below
+      if (sec.points) {
+        const title = si ? `<h2 class="st-section__title">${sec.title}</h2>` : "";
+        const avail = si ? "" : `<div class="st-avail"><span>Available</span>${creditChip(`<span data-pl-cash>${fmt(cash)}</span>`)}</div>`;
+        return `<section class="st-section st-section--points">${title}<div class="st-packs">${sec.items.map(packCardHtml).join("")}</div>${avail}</section>`;
+      }
+      // Store Featured (Figma 1198:170394): one full-width hero banner per item
+      if (mode === "store" && sec.title === "Featured")
+        return `<section class="st-section"><h2 class="st-section__title">${sec.title}<span>${sectionCount(sec)}</span></h2><div class="st-heroes">${sec.items.map(heroCardHtml).join("")}</div></section>`;
       // Store tab: one grid per card shape (2:1 banners, then 1:1, then 1:2), so mixed shapes leave no holes (user 2026-11-26)
       const groups = mode === "store" ? ["2:1", "1:1", "1:2"].map(r => sec.items.filter(it => (it.ratio || "1:1") === r)).filter(g => g.length) : [sec.items];
       return `<section class="st-section"><h2 class="st-section__title">${sec.title}<span${typeof sec.count === "function" ? " data-pf-count" : ""}>${sectionCount(sec)}</span></h2>` +
@@ -363,7 +418,7 @@
 
   // Keep the focused card inside the scroll viewport (header rows stay visible above the first row).
   function focus(el) {
-    if (!el || !el.classList.contains("item-card")) return;
+    if (!isCard(el)) return;
     renderDetail(DB.get(el.dataset.id));
     if (window.MTX_POINTER?.isHoverPick?.()) return;   // a mouse hover selects without scrolling the list (pointer-input.js)
     const list = api.bind("storeList"), view = list?.parentElement;
@@ -385,7 +440,7 @@
   // ---- buy: A / Space / click opens a modal to choose ----
   function focusedItem() {
     const el = api.getFocused();
-    return el && el.classList.contains("item-card") ? [el, DB.get(el.dataset.id)] : [null, null];
+    return isCard(el) ? [el, DB.get(el.dataset.id)] : [null, null];
   }
 
   function canHold() {
@@ -464,6 +519,7 @@
       card.querySelector(".item-label").outerHTML = storeLabel(item);
       card.querySelector(".reward-tile__new")?.remove();
     }
+    card = refreshCard(item, card);
     if (api.getCur() === "store") renderDetail(item);
     if (isPack(item)) renderPack();
     card.classList.add("is-bought");
@@ -524,11 +580,12 @@
       card.classList.add("is-claimed");
       card.querySelector(".item-label")?.replaceWith(document.createRange().createContextualFragment(storeLabel(item)));
     }
+    card = refreshCard(item, card);
     renderDetail(item);
     card.classList.add("is-bought");
     setTimeout(() => card.classList.remove("is-bought"), 500);
     api.rumble(150, 0.6);
-    api.toast(item.grantsCash ? `+${fmt(item.grantsCash)} MTX Points added` : `Purchased ${item.name}`);
+    api.toast(item.grantsCash ? `+${fmt(item.grantsCash)} MTX Credit added` : `Purchased ${item.name}`);
     api.log(`Store: platform purchase ${item.name} ${fmtUsd(item.usd)}`, "action");
   }
 
