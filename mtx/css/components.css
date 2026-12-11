@@ -499,7 +499,9 @@ html body[data-device="kb"] .btn-cta .glyph {
 
 /* key hints are clickable: they press their key (app.js · clickable key hints) */
 .hint, .social-bar__btn, [data-cl-btn] { cursor: pointer }
-.hint.is-off { cursor: default }
+.hint.is-off, .hint[data-hint-key*="+"] { cursor: default }
+/* combo hints (LT+RT, ...) are display only: no hover, no click (user 2026-12-11) */
+.hint[data-hint-key*="+"]:active { opacity: 1 }
 .hint:active { opacity: .7 }
 /* Back hint (B) hover = "can be clicked" ring, PC only, mouse only (Figma MTX / Hint State=Hover, ring 1127:107568:
    13 / 6 / 12 / 7 outside the hint, 1px, r3, tone colour). Hover visual only: the hint itself does not change or move. */
@@ -507,22 +509,22 @@ html body[data-device="kb"] .btn-cta .glyph {
    Display-only hints (D-pad Move, 1-4, ...) and .is-off hints keep no hover. */
 body[data-platform="pc"] :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
   [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
-  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off) { position: relative }
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"]), .nd__hints .hint-inline):not(.is-off) { position: relative }
 /* fade in / out, not instant: the ring is always there at opacity 0 */
 body[data-platform="pc"] :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
   [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
-  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off)::after {
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"]), .nd__hints .hint-inline):not(.is-off)::after {
   content: ""; position: absolute; inset: -6px -12px -7px -13px; border: 1px solid currentColor; border-radius: 3px; pointer-events: none;
   opacity: 0; transition: opacity .15s ease }
 body[data-platform="pc"].input-mouse :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
   [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
-  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off):hover::after { opacity: 1 }
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"]), .nd__hints .hint-inline):not(.is-off):hover::after { opacity: 1 }
 /* ...and the outlined keycap turns filled (Stroke > Fill, Figma Key fill #fff + text #000) with the same fade; solid pad glyphs keep their look.
    !important: key-glyphs.css draws kb keycaps with !important (outline in --key-tone); the outline stays, hidden under the same-colour fill */
 html body[data-platform="pc"][data-device="kb"] :is(.hint, .nd__hints .hint-inline):not(.is-off) .glyph[data-btn] { transition: background-color .15s ease, color .15s ease }
 html body[data-platform="pc"][data-device="kb"].input-mouse :is(.hint:is([data-hint-key="a"], [data-hint-key="b"], [data-hint-key="x"], [data-hint-key="y"], [data-hint-key="lb"], [data-hint-key="rb"],
   [data-hint-key="lt"], [data-hint-key="rt"], [data-hint-key="zl"], [data-hint-key="zr"], [data-hint-key="rs"], [data-hint-key="menu"], [data-hint-key="view"],
-  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"], [data-hint-key*="+"]), .nd__hints .hint-inline):not(.is-off):hover .glyph[data-btn] {
+  [data-hint-key="dl"], [data-hint-key="dr"], [data-hint-key="dlr"], [data-hint-key="du"], [data-hint-key="dd"]), .nd__hints .hint-inline):not(.is-off):hover .glyph[data-btn] {
   background: var(--key-tone, #fff) !important; color: #000 !important }
 
 /* Shop button in place of the news stack (Figma 388:143767, menu button 1:854: 440 × 80 dark, scratched, grey label) */

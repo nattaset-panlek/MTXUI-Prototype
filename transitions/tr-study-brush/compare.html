@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- slop-lint fonts=1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TR Study B Brush compare</title>
+<link rel="stylesheet" href="../../mtx/css/tokens.css">
+<link rel="stylesheet" href="../seq-kit/editor.css">
+<style>
+  html, body { margin:0; background:#0b0d12; color:#fff7e1; font-family:var(--ui); overflow:auto; }
+  main { display:grid; grid-template-columns:repeat(2, 768px); gap:28px 24px; justify-content:center; padding:28px; }
+  figure { margin:0; }
+  .win { width:768px; height:432px; overflow:hidden; position:relative; background:#000; }
+  .win iframe { width:1920px; height:1080px; border:0; transform:scale(.4); transform-origin:0 0; pointer-events:none; }
+  figcaption { display:flex; justify-content:space-between; align-items:baseline; padding-top:10px; font-size:20px; letter-spacing:2px; text-transform:uppercase; }
+  figcaption b { color:#f2df57; font-weight:600; }
+  figcaption a { color:#fff7e1; font-size:16px; }
+  header { padding:24px 28px 0; display:flex; gap:24px; align-items:center; font-size:18px; letter-spacing:2px; text-transform:uppercase; }
+  header button { font:inherit; color:#101218; background:#f2df57; border:0; padding:8px 14px 6px; cursor:pointer; }
+  header input { width:220px; accent-color:#f2df57; }
+</style>
+</head>
+<body>
+<header>
+  <button id="pp">PAUSE</button>
+  <span>SPEED</span><input id="sp" type="range" min=".25" max="1" step=".05" value="1"><span id="spv">1.00X</span>
+  <a href="../" style="color:#fff7e1">LIBRARY</a>
+</header>
+<main id="grid"></main>
+<script>
+const NAMES = ['PAINT ON', 'ONE SWIPE', 'FLY IN', 'SCRUB'];
+const DESC = ['many strokes painted tail to head', 'one huge stroke per colour', 'whole strokes fly in head first', 'painted back and forth'];
+const grid = document.getElementById('grid'), frames = [];
+NAMES.forEach((n, i) => {
+  const f = document.createElement('figure');
+  f.innerHTML = `<div class="win"><iframe src="./?v=${i + 1}&export"></iframe></div>
+    <figcaption><span><b>${i + 1} ${n}</b> ${DESC[i]}</span><a href="./?v=${i + 1}">OPEN</a></figcaption>`;
+  grid.appendChild(f); frames.push(f.querySelector('iframe'));
+});
+let play = true, rate = 1, t = 0, last = performance.now();
+document.getElementById('pp').onclick = e => { play = !play; e.target.textContent = play ? 'PAUSE' : 'PLAY'; };
+document.getElementById('sp').oninput = e => { rate = +e.target.value; document.getElementById('spv').textContent = rate.toFixed(2) + 'X'; };
+function tick(now) {
+  if (play) t = (t + (now - last) / 1000 * rate) % 3.2;      // 2.7 s sequence + a short pause on B
+  last = now;
+  frames.forEach(f => { const w = f.contentWindow; if (w && w.seek) w.seek(Math.min(t, 2.7)); });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

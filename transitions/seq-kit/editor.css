@@ -1,0 +1,16 @@
+/* Sequence editor kit: stage + editor bar. Tokens per page in :root. */
+:root { --bg:#0b0d12; --navy:#13203a; --tape:#f2df57; --gold-2:#d6ba26; --ink:#101218; --cream:#fff7e1;
+        --display:"Modi Thorson","Russo One",Impact,sans-serif; --ui:"Industry","Arial Narrow",system-ui,sans-serif; }
+html,body { margin:0; height:100%; background:#000; color:var(--cream); font-family:var(--ui); overflow:hidden; }
+#stage { position:absolute; width:1920px; height:1080px; left:50%; top:50%; transform-origin:50% 50%; background:var(--bg); overflow:hidden; }
+.layer { position:absolute; inset:0; }
+.shot { position:absolute; inset:0; background-size:cover; background-position:center; }
+#ui { position:fixed; left:0; right:0; bottom:0; padding:10px 14px; background:#0b0d12ee; font:600 13px var(--ui);
+      letter-spacing:.06em; display:flex; gap:10px; align-items:center; color:#bbb; }
+#ui input[type=range] { flex:1; accent-color:var(--tape); }
+#ui button { background:#16181f; color:var(--cream); border:1px solid #373737; padding:5px 10px; cursor:pointer; font:inherit; }
+#ui button.on { border-color:var(--tape); color:var(--tape); }
+#ui a { color:var(--tape); text-decoration:none; }
+#beats { display:flex; gap:4px; }
+#time { min-width:96px; font-variant-numeric:tabular-nums; }
+.export #ui { display:none; }

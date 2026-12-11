@@ -986,6 +986,35 @@
       if (open) render();
       return k;
     },
+    // Skill Tree equip overlay (equip-overlay.js): the node group and its 4 slots in slot order (null = empty)
+    slotsFor(sid, nodeId) {
+      const it = itemOf(sid, nodeId);
+      if (!it) return null;
+      const sv = saved[sid]?.[it.tid] || [null, null, null, null];
+      const nm = v => v == null ? null : it.tid === "perk" ? it.L.perks[v]?.name : it.L.moves[it.tid][v];
+      const lvl = v => it.tid === "perk" && v != null ? Math.max(1, eqLvOf(sid, it.L.ids.perk[v])) : 0;
+      const T = TYPES.find(t => t.id === it.tid);
+      return { tid: it.tid, label: T?.label || it.tid, color: T?.color,
+        slots: sv.map(v => v == null ? null : { name: nm(v), lv: lvl(v), self: v === it.i, id: it.L.ids[it.tid][v] }),
+        cur: sv.indexOf(it.i), entry: ENTRY_ORDER[it.tid], name: nm(it.i), id: it.L.ids[it.tid][it.i] };
+    },
+    // puts the node in slot k (the item there leaves, the node leaves its old slot); returns the replaced name or null
+    equipNodeAt(sid, nodeId, k, lv) {
+      const it = itemOf(sid, nodeId);
+      if (!it || !isOwnedIn(it.L, it.tid, it.i)) return undefined;
+      if (it.tid === "perk") (EQ_LV[sid] ||= {})[nodeId] = Math.min(lv || lvIn(sid, nodeId), lvIn(sid, nodeId));
+      const dn = window.MTX_SKILLS?.styles?.[sid]?.nodes.find(x => x.id === nodeId);
+      if (dn?.kind === "decisive" && !dn.granted) (EQ_LV[sid] ||= {})[dn.family] = dn.tier;
+      const empty = () => ({ perk: [null, null, null, null], special: [null, null, null, null], decisive: [null, null, null, null], signature: [null, null, null, null] });
+      const sv = saved[sid] || (saved[sid] = empty()), pr = presets[sid] || (presets[sid] = clone(sv));
+      const old = sv[it.tid][k];
+      const replaced = old == null || old === it.i ? null : it.tid === "perk" ? it.L.perks[old]?.name : it.L.moves[it.tid][old];
+      [sv, pr].forEach(p => { p[it.tid] = p[it.tid].map(v => v === it.i ? null : v); p[it.tid][k] = it.i; });
+      this.lastReplaced = replaced;
+      persist();
+      if (open) render();
+      return replaced;
+    },
     // a decisive tier only leaves when its family has no tier left
     unequipNode(sid, nodeId) {
       const it = itemOf(sid, nodeId);

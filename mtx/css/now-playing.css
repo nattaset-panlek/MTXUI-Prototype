@@ -1,23 +1,28 @@
-/* Now Playing toast B (Figma 1225:170733, Motion). 460x104 top-right; motion runs in now-playing.js */
-/* sits over the Wallet (1497,48 362x62); the backdrop gradient hides what is under it */
-.np { position: absolute; inset: 0; z-index: 8000; pointer-events: none }
-.np-backdrop { position: absolute; right: 0; top: 0; width: 900px; height: 230px; background: radial-gradient(120% 100% at 100% 0, rgb(0 0 0 / .9) 0, rgb(0 0 0 / .75) 40%, rgb(0 0 0 / 0) 100%) }
-.np-toast { position: absolute; left: 1400px; top: 27px; width: 460px; height: 104px; overflow: hidden; font-family: var(--font-ui) }
-.np-toast__panel { position: absolute; inset: 0; background: rgb(0 0 0 / .62) }
-.np-toast__panel::after { content: ""; position: absolute; inset: 0; background: url(../assets/img/tex-scratch.webp) center/cover; opacity: .3 }
-.np-toast__vinyl { position: absolute; left: 12px; top: 11.8px; width: 81.3px; height: 81.3px }
-.np-toast__vinyl img { display: block; width: 100%; height: 100%; animation: np-spin 3.2s linear infinite }
-.np-toast__cover { position: absolute; left: 52.6px; top: 8px; width: 87.6px; height: 87.6px; background: #4e4e4e url(../assets/img/cc-profile-bg.webp) 60% 40%/320% no-repeat }
-.np-toast__label, .np-toast__title, .np-toast__artist { position: absolute; left: 160px; white-space: nowrap; line-height: 1; text-transform: uppercase }
-.np-toast__label { top: 18px; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #acacbb }
-.np-toast__title { top: 40px; font-size: 20px; font-weight: 700; color: #f6f1eb }
-.np-toast__artist { top: 69px; font-size: 14px; font-weight: 700; color: #746e65 }
-.np-toast__eq { position: absolute; left: 408px; top: 64px; width: 25px; height: 22px; overflow: hidden }
-.np-toast__eq i { position: absolute; bottom: 0; width: 4px; height: 22px; background: #f6f1eb; animation: np-eq var(--d) ease-in-out infinite alternate; animation-delay: var(--o) }
-.np-toast__eq i:nth-child(1) { left: 0;  --d: .42s; --o: -.1s; --lo: 15px; --hi: 2px }
-.np-toast__eq i:nth-child(2) { left: 7px; --d: .52s; --o: -.3s; --lo: 13px; --hi: 0px }
-.np-toast__eq i:nth-child(3) { left: 14px; --d: .36s; --o: -.2s; --lo: 16px; --hi: 4px }
-.np-toast__eq i:nth-child(4) { left: 21px; --d: .6s;  --o: -.45s; --lo: 14px; --hi: 3px }
+/* Social Bar music player (Figma "MTX / Social Bar" 236:5076, Player = Collapsed 1293:151105 / Expanded 236:7164).
+   239 x 37.1 slot at the left of the social bar. Collapsed: only the Music Cover, at the right end of the slot.
+   Expanded (.is-open, or mouse hover): the cover slides left and the song name / artist show.
+   Song change (now-playing.js): cover fades in > expands > holds > collapses. */
+.sb-player { position: relative; flex: 0 0 239px; width: 239px; height: 37.1px; pointer-events: none; font-family: var(--font-ui) }
+.sb-player__cover { position: absolute; left: 184.7px; top: 0; width: 54.3px; height: 37.1px; pointer-events: auto; cursor: default;
+  transition: left .4s cubic-bezier(.2,.8,.2,1), opacity .3s ease-out }
+.sb-player__vinyl { position: absolute; left: 0; top: 1.6px; width: 34.4px; height: 34.4px; transition: left .4s cubic-bezier(.2,.8,.2,1) }
+.sb-player__vinyl img { display: block; width: 100%; height: 100%; animation: np-spin 3.2s linear infinite }
+.sb-player__art { position: absolute; left: 17.2px; top: 0; width: 37.1px; height: 37.1px; background: #4e4e4e url(../assets/img/cc-profile-bg.webp) 60% 40%/320% no-repeat }
+.sb-player__info { position: absolute; left: 64px; top: 0; width: 175px; height: 37.1px; opacity: 0; translate: 12px 0;
+  transition: opacity .25s ease-out, translate .4s cubic-bezier(.2,.8,.2,1) }
+.sb-player__title, .sb-player__artist { position: absolute; left: 0; width: 175px; font-size: 12px; font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.sb-player__title { top: 0; color: #f6f1eb }
+.sb-player__artist { top: 13px; color: #746e65 }
+.sb-player__line { position: absolute; left: 0; top: 28.5px; width: 174.9px; height: 1.7px; background: #343738 }
+.sb-player__line i { position: absolute; left: 0; top: 0; width: 80px; height: 100%; background: #d9d9d9 }
+.sb-player__line i::after { content: ""; position: absolute; right: -1.1px; top: -1.7px; width: 1.1px; height: 5.1px; background: #d9d9d9 }
+
+/* song change, step 1: cover hidden at the collapsed spot, vinyl tucked under the art */
+.sb-player.is-change .sb-player__cover { opacity: 0; transition: none }
+.sb-player.is-change .sb-player__vinyl { left: 17.2px; transition: none }
+/* expanded: announce or mouse hover */
+.sb-player.is-open .sb-player__cover, body.input-mouse .sb-player:hover .sb-player__cover { left: 0 }
+.sb-player.is-open .sb-player__info, body.input-mouse .sb-player:hover .sb-player__info { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .08s, 0s }
+
 @keyframes np-spin { to { rotate: 360deg } }
-@keyframes np-eq { from { translate: 0 var(--lo) } to { translate: 0 var(--hi) } }
-@media (prefers-reduced-motion: reduce) { .np-toast__vinyl img, .np-toast__eq i { animation: none } }
+@media (prefers-reduced-motion: reduce) { .sb-player__vinyl img { animation: none } .sb-player * { transition: none !important } }

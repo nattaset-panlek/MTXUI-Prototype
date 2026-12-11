@@ -19,8 +19,8 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="mtx/css/tokens.css?v=404">
   <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1-silk1-mc1-pf1-pch1-pad1-scr1">
-  <link rel="stylesheet" href="mtx/css/components.css?v=fs11-uw12-hv1-hv2-cta2-sb2">
-  <link rel="stylesheet" href="mtx/css/skill-frame.css?v=sf2-equip1">
+  <link rel="stylesheet" href="mtx/css/components.css?v=fs11-uw12-hv1-hv2-cta2-sb2-cmb1">
+  <link rel="stylesheet" href="mtx/css/skill-frame.css?v=sf2-none1">
   <link rel="stylesheet" href="mtx/css/match-result.css?v=24">
   <link rel="stylesheet" href="mtx/css/login.css?v=cta1-fg1-hv1">
   <link rel="stylesheet" href="mtx/css/shader-preload.css?v=3">
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="mtx/css/campaign.css?v=30-hv1">
   <link rel="stylesheet" href="mtx/css/tournament.css?v=pop1-fg2-hv1-sb2">
   <link rel="stylesheet" href="mtx/css/no-brand.css?v=8c-col3-qs3">
-  <link rel="stylesheet" href="mtx/css/screens.css?v=st162-silk1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3-det2-sr15-grp3-cs13-wt1-srf1-col4-cc1-ic1-ic2-ic3-dv1-qs3-mct1-qs3b-qs4-qs5b-qs7-qs8b-qs10b-qs11-qs12-qs13-qs14-qs15-qs16-qs17-qs18-qs19-qs20-qs21-qs22-qs23-qs24-qs25-qs26-qs27-sf3-op1-flip12-rcf2-pch1-nomm1-clip1-mgr3-ry1-med3-flag5-short1-qtx3-sb2">
+  <link rel="stylesheet" href="mtx/css/screens.css?v=st162-silk1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3-det2-sr15-grp3-cs13-wt1-srf1-col4-cc1-ic1-ic2-ic3-dv1-qs3-mct1-qs3b-qs4-qs5b-qs7-qs8b-qs10b-qs11-qs12-qs13-qs14-qs15-qs16-qs17-qs18-qs19-qs20-qs21-qs22-qs23-qs24-qs25-qs26-qs27-sf3-op1-flip12-rcf2-pch1-nomm1-clip1-mgr3-ry1-med3-flag5-short1-qtx3-sb2-sbpc2">
   <link rel="stylesheet" href="mtx/css/key-glyphs.css?v=dp1">
   <link rel="stylesheet" href="mtx/css/character3d.css?v=vid1">
   <link rel="stylesheet" href="mtx/css/hud-style.css?v=9">
@@ -38,10 +38,11 @@
   <link rel="stylesheet" href="mtx/css/profile-layout.css?v=26">
   <link rel="stylesheet" href="mtx/css/profile-content.css?v=14">
   <link rel="stylesheet" href="mtx/css/node-detail.css?v=10-fb8-hv1-st3-tb1-sf1-cl2-nobg1-scr1">
-  <link rel="stylesheet" href="mtx/css/now-playing.css?v=2">
+  <link rel="stylesheet" href="mtx/css/equip-overlay.css?v=27">
+  <link rel="stylesheet" href="mtx/css/now-playing.css?v=3">
   <link rel="stylesheet" href="mtx/css/dev-comments.css?v=5">
   <link rel="stylesheet" href="mtx/css/store-redesign.css?v=6">
-  <link rel="stylesheet" href="mtx/css/mode-card-art.css?v=11">
+  <link rel="stylesheet" href="mtx/css/mode-card-art.css?v=13">
 </head>
 
 <body>
@@ -78,6 +79,7 @@
   </template>
   <template id="tpl-social-bar">
     <div class="social-bar" data-figma="1:2062 Social bar">
+      <div class="sb-player" role="status" data-figma="236:5076 Social Bar Player"><div class="sb-player__cover"><div class="sb-player__vinyl"><img src="mtx/assets/img/cc-vinyl.webp" alt=""></div><div class="sb-player__art"></div></div><div class="sb-player__info"><b class="sb-player__title">Ram Muay - Sarama</b><span class="sb-player__artist">Sarama</span><div class="sb-player__line"><i></i></div></div></div>
       <span class="social-bar__btn social-bar__btn--friends" role="button" aria-label="Friends, 3 online"><img src="mtx/assets/svg/icon-friends.svg" width="25" height="25" alt="">3<span class="glyph" data-btn="view"></span></span>
       <span class="social-bar__btn social-bar__btn--bell"><img src="mtx/assets/svg/icon-bell.svg" width="26" height="28"
           alt="Notifications"></span>
@@ -1239,7 +1241,7 @@ Collection</h1>
         title="What happened (action log)">Log <b id="logCount">0</b></button>
       <button id="devBtn" class="chip" type="button" aria-expanded="false" aria-controls="dev"
         title="Dev panel (`)">Dev</button>
-      <button id="npBtn" class="chip" type="button" title="Show a random Now Playing toast">Now Playing</button>
+      <button id="npBtn" class="chip" type="button" title="Play a random song change in the Social Bar player">Now Playing</button>
       <button id="toggleUiBtn" class="chip" type="button" title="Hide HUD & Tools (H)">Hide UI</button>
       <button id="fs" class="chip" type="button">Fullscreen</button>
     </div>
@@ -1410,6 +1412,7 @@ Collection</h1>
           <label>Equipped tag <select id="equipTag">
               <option value="flag">Flag (current)</option>
               <option value="edge">Edge label (Figma Option G)</option>
+              <option value="none">None</option>
             </select></label>
           <label>Skill video <select id="skillVideo">
               <option value="popup">Popup (current)</option>
@@ -1597,6 +1600,7 @@ Collection</h1>
   <script src="mtx/js/components/skill-info.js?v=2"></script>
   <script src="mtx/js/components/skill-frame.js?v=sf2-equip1"></script>
   <script src="mtx/js/components/node-detail.js?v=13-fb7-pr1-tb1-sf1-scr1"></script>
+  <script src="mtx/js/components/equip-overlay.js?v=21"></script>
   <script src="mtx/js/components/visual-keyboard.js?v=400-hs2"></script>
   <script src="mtx/js/components/motion.js?v=3"></script>
   <script src="mtx/js/data/platform.js?v=1-pch1-inv1-pl1"></script>
@@ -1610,7 +1614,7 @@ Collection</h1>
   <script src="mtx/js/components/loading.js?v=2"></script>
   <script src="mtx/js/components/shader-preload.js?v=4"></script>
   <script src="mtx/js/components/match-found.js?v=1"></script>
-  <script src="mtx/js/components/now-playing.js?v=5"></script>
+  <script src="mtx/js/components/now-playing.js?v=6"></script>
   <script src="mtx/js/components/screen-wipe.js?v=6"></script>
   <script src="mtx/js/components/match-result.js?v=24-hs2"></script>
   <script src="mtx/js/components/scrollbar.js?v=400"></script>
@@ -1622,11 +1626,11 @@ Collection</h1>
   <script src="mtx/js/skill-state.js?v=1"></script>
   <script src="mtx/js/style-presets.js?v=4"></script>
   <script src="mtx/js/style-dev.js?v=4"></script>
-  <script src="mtx/js/screens/screen-main.js?v=407-r35-art1-tut3"></script>
+  <script src="mtx/js/screens/screen-main.js?v=407-r35-art1-tut6"></script>
   <script src="mtx/js/screens/screen-charselect.js?v=c4s-hs2"></script>
   <script src="mtx/js/screens/screen-career.js?v=402-r35-art2"></script>
   <script src="mtx/js/screens/screen-tactical.js?v=404-lock2"></script>
-  <script src="mtx/js/screens/screen-skilltree.js?v=560-silk1-sf1-cl1-flag2-short1-elab1"></script>
+  <script src="mtx/js/screens/screen-skilltree.js?v=560-silk1-sf1-cl1-flag2-short1-elab1-eqo1-cmb1"></script>
   <script src="mtx/js/components/skilltree-silk.js?v=2"></script>
   <script src="mtx/js/sim-data.js?v=400"></script>
   <script src="mtx/js/sim-scenarios.js?v=400"></script>
@@ -1639,13 +1643,13 @@ Collection</h1>
   <script src="mtx/js/components/compare-table.js?v=1"></script>
   <script src="mtx/js/components/sim-result.js?v=16"></script>
   <script src="mtx/js/sim-events.js?v=415-result4-cs13-fans1-flip1"></script>
-  <script src="mtx/js/screens/screen-manager.js?v=406-yflip-card-hs2-fg2-grp3-cs12-hv2-flip12"></script>
+  <script src="mtx/js/screens/screen-manager.js?v=406-yflip-card-hs2-fg2-grp3-cs12-hv2-flip12-xb1"></script>
   <script src="mtx/js/data/quests-phranakorn.js?v=1"></script>
   <script src="mtx/js/screens/screen-quests.js?v=qs15"></script>
   <script src="mtx/js/screens/screen-rewards.js?v=db1-unlock1-st9-r35"></script>
   <script src="mtx/js/attr-data.js?v=401-mp1"></script>
   <script src="mtx/js/screens/screen-attributes.js?v=433"></script>
-  <script src="mtx/js/screens/screen-loadout.js?v=29-sf1-ms6-sv1-vid1-inv2-pl2-pbg1-tex1-flag2-lock1"></script>
+  <script src="mtx/js/screens/screen-loadout.js?v=29-sf1-ms6-sv1-vid1-inv2-pl2-pbg1-tex1-flag2-lock1-eqo1-cmb1"></script>
   <script src="mtx/js/screens/screen-loadout-inventory.js?v=14"></script>
   <script src="mtx/js/screens/screen-profile-content.js?v=20-np2"></script>
   <script src="mtx/js/screens/screen-profile-layout.js?v=44"></script>
@@ -1666,12 +1670,12 @@ Collection</h1>
   <script src="mtx/js/screens/screen-campaign.js?v=hb1"></script>
   <script src="mtx/js/components/site-home.js?v=1"></script>
   <script src="mtx/js/components/pointer-input.js?v=3"></script>
-  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35-pf1-hs2-rs1-nm1-rc1-elab1"></script>
+  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35-pf1-hs2-rs1-nm1-rc1-none1-eqo1-cmb1"></script>
   <script src="mtx/js/components/character3d.js?v=vid4-vf1-pl1"></script>
   <script src="mtx/js/dev-text.js?v=400"></script>
   <script src="mtx/js/dev-bake.js?v=400"></script>
   <script src="mtx/js/dev-bake-1to1.js?v=400"></script>
-  <script src="mtx/js/dev-bake-struct.js?v=401"></script>
+  <script src="mtx/js/dev-bake-struct.js?v=403"></script>
   <script src="mtx/js/dev-keymap.js?v=404"></script>
   <script src="mtx/js/dev-pages.js?v=3"></script>
   <script src="mtx/js/hud-style.js?v=5"></script>

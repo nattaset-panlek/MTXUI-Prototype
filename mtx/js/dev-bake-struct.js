@@ -8,7 +8,7 @@
 (function () {
   const W = 1920, H = 1080;
   const r2 = v => Math.round(v * 100) / 100;
-  const visible = c => c && c !== "transparent" && !/rgba?\([^)]*,\s*0\)$/.test(c) && !/\/\s*0\)$/.test(c);
+  const visible = c => c && c !== "transparent" && !/^rgba\([^,]+,[^,]+,[^,]+,\s*0\)$/.test(c) && !/\/\s*0\)$/.test(c);   // rgb(0, 0, 0) is black, not transparent
 
   function rgba(c) {
     const cs = /color\(srgb\s+([^)]+)\)/.exec(c || "");          // color-mix() results: color(srgb r g b [/ a]) in 0..1
@@ -291,6 +291,29 @@
           if (c.strokeLinejoin) dst[i].setAttribute("stroke-linejoin", c.strokeLinejoin);
           dst[i].removeAttribute("class"); dst[i].removeAttribute("style");
         });
+        // <use href="#sprite"> points into the page: inline the symbol (and any gradient it needs) so Figma gets the shapes
+        const NS = "http://www.w3.org/2000/svg", srcUses = [...el.querySelectorAll("use")];
+        [...clone.querySelectorAll("use")].forEach((u, i) => {
+          const ref = document.querySelector(u.getAttribute("href") || u.getAttribute("xlink:href") || "#none");
+          if (!ref) { u.remove(); return; }
+          const uc = srcUses[i] ? getComputedStyle(srcUses[i]) : null;
+          const g = document.createElementNS(NS, ref.tagName.toLowerCase() === "symbol" ? "svg" : "g");
+          if (g.tagName === "svg") {
+            if (ref.getAttribute("viewBox")) g.setAttribute("viewBox", ref.getAttribute("viewBox"));
+            for (const a of ["x", "y"]) g.setAttribute(a, u.getAttribute(a) || "0");
+            for (const a of ["width", "height"]) g.setAttribute(a, u.getAttribute(a) || "100%");
+            g.setAttribute("overflow", "visible");
+          }
+          for (const a of ["fill", "stroke", "opacity", "transform"]) if (u.getAttribute(a)) g.setAttribute(a, u.getAttribute(a));
+          ref.childNodes.forEach(c => g.appendChild(c.cloneNode(true)));
+          g.querySelectorAll("[style]").forEach(n => n.setAttribute("style", n.getAttribute("style").replace(/var\((--[\w-]+)\s*,?\s*([^)]*)\)/g, (m, v, fb) => (uc && uc.getPropertyValue(v).trim()) || fb.trim())));
+          u.replaceWith(g);
+        });
+        { const need = new Set(), defs = document.createElementNS(NS, "defs");
+          const scan = t => { for (const m of t.matchAll(/url\(["']?#([\w-]+)/g)) need.add(m[1]); };
+          scan(new XMLSerializer().serializeToString(clone));
+          for (const id of need) { if (clone.querySelector("#" + CSS.escape(id))) continue; const d = document.getElementById(id); if (d) defs.appendChild(d.cloneNode(true)); }
+          if (defs.childNodes.length) clone.insertBefore(defs, clone.firstChild); }
         if ((box.w < 4 || box.h < 4) && cs.overflow === "visible" && el.getBBox) {
           const bb = el.getBBox(), pad = 12;
           if (bb.width > 0 || bb.height > 0) {

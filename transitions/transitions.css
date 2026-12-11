@@ -189,3 +189,4 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .plate::before{content:"";position:absolute;inset:0;background:url(../mtx/assets/img/tex-scratch.webp) center/cover;opacity:.12}
 .plate__mark{font-family:var(--font-display);font-size:260px;line-height:1;color:var(--cream);position:relative}
 .plate__sub{font-size:28px;font-weight:700;letter-spacing:8px;color:var(--gold);position:relative}
+.top__seq{font-size:18px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#f2df57;text-decoration:none;border:1px solid #f2df57;padding:6px 12px 4px}

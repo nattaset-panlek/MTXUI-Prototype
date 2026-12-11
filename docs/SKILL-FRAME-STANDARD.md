@@ -41,7 +41,7 @@ Size 64 rows (1007:83051) are the same art at half size: use `size: 64`.
 Same ratios on perks (Base box). Option `equip: 1-3 | "E" | true` (true = equipped with no level, shows "E" like `"E"`), `equipLabel` for the aria label.
 Long flag (user 2026-12-09, Figma 1201:126772): pennant 36 x 128.7, lengthened 44.5 upward behind the frame (top 28.5 % of the Base), so the tip under the frame looks the same as before and no gap shows when it slides down on hover. Lv 3 perk: the Gold ring point would cover the text, so the flag drops to top 40 %. The Lv 3 number is SVG text filled with `#sf-flag-gold-t` (CSS background-clip text broke up under the hover scale and drop-shadow).
 
-Edge Label (user 2026-12-09, Figma 1214:167292 Option G): "LV 01" to "LV 03" or "Equip", Modi Thorson 11 of the 135 slot, rotated 45 deg along the top right edge, 8.5 outside it (centre 78.9 %, 21.4 %; perks 82 %, 18.3 %; Lv 3 perk 86 %, 14.3 %). Same colours as the flag (Lv 3 gold as SVG text). Every `equip` render outputs both `.sf__flag` and `.sf__elab`; Dev tools > Skill tree > Equipped tag picks Flag (default) or Edge label, stored as `equipTag`, applied as `body.tag-edge`.
+Edge Label (user 2026-12-09, Figma 1214:167292 Option G): "LV 01" to "LV 03" or "Equip", Modi Thorson 11 of the 135 slot, rotated 45 deg along the top right edge, 8.5 outside it (centre 78.9 %, 21.4 %; perks 82 %, 18.3 %; Lv 3 perk 86 %, 14.3 %). Same colours as the flag (Lv 3 gold as SVG text). Every `equip` render outputs both `.sf__flag` and `.sf__elab`; Dev tools > Skill tree > Equipped tag picks Flag (default), Edge label or None, stored as `equipTag`, applied as `body.tag-edge` / `body.tag-none` (None hides every equipped mark).
 
 ## Usage
 ```js

@@ -6,7 +6,7 @@
 .mode-card[data-id="ultimate"]{--mode-fg:url(../assets/img/modes/art-ultimate-fight.webp)}
 .mode-card[data-id="lobby"]{--mode-fg:url(../assets/img/modes/art-create-lobby.webp)}
 .mode-card[data-id="quick"][data-mode-page="0"]{--mode-fg:url(../assets/img/modes/art-beat-up.webp)}
-.mode-card[data-id="quick"][data-mode-page="1"]{--mode-fg:url(../assets/img/modes/art-training.webp)}
+.mode-card[data-id="quick"][data-mode-page="1"]{--mode-fg:url(../assets/img/modes/art-training-bag.webp?v=1)}
 .mode-card[data-id="quick"][data-mode-page="2"]{--mode-fg:url(../assets/img/modes/art-tutorial.webp)}
 .mode-card[data-id="setup"]{--mode-fg:url(../assets/img/modes/art-tournament.webp?v=2)}
 .mode-card[data-id="tactical"]{--mode-fg:url(../assets/img/modes/art-tactical-style.webp)}
@@ -51,6 +51,30 @@
   35% {opacity:1;transform:scale(1);filter:blur(0)}
   60% {transform:scale(1.03)}
   100%{opacity:1;transform:scale(1.02);filter:none}}   /* ends at 1.02 = the belt push-in, so the blood stays on the belt */
+
+/* Training: the punching bag is a taller, uncropped layer (882x560 at 2x, card area starts 30 px down) so it can swing.
+   On focus / hover in, the bag swings hard on its chain and settles (user 2026-12-10). A/B replay on page change via data-hit */
+.mode-card[data-id="quick"][data-mode-page="1"] .mode-card__fx::before{inset:-30px 0 auto 0;height:280px;transform-origin:85.7% 7px}
+.mode-card[data-id="quick"][data-mode-page="1"]:not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover) .mode-card__fx::before{animation:mcBagSwingA 1.3s cubic-bezier(.3,.6,.4,1) both}
+.mode-card[data-id="quick"][data-mode-page="1"][data-hit="1"]:not(.is-disabled):not(.is-locked):not(.is-finding):is(.is-focused,body.input-mouse :hover) .mode-card__fx::before{animation-name:mcBagSwingB}
+@keyframes mcBagSwingA{
+  0%  {transform:rotate(22deg);opacity:0}
+  8%  {opacity:1}
+  20% {transform:rotate(-15deg)}
+  36% {transform:rotate(10deg)}
+  52% {transform:rotate(-6deg)}
+  68% {transform:rotate(3deg)}
+  84% {transform:rotate(-1deg)}
+  100%{transform:rotate(0);opacity:1}}
+@keyframes mcBagSwingB{
+  0%  {transform:rotate(22deg);opacity:0}
+  8%  {opacity:1}
+  20% {transform:rotate(-15deg)}
+  36% {transform:rotate(10deg)}
+  52% {transform:rotate(-6deg)}
+  68% {transform:rotate(3deg)}
+  84% {transform:rotate(-1deg)}
+  100%{transform:rotate(0);opacity:1}}
 
 @media (prefers-reduced-motion:reduce){
   .mode-card__fx::before,.mode-card__fx::after{animation:none!important}

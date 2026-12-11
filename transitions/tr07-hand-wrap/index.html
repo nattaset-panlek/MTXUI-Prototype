@@ -1,0 +1,207 @@
+<!doctype html>
+<!-- slop-lint fonts=2 (Modi Thorson display + Industry UI) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TR 07 Hand wrap</title>
+<link rel="stylesheet" href="../../mtx/css/tokens.css">
+<style>
+  /* Source: Figma eKm2meOcqHG0cFBt4eoWQr, section 331:29412, frames "TR 07 Hand wrap K0..K6 v2" (331:29535..331:29631).
+     Note on the board: tape bands wrap left / right with a dark tape edge, the title reveals on the full wrap, 560 ms in-out per band. */
+  :root { --bg:#0b0d12; --tape:#f2df57; --ink:#101218; --cream:#fff7e1; --gold:#d6ba26;
+          --display:"Modi Thorson","Russo One",Impact,sans-serif; --ui:"Industry","Arial Narrow",system-ui,sans-serif; }
+  html,body { margin:0; height:100%; background:#000; color:var(--cream); font-family:var(--ui); overflow:hidden; }
+  #stage { position:absolute; width:1920px; height:1080px; left:50%; top:50%; transform-origin:0 0; background:var(--bg); overflow:hidden; }
+  .shot { position:absolute; inset:0; background-size:cover; background-position:center; }
+  #shotB { background-image:url(footage/screen-B.jpg); }
+  #shotA { background-image:url(footage/screen-A.jpg); }
+  .band { position:absolute; left:0; height:184px; overflow:hidden; will-change:left,width; }
+  .band__in { position:absolute; top:0; width:1920px; height:184px; background:var(--tape); }
+  /* tape weave: "/" hatch, 22 px apart on x, 1 px black 10 %, fixed to the stage (inner layer is stage wide) */
+  .band__in::before { content:""; position:absolute; inset:0;
+    background:url(footage/tape-texture.jpg) 0 var(--ty, 0px) / 1920px 1080px; opacity:.2; mix-blend-mode:color-burn; }
+  .band__in.ink { background:var(--ink); }
+  .band__in.ink::before { mix-blend-mode:screen; }
+  /* Figma 1253:133353 (user edit): weave, fray and edge removed, scratch texture instead */
+  .fray, .edge, #seams { display:none; }
+  /* K3 mark: Figma 1255:133524, MTX mark 353x541 at 784,269, ink, scratch texture lighten 30 % */
+  /* mark inlined as data URI: a mask from a separate file is blocked when the page is opened as file:// */
+  #mark { --mark-svg:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzUzIiBoZWlnaHQ9IjU0MSIgdmlld0JveD0iMCAwIDM1MyA1NDEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik00My45MjY5IDAuMDg5MDQ2NUw0My44Mzg1IDAuMTc3MDM2VjgzLjkxN1YxNjcuNjU3SDIxLjkxOTNDOS44NjM2NyAxNjcuNjU3IDAgMTY3LjY4MyAwIDE2Ny43MTVDMCAxNjcuNzQ4IDAuNDM2NjY0IDE2OC40MTYgMC45NzA0MDggMTY5LjIwMkMxLjUwNDAyIDE2OS45ODcgMy4wMDQzMyAxNzIuMjA1IDQuMzA0MjYgMTc0LjEzMUM1LjYwNDE4IDE3Ni4wNTYgNy41MTE0OSAxNzguODggOC41NDI4MiAxODAuNDA2QzkuNTc0MTUgMTgxLjkzMiAxMS41MjA4IDE4NC44MTUgMTIuODY4NyAxODYuODE0QzE3Ljc2MTkgMTk0LjA2OCAxOS44MTQ4IDE5Ny4xMDkgMjEuNzg2NyAyMDAuMDI1QzIyLjg5MjIgMjAxLjY2IDI0LjkxNjcgMjA0LjY2MyAyNi4yODU2IDIwNi42OTdDMjcuNjU0NCAyMDguNzMyIDI4LjgwMTUgMjEwLjQyNiAyOC44MzQ1IDIxMC40NjNDMjguODY3NSAyMTAuNDk5IDMyLjIxMjIgMjEwLjU1OCAzNi4yNjcyIDIxMC41OTVMNDMuNjM5OSAyMTAuNjYxTDQzLjcxOTkgMjI4LjAzNEM0My43NjM4IDIzNy41ODkgNDMuODQ3MSAyNDguMzk3IDQzLjkwNTIgMjUyLjA1MUw0NC4wMTA2IDI1OC42OTRMNDkuNjk2NCAyNjIuODg0QzUyLjgyMzYgMjY1LjE4OSA1NS41NTEgMjY3LjE5MyA1NS43NTczIDI2Ny4zMzlDNTUuOTYzNyAyNjcuNDg0IDU5LjAxMzMgMjY5LjcyOSA2Mi41MzQ0IDI3Mi4zMjdDNjYuMDU1NSAyNzQuOTI1IDcwLjk2MjggMjc4LjU0MiA3My40Mzk1IDI4MC4zNjRDNzUuOTE2MiAyODIuMTg3IDc5LjI5OTQgMjg0LjY4MyA4MC45NTc3IDI4NS45MTJDODIuNjE2MSAyODcuMTQyIDg0LjAwMTggMjg4LjE0NyA4NC4wMzcgMjg4LjE0N0M4NC4wNzIzIDI4OC4xNDcgODQuMTAxMSAyMzYuMzU5IDg0LjEwMTEgMTczLjA2M1Y1Ny45NzhMODQuMjIyMSA1OC4wMjIxQzg0LjMzNCA1OC4wNjI4IDg0Ljg3NTEgNTguNTY3MyA4Ny45NDIgNjEuNDg5M0M4OC41NjExIDYyLjA3OTIgOTAuMjU5NyA2My42OTAyIDkxLjcxNjYgNjUuMDY5MkM5My4xNzM1IDY2LjQ0ODEgOTUuMDUwOCA2OC4yMzE2IDk1Ljg4ODUgNjkuMDMyM0M5Ni43MjYyIDY5LjgzMyA5Ny45NDggNzAuOTkzMSA5OC42MDM2IDcxLjYxMDVDMTAwLjExNCA3My4wMzI4IDEwNC40ODMgNzcuMTczMSAxMDYuNDc3IDc5LjA3MjdDMTA3LjMxNiA3OS44NzIgMTA4LjU0IDgxLjAzMDYgMTA5LjE5NyA4MS42NDc1QzEwOS44NTQgODIuMjY0MyAxMTEuMDc2IDgzLjQyMzcgMTExLjkxNCA4NC4yMjM4QzExMi43NTIgODUuMDIzOSAxMTQuMDMzIDg2LjIzOTEgMTE0Ljc2MiA4Ni45MjQ0QzExNS40OSA4Ny42MDk1IDExNi42ODIgODguNzQwMyAxMTcuNDEgODkuNDM3MkMxMTguMTM5IDkwLjEzNCAxMTkuODk3IDkxLjgwMjEgMTIxLjMxOCA5My4xNDQxQzEyMi43MzggOTQuNDg2IDEyNC41ODYgOTYuMjM5NCAxMjUuNDIzIDk3LjA0MDRDMTI2LjI2MSA5Ny44NDE0IDEyNy40ODQgOTkuMDAxNCAxMjguMTQxIDk5LjYxODJDMTI5LjI3MSAxMDAuNjggMTMwLjcyOCAxMDIuMDU5IDEzMy40MzYgMTA0LjYzMkMxMzQuMDkyIDEwNS4yNTUgMTM1Ljc5IDEwNi44NjMgMTM3LjIxMSAxMDguMjA2QzEzOC42MzEgMTA5LjU1IDE0MC41MSAxMTEuMzMyIDE0MS4zODUgMTEyLjE2OEMxNDIuNzY3IDExMy40ODcgMTQ0LjQwMyAxMTUuMDM4IDE0OS4xOTcgMTE5LjU3NEMxNTEuMzA2IDEyMS41NyAxNTMuMzMxIDEyMy40OTMgMTU0LjgyNSAxMjQuOTE5QzE1NS42NjMgMTI1LjcxOSAxNTYuODg1IDEyNi44NzggMTU3LjU0MSAxMjcuNDk2QzE1OC4xOTYgMTI4LjExMyAxNTkuOTI1IDEyOS43NDcgMTYxLjM4MSAxMzEuMTI2QzE2Mi44MzggMTMyLjUwNSAxNjQuNTM0IDEzNC4xMSAxNjUuMTUgMTM0LjY5MkMxNjUuNzY1IDEzNS4yNzUgMTY2LjQ4NiAxMzUuOTU5IDE2Ni43NSAxMzYuMjEzQzE3MC4xODggMTM5LjUxNiAxNzQuMzQzIDE0My40MTMgMTc0LjQyNyAxNDMuNDEzQzE3NC40ODUgMTQzLjQxMyAxNzQuNzYzIDE0My4yMDggMTc1LjA0MyAxNDIuOTU3QzE3NS44NDUgMTQyLjI0IDE3OS44MDYgMTM4LjYyOCAxODAuOTggMTM3LjU0M0MxODEuNTY0IDEzNy4wMDMgMTgyLjM0MSAxMzYuMjg5IDE4Mi43MDUgMTM1Ljk1OEMxODUuNjkgMTMzLjIzOSAxODYuNDIyIDEzMi41NzEgMTg2LjQ3OSAxMzIuNTE0QzE4Ni41MTYgMTMyLjQ3NyAxODcuMjAxIDEzMS44NTMgMTg4LjAwMiAxMzEuMTI3QzE4OC44MDQgMTMwLjQgMTg5LjgxNyAxMjkuNDc0IDE5MC4yNTQgMTI5LjA3QzE5MC42OTEgMTI4LjY2NSAxOTEuNDA2IDEyOC4wMTEgMTkxLjg0MyAxMjcuNjE2QzE5Mi4yOCAxMjcuMjIyIDE5Mi42NjggMTI2Ljg2OCAxOTIuNzA0IDEyNi44MzFDMTkyLjc0MSAxMjYuNzk0IDE5My43ODIgMTI1Ljg0MyAxOTUuMDE4IDEyNC43MTdDMTk2LjI1NSAxMjMuNTkyIDE5Ny43NDUgMTIyLjIyOSAxOTguMzMgMTIxLjY4OUMxOTguOTE0IDEyMS4xNDkgMTk5LjY5MSAxMjAuNDM1IDIwMC4wNTUgMTIwLjEwNEMyMDMuMDQgMTE3LjM4NSAyMDMuNzcyIDExNi43MTcgMjAzLjgyOSAxMTYuNjZDMjAzLjg2NiAxMTYuNjIzIDIwNC41NTEgMTE2LjAwMSAyMDUuMzUyIDExNS4yNzdDMjA2LjE1NCAxMTQuNTUzIDIwNy4yMjggMTEzLjU3MiAyMDcuNzQgMTEzLjA5N0MyMDguMjUxIDExMi42MjIgMjA4Ljk5NiAxMTEuOTM3IDIwOS4zOTUgMTExLjU3M0MyMDkuNzk0IDExMS4yMSAyMTAuODA2IDExMC4yODkgMjExLjY0NCAxMDkuNTI2QzIxMy4zMDYgMTA4LjAxMiAyMTQuMjg1IDEwNy4xMTQgMjE1LjYxMyAxMDUuODg0QzIxNi4wODggMTA1LjQ0MyAyMTcuODQ4IDEwMy44MzkgMjE5LjUyNCAxMDIuMzE5QzIyMi45ODkgOTkuMTc1OCAyMjMuNDgyIDk4LjcyNTQgMjI0Ljk1NiA5Ny4zNjIxQzIyNS41NCA5Ni44MjE5IDIyNi45NjcgOTUuNTE3OSAyMjguMTI4IDk0LjQ2NDJDMjI5LjI4OCA5My40MTA2IDIzMC4zMzEgOTIuNDU5NCAyMzAuNDQ1IDkyLjM1MDRDMjMwLjU2IDkyLjI0MTQgMjMyLjQ3IDkwLjQ5MzkgMjM0LjY5MSA4OC40NjY5QzIzNi45MTEgODYuNDQwMSAyMzkuMDI2IDg0LjUwNyAyMzkuMzkgODQuMTcxM0MyMzkuNzU0IDgzLjgzNTYgMjQxLjA2NCA4Mi42NDAyIDI0Mi4zMDEgODEuNTE1QzI0My41MzcgODAuMzg5NyAyNDQuOTk3IDc5LjA1MjggMjQ1LjU0NSA3OC41NDQyQzI0Ni40ODcgNzcuNjcxIDI0Ny4xODYgNzcuMDMxNyAyNTEuMDM3IDczLjUyMTVDMjUzLjQ1OCA3MS4zMTQ5IDI1Ni4wMDggNjguOTg3OCAyNTYuNjc0IDY4LjM3NjRDMjU3LjIxIDY3Ljg4NDEgMjY0LjUxNSA2MS4yMDczIDI2Ni4xNCA1OS43MjQzQzI2Ni41MDMgNTkuMzkzNiAyNjcuMTkzIDU4Ljc1MTYgMjY3LjY3NCA1OC4yOTczQzI2OC4xNTUgNTcuODQzMyAyNjguNTg5IDU3LjQ3MTYgMjY4LjYzOCA1Ny40NzE2SDI2OC43MjZWMTEyLjU2NFYxNjcuNjU3SDE4My4yMzVIOTcuNzQyN1YxODkuMTI2VjIxMC41OTVIMTI1Ljk0NUgxNTQuMTQ4TDE1NC4yMiAyMTAuNzExQzE1NC4yNiAyMTAuNzc2IDE1NC4zMjQgMjM1LjUyMyAxNTQuMzYzIDI2NS43MDVDMTU0LjQwMiAyOTUuODg3IDE1NC40NyAzMjUuNDEzIDE1NC41MTMgMzMxLjMxN0wxNTQuNTkzIDM0Mi4wNTNMMTU3LjE5MiAzNDQuMDYxQzE1OC42MjIgMzQ1LjE2NSAxNjAuNzc2IDM0Ni44MjUgMTYxLjk3NyAzNDcuNzVDMTYzLjE3OSAzNDguNjc1IDE2NC44MTggMzQ5Ljk0MSAxNjUuNjIgMzUwLjU2MkMxNjguNjU0IDM1Mi45MTUgMTY5LjEyOSAzNTMuMjgyIDE3MS42MjIgMzU1LjIwNUMxNzMuMDI5IDM1Ni4yOSAxNzQuMjYzIDM1Ny4xOTcgMTc0LjM2NSAzNTcuMjJMMTc0LjU0OSAzNTcuMjYxTDE3Ni4xMTEgMzU2LjE1M0MxNzkuNDcyIDM1My43NjYgMTk1LjMzIDM0Mi4xOTUgMTk1LjQwNSAzNDIuMDc0QzE5NS41MTkgMzQxLjg4OSAxOTUuNjE3IDMxOS44MjEgMTk1LjY4MyAyNzkuMDk3QzE5NS43MiAyNTYuMjA4IDE5NS43ODggMjMxLjQzMSAxOTUuODM0IDIyNC4wMzhMMTk1LjkxNyAyMTAuNTk1SDIzMi4yMzRIMjY4LjU1TDI2OC42MzggMjE4LjU0M0MyNjguNjg3IDIyMi45MTUgMjY4LjcyNiAyNDAuMTIzIDI2OC43MjYgMjU2Ljc4M1YyODcuMDc1TDI2OC44NTMgMjg3LjE1MkwyNjguOTc5IDI4Ny4yM0wyNzIuMzk2IDI4NC43MTdDMjc0LjI3NSAyODMuMzM1IDI3Ni44NTUgMjgxLjQzIDI3OC4xMyAyODAuNDgzQzI4MC40MDQgMjc4Ljc5NCAyODQuOTUyIDI3NS40NDIgMjg3LjI3IDI3My43NDZDMjg4LjM4MyAyNzIuOTMyIDI5Mi4wODkgMjcwLjE5NCAyOTkuNzAxIDI2NC41NjNDMzAxLjU2OCAyNjMuMTgyIDMwNC4zODkgMjYxLjEwMSAzMDUuOTcxIDI1OS45MzlDMzA3LjU1MiAyNTguNzc3IDMwOC44NzkgMjU3Ljc0NSAzMDguOTE5IDI1Ny42NDdDMzA4Ljk1OSAyNTcuNTQ4IDMwOS4wNTIgMjQ2Ljk3MiAzMDkuMTI2IDIzNC4xNDRDMzA5LjIgMjIxLjMxNyAzMDkuMjkzIDIxMC43NzEgMzA5LjMzMSAyMTAuNzA4TDMwOS40MDIgMjEwLjU5NUwzMTMuMzM0IDIxMC41OTRDMzE1LjQ5NyAyMTAuNTk0IDMxOS4xODkgMjEwLjU1NSAzMjEuNTQgMjEwLjUwN0wzMjUuODEyIDIxMC40MkwzMjYuNTcgMjA5LjIxOUMzMjYuOTg3IDIwOC41NTkgMzI3LjYyNyAyMDcuNTU5IDMyNy45OTIgMjA2Ljk5N0MzMjguMzU4IDIwNi40MzYgMzI4LjkzMiAyMDUuNTQ0IDMyOS4yNjkgMjA1LjAxNkMzMjkuNjA2IDIwNC40ODcgMzMwLjc5MiAyMDIuNjI4IDMzMS45MDQgMjAwLjg4NEMzMzMuMDE2IDE5OS4xNCAzMzQuNzYyIDE5Ni40MDUgMzM1Ljc4NiAxOTQuODA3QzMzOS41MDIgMTg4Ljk5OSAzNDAuMTE0IDE4OC4wNDIgMzQxLjA5OSAxODYuNDgzQzM0MS42NSAxODUuNjExIDM0Mi41NDQgMTg0LjIxNCAzNDMuMDg1IDE4My4zNzlDMzQzLjYyNiAxODIuNTQzIDM0NC41NCAxODEuMTE2IDM0NS4xMTYgMTgwLjIwOEMzNDUuNjkyIDE3OS4zIDM0Ni42MzkgMTc3LjgxMyAzNDcuMjIgMTc2LjkwNUMzNDcuODAyIDE3NS45OTcgMzQ5LjExNyAxNzMuOTM4IDM1MC4xNDMgMTcyLjMzQzM1MS4xNjkgMTcwLjcyMyAzNTIuMjMxIDE2OS4wNzIgMzUyLjUwNCAxNjguNjYyTDM1MyAxNjcuOTE3TDM1Mi45MjcgMTY3Ljg0NEMzNTIuODg2IDE2Ny44MDMgMzQzLjAxNCAxNjcuNzM1IDMzMC45ODcgMTY3LjY5M0wzMDkuMTIyIDE2Ny42MTVMMzA5LjA4OCA4My44NDA4TDMwOS4wNTUgMC4wNjY5ODMxTDI4OS4xNDQgMC4wMzM1NTc2TDI2OS4yMzMgMEwyNjguODg2IDAuMjcyMDI4QzI2OC42OTYgMC40MjE1ODQgMjY3LjUyNCAxLjUxNTUxIDI2Ni4yODIgMi43MDI5N0MyNjUuMDQgMy44OTA0NCAyNjMuODE0IDUuMDYxMjUgMjYzLjU1NyA1LjMwNTAxQzI2My4zIDUuNTQ4NjMgMjYxLjk5MiA2Ljc4ODQxIDI2MC42NSA4LjA2MDAzQzI1NS44NzEgMTIuNTg5IDI1NS4yNjQgMTMuMTY1NCAyNTMuNjI4IDE0LjczMjJDMjQ4Ljc2NyAxOS4zODc4IDI0Ni40MzQgMjEuNjA4OCAyNDYuMzQzIDIxLjY2OEMyNDYuMjQ5IDIxLjcyODggMjQzLjE1NiAyNC42Njk3IDIzOS4yNTggMjguNDA0OEMyMzguMzg0IDI5LjI0MjQgMjM3LjA3MSAzMC40OTIgMjM2LjM0MiAzMS4xODE2QzIzNS42MTIgMzEuODcxMyAyMzQuMzkgMzMuMDMwMSAyMzMuNjI3IDMzLjc1NjdDMjMyLjg2MyAzNC40ODMzIDIzMS42MTIgMzUuNjcyNCAyMzAuODQ3IDM2LjM5OUMyMjUuNCA0MS41NzMyIDIyMy42OTYgNDMuMTk0MyAyMjIuMjM4IDQ0LjU5QzIyMS4zMjcgNDUuNDYyMSAyMTkuOTI2IDQ2Ljc5NDQgMjE5LjEyNiA0Ny41NTA1QzIxOC4zMjUgNDguMzA2NyAyMTcuMDc0IDQ5LjQ5NjQgMjE2LjM0NSA1MC4xOTQyQzIxNS42MTcgNTAuODkyMiAyMTMuNzY5IDUyLjY1MDIgMjEyLjIzOSA1NC4xMDA5QzIxMC43MSA1NS41NTE2IDIwOC43NDMgNTcuNDI0MyAyMDcuODY5IDU4LjI2MjNDMjA2Ljk5NSA1OS4xMDAzIDIwNS42ODIgNjAuMzUwMyAyMDQuOTUzIDYxLjAzOTlDMjAyLjM2MyA2My40ODc1IDIwMC4wNzIgNjUuNjY1IDE5Ni40NzMgNjkuMDk3OUMxOTUuNTk3IDY5LjkzMzUgMTkzLjEyNSA3Mi4yODE5IDE5MC45NzggNzQuMzE2NUMxODguODMyIDc2LjM1MTEgMTg2LjI5OSA3OC43NTg5IDE4NS4zNTEgNzkuNjY3MkMxODMuNjQ0IDgxLjMwMTMgMTgxLjgyOCA4My4wMzE3IDE3OS4yNjEgODUuNDY5MUMxNzguNTMzIDg2LjE2MDkgMTc3LjI1MSA4Ny4zODMzIDE3Ni40MTQgODguMTg1OEMxNzUuNTc2IDg4Ljk4ODMgMTc0Ljc4MiA4OS43MjkyIDE3NC42NSA4OS44MzIyTDE3NC40MDkgOTAuMDE5N0wxMjkuMjg4IDQ1LjAxMDJMODQuMTY2NCAwLjAwMDkyNDgxNkg2NC4wOTA4SDQ0LjAxNTFMNDMuOTI2OSAwLjA4OTA0NjVaTTQzLjUyOTMgMzA1LjM1NkM0My40ODA4IDMxNS4zODkgNDMuNDQxMiAzMjguMDM2IDQzLjQ0MTIgMzMzLjQ2VjM0My4zMjFMNDMuNjA2OCAzNDMuNTI2QzQzLjY5NzkgMzQzLjYzOSA0NS41MzA1IDM0NS4wMzcgNDcuNjc5NCAzNDYuNjMyQzUyLjM2ODYgMzUwLjExNCA2NS44ODczIDM2MC4xODQgNzkuNjY0MyAzNzAuNDU3QzgzLjIzMzYgMzczLjExOCA4OS4yMjM0IDM3Ny41ODUgOTIuOTc0OCAzODAuMzgyQzk5Ljg3MjggMzg1LjUyNiAxMDguNDg2IDM5MS45NDQgMTE0LjczIDM5Ni41OTRDMTE2LjYwNiAzOTcuOTkxIDExOC4yMTUgMzk5LjE2MiAxMTguMzA2IDM5OS4xOTVMMTE4LjQ3IDM5OS4yNTdMMTIxLjI2MSAzOTcuMTc2QzEyMi43OTYgMzk2LjAzMiAxMjYuMjE0IDM5My40OSAxMjguODU3IDM5MS41MjhDMTMxLjUwMSAzODkuNTY2IDEzNS4xMDMgMzg2Ljg5MSAxMzYuODYzIDM4NS41ODNDMTM4LjYyMyAzODQuMjc1IDE0MS42NzEgMzgyLjAxMSAxNDMuNjM2IDM4MC41NTJDMTQ1LjYwMiAzNzkuMDkzIDE0OC45NjggMzc2LjU5MyAxNTEuMTE3IDM3NC45OTZDMTUzLjI2NiAzNzMuMzk5IDE1NS4zNjcgMzcxLjg0MSAxNTUuNzg2IDM3MS41MzRDMTU2LjIwNSAzNzEuMjI3IDE1Ni41NDYgMzcwLjkzMyAxNTYuNTQ1IDM3MC44ODFDMTU2LjU0NCAzNzAuODI5IDE1Ni4yMzEgMzcwLjU1OSAxNTUuODUgMzcwLjI4MUMxNTUuNDY5IDM3MC4wMDMgMTUzLjI1OCAzNjguMzY4IDE1MC45MzcgMzY2LjY0OEMxNDguNjE2IDM2NC45MjcgMTQ0Ljc3MiAzNjIuMDc4IDE0Mi4zOTQgMzYwLjMxN0MxNDAuMDE3IDM1OC41NTUgMTM2LjUyMiAzNTUuOTYyIDEzNC42MjggMzU0LjU1NUMxMzIuNzM0IDM1My4xNDggMTI4LjcxMSAzNTAuMTY3IDEyNS42ODggMzQ3LjkzQzEyMi42NjUgMzQ1LjY5MyAxMTguNjQyIDM0Mi43MTMgMTE2Ljc0OCAzNDEuMzA2QzExNC44NTQgMzM5LjkgMTExLjMzOCAzMzcuMjkzIDEwOC45MzQgMzM1LjUxMkMxMDIuMDU0IDMzMC40MTcgOTkuMDEzMyAzMjguMTYzIDk1LjAyNzcgMzI1LjIwNEM5Mi45ODggMzIzLjY4OSA4OS44MjkzIDMyMS4zNTEgODguMDA4MiAzMjAuMDA3Qzg2LjE4NzEgMzE4LjY2MyA4My41NjQ3IDMxNi43MjIgODIuMTgwNyAzMTUuNjk0Qzc4LjEyNjEgMzEyLjY4MyA2OC45MTMxIDMwNS44NTEgNjUuNzU3OCAzMDMuNTE0QzY0LjE1NTMgMzAyLjMyOCA2MS40MTM3IDMwMC4yOTUgNTkuNjY1NCAyOTguOTk4QzU3LjkxNzIgMjk3LjcgNTUuMDU2NCAyOTUuNTc5IDUzLjMwODIgMjk0LjI4NEM1MS41NiAyOTIuOTg4IDQ4Ljk5NzIgMjkxLjA5IDQ3LjYxMzIgMjkwLjA2NUM0Ni4yMjkxIDI4OS4wNCA0NC43NjM5IDI4Ny45NTYgNDQuMzU3MSAyODcuNjU3TDQzLjYxNzQgMjg3LjExNEw0My41MjkzIDMwNS4zNTZaTTMwOC4xOTEgMjg3LjU4QzMwNy43OTIgMjg3Ljg1NCAyOTkuMzA5IDI5NC4xMzkgMjg4Ljg1OCAzMDEuOTA1QzI4Ny4xNDYgMzAzLjE3NyAyODMuMDMzIDMwNi4yMjkgMjc5LjcxOSAzMDguNjg5QzI3Ni40MDUgMzExLjE0OCAyNzIuNTYxIDMxNC4wMDIgMjcxLjE3NiAzMTUuMDMxQzI2OC40MzggMzE3LjA2OCAyNjcuMDY3IDMxOC4wODYgMjUzLjAzMiAzMjguNTA3QzI0Ny44NiAzMzIuMzQ3IDI0Mi42MTUgMzM2LjI0MiAyNDEuMzc3IDMzNy4xNjNDMjQwLjEzOSAzMzguMDg0IDIzNy4yMTggMzQwLjI1MiAyMzQuODg3IDM0MS45ODFDMjMyLjU1NiAzNDMuNzExIDIyOS4wOTkgMzQ2LjI3NyAyMjcuMjA2IDM0Ny42ODNDMjI1LjMxMiAzNDkuMDkgMjIyLjA2MSAzNTEuNTA0IDIxOS45ODIgMzUzLjA0OUMyMTUuOTI2IDM1Ni4wNjEgMjEzLjM3IDM1Ny45NTkgMjA1Ljg4MiAzNjMuNTE3QzIwMS40NjUgMzY2Ljc5NSAxOTkuNTU0IDM2OC4yMTUgMTk1LjExOSAzNzEuNTEzQzE5NC4xOSAzNzIuMjAzIDE5MS45NDEgMzczLjg3MyAxOTAuMTIgMzc1LjIyNEMxNzcuMjkxIDM4NC43NDUgMTc1LjI4MyAzODYuMjM2IDE2Ny40MDYgMzkyLjA5QzE2NS40NzYgMzkzLjUyNSAxNjEuODEyIDM5Ni4yNDUgMTU5LjI2NCAzOTguMTM0QzE1Ni43MTcgNDAwLjAyMyAxNTMuMDczIDQwMi43MjggMTUxLjE2NiA0MDQuMTQ1QzE0My41NjQgNDA5Ljc5NSAxNDAuMDA2IDQxMi40MzcgMTM1Ljk1MiA0MTUuNDQ0QzEzMy42MjEgNDE3LjE3MyAxMzAuNzAxIDQxOS4zNDIgMTI5LjQ2MyA0MjAuMjYzQzEyOC4yMjQgNDIxLjE4NSAxMjQuNDk5IDQyMy45NTEgMTIxLjE4NSA0MjYuNDFDMTE3Ljg3MSA0MjguODcgMTEzLjc1OCA0MzEuOTIyIDExMi4wNDcgNDMzLjE5NEMxMTAuMzM1IDQzNC40NjUgMTA3LjY1MyA0MzYuNDU3IDEwNi4wODcgNDM3LjYyQzEwNC41MiA0MzguNzgzIDEwMS44NjggNDQwLjc1MyAxMDAuMTkzIDQ0MS45OThDOTguNTE3NSA0NDMuMjQzIDk0LjU1NDIgNDQ2LjE4NiA5MS4zODU1IDQ0OC41MzhDODguMjE2OCA0NTAuODkgODQuMjIzNiA0NTMuODU1IDgyLjUxMTggNDU1LjEyNkM4MC44IDQ1Ni4zOTggNzcuNzYwNCA0NTguNjU1IDc1Ljc1NzIgNDYwLjE0MkM3My43NTQgNDYxLjYyOSA3MC41NDU0IDQ2NC4wMSA2OC42MjY3IDQ2NS40MzRDNjYuNzA4MSA0NjYuODU5IDYzLjU3OSA0NjkuMTgzIDYxLjY3MzEgNDcwLjZDNTkuNzY3NCA0NzIuMDE3IDU2LjIxMTYgNDc0LjY1OCA1My43NzE1IDQ3Ni40N0M1MS4zMzE0IDQ3OC4yODEgNDcuOTcyNyA0ODAuNzc1IDQ2LjMwNzkgNDgyLjAxM0w0My4yODA4IDQ4NC4yNjNMNDMuMzc1NSA1MTIuNTQxTDQzLjQ3MDQgNTQwLjgyTDQzLjU1NTEgNTQwLjkxTDQzLjYzOTkgNTQxTDQ4Ljg3MTQgNTM3LjFDNTUuMjQ1MyA1MzIuMzQ4IDY0LjQ1OTIgNTI1LjQ4MiA3Mi4xODEzIDUxOS43MjlDODYuMzgxOCA1MDkuMTUgODguOTE3OSA1MDcuMjYgOTUuMDkzOSA1MDIuNjU0Qzk4LjY5OTYgNDk5Ljk2NCAxMDQuMjcyIDQ5NS44MTIgMTA3LjQ3NyA0OTMuNDI3QzExMC42ODIgNDkxLjA0MSAxMTMuNjkyIDQ4OC43OTUgMTE0LjE2NiA0ODguNDM1QzExNC42MzkgNDg4LjA3NSAxMTYuODE0IDQ4Ni40NTIgMTE5IDQ4NC44MjdDMTIxLjE4NSA0ODMuMjAzIDEyNi4wNzIgNDc5LjU2NCAxMjkuODYgNDc2Ljc0MUMxMzMuNjQ4IDQ3My45MTkgMTM4Ljk4MiA0NjkuOTQ0IDE0MS43MTQgNDY3LjkxQzE0NC40NDUgNDY1Ljg3NSAxNDkuMjQzIDQ2Mi4zIDE1Mi4zNzUgNDU5Ljk2NEMxNjguMTU0IDQ0OC4yMDEgMTcyLjAwOSA0NDUuMzI4IDE3My44NjggNDQzLjk0OUwxNzUuODkyIDQ0Mi40NDlMMTc2LjA1NCA0NDIuNTQ1QzE3Ni4xNDIgNDQyLjU5OSAxNzcuNTg2IDQ0My42NiAxNzkuMjYxIDQ0NC45MDRDMTg2LjIxIDQ1MC4wNjMgMTg3LjY1MSA0NTEuMTMzIDE5MS4zOCA0NTMuOTA1QzE5My41MjkgNDU1LjUwMiAxOTYuMTIxIDQ1Ny40MjYgMTk3LjE0MSA0NTguMThDMTk5LjAwMiA0NTkuNTU2IDIwMy4xMTkgNDYyLjYxNCAyMDguNzk2IDQ2Ni44MzVDMjEyLjA0NCA0NjkuMjUgMjE0LjU0MSA0NzEuMTA0IDIyNC4wOTMgNDc4LjE5NEMyMjcuNDA3IDQ4MC42NTUgMjMxLjI1MiA0ODMuNTA5IDIzMi42MzYgNDg0LjUzOEMyMzQuMDIgNDg1LjU2NiAyMzYuNTgyIDQ4Ny40NjkgMjM4LjMzMSA0ODguNzY3QzI0MC4wNzkgNDkwLjA2NCAyNDIuODggNDkyLjE0NSAyNDQuNTU1IDQ5My4zOTFDMjQ2LjIzMSA0OTQuNjM4IDI1MC4zMTMgNDk3LjY3IDI1My42MjggNTAwLjEzMUMyNTYuOTQyIDUwMi41OTEgMjYxLjI5MyA1MDUuODIyIDI2My4yOTYgNTA3LjMxQzI2NS4yOTkgNTA4Ljc5OSAyNjguMSA1MTAuODc5IDI2OS41MjEgNTExLjkzM0MyNzAuOTQxIDUxMi45ODcgMjczLjM1NSA1MTQuNzc5IDI3NC44ODUgNTE1LjkxN0MyNzYuNDE1IDUxNy4wNTQgMjc5LjE4NiA1MTkuMTEzIDI4MS4wNDMgNTIwLjQ5MkMyODIuOTAxIDUyMS44NzIgMjg3LjEzMyA1MjUuMDE0IDI5MC40NDcgNTI3LjQ3NkMyOTMuNzYxIDUyOS45MzcgMjk3Ljk5MyA1MzMuMDc4IDI5OS44NSA1MzQuNDU2QzMwMS43MDggNTM1LjgzMyAzMDQuNDA4IDUzNy44NDQgMzA1Ljg1MSA1MzguOTIzQzMwNy4yOTMgNTQwLjAwMyAzMDguNTMgNTQwLjg4NiAzMDguNTk5IDU0MC44ODZIMzA4LjcyNFY1MTIuNTFWNDg0LjEzM0wzMDcuMyA0ODMuMDc3QzMwNi41MTcgNDgyLjQ5NyAzMDAuNjAyIDQ3OC4wNjUgMjk0LjE1NSA0NzMuMjNDMjY2LjM4NCA0NTIuNCAyNDYuNzc3IDQzNy43MDIgMjI4LjcyOSA0MjQuMTg2QzIyMS4yNjIgNDE4LjU5NCAyMTUuMDQzIDQxMy45MTYgMjE0LjkwOCA0MTMuNzg5TDIxNC42NjMgNDEzLjU1OEwyMjAuNzM2IDQwOS4wMjRDMjI0LjA3NiA0MDYuNTMxIDIyOS44NDggNDAyLjIyNCAyMzMuNTYzIDM5OS40NTVDMjQ1LjAzMSAzOTAuOTA1IDI1NC4zMDggMzgzLjk4NiAyNjEuOTA1IDM3OC4zMTZDMjY1LjkxMiAzNzUuMzI3IDI3My43MTkgMzY5LjUwMiAyNzkuMjU1IDM2NS4zNzNDMjg0Ljc5MiAzNjEuMjQ0IDI5Mi4wOTIgMzU1Ljc5NyAyOTUuNDggMzUzLjI2OUMyOTguODY3IDM1MC43NCAzMDMuMjE4IDM0Ny40OTQgMzA1LjE0OCAzNDYuMDU1TDMwOC42NTggMzQzLjQzOEwzMDguNjkxIDMxNS4zOTZMMzA4LjcyNSAyODcuMzU0SDMwOC42MjFDMzA4LjU2NSAyODcuMzU0IDMwOC4zNzEgMjg3LjQ1NiAzMDguMTkxIDI4Ny41OFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSJibGFjayIvPgo8L3N2Zz4K);
+          position:absolute; left:784px; top:269px; width:353px; height:541px; background:var(--ink);
+          -webkit-mask:var(--mark-svg) 0 0 / 353px 541px no-repeat; mask:var(--mark-svg) 0 0 / 353px 541px no-repeat; }
+  #mark::after { content:""; position:absolute; inset:0; background:url(footage/tape-texture.jpg) -784px -447px / 1920px 1080px;
+          opacity:.3; mix-blend-mode:lighten; }
+  .fray { position:absolute; height:3px; background:var(--ink); }
+  .ink .fray { background:var(--tape); }
+  .edge { position:absolute; top:0; width:8px; height:184px; background:var(--ink); transform-origin:0 0; }
+  .seam { position:absolute; left:0; width:1920px; height:2px; background:rgb(0 0 0 / .1); }
+  #title { position:absolute; left:160px; top:440px; width:1600px; height:200px; display:flex; align-items:center; justify-content:center;
+           font:118px/200px var(--display); letter-spacing:.02em; color:var(--ink); white-space:nowrap; }
+  #rule { position:absolute; left:760px; top:580px; width:400px; height:4px; background:var(--ink); transform-origin:50% 50%; }
+  #sub { position:absolute; left:0; top:600px; width:1920px; height:40px; display:flex; gap:70px; align-items:center; justify-content:center;
+         font:600 24px/1 var(--ui); letter-spacing:.12em; color:var(--ink); }
+  #crumb { position:absolute; left:160px; top:70px; height:30px; display:flex; gap:20px; align-items:center;
+           font:600 22px/1 var(--ui); letter-spacing:.14em; color:var(--tape); }
+  #crumb svg { width:19px; height:12px; display:block; }
+  /* editor UI (hidden when recording: ?export=1) */
+  #ui { position:fixed; left:0; right:0; bottom:0; padding:10px 14px; background:#0b0d12ee; font:600 13px var(--ui);
+        letter-spacing:.06em; display:flex; gap:10px; align-items:center; color:#bbb; }
+  #ui input[type=range] { flex:1; accent-color:var(--tape); }
+  #ui button { background:#16181f; color:var(--cream); border:1px solid #373737; padding:5px 10px; cursor:pointer; font:inherit; }
+  #ui button.on { border-color:var(--tape); color:var(--tape); }
+  #ui a { color:var(--tape); text-decoration:none; }
+  #beats { display:flex; gap:4px; }
+  #time { min-width:96px; font-variant-numeric:tabular-nums; }
+  .export #ui { display:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="shot" id="shotB"></div>
+  <div class="shot" id="shotA"></div>
+  <div id="bands"></div>
+  <div id="seams"></div>
+  <div id="mark"></div>
+</div>
+
+<div id="ui">
+  <button id="play">PLAY</button>
+  <button id="replay">REPLAY</button>
+  <span id="time">0.00</span>
+  <input id="scrub" type="range" min="0" step="0.001" value="0">
+  <div id="beats"></div>
+  <span>SPEED</span><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1" style="flex:0 0 140px"><span id="speedV">1.00X</span>
+  <a href="../">LIBRARY</a>
+</div>
+
+<script>
+/* Deterministic: the frame is a pure function of t (s). Scrub, deep link (?t=1.5, ?k=3) and record (window.seek). */
+const T = {                       // timing (s). Per band: 560 ms in-out (Figma note). Stagger 90 ms, top band first (fits K1: 1 / .8 / .55 / .3 / .1 / 0).
+  wrapAt: 0.30, band: 0.56, stagger: 0.09,
+  unwrapAt: 2.50, holdEnd: 4.00,
+};
+const N = 6, ROW = 180, TOP = -2;                    // 6 bands, 184 tall, 4 px overlap (Figma W0..W5)
+const S = 40, SK = Math.atan(S / 184) * 180 / Math.PI;   // tape ends cut on a slant: top runs S px ahead of the bottom
+const wrapEnd = T.wrapAt + T.stagger * (N - 1) + 0.07 + T.band;   // 1.38 (last top tape lands)
+const unwrapEnd = T.unwrapAt + T.stagger * (N - 1) + 0.07 + T.band; // 3.58 (last under-tape leaves)
+const DURATION = window.DURATION = T.holdEnd;
+const BEATS = [ ['K0 A', 0], ['K1 WRAP', 0.78], ['K2 FULL', wrapEnd], ['K3 MARK', 1.80], ['K4 HOLD', 2.30], ['K5 UNWRAP', 2.98], ['K6 B', unwrapEnd] ];
+
+const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const inOut = x => (x = clamp(x), x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);       // band in-out (quad)
+const expoOut = x => (x = clamp(x), x === 1 ? 1 : 1 - Math.pow(2, -10 * x));                     // rule draw
+const fade = (t, a, d) => clamp((t - a) / d);
+
+// ---- build bands. Each row is two tapes: a black under-tape that leads by LEAD and a top tape that follows.
+// Top tape is gold on the 4 middle rows (title area) and black on the top and bottom rows, so the hold frames the title in black.
+// Parts: tape (weave fixed to the stage), 8 px edge on the moving end (contrast colour), fray marks on the lower edge.
+const LEAD = 0.07;
+const FRAY_W = [6, 10, 14, 18];
+const bandsEl = document.getElementById('bands'), seamsEl = document.getElementById('seams');
+const bands = [], unders = [], tops = [];
+function layer(i, ink) {
+  const b = document.createElement('div'); b.className = 'band'; b.style.top = (TOP + i * ROW) + 'px';
+  const inn = document.createElement('div'); inn.className = 'band__in' + (ink ? ' ink' : ''); inn.style.setProperty('--ty', -(TOP + i * ROW) + 'px'); b.appendChild(inn);
+  const frays = [];
+  for (let k = 0; k < 10; k++) {           // ~211 px apart, widths cycle 6/10/14/18 (Figma "fray marks")
+    const f = document.createElement('div'); f.className = 'fray';
+    f.style.left = (((i + k) * 211 + i * 6) % 1920) + 'px';
+    f.style.width = FRAY_W[(i + k) % 4] + 'px'; f.style.top = '178px';
+    inn.appendChild(f); frays.push(f);
+  }
+  const e = document.createElement('div'); e.className = 'edge'; if (ink) e.style.background = 'var(--tape)'; e.style.transform = `skewX(${-SK}deg)`; b.appendChild(e);
+  return { b, inn, e, frays, i, fromLeft: i % 2 === 0 };
+}
+for (let i = 0; i < N; i++) {
+  const blackTop = i === 0 || i === N - 1;
+  const under = layer(i, !blackTop), top = layer(i, blackTop);
+  under.inAt = 0; under.outAt = LEAD;       // under-tape: in first, out last
+  top.inAt = LEAD; top.outAt = 0;
+  bands.push(under, top);
+  unders.push(under.b); tops.push(top.b);
+  if (i > 0) { const s = document.createElement('div'); s.className = 'seam'; s.style.top = (TOP + i * ROW) + 'px'; seamsEl.appendChild(s); }
+}
+// all under-tapes first, then all top tapes: a row's under-tape never covers the 4 px overlap of the row above
+[...unders, ...tops].forEach(el => bandsEl.appendChild(el));
+const shotA = document.getElementById('shotA'), shotB = document.getElementById('shotB');
+const mark = document.getElementById('mark');
+
+function render(t) {
+  // even rows enter from the left, odd from the right; they keep going the same way on the unwrap
+  bands.forEach(B => {
+    const pin = inOut((t - (T.wrapAt + B.i * T.stagger + B.inAt)) / T.band);       // 0..1 cover
+    const pout = inOut((t - (T.unwrapAt + B.i * T.stagger + B.outAt)) / T.band);   // 0..1 uncover
+    const L = -S, Wd = 1920 + 2 * S;                                  // travel past both sides so the slant clears the frame
+    let x0, x1;
+    if (B.fromLeft) { x0 = L + Wd * pout; x1 = L + Wd * pin; }
+    else { x0 = L + Wd * (1 - pin); x1 = L + Wd * (1 - pout); }
+    const w = Math.max(0, x1 - x0);
+    B.b.style.left = x0 + 'px'; B.b.style.width = w + 'px';
+    B.b.style.clipPath = `polygon(${S}px 0, ${w}px 0, ${w - S}px 184px, 0 184px)`;
+    B.inn.style.left = -x0 + 'px';
+    const inMove = pin > 0 && pin < 1, outMove = pout > 0 && pout < 1;
+    const lead = inMove ? (B.fromLeft ? 'r' : 'l') : outMove ? (B.fromLeft ? 'l' : 'r') : null;
+    B.e.style.opacity = lead && w > 1 ? 1 : 0;
+    B.e.style.left = lead === 'r' ? (w - 8) + 'px' : S + 'px';
+  });
+  // fray marks: only while tape runs (K1, K5); seams only on the still wrap (K3, K4)
+  const frayOp = Math.max(Math.min(fade(t, T.wrapAt, .08), 1 - fade(t, wrapEnd - .1, .1)),
+                          Math.min(fade(t, T.unwrapAt, .08), 1 - fade(t, unwrapEnd - .1, .1)));
+  bands.forEach(B => B.frays.forEach(f => f.style.opacity = frayOp));
+  const outK = 1 - fade(t, T.unwrapAt - .14, .16);                     // text and seams leave just before the unwrap
+  seamsEl.style.opacity = Math.min(fade(t, wrapEnd, .2), outK);
+  // screen swap under the full wrap
+  shotA.style.opacity = t < wrapEnd ? 1 : 0;
+  // MTX mark on the full wrap: fades in and settles from 104 % (expo out), fades out before the unwrap
+  mark.style.opacity = Math.min(fade(t, wrapEnd, .25), outK);
+  mark.style.transform = `scale(${1.04 - .04 * expoOut((t - wrapEnd) / .5)})`;
+  // depth: A sinks back and dims under the tape, B settles forward as the tape runs off
+  const wrapK = inOut((t - T.wrapAt) / (wrapEnd - T.wrapAt)), unK = inOut((t - T.unwrapAt) / (unwrapEnd - T.unwrapAt));
+  shotA.style.transform = `scale(${1 - .04 * wrapK})`; shotA.style.filter = `brightness(${1 - .35 * wrapK})`;
+  shotB.style.transform = `scale(${1.04 - .04 * unK})`; shotB.style.filter = `brightness(${.65 + .35 * unK})`;
+}
+
+// ---- editor ----
+const scrub = document.getElementById('scrub'), timeEl = document.getElementById('time'), playBtn = document.getElementById('play');
+scrub.max = DURATION;
+let cur = 0, playing = false, last = 0, rate = 1;
+function seekNow(t) { cur = Math.max(0, Math.min(DURATION, t)); render(cur); scrub.value = cur; timeEl.textContent = cur.toFixed(2) + ' / ' + DURATION.toFixed(2); }
+window.seek = async t => seekNow(t);
+function setPlay(on) { playing = on; playBtn.textContent = on ? 'PAUSE' : 'PLAY'; last = performance.now(); if (on) requestAnimationFrame(tick); }
+function tick(now) { if (!playing) return; seekNow(cur + (now - last) / 1000 * rate); last = now; if (cur >= DURATION) setPlay(false); else requestAnimationFrame(tick); }
+playBtn.onclick = () => { if (cur >= DURATION) seekNow(0); setPlay(!playing); };
+document.getElementById('replay').onclick = () => { seekNow(0); setPlay(true); };
+const spd = document.getElementById('speed'), spdV = document.getElementById('speedV');   // speed 0.5 to 2
+const setRate = r => { rate = Math.min(2, Math.max(.5, Math.round(r * 20) / 20)); spd.value = rate; spdV.textContent = rate.toFixed(2) + 'X'; };
+spd.oninput = () => setRate(+spd.value);
+scrub.oninput = () => { setPlay(false); seekNow(+scrub.value); };
+const beatsEl = document.getElementById('beats');
+BEATS.forEach(([n, t]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { setPlay(false); seekNow(t); }; beatsEl.appendChild(b); });
+setInterval(() => [...beatsEl.children].forEach((b, i) => b.classList.toggle('on', cur >= BEATS[i][1] && (i === BEATS.length - 1 || cur < BEATS[i + 1][1]))), 150);
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); playBtn.onclick(); }
+  if (e.code === 'KeyR' || e.code === 'KeyX') document.getElementById('replay').onclick();
+  if (e.code === 'ArrowRight') { setPlay(false); seekNow(cur + (e.shiftKey ? .1 : 1 / 60)); }
+  if (e.code === 'ArrowLeft') { setPlay(false); seekNow(cur - (e.shiftKey ? .1 : 1 / 60)); }
+  if (e.code === 'BracketLeft' || e.code === 'KeyQ') setRate(rate - .25);
+  if (e.code === 'BracketRight' || e.code === 'KeyE') setRate(rate + .25);
+});
+// gamepad: A play, X replay, left/right step
+let padPrev = [];
+(function pad() { const g = navigator.getGamepads && [...navigator.getGamepads()].find(Boolean);
+  if (g) { const p = i => g.buttons[i] && g.buttons[i].pressed && !padPrev[i];
+    if (p(0)) playBtn.onclick(); if (p(2)) document.getElementById('replay').onclick();
+    if (p(14)) seekNow(cur - 1 / 60); if (p(15)) seekNow(cur + 1 / 60); if (p(4)) setRate(rate - .25); if (p(5)) setRate(rate + .25); padPrev = g.buttons.map(b => b.pressed); }
+  requestAnimationFrame(pad); })();
+
+const stage = document.getElementById('stage');
+function fitStage() { const s = Math.min(innerWidth / 1920, (innerHeight - 44) / 1080); stage.style.transform = `translate(-50%,-50%) scale(${s})`; stage.style.transformOrigin = '50% 50%'; stage.style.marginTop = '-22px'; }
+const q = new URLSearchParams(location.search);
+if (q.has('export')) { document.body.classList.add('export'); stage.style.left = stage.style.top = '0'; }
+else { addEventListener('resize', fitStage); fitStage(); }
+seekNow(q.has('k') ? BEATS[+q.get('k')][1] : +(q.get('t') || 0));
+if (q.has('speed')) setRate(+q.get('speed'));
+if (q.has('play')) setPlay(true);
+</script>
+</body>
+</html>

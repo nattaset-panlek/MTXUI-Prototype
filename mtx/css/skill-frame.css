@@ -31,7 +31,7 @@
 
 /* Edge Label (Figma 1214:167292 Option G, user 2026-12-09): "LV 01" / "E" in Modi Thorson 11 of the 135 slot, rotated 45 deg
    along the top right edge, 8.5 outside it (centre 106.5, 28.9). Lv 1-2 / E #FFF7E1, Lv 3 gold (SVG text). Dev tools >
-   Skill tree > Equipped tag picks Flag (default) or Edge label: body.tag-edge. */
+   Skill tree > Equipped tag picks Flag (default), Edge label (body.tag-edge) or None (body.tag-none, no mark). */
 .sf > .sf__elab { display: none; position: absolute; left: 78.9%; top: 21.4%; width: 0; height: 0; pointer-events: none; font-style: normal; z-index: 2 }
 .sf--perk > .sf__elab { left: 82%; top: 18.3% }   /* perk art reaches nearer the Base box edge */
 .sf--perk[data-tier="3"] > .sf__elab { left: 86%; top: 14.3% }
@@ -42,3 +42,4 @@
 .sf__elab.is-gold > i { visibility: hidden }
 body.tag-edge .sf > .sf__elab { display: block }
 body.tag-edge .sf > .sf__flag { display: none }
+body.tag-none .sf > :is(.sf__flag, .sf__elab) { display: none }

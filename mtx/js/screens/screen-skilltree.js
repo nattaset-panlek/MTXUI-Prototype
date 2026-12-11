@@ -533,7 +533,14 @@
     }
     if (want <= lv) {
       if (n.kind === "attribute") { api.toast(`${n.name} passive, always active`); return; }
-      // Equip / Equipped (thread #4): open the Tactical Loadout on this style with the skill's group (Perk / Special /
+      // Equip / Equipped (user 2026-12-11): the Equip overlay (components/equip-overlay.js) over the blurred tree shows the
+      // skill's group (4 Loadout slots); the player picks the slot and it equips there. No jump to the Loadout any more.
+      if (window.MTX_EQUIP?.open) {
+        if (isVideoOpen()) V().close(true);
+        api.rumble(60, 0.3);
+        if (window.MTX_EQUIP.open({ style: styleId, node: id, lv: n.levels ? want : 1, onClose: () => { updateTree(); renderDetail(); } })) return;
+      }
+      // Was (thread #4): open the Tactical Loadout on this style with the skill's group (Perk / Special /
       // Decisive / Signature) selected; the player picks the slot and the skill there. Nothing is equipped from here.
       // (Was: auto-equip into the first free slot, LOADOUT().equipNode, still in the Loadout API.)
       if (!LOADOUT()?.open) return;
@@ -908,7 +915,7 @@
   // Loadout over the tree handles its own card.
   function onClick(e) {
     const S = window.MTX_SCREENS.skilltree;
-    if (!S.isDetailOpen?.() || window.MTX_LOADOUT?.isOpen?.()) return false;
+    if (!S.isDetailOpen?.() || window.MTX_LOADOUT?.isOpen?.() || window.MTX_EQUIP?.isOpen?.()) return false;
     if (S.isVideoBlocking?.()) {
       if (e.target.closest("[data-nd-video-close]") || !e.target.closest(".nd-video__panel")) S.closeVideo?.();
       return true;

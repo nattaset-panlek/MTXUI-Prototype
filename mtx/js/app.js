@@ -588,6 +588,7 @@
     if (editing || layoutEditing || e.button !== 0 || !started) return;
     const el = e.target.closest?.(HINT_SEL);
     if (!el || el.closest("#tools") || el.classList.contains("is-off") || el.closest(".mode-card__pager")) return;
+    if (el.dataset.hintKey?.includes("+")) return;   // combo hints (LT+RT, ...) are display only: no click
     const key = HINT_KEY[hintBtn(el, e.target)];
     if (!key) return;
     e.preventDefault(); e.stopPropagation();
@@ -597,7 +598,7 @@
   // Mouse on a menu item: one click acts (stage click above). Where A is a hold, press and hold the mouse instead.
   let navHeld = false;
   const aIsHold = () => { const s = window.MTX_SCREENS || {}, sim = s.management || s.simulation;
-    return !!(holdScr()?.isHoldReady?.() || sim?.isSelectHoldReady?.() || (s.skilltree?.isHoldToUnlockReady?.() && !window.MTX_LOADOUT?.isOpen?.()) || (cur === "rewards" && s.rewards?.isClaimHoldReady?.())
+    return !!(holdScr()?.isHoldReady?.() || sim?.isSelectHoldReady?.() || (s.skilltree?.isHoldToUnlockReady?.() && !window.MTX_LOADOUT?.isOpen?.() && !window.MTX_EQUIP?.isOpen?.()) || (cur === "rewards" && s.rewards?.isClaimHoldReady?.())
       || (!sim?.isModalOpen?.() && (focused?.dataset?.fn === "holdSimulateDay" || focused?.dataset?.holdAction === "simulate"))); };
   document.addEventListener("pointerdown", e => {
     navHeld = false;
@@ -662,6 +663,13 @@
       if (down && !prev[key]) { setDevice(padType); act(action, label, padType); held[key] = now + DELAY; }
       else if (down && DIRS.includes(action) && now >= held[key]) { act(action, label, padType); held[key] = now + RATE; }
       else if (!down && prev[key]) { window.MTX_UI?.dialog?.release?.(action); window.MTX_TOUR?.release?.(action); window.MTX_CLOBBY?.release?.(action); }   // dialog / Custom Lobby holds
+      prev[key] = down;
+      return;
+    }
+    const eqo = window.MTX_EQUIP;   // Skill Tree equip overlay takes every button while open
+    if (eqo && eqo.isOpen?.()) {
+      if (down && !prev[key]) { setDevice(padType); logIn(label); eqo.pad(key, action); held[key] = now + DELAY; }
+      else if (down && DIRS.includes(action) && now >= held[key]) { eqo.pad(key, action); held[key] = now + RATE; }
       prev[key] = down;
       return;
     }
@@ -845,14 +853,14 @@
   }
   // Dev > Skill tree > Equipped tag: Skill Frame flag (default) or Edge label "LV 01" (Figma 1214:167292): body.tag-edge
   const equipTagSel = $("#equipTag");
-  const applyEquipTag = v => document.body.classList.toggle("tag-edge", v === "edge");
+  const applyEquipTag = v => { document.body.classList.toggle("tag-edge", v === "edge"); document.body.classList.toggle("tag-none", v === "none"); };   // none: no equipped mark at all
   if (equipTagSel) {
     equipTagSel.value = store.get("equipTag", "flag");
     applyEquipTag(equipTagSel.value);
     equipTagSel.addEventListener("change", () => {
       store.set("equipTag", equipTagSel.value);
       applyEquipTag(equipTagSel.value);
-      toast(`Equipped tag: ${equipTagSel.value === "edge" ? "edge label" : "flag"}`);
+      toast(`Equipped tag: ${({ edge: "edge label", none: "none" })[equipTagSel.value] || "flag"}`);
     });
   }
   // Dev > Skill tree > Skill video: popup (current, centred, blocks input) or side panel (Figma 863:75488 V3)

@@ -321,7 +321,7 @@
         <div class="sim-day__name">${DAYS_SHORT[dateObj.getDay()]}</div>
         <div class="sim-day__scrim"></div>
         <div class="sim-day__scratch">
-          <img src="mtx/assets/svg/cross-mark-scratched.svg" alt="">
+          <img src="mtx/assets/svg/day-cross-brush.svg" alt="">
         </div>
       </div>
     `;

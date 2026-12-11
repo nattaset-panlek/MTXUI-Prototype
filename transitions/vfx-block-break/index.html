@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- slop-lint fonts=1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VFX Block Break</title>
+<link rel="stylesheet" href="../seq-kit/editor.css">
+<style>
+  /* Block break VFX, rebuilt from the user's Figma comp: Prototype page, "Frame 1244834756" (1134:171528).
+     Layers exported 1:1 from that frame (footage/layers/), all clipped to the frame, right edge at x 1920, top at y 0.
+     Figma group "Group 1244834756" is linear dodge = plus-lighter here; image 135 is screen; bg-texture is screen 20 %.
+     Rhythm from the reference clip (art-handoff/vfx-block-break/breakdown.md, 30 fps): hit F21, 2 frame dark hold,
+     break F24, peak F26, dip F28, back F29, decay to F41, hold. VFX only: no HUD or bar animation.
+     Depth (parallax factor d): scene 0.3 | far glow 0.55 | mid bokeh 0.8 | near flare 1.0 | fg dust + embers 1.6 */
+  #stage { background:#000; }
+  .L { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:985px 430px; will-change:transform; }
+  .img { position:absolute; top:0; background-repeat:no-repeat; background-size:100% 100%; will-change:transform,opacity; opacity:0; }
+  /* each depth layer blends as a whole onto the scene (a transformed layer is isolated, so blend the layer, not its children) */
+  #Lfar, #Lmid, #Lnear { mix-blend-mode:plus-lighter; }
+  #scene { position:absolute; left:0; top:0; width:1920px; height:1116px; background:url(footage/scene.png) 0 0 / 1920px 1116px; }
+  #grade { position:absolute; inset:0; background:#c4462e; mix-blend-mode:soft-light; opacity:0; }
+  #blink { position:absolute; inset:0; background:#fff3e0; mix-blend-mode:plus-lighter; opacity:0; }
+  #dark  { position:absolute; inset:0; background:#000; opacity:0; }
+  #tex   { position:absolute; inset:0; background:url(footage/layers/bg-texture.png) 0 0 / 1920px 1080px; mix-blend-mode:screen; opacity:.2; }
+  .p { position:absolute; left:0; top:0; background-size:100% 100%; opacity:0; will-change:transform,opacity; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="L" id="Lscene"><div id="scene"></div></div>
+  <div class="L" id="Lfar">
+    <div class="img" id="glow131"  style="width:1367px;height:1080px;background-image:url(footage/layers/image-131.png)"></div>
+    <div class="img" id="bokeh135" style="width:761px;height:661px;mix-blend-mode:screen;background-image:url(footage/layers/image-135.png)"></div>
+  </div>
+  <div class="L" id="Lmid">
+    <div class="img" id="bokehMask" style="width:1154px;height:1080px;background-image:url(footage/layers/mask-group.png)"></div>
+    <div class="img" id="glow130"  style="width:1173px;height:613px;background-image:url(footage/layers/image-130.png)"></div>
+  </div>
+  <div class="L" id="Lnear">
+    <div class="img" id="ring134"  style="width:656px;height:899px;background-image:url(footage/layers/image-134.png)"></div>
+    <div class="img" id="streak129" style="width:1086px;height:526px;background-image:url(footage/layers/image-129.png)"></div>
+    <div class="img" id="impact" style="width:420px;height:420px;background-image:url(footage/T_ImpactFlash_4x4_Alpha.png);background-size:400% 400%"></div>
+  </div>
+  <div class="L" id="Lfg">
+    <div class="img" id="dust132" style="width:417px;height:620px;background-image:url(footage/layers/group-132-133.png)"></div>
+  </div>
+  <div id="grade"></div><div id="dark"></div><div id="blink"></div><div id="tex"></div>
+</div>
+<script src="../seq-kit/editor.js"></script>
+<script>
+/* ---- tune here ---- */
+const IMP = { x: 985, y: 430 };            // glove contact point in the scene
+const FPS = 30, f = n => n / FPS;          // reference frames to seconds
+const T = { hit: f(21), hold: f(22), brk: f(24), out: 2.55, end: 3.2 };
+const DEPTH = { Lscene: .3, Lfar: .55, Lmid: .8, Lnear: 1, Lfg: 1.6 };
+/* break intensity per reference frame F24..F41 (measured red channel, normalised to the F26 peak), then hold 0.85 */
+const FLICK = [.82, .97, 1, .99, .88, .99, .97, .94, .94, .93, .93, .93, .9, .89, .87, .86, .85, .85];
+
+const { clamp, expoOut, cubicOut, quadInOut, rng } = SK;
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+const at = (el, x, y, s = 1, r = 0, a = 1, ox = '50%', oy = '50%') => {
+  el.style.transformOrigin = `${ox} ${oy}`;
+  el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+  el.style.opacity = Math.max(0, Math.min(1, a)); };
+// Figma layer placement: clipped export, right edge at 1920, top at 0
+const fx = el => 1920 - parseFloat(el.style.width);
+
+function broken(t) {                         // 0..1 break light, sampled per reference frame (hard steps = the blink)
+  if (t < T.brk) return 0;
+  const i = Math.floor((t - T.brk) * FPS);
+  const v = i < FLICK.length ? FLICK[i] : .85;
+  return v * (1 - cubicOut((t - T.out) / .45));
+}
+
+/* foreground embers (T_EmberDot). No glass shards: the user removed them */
+const R = rng(11), fg = $('Lfg');
+const mk = (tex, w, h, cls = '') => { const d = document.createElement('div'); d.className = 'p ' + cls;
+  d.style.width = w + 'px'; d.style.height = h + 'px'; d.style.backgroundImage = `url(footage/${tex})`; fg.appendChild(d); return d; };
+const embers = Array.from({ length: 30 }, () => ({ el: mk('T_EmberDot_Alpha.png', 22, 22),
+  ang: (-180 + R() * 360) * Math.PI / 180, sp: 200 + R() * 520, s: .5 + R() * 1.3, life: .5 + R() * .6, d: R() * .1 }));
+
+function render(t) {
+  const b = broken(t);
+  const kb = (t - T.brk) / .14, inB = t >= T.brk;
+
+  /* camera: slow drift + push for the whole shot, kick and shake on the hit, push again on the break */
+  const drift = -24 * quadInOut(t / T.end), lift = 8 * quadInOut(t / T.end);
+  const ks = t - T.hit, shake = ks > 0 && ks < .24 ? 14 * Math.pow(1 - ks / .24, 2) : 0;
+  const sx = shake * Math.sin(ks * 2 * Math.PI * 21), sy = shake * Math.cos(ks * 2 * Math.PI * 16);
+  const push = .03 * quadInOut(t / T.end) + (inB ? .025 * expoOut(kb) : 0) + (ks > 0 && ks < .1 ? .012 * Math.sin(Math.PI * ks / .1) : 0);
+  for (const [id, d] of Object.entries(DEPTH))
+    $(id).style.transform = `translate(${(drift + sx) * d}px,${(lift + sy) * d}px) scale(${1.04 + push * d})`;
+
+  /* blink on the hit: 1 bright frame, then 2 dark frames (hold), then the break comes on */
+  const fr = Math.floor((t - T.hit) * FPS);
+  $('blink').style.opacity = fr === 0 ? .2 : inB && Math.floor((t - T.brk) * FPS) === 0 ? .18 : 0;
+  $('dark').style.opacity = fr === 1 || fr === 2 ? .35 : 0;
+  $('grade').style.opacity = .4 * b;
+  $('tex').style.opacity = .2 + .25 * b;
+
+  /* impact flash flipbook at the glove, 16 frames over 0.24 s */
+  const ki = (t - T.hit) / .24, im = $('impact');
+  im.style.backgroundPosition = `${(Math.min(15, ki * 16 | 0) % 4) * 100 / 3}% ${((Math.min(15, ki * 16 | 0)) / 4 | 0) * 100 / 3}%`;
+  at(im, IMP.x - 210, IMP.y - 210, 1, 0, ki >= 0 && ki < 1 ? 1 : 0);
+
+  /* far: big blurred glow slides in from the right edge */
+  const g131 = $('glow131'); at(g131, fx(g131) + 260 * (1 - expoOut(kb)), 0, 1, 0, b * .9, '100%', '40%');
+  const b135 = $('bokeh135'); at(b135, fx(b135) + 40 * Math.sin(t * .9), -20 * t, 1, 0, b * .85);
+  /* mid: bokeh field and the soft streak */
+  const bm = $('bokehMask'); at(bm, fx(bm) - 30 * t, 10 * Math.sin(t * 1.3), 1, 0, b);
+  const g130 = $('glow130'); at(g130, fx(g130) + 180 * (1 - expoOut(kb)), 0, lerp(.6, 1, expoOut(kb)), 0, b, '100%', '33%');
+  /* near: light-leak ring opens, sharp streak shoots in, both flicker with the break */
+  const r134 = $('ring134'); at(r134, fx(r134), 0, lerp(.82, 1, expoOut(kb)), lerp(-8, 0, expoOut(kb)), b, '100%', '0%');
+  const s129 = $('streak129'); at(s129, fx(s129) + 400 * (1 - expoOut(kb / .6)), 0, 1, 0, b, '100%', '38%');
+  /* fg: dust drifts faster than everything else */
+  const d132 = $('dust132'); at(d132, fx(d132) - 60 * t, -40 * t, 1, 0, b * .9);
+
+  /* embers drift up from the hit */
+  const a0 = t - T.hit;
+  for (const p of embers) { const a = a0 - p.d, k = a / p.life;
+    if (a < 0 || k > 1) { p.el.style.opacity = 0; continue; }
+    const dist = p.sp * (1 - Math.exp(-4 * a)) / 4;
+    at(p.el, IMP.x - 11 + Math.cos(p.ang) * dist, IMP.y - 11 + Math.sin(p.ang) * dist - 90 * a, p.s, 0, (1 - k) * (.6 + .4 * Math.sin(a * 55 + p.sp))); }
+}
+
+SeqEditor({ duration: T.end, render, beats: [
+  ['IDLE', 0], ['HIT', T.hit], ['HOLD', T.hold], ['BREAK', T.brk], ['PEAK', f(26)], ['DIP', f(28)], ['SETTLE', f(41)], ['OUT', T.out] ] });
+</script>
+</body>
+</html>
