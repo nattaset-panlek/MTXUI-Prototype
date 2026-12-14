@@ -56,3 +56,12 @@
 .tl-inv__sv.is-swap { animation: tl-inv-sort .2s ease-out both }
 @keyframes tl-inv-sort { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .tl-inv__sv.is-swap { animation: none } }
+
+/* ---- horizontal sub category rail (user 2026-12-11), same place as the Customize section rail: Z, slots, C in one row at 74,140;
+   label / sort / grid / scrollbar move to x 74 and 92 px down to make room */
+.tl-inv__rail { top: 140px; width: auto; height: 72px; flex-direction: row }
+.tl-inv__rk { width: 21px; height: 72px }
+.tl-inv__lab { left: 74px; top: 232px }
+.tl-inv__sort { right: calc(1920px - 1070px); top: 228px }
+.tl-inv__gv { left: calc(74px - var(--inv-room)); top: calc(258px - var(--inv-room)) }
+.tl .scrollbar.tl-inv__sb { left: 1094px; top: 258px }

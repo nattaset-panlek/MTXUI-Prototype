@@ -138,16 +138,32 @@
 .pe-title { margin: 0; font: 400 60px/43px var(--font-display); color: #f6f1eb; text-transform: uppercase; letter-spacing: .02em }
 .pe-sub { margin: 12px 0 0; font: 400 20px/30px var(--font-ui); color: #f6f1eb; text-transform: uppercase }
 .pe-cards { position: absolute; left: 74px; top: 795px; display: flex; gap: 17px }
-.pe-card { position: relative; width: 430px; height: 200px; box-sizing: border-box; padding: 24px; cursor: pointer;
-  box-shadow: inset 0 0 0 2px #454545; opacity: .6; transition: opacity .15s }
-.pe-card.is-focused, .pe-card:hover { opacity: 1 }
-/* Figma 1186:95136 card bg: group op .5 = fill #0b1018 + texture op .4 lighten */
-.pe-card__bg { position: absolute; inset: 2px; opacity: .5; isolation: isolate; pointer-events: none; z-index: -1 }
-.pe-card__bg::before, .pe-card__bg::after { content: ""; position: absolute; inset: 0 }
-.pe-card__bg::before { background: #0b1018 }
-.pe-card__bg::after { background: var(--tex-scratch) center/cover; opacity: .4; mix-blend-mode: lighten }
-.pe-card__t { display: block; font: 600 24px/24px var(--font-ui); color: #f6f1eb; text-transform: uppercase; letter-spacing: .02em }
-.pe-card__b { margin: 10px 0 0; font: 600 16px/20px var(--font-ui); color: #acacbb; text-transform: uppercase }
+/* Edit menu cards use Mode Card · Figma 1184:135736. The art is clipped to the card. */
+.pe-card.mode-card { position: relative; flex: none; cursor: pointer }
+.pe-card .mode-card__title { min-height: 62.4px }
+.pe-card .mode-card__sub { max-width: 352px }
+.pe-card .mode-card__fx { z-index: -1 }
+.pe-card__art {
+  position: absolute; left: 290px; top: -21px; height: 239px;
+  background: #0c0e0d; opacity: 0; mix-blend-mode: hard-light;
+  mask: var(--pe-art) 0 0/100% 100% no-repeat;
+}
+.pe-card--layout .pe-card__art { --pe-art: url(../assets/img/profile/edit/icon-layout.svg); width: 233.6px }
+.pe-card--manage .pe-card__art { --pe-art: url(../assets/img/profile/edit/icon-manage.svg); width: 225.6px }
+.pe-card:is(body.input-mouse :hover, body:not(.input-mouse) .is-focused) .pe-card__art {
+  opacity: .7;
+  animation: pe-art-strike .26s linear both;
+}
+@keyframes pe-art-strike {
+  0% { opacity: 0; transform: translateX(160px) skewX(-14deg); filter: blur(12px) }
+  35% { opacity: .5; transform: translateX(102px) skewX(-11deg); filter: blur(8px) }
+  75% { opacity: .7; transform: none; filter: blur(1px) }
+  100% { opacity: .7; transform: none; filter: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-card:is(body.input-mouse :hover, body:not(.input-mouse) .is-focused) .pe-card__art { animation: none }
+}
+.pe-card .mode-card__fist { display: none }
 .pe-card__stats { position: absolute; left: 24px; right: 24px; top: 144px; display: flex; gap: 24px }
 .pe-card__stats span { display: flex; flex-direction: column; gap: 6px; font: 600 16px/16px var(--font-ui); color: #f6f1eb; text-transform: uppercase; white-space: nowrap }
 .pe-card__stats small { font: 600 12px/12px var(--font-ui); color: #8a8d99; letter-spacing: .04em }
@@ -156,8 +172,8 @@
 .pe-list .fz-act small { text-transform: uppercase }
 @keyframes pe-up { from { opacity: 0; transform: translateY(24px) } }
 .pl.fx-pe :is(.pe-scrim, .pe-head) { animation: pl-fade .22s ease-out both }
-.pl.fx-pe :is(.pe-card, .pe-list .fz-act) { animation: pe-up .28s cubic-bezier(.2, .8, .2, 1) both }
-.pl.fx-pe .pe-card:nth-child(2), .pl.fx-pe .pe-list .fz-act:nth-child(2) { animation-delay: 40ms }
+.pl.fx-pe .pe-list .fz-act { animation: pe-up .28s cubic-bezier(.2, .8, .2, 1) both }
+.pl.fx-pe .pe-list .fz-act:nth-child(2) { animation-delay: 40ms }
 .pl.fx-pe .pe-list .fz-act:nth-child(3) { animation-delay: 80ms }
 .pl.fx-pe .pe-list .fz-act:nth-child(4) { animation-delay: 120ms }
 

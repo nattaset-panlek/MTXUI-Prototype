@@ -73,7 +73,8 @@
     sec.innerHTML = `<h3 class="dev-sec__title">Player HUD style</h3>
       <label>HUD + profile card E/S/R <select id="hudStyle">${STYLES.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>
       <p class="dev-note">Figma 301:43473 + 306:44800. Style 10: hover the HUD / card levels to expand. Saved in this browser.</p>
-      <label>Wallet (every page) <select id="walletStyle"><option value="current">Current (prototype)</option><option value="blocks">Blocks (dark tiles)</option></select></label>`;
+      <label>Wallet (every page) <select id="walletStyle"><option value="blocks">New (Minimal Blocks)</option><option value="current">Original (Legacy bar)</option></select></label>
+      <label>Currency icons <select id="currencyIcons"><option value="new">New (Emblems)</option><option value="original">Original (Legacy)</option></select></label>`;
     host.insertBefore(sec, host.firstChild);
     const sel = sec.querySelector("#hudStyle");
     sel.value = get();
@@ -87,23 +88,68 @@
       setWallet(ws.value);
       window.MTX?.api?.toast?.(`Wallet: ${ws.selectedOptions[0].text}`);
     });
+    const ci = sec.querySelector("#currencyIcons");
+    ci.value = getIcons();
+    ci.addEventListener("change", () => {
+      setIcons(ci.value);
+      window.MTX?.api?.toast?.(`Currency icons: ${ci.selectedOptions[0].text}`);
+    });
   }
 
-  // Wallet style: "current" (default) or "blocks"; independent of the HUD style. localStorage "mtx.walletStyle".
+  // Wallet style: "blocks" (Minimal Blocks, default 2026-12-14) or "current" (legacy bar). localStorage "mtx.walletStyle".
   const WKEY = "mtx.walletStyle";
-  const getWallet = () => { try { return localStorage.getItem(WKEY) === "blocks" ? "blocks" : "current"; } catch (e) { return "current"; } };
+  const getWallet = () => { try { return localStorage.getItem(WKEY) === "current" ? "current" : "blocks"; } catch (e) { return "blocks"; } };
   function setWallet(v) {
-    v = v === "blocks" ? "blocks" : "current";
+    v = v === "current" ? "current" : "blocks";
     try { localStorage.setItem(WKEY, v); } catch (e) {}
     if (v === "blocks") document.documentElement.dataset.walletStyle = v; else delete document.documentElement.dataset.walletStyle;
   }
 
-  window.MTX_HUD_STYLE = { STYLES, get, set, enhance, getWallet, setWallet };
+  // Currency icons: "new" (emblems, default 2026-12-14) or "original" (legacy 15px icons). localStorage "mtx.currencyIcons".
+  const IKEY = "mtx.currencyIcons";
+  const ICON_MAP = {
+    credit: { new: ["mtx/assets/svg/icon-credit.svg?v=2", 20, 20], original: ["mtx/assets/svg/icon-credit-orig.svg", 15, 15] },
+    money:  { new: ["mtx/assets/svg/icon-money.svg?v=2",  20, 20], original: ["mtx/assets/svg/icon-money-orig.svg",  16, 9]  },
+    rpoint: { new: ["mtx/assets/svg/icon-rpoint.svg?v=2", 20, 20], original: ["mtx/assets/svg/icon-rpoint-orig.svg", 15, 15] },
+  };
+  const getIcons = () => { try { return localStorage.getItem(IKEY) === "original" ? "original" : "new"; } catch (e) { return "new"; } };
+  function applyIcons(v) {
+    const mode = v === "original" ? "original" : "new";
+    if (mode === "original") document.documentElement.dataset.currencyIcons = "original";
+    else delete document.documentElement.dataset.currencyIcons;
+    const swap = root => {
+      root.querySelectorAll('img[src*="icon-credit"], img[src*="icon-money"], img[src*="icon-rpoint"]').forEach(img => {
+        const src = img.getAttribute("src") || "";
+        if (src.includes("icon-credit-dark")) return;
+        const k = src.includes("icon-credit") ? "credit" : src.includes("icon-money") ? "money" : "rpoint";
+        const [url, w, h] = ICON_MAP[k][mode];
+        if (img.getAttribute("src") !== url) img.setAttribute("src", url);
+        img.setAttribute("width", String(w));
+        img.setAttribute("height", String(h));
+      });
+    };
+    swap(document);
+    const tpl = document.getElementById("tpl-player-hud");
+    if (tpl?.content) swap(tpl.content);
+  }
+  function setIcons(v) {
+    v = v === "original" ? "original" : "new";
+    try { localStorage.setItem(IKEY, v); } catch (e) {}
+    applyIcons(v);
+    const ci = document.getElementById("currencyIcons");
+    if (ci) ci.value = v;
+  }
+
+  window.MTX_HUD_STYLE = { STYLES, get, set, enhance, getWallet, setWallet, getIcons, setIcons };
   setWallet(getWallet());
   const boot = () => {
     apply(get());
+    applyIcons(getIcons());
     mountDev();
-    window.MTX_PLAYER?.on?.(() => { if (get() !== "current") enhance(); });
+    window.MTX_PLAYER?.on?.(() => {
+      if (get() !== "current") enhance();
+      if (getIcons() === "original") applyIcons("original");
+    });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(boot, 0));
   else setTimeout(boot, 0);

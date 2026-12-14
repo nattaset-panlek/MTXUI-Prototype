@@ -139,6 +139,10 @@
   const stack = [], remembered = {};
   let cur = null, focused = null, started = false;
   const navs = () => $$("[data-nav]", screens[cur]).filter(el => el.offsetParent !== null || el.getClientRects().length);
+  // Dev "Skip locked" gates the Style Hub Reward card and the Rewards tab in Store.
+  const lockSkip = () => store.get("navSkipLocked", "on") !== "off";
+  const isSkipNav = el => !!el && lockSkip() && !!el.matches?.("#s-mastery .tab-card.is-locked");
+  window.MTX_NAV_LOCK = { skip: lockSkip, isSkip: isSkipNav, show: () => store.get("showLocked", "on") !== "off" };
 
   //#region [Match Find in the background]
   // Ultimate Fight = career and every page opened on top of it (career is in the history stack).
@@ -189,7 +193,11 @@
     if (changed) window.MTX_UI?.motion?.enter(s);   // after enter() has built the screen's rows
     const want = (!push && remembered[key]) || s.dataset.first;
     if (window.MTX_POINTER?.noPreselect(s)) setFocus(null);   // data-pointer="none" + mouse: nothing selected on entry (components/pointer-input.js)
-    else setFocus($(`[data-nav][data-id="${want}"]`, s) || navs()[0]);
+    else {
+      let el = $(`[data-nav][data-id="${want}"]`, s) || navs()[0];
+      if (isSkipNav(el)) el = navs().find(n => !isSkipNav(n)) || el;
+      setFocus(el);
+    }
     // screens build their rows in enter(): refresh the navigation editor once they exist
     if (wireMode) requestAnimationFrame(() => { updateWireHandles(); renderWires(); });
   }
@@ -201,6 +209,7 @@
     stack.pop(); show(stack[stack.length - 1], false);
   }
   function setFocus(el) {
+    if (isSkipNav(el)) return;   // Dev "Skip locked": a locked Reward card never takes focus (mouse paths included)
     if (focused) focused.classList.remove("is-focused");
     focused = el || null;
     if (el) el.classList.add("is-focused");
@@ -210,7 +219,8 @@
   function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
   function move(dir) {
     if (!focused) { setFocus($(`[data-nav][data-id="${screens[cur].dataset.first}"]`, screens[cur]) || navs()[0]); return; }   // nothing focused (mouse entry): the first press lands on data-first
-    const t = navTarget(focused, dir);
+    let t = navTarget(focused, dir);
+    for (let i = 0; t && isSkipNav(t) && i < 40; i++) t = navTarget(t, dir);   // pass over locked cards, same direction
     if (t) setFocus(t);
   }
 
@@ -566,6 +576,7 @@
     // click on empty space (user 2026-11-26): data-pointer="none" screens drop the selection and its focus ring
     if (!el && window.MTX_POINTER?.clearsOnEmptyClick(screens[cur]) && screens[cur].contains(e.target)) { setFocus(null); return; }
     if (!el || !screens[cur].contains(el)) return;
+    if (isSkipNav(el)) return;   // locked card: no focus, no action while Skip locked is on
     if (navHeld) { navHeld = false; return; }   // that press was a hold, handled on pointerdown / up
     setDevice("kb"); logIn("Click");
     if (focused !== el) setFocus(el);
@@ -782,6 +793,9 @@
       // R-stick: analog scroll for a list that asks for it (MTX_UI.rStickScroll, set while e.g. the Simulate Day Result is open)
       const ry = gp.axes[3] || 0;
       if (Math.abs(ry) > .2) window.MTX_UI?.rStickScroll?.(ry);
+      // R-stick X: turn a model that asks for it (MTX_UI.rStickRotate, Customize Character)
+      const rx = gp.axes[2] || 0;
+      if (Math.abs(rx) > .2) window.MTX_UI?.rStickRotate?.(rx);
     }
     requestAnimationFrame(loop);
   }
@@ -931,6 +945,27 @@
   $("#ratio").addEventListener("change", e => { setRatio(e.target.value); toast("Ratio " + e.target.value); });
   $("#device").value = deviceLock;
   $("#device").addEventListener("change", e => { deviceLock = e.target.value; store.set("device", deviceLock); setDevice(deviceLock === "auto" ? device : deviceLock); });
+  const skipLockedEl = $("#navSkipLocked"), showLockedEl = $("#showLocked");
+  const refocusOffLocked = () => { if (focused && (isSkipNav(focused) || focused.offsetParent === null)) setFocus(navs().find(n => !isSkipNav(n)) || null); };
+  if (skipLockedEl) {
+    skipLockedEl.checked = lockSkip();
+    skipLockedEl.addEventListener("change", () => {
+      store.set("navSkipLocked", skipLockedEl.checked ? "on" : "off");
+      window.MTX_STORE_TABS?.syncLocks();
+      refocusOffLocked();
+      toast(`Skip locked: ${skipLockedEl.checked ? "on" : "off"}`);
+    });
+  }
+  if (showLockedEl) {
+    showLockedEl.checked = window.MTX_NAV_LOCK.show();
+    document.body.classList.toggle("hide-locked", !showLockedEl.checked);
+    showLockedEl.addEventListener("change", () => {
+      store.set("showLocked", showLockedEl.checked ? "on" : "off");
+      document.body.classList.toggle("hide-locked", !showLockedEl.checked);
+      refocusOffLocked();
+      toast(`Locked rewards: ${showLockedEl.checked ? "shown" : "hidden"}`);
+    });
+  }
   $("#showMap").addEventListener("change", e => {
     document.body.classList.toggle("show-map", e.target.checked);
     document.body.classList.toggle("show-layers", e.target.checked);

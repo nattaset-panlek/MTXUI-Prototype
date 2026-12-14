@@ -18,9 +18,6 @@
   const DIV_RP = 50, TIER_RP = 250;
   const ROMAN = ["V", "IV", "III", "II", "I"];   // division index 0 (lowest) .. 4 (highest)
 
-  // one server per zone (no global board, no country column)
-  const SERVER = "Thailand";
-  const TOTAL = 15880;                           // ranked fighters on this server this season
   const YOU = "SX.MTX";
 
   // ---- fighters (deterministic demo data) ----
@@ -64,19 +61,18 @@
   addFighter(YOU, 612, 1284, ["24-6-1", 17]);
 
   // Personal: everyone in the player's rank (same tier + division) on this server, ordered by RP
-  const PERSONAL = [YOU];
-  for (let i = 0; i < 23; i++) PERSONAL.push(addFighter(makeName(), 600 + Math.floor(rnd() * 50), 0));
-  PERSONAL.sort((a, b) => FIGHTERS[b][0] - FIGHTERS[a][0]);
-  PERSONAL.forEach((n, i) => { if (n !== YOU) FIGHTERS[n][3] = 1180 + i * 9; });
+  const personal = Array.from({ length: 23 }, () => addFighter(makeName(), 600 + Math.floor(rnd() * 50), 0));
+  personal.sort((a, b) => FIGHTERS[b][0] - FIGHTERS[a][0]);
+  personal.forEach((name, i) => { FIGHTERS[name][3] = 1180 + i * 9; });
 
   // Friends: mixed ranks, ordered by RP (two of them already Champion Rank)
   const FRIENDS = [YOU, TOP[1], TOP[12], addFighter(makeName(), 905, 3120), addFighter(makeName(), 488, 6904), addFighter(makeName(), 371, 9402), addFighter(makeName(), 140, 13377)]
     .sort((a, b) => FIGHTERS[b][0] - FIGHTERS[a][0]);
 
   const BOARDS = {
-    personal: { label: "Personal", rows: PERSONAL, local: true },
+    personal: { label: "Personal" },
     top: { label: "Top Rank", rows: TOP },
-    friends: { label: "Friends", rows: FRIENDS, local: true }
+    friends: { label: "Friends", rows: FRIENDS }
   };
   const ORDER = ["personal", "top", "friends"];
   const MEDAL = ["is-gold", "is-silver", "is-bronze"];
@@ -99,44 +95,53 @@
       label: `${tier.label} ${ROMAN[d]}`,
       img: `${tier.badge}-${Math.min(4, d + 1)}`,
       p: (rp - start) / (end - start),
+      targetRp: end,
       next: `${fmt(end - rp)} RP to ${nextLabel}`
     };
+  }
+
+  function seasonRank(name, rp, fallback) {
+    if (rp < CHAMPION.min) return fallback;
+    return 1 + TOP.filter(other => other !== name && FIGHTERS[other][0] > rp).length
+      + Number(name !== YOU && FIGHTERS[YOU][0] > rp);
   }
 
   const badge = r => `mtx/assets/img/badges/${r.img}.webp`;
 
   function rowHtml(name, pos) {
-    const [rp, record, ko] = FIGHTERS[name];
-    const r = rankOf(rp);
+    const [rp, record, ko, season] = FIGHTERS[name];
+    const rank = rankOf(rp);
     const you = name === YOU;
-    const medal = board === "top" && pos <= 3 ? ` ${MEDAL[pos - 1]}` : "";
-    return `<a class="lb-row focus-ring${medal}${you ? " is-you" : ""}" data-nav data-id="${you ? "lbYou" : "lb" + pos}" data-fn="openFighter"
-        data-name="${esc(name)}" aria-label="Rank ${fmt(pos)}, ${esc(name)}, ${r.label}, record ${record}, ${ko} KO, ${fmt(rp)} RP">
-        <span class="lb-row__rank">${fmt(pos)}</span>
-        <img class="lb-row__avatar" src="mtx/assets/img/avatar.webp" alt="">
-        <span class="lb-row__name">${esc(name)}${you ? "&nbsp;&nbsp;(You)" : ""}</span>
-        <img class="lb-row__badge" src="${badge(r)}" alt="">
-        <span class="lb-row__tier">${r.label}</span>
-        <span class="lb-row__record">${record}</span>
-        <span class="lb-row__ko">${ko}</span>
-        <span class="lb-row__elo">${fmt(rp)}</span>
-      </a>`;
+    const position = you && board === "personal" ? seasonRank(name, rp, season) : pos;
+    const medal = !you && board !== "friends" && pos <= 3 ? " " + MEDAL[pos - 1] : "";
+    return `<a class="lb-row lb-ranking focus-ring${medal}${you ? " is-you" : ""}" role="button" data-nav data-id="${you ? "lbYou" : "lb" + pos}" data-fn="openFighter" data-name="${esc(name)}">
+      <span class="lb-ranking__position"><b class="lb-ranking__number">${fmt(position)}</b>${you ? '<small class="lb-ranking__you" data-no-scratch>You</small>' : ""}</span>
+      <i class="lb-ranking__art" aria-hidden="true"></i>
+      <img class="lb-ranking__badge" src="${badge(rank)}" alt="">
+      <span class="lb-ranking__fighter"><b>${esc(name)}</b><small>${rank.label}</small></span>
+      <span class="lb-ranking__stat"><small>Record</small><b>${record}</b></span>
+      <span class="lb-ranking__stat"><small>KO wins</small><b>${ko}</b></span>
+      <span class="lb-ranking__rp"><b>${fmt(rp)}</b><small>Rank points</small></span>
+    </a>`;
   }
   //#endregion
 
   //#region [Render]
   function render() {
     if (window.MTX_PLAYER) FIGHTERS[YOU][0] = window.MTX_PLAYER.get().rp;   // the player's RP lives in the player store
-    const b = BOARDS[board];
+    const ownRank = rankOf(FIGHTERS[YOU][0]);
+    const entries = board === "personal"
+      ? Object.keys(FIGHTERS).filter(name => name !== YOU && rankOf(FIGHTERS[name][0]).label === ownRank.label)
+      : BOARDS[board].rows;
+    const ranked = (board === "top" ? [...entries, YOU] : [...entries]).sort((a, b) => FIGHTERS[b][0] - FIGHTERS[a][0]);
     const rows = api.bind("lbRows");
-    // Personal / Friends: position inside that list; Top Rank: server season rank 1-100 (the player is not pinned)
-    if (rows) {
-      rows.innerHTML = b.rows.map((n, i) => rowHtml(n, i + 1)).join("");
-      rows.scrollTop = 0;
-    }
-    syncScrollbar();
     const pinned = api.bind("lbPinned");
-    if (pinned) { pinned.hidden = true; pinned.innerHTML = ""; }
+    pinned.hidden = board !== "personal";
+    pinned.innerHTML = pinned.hidden ? "" : rowHtml(YOU, 0);
+    rows.classList.toggle("has-pinned", !pinned.hidden);
+    rows.innerHTML = ranked.slice(0, board === "top" ? 100 : ranked.length).map((name, i) => rowHtml(name, i + 1)).join("");
+    rows.scrollTop = 0;
+    syncScrollbar();
     api.$$("#s-leaderboard [data-lb-tab]").forEach(t => {
       const on = t.dataset.lbTab === board;
       t.classList.toggle("is-active", on);
@@ -159,7 +164,7 @@
   // scrollbar beside the list (the Quests one): thumb size = visible share, position = scroll position;
   // hidden when everything fits
   function syncScrollbar() {
-    window.MTX_UI.syncScrollbar(api.bind("lbRows"), api.bind("lbScroll"), { thumb: api.bind("lbThumb") });
+    window.MTX_UI.syncScrollbar(api.bind("lbRows"), api.bind("lbScroll"), { thumb: api.bind("lbThumb"), top: -7, height: 772 });
   }
 
   // left panel: the focused fighter (your own standing unless another row is focused)
@@ -169,37 +174,18 @@
     const [rp, record, ko, season] = f;
     const r = rankOf(rp);
     const [w, l, d] = record.split("-").map(Number);
-    const you = name === YOU;
-    api.bind("lbHead").textContent = you ? "Your standing" : name;
     api.bind("lbBadge").src = badge(r);
-    fitTier(api.bind("lbTier"), r.label);
-    api.bind("lbElo").textContent = `${fmt(rp)} RP`;
-    api.bind("lbBar").style.setProperty("--p", (Math.max(0, Math.min(1, r.p)) * 100).toFixed(1) + "%");
-    // Champion Rank: the bar turns into the RP number
-    api.$("#s-leaderboard .lb-you").classList.toggle("is-champion", !!r.champion);
-    // Champion Rank shows only "{points} RP" where the bar was (no "next" line)
-    api.bind("lbRp").textContent = `${fmt(rp)} RP`;
-    api.bind("lbNext").textContent = r.champion ? "" : r.next;
-    api.bind("lbRank").textContent = "#" + fmt(season);
-    const pct = season / TOTAL * 100;
-    api.bind("lbTop").textContent = `Top ${pct < 1 ? Math.max(.1, pct).toFixed(1) : Math.round(pct)}%`;
-    api.bind("lbLocal").textContent = `In ${SERVER}`;
+    api.bind("lbTier").textContent = r.label;
+    api.bind("lbRank").textContent = fmt(seasonRank(name, rp, season)).padStart(2, "0");
+    api.bind("lbProgress").hidden = !!r.champion;
+    api.bind("lbMax").hidden = !r.champion;
+    api.bind("lbElo").textContent = fmt(rp);
+    api.bind("lbBar").style.setProperty("--p", Math.max(0, Math.min(1, r.p)) * 100 + "%");
+    api.bind("lbRp").textContent = fmt(rp);
+    api.bind("lbNext").textContent = r.champion ? "" : fmt(r.targetRp);
     api.bind("lbRecord").textContent = record;
     api.bind("lbKo").textContent = ko;
     api.bind("lbWin").textContent = Math.round(w / (w + l + d) * 100) + "%";
-    api.$("#s-leaderboard .lb-you").classList.toggle("is-other", !you);
-  }
-
-  // rank name: auto-size so it never takes more than 2 lines (34 px down to 20 px)
-  function fitTier(el, text) {
-    el.textContent = text;
-    let size = 34;
-    el.style.fontSize = size + "px";
-    const max = () => Math.round(2 * size * 0.92) + 2;
-    while (el.offsetHeight > max() && size > 20) {
-      size -= 1;
-      el.style.fontSize = size + "px";
-    }
   }
 
   function setBoard(id, sound) {

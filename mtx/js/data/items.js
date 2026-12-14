@@ -123,6 +123,9 @@
       contents: [{ id: "r2_2" }, { id: "r2_1" }, { id: "r2_4" }, { id: "cash_bonus_2500" }] }),
     { id: "cash_pack", name: "Cash Bag", type: "Currency, +5,000 Cash", img: "coins", rarity: "normal", prices: [r(600)], qty: 5000, grantsCash: 5000 },
     mock("ticket_1", "Tournament Ticket", "Ticket, Stack 99", "svg/icon-ticket.svg", "standard", [cash(300)], { stack: 99, qty: 1 }),
+    // Character Customize Ticket (user 2026-12-11): Inventory > Consumables > Use opens Customize Character; one is used when the changes are saved
+    mock("ticket_customize", "Character Customize Ticket", "Ticket, Stack 99", "customize/preset-2", "rare", [cash(500)], { stack: 99, qty: 1,
+      desc: "Opens Customize Character to change your fighter's look. One ticket is used when you save the changes." }),
     mock("ticket_5", "Ticket Stack", "Ticket, 5 tickets", "svg/icon-ticket.svg", "rare", [cash(1300)], { stack: 99, qty: 5 }),
 
     // ---- Pack contents (not sold alone) ----

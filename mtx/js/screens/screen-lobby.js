@@ -3,7 +3,7 @@
    Modals: create · edit · find (lobby number) · pin (private lobby) · msg (message: incorrect PIN / not found / full)
      menu:    ↑ ↓ lobby · A join match · Y create lobby · RB find lobby · LB refresh · B back
      waiting: A / D (LS ← →) focus Red corner · Spectators · Blue corner · W / S (LS ↑ ↓) spectator slot (Spectators only)
-              A player actions (context menu, more for the host; an empty corner / spectator slot offers Switch) · X ready / unready · Y style preset (pick one of your presets)
+              A player actions (context menu, more for the host; an empty corner / spectator slot offers Switch) · A ready / unready on your card · Y style preset (pick one of your presets)
               Hold A start match (host, both ready)
               RB edit lobby (host) · F friends (invite from its player menu) · B leave lobby
      player menu: ↑ ↓ action · A confirm (Kick / Make host are held) · B close
@@ -107,7 +107,7 @@
     const right = side === "Blue", foc = S.zone === (right ? 2 : 0) ? " is-focused" : "", z = ` data-cl-zone="${right ? 2 : 0}"`;
     if (!f) return `<section class="cl-corner cl-corner--${side.toLowerCase()}${foc}"${z}><i class="cl-corner__shade"></i><i class="cl-corner__focus" aria-hidden="true"></i><p class="cl-corner__side">${side} corner</p>
       <h2 class="cl-corner__name is-empty">Waiting</h2><p class="cl-corner__title">Invite a friend or share lobby ${S.room.no}</p></section>`;
-    const dot = local ? `<span class="cl-ring${ready ? " is-ready" : ""}" data-cl-ring>${ready ? ico("check", "cl-ring__check") : G("x")}<i class="cl-hold" aria-hidden="true"></i></span>`
+    const dot = local ? `<span class="cl-ring${ready ? " is-ready" : ""}" data-cl-ring>${ready ? ico("check", "cl-ring__check") : G("a")}<i class="cl-hold" aria-hidden="true"></i></span>`
       : `<span class="cl-ring cl-ring--big${ready ? " is-ready" : ""}">${ready ? ico("check", "cl-ring__check") : ""}</span>`;
     const label = `<b class="${ready && !local ? "is-ready" : ""}">${ready ? "Ready" : local ? "Ready up" : "Not ready"}</b>`;
     const ring = right ? label + dot : dot + label;   // the ring sits on the outer edge (Figma)
@@ -184,13 +184,15 @@
 
   function waitingHtml() {
     const R = S.room, both = R.ready.me && R.ready.opp && R.opp, iAmHost = R.host === "me", m = !!S.modal;
-    const sel = ["ls", "Select"];
     // ready = locked in: the only key left is Unready (nothing else can be pressed until you unready)
-    // data/hints.js lobby.room*: the set by state, + the selection key of the focused zone (sel)
+    // The available hints follow the focused player or seat.
     const set = R.ready.me && !S.menu ? "lobby.room.ready" : S.menu ? "lobby.room.menu" : R.side === "spec" ? "lobby.room.spec" : iAmHost ? "lobby.room.host" : "lobby.room";
-    const patch = set === "lobby.room.ready" || set === "lobby.room.menu" ? null
-      : { [sel[0]]: sel[1], ...(set === "lobby.room.spec" ? (iAmHost ? { rb: "Edit" } : {}) : { x: R.ready.me ? "Unready" : "Ready" }) };
-    const keys = window.MTX_UI.hintSet(set, patch);   // spectating: no ready / preset / start
+    const t = target(), onMe = t.kind === "me" && R.side !== "spec";
+    const actionHint = onMe ? (presets().some(p => p.set) ? [["y", "Preset"]] : [])
+      : playerActions(t).length ? [["a", "Actions"]] : [];
+    const keys = S.menu ? window.MTX_UI.hintSet(set)
+      : R.ready.me ? (iAmHost && both ? [["b", "Unready"]] : [["a", "Unready"]])   // host + both ready: A is the Start CTA
+      : [["b", "Leave"], ...actionHint, ...(iAmHost ? [["rb", "Edit"]] : [])];
     const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title };
     const seat = (label, c) => R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
     return `<h1 class="page-title tex-text cl-title">Lobby</h1>
@@ -532,7 +534,7 @@
       return;
     }
     if (B.me) return;   // ready: locked in until the match starts
-    if (a === "x") return holdFor("x", "[data-cl-ring]", "ready up", () => { B.me = true; sbCheckFinal(); rumble(60, .3); render(); });
+    if (a === "a") return holdFor("a", "[data-cl-ring]", "ready up", () => { B.me = true; sbCheckFinal(); rumble(60, .3); render(); });
     if (a === "y") { B.draft = B.style; B.detail = true; rumble(40, .2); return render(); }
   }
   function leaveRoom() { clearTimeout(S.joinT); clearInterval(S.tick); S.room = null; S.view = "menu"; S.act = 0; S.modal = null; S.menu = null; if (window.MTX_LOBBY) window.MTX_LOBBY.in = false; render(); }
@@ -607,7 +609,7 @@
       const R = S.room;
       if (a === "lt" && !S.menu && R.type === "private") { S.pinShown = !S.pinShown; rumble(20, .1); return render(); }   // works while Ready too
       if ((a === "a" || a === "menu") && !S.menu && R.host === "me" && R.opp && R.ready.me && R.ready.opp) return holdFor(a, '.cl-start [data-cl-btn="a"]', "start the match", startCountdown);
-      if (R.ready.me && !S.menu && a !== "x") { rumble(30, .1); return; }   // ready: locked until Unready (X)
+      if (R.ready.me && !S.menu) { if (a === "a" || a === "back") { R.ready.me = false; rumble(40, .2); return render(); } rumble(30, .1); return; }   // ready: locked; A / B = Unready
       if (S.menu) {   // player menu open: it has the keys
         const t = target(), acts = playerActions(t);
         if (a === "back") { S.menu = null; return render(); }
@@ -621,16 +623,16 @@
         if (S.zone !== 1) return;
         const i = Math.max(0, Math.min(SPEC_MAX - 1, S.spec + (a === "up" ? -1 : 1))); if (i !== S.spec) { S.spec = i; rumble(20, .1); render(); } return;
       }
+      if (a === "a" && target().kind === "me" && R.side !== "spec") {   // A on your own card = Ready (was X)
+        R.ready.me = true; rumble(60, .3); render();
+        // in someone else's lobby the host starts the match once both are ready (simulated)
+        if (R.host !== "me" && R.ready.opp) { toast(`${OPP.name} is starting the match`); setTimeout(() => { if (S.view === "waiting" && R.ready.me) startCountdown(); }, 1500); }
+        return;
+      }
       if (a === "a") { const acts = playerActions(target()); if (!acts.length) { rumble(80, .2); return toast("No actions here"); } S.menu = { act: 0 }; rumble(50, .25); return render(); }
       if (a === "back") return openModal(msg("Leave lobby?", R.guest ? "You will leave this lobby and go back to the lobby list." : "You are the host. Leaving closes this lobby for everyone in it.",
         "Leave", "Stay", leaveRoom, () => closeModal()));   // a confirm modal, one press (no hold)
-      if (R.side === "spec" && (a === "x" || a === "y")) { rumble(30, .1); return toast("Switch to a corner to fight"); }
-      if (a === "x") {   // one press
-        R.ready.me = !R.ready.me; rumble(60, .3); render();
-        // in someone else's lobby the host starts the match once both are ready (simulated)
-        if (R.host !== "me" && R.ready.me && R.ready.opp) { toast(`${OPP.name} is starting the match`); setTimeout(() => { if (S.view === "waiting" && R.ready.me) startCountdown(); }, 1500); }
-        return;
-      }
+      if (R.side === "spec" && a === "y") { rumble(30, .1); return toast("Switch to a corner to fight"); }
       if (a === "view") return window.MTX_FRIENDS?.open?.();   // F / Select: Friends over the lobby; Invite is in its player menu
       if (a === "y") { if (!presets().some(p => p.set)) return toast("No style preset yet create one in Character Customization"); return openModal(presetModal()); }
       if (R.host !== "me") return;
@@ -653,6 +655,9 @@
   function syncList() {
     const box = root.querySelector(".cl-rows"), em = root.querySelector(".cl-scroll em"); if (!box || !em) return;
     S.scroll = box.scrollTop;
+    window.MTX_UI?.watchScrollbar?.(box, syncList);   // re-check the show rule when the list changes
+    em.parentElement.hidden = box.scrollHeight - box.clientHeight <= 1;   // shown only while the list overflows
+    if (em.parentElement.hidden) return;
     const track = em.parentElement.clientHeight, h = track * box.clientHeight / box.scrollHeight;
     em.style.height = h + "px"; em.style.top = (track - h) * box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight) + "px";
   }
@@ -702,8 +707,8 @@
     root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", "Custom Lobby");
     document.getElementById("stage").appendChild(root);
     // Standby: Ready is a hold, so it follows the mouse button
-    root.addEventListener("pointerdown", e => { if (e.button === 0 && S.view === "standby" && !S.sb?.detail && e.target.closest("[data-cl-ring]")) input("x"); });
-    addEventListener("pointerup", () => { if (S.view === "standby") release("x"); });
+    root.addEventListener("pointerdown", e => { if (e.button === 0 && S.view === "standby" && !S.sb?.detail && e.target.closest("[data-cl-ring]")) input("a"); });
+    addEventListener("pointerup", () => { if (S.view === "standby") release("a"); });
     root.addEventListener("click", e => {
       if (S.modal?.vk) {   // mouse: click a key; everything behind the keyboard is covered
         const k = e.target.closest("[data-vk-r]");
@@ -719,7 +724,7 @@
       const pp = e.target.closest("[data-cl-pp]"); if (pp && S.modal?.type === "preset") { S.modal.focus = +pp.dataset.clPp; render(); return input("a"); }
       if (S.view === "waiting" && !S.modal) {
         const sp = e.target.closest("[data-cl-spec]"), zn = e.target.closest("[data-cl-zone]");
-        if (e.target.closest("[data-cl-ring]")) return input("x");   // one click readies / unreadies
+        if (e.target.closest("[data-cl-ring]")) { const R = S.room; if (R.ready.me) return input("back"); S.zone = R.side === "blue" ? 2 : 0; S.menu = null; return input("a"); }   // one click readies / unreadies
         if (sp) { S.zone = 1; S.spec = +sp.dataset.clSpec; S.menu = null; render(); return input("a"); }
         if (zn) { S.zone = +zn.dataset.clZone; S.menu = null; render(); return input("a"); }
       }

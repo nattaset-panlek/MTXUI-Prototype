@@ -23,14 +23,12 @@
   // role / sponsor focus -> track (Track Badge E / S / R). Money has no track in Figma: placeholder "$" badge, green chip.
   const TRACK = { "Match Analyst": "e", "Fight Tactician": "s", "Media Expert": "r", "Business Planner": "m", EXP: "e", SXP: "s", RXP: "r", Money: "m" };
   const TIER_NAME = ["", "Normal", "Standard", "Rare", "Epic", "Legendary"];
-  // Manager portraits (2026-12-08): MTX_Managers_MGR_001-112 PNGs (1792 x 2240) -> mtx/assets/img/managers/MGR_001.webp
+  // Manager portraits (2026-12-14): MTX_Managers_v4_GameStyle PNGs (1856 x 2304, cover-cropped) -> mtx/assets/img/managers/MGR_001.webp
   // (672 x 840 = 2x the 336 x 406 photo box). Id MGR_1 -> MGR_001.webp. A missing file falls back to the placeholder (onerror).
-  // PHOTO_CROP: portraits where the person is small get a zoomed crop (2026-12-08): [face x %, face y %, zoom] of the image.
-  // It becomes object-view-box: inset(...) with the face in the upper third of the photo box; the rest show the whole image.
+  // PHOTO_CROP: [face x %, face y %, zoom] zoomed crop for portraits where the person is small -> object-view-box: inset(...).
+  // v4 set: every portrait is waist-up, so none needs a crop (the 2026-12-08 list was for the old art and would cut the name strip).
   const MGR_PHOTO_COUNT = 112;
-  const PHOTO_CROP = {   // small-person portraits (13, picked from contact sheets)
-    MGR_28: [63, 13, 1.25], MGR_50: [37, 14, 1.2], MGR_54: [42, 11, 1.25], MGR_56: [40, 10, 1.25], MGR_57: [40, 10, 1.3], MGR_74: [46, 10, 1.35], MGR_75: [32, 9, 1.2], MGR_81: [35, 11, 1.3], MGR_82: [30, 11, 1.35], MGR_86: [40, 11, 1.25], MGR_90: [40, 16, 1.3], MGR_94: [42, 9, 1.35], MGR_97: [36, 10, 1.3]
-  };
+  const PHOTO_CROP = {};
   function photoCropStyle(id) {
     const c = PHOTO_CROP[id];
     if (!c) return "";
@@ -39,8 +37,18 @@
     const p = v => `${(v * 100).toFixed(2)}%`;
     return `object-view-box:inset(${p(t)} ${p(1 - l - s)} ${p(1 - t - s)} ${p(l)})`;
   }
-  const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp` : ""; };
-  const LOGOS = { SPN_13: IMG + "sponsor-bronto.webp", SPN_2: SVG + "sponsor-beefybuff.svg", SPN_4: SVG + "sponsor-arken.svg", SPN_5: SVG + "sponsor-primehook.svg" };
+  const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp?v=v4` : ""; };   // ?v: art set version (v4 GameStyle 2026-12-14)
+  const LOGOS = {
+    SPN_2: SVG + "sponsor-beefybuff.svg",
+    SPN_3: SVG + "sponsor-kronix.svg",
+    SPN_4: SVG + "sponsor-arken.svg",
+    SPN_5: SVG + "sponsor-primehook.svg",
+    SPN_6: SVG + "sponsor-stryke.svg",
+    SPN_8: SVG + "sponsor-horizon.svg",
+    SPN_10: SVG + "sponsor-vrtx.svg",
+    SPN_12: SVG + "sponsor-thaipride.svg",
+    SPN_13: IMG + "sponsor-bronto.webp",
+  };
   const PH_PHOTO = IMG + "manager-thanong.webp", PH_LOGO = IMG + "sponsor-bronto.webp";
 
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

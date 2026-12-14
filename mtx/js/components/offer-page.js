@@ -13,8 +13,8 @@
                                  ("ELevel >= 8"); a stat left out passes. No player = no requirement check.
        tier: 1-5, level: 0-n }   sponsor contract: fixed tier / level index (default: a random tier the player
                                  meets, level 1-3)
-   Input: Move picks a card, A = Choose -> confirm dialog, Y = Flip, X = Decline (dialog), B = Back (decline dialog).
-   Hint bar: B Back / X Decline only (Y Flip lives under the cards, user 2026-12-01).
+   Input: Move picks a card, A = Choose -> confirm dialog, Y = Flip, B = Decline (dialog); X does nothing (user 2026-12-11).
+   Hint bar: B Decline only (Y Flip lives under the cards, user 2026-12-01).
    Motion: transition in on open (after the roll), out after Choose / Decline; input is ignored while it plays out.
    Pad / keyboard: the A Choose / Y Flip keys show under the selected card. Mouse: hover picks, click opens the confirm
    dialog, right click flips (hint bar items are clickable too). */
@@ -193,7 +193,7 @@
     const handleNav = dir => { if (leaving) return true; const d = { left: -1, right: 1 }[dir]; if (d) { focus(index + d); api.rumble(30, 0.15); } return true; };
     const handleConfirm = () => { if (leaving) return true; if (cards.length) { if (!hold?.active) api.toast("Hold to choose"); } else askDecline(); return true; };
     const handleCancel = () => { cancelHold(); askDecline(); return true; };
-    const handleAux = btn => { if (leaving) return true; if (btn === "y") flip(); else if (btn === "x" && cards.length) askDecline(); return true; };
+    const handleAux = btn => { if (leaving) return true; if (btn === "y") flip(); return true; };
 
     function bind() {
       const box = api.$("#offerCards");

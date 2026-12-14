@@ -1,12 +1,7 @@
 (function () {
   window.MTX_SCREENS = window.MTX_SCREENS || {};
 
-  /* Match History (Figma 216:633). Opened from the Profile page of Character Customization (Menu / F, or the
-     "Match history" button under the stats); Back returns to that Profile page.
-     Rows: Result | Opponent (+ style) | Mode (Ranked, Career Tournament, Quick Fight ...) | Condition | Score (judges' total) | Damage dealt | RP.
-     The left panel shows the focused match. Tabs (Q / E, LT / RT): All / Rank / Casual; Casual fights give no RP.
-     Rank fights started from Career (Next Fight) are added on top of the demo history; only the 20 most recent
-     matches are kept (saved in mtx.mtx_match_history). */
+  /* Match History displays the latest 20 results. Select a row to open Match Detail. */
 
   //#region [Variables/Fields]
   let api = null;
@@ -15,6 +10,7 @@
 
   const TABS = ["all", "rank", "casual"];
   const STYLES = ["Muay Phra Nakhon", "Muay Chaiya", "Muay Korat", "Muay Tha Sao", "Muay Lopburi"];
+  const VENUES = ["hall", "gym", "arena", "draw", "loss"];
   const ROUNDS = 5;
   const MAX = 20;                         // only the 20 most recent matches are kept
   const STORE_KEY = "mtx_match_history_v2";   // v2: rows carry modeName
@@ -26,6 +22,9 @@
 
   // demo history, newest first: [result, opponent, style, method, round, time, landed, thrown, kd you, kd opp, damage, rp change, opp RP, mode, date]
   const DEMO = [
+    ["WIN", "Malee Srisuk", 4, "KO", 4, "2:14", 64, 101, 2, 0, 242, 0, 0, "quick", "2026-11-24"],
+    ["LOSS", "Rafael Costa", 3, "TKO", 2, "1:47", 21, 48, 0, 1, 252, 0, 0, "quick", "2026-11-23"],
+    ["DRAW", "Owen Price", 3, "Decision", 5, "3:00", 72, 133, 0, 0, 290, 0, 0, "quick", "2026-11-20"],
     ["WIN", "Anucha Kiatsakda", 2, "Decision", 5, "3:00", 41, 58, 0, 0, 612, 14, 640, "ranked", "2026-10-18"],
     ["LOSS", "Hiro Tanabe", 1, "TKO", 3, "2:10", 19, 37, 0, 2, 288, -12, 655, "ranked", "2026-10-17"],
     ["WIN", "Mateo Ruiz", 4, "KO", 1, "2:31", 14, 18, 1, 0, 344, 21, 598, "career", "2026-10-16"],
@@ -48,29 +47,32 @@
 
   //#region [Helpers]
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);   // 0 shows as plain 0
   const visible = () => matches.filter(m => tab === "all" || m.mode === tab);
-  const methodText = m => m.method === "Decision" ? "Decision" : `${m.method} R${m.round}`;
-  const rpText = m => m.mode === "casual" ? "" : signed(m.rp);          // casual: no RP, nothing shown
-  const rankOf = rp => api.getScreen?.("leaderboard")?.rankOf?.(rp);
-  // casual rows keep no RP change; their opponent still has a standing (the demo rows store 0 -> a stable value)
-  const oppRp = m => m.oppRp || 560 + [...m.opp].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 997, 7) % 120;
+  const methodText = m => m.method === "Decision" ? (m.result === "DRAW" ? "Draw" : "Decision") : m.method + " Round " + m.round;
+  const rpText = m => signed(m.rp);
   // judges' total from the Match Detail scorecard (completed rounds), "—" when it ended in round 1
   const scoreText = m => window.MTX_SCREENS.matchdetail?.scoreText?.(m) || "—";
 
+  const stat = (label, value) => `<span><small>${label}</small><b>${value}</b></span>`;
+
   function rowHtml(m, i) {
     const res = m.result.toLowerCase();
-    return `<a class="lb-row mh-row is-${res} focus-ring" data-nav data-id="mh${i}" data-fn="mhSelect" data-idx="${i}"
-        aria-label="${m.result}, against ${esc(m.opp)}, ${esc(m.style)}, ${esc(modeName(m))}, ${methodText(m)}, score ${scoreText(m)}, damage ${m.damage}, ${m.mode === "casual" ? "casual fight" : rpText(m) + " RP"}">
-        <span class="mh-row__result">${m.result}</span>
-        <span class="mh-row__who"><b>${esc(m.opp)}</b><small>${esc(m.style)}</small></span>
-        <span class="mh-row__mode">${esc(modeName(m))}</span>
-        <span class="mh-row__method">${methodText(m)}</span>
-        <span class="mh-row__score">${scoreText(m)}</span>
-        <span class="mh-row__damage">${m.damage}</span>
-        <span class="lb-row__elo mh-row__rp${m.mode === "casual" || !m.rp ? " is-zero" : ""}">${rpText(m)}</span>
-      </a>`;
+    const venue = VENUES[STYLES.indexOf(m.style)] || "win";
+    const accuracy = m.thrown ? Math.round(m.landed / m.thrown * 100) + "%" : "—";
+    return `<a class="lb-row mh-row is-${res} focus-ring" role="button" data-venue="${venue}" data-nav data-id="mh${i}" data-fn="mhSelect" data-idx="${i}">
+      <span class="mh-row__art" aria-hidden="true"></span>
+      <span class="mh-row__outcome"><strong>${esc(m.result)}</strong><small>${esc(modeName(m))}</small></span>
+      <span class="mh-row__fighter"><b>${esc(m.opp)}</b><small>${esc(m.style)}</small>
+        <span class="mh-row__damage-chip"><small>Damage</small><b>${m.damage}</b></span></span>
+      <span class="mh-row__stats">
+        ${stat("Strikes", m.landed + "/" + m.thrown)}${stat("Accuracy", accuracy)}${stat("Knockdowns", m.kdYou)}
+        ${stat("Time", "R" + m.round + " " + esc(m.time))}${stat("Date", esc(fmtDate(m.date)))}
+      </span>
+      <span class="mh-row__summary"><b>${scoreText(m)}</b><small>${esc(methodText(m))}</small>
+        ${m.mode === "rank" ? `<small class="mh-row__rank-points">${rpText(m)} RP</small>` : ""}</span>
+    </a>`;
   }
   //#endregion
 
@@ -89,38 +91,6 @@
       t.setAttribute("aria-selected", on);
     });
     syncScrollbar();
-    showDetail(list[0]);
-  }
-
-  // left panel: the focused match
-  function showDetail(m) {
-    const panel = api.$("#s-history .mh-detail");
-    if (!panel) return;
-    panel.hidden = !m;
-    if (!m) return;
-    const r = rankOf(oppRp(m));         // casual opponents show their rank too
-    api.bind("mhBadge").src = `mtx/assets/img/badges/${r ? r.img : "ring-warrior-3"}.webp`;
-    fitName(api.bind("mhName"), m.opp);
-    api.bind("mhStyle").textContent = `Opponent ${m.style}`;
-    api.bind("mhTier").textContent = r ? r.label : "";
-    const verb = m.result === "WIN" ? "Won" : m.result === "LOSS" ? "Lost" : "Drew";
-    api.bind("mhHow").textContent = `${verb} by ${m.method === "Decision" ? "decision" : m.method} Round ${m.round} of ${ROUNDS} ${m.time}`;
-    const res = api.bind("mhResult");
-    res.textContent = m.result;
-    res.dataset.result = m.result.toLowerCase();
-    api.bind("mhRp").textContent = m.mode === "casual" ? "No RP" : `${signed(m.rp)} RP`;
-    api.bind("mhWhen").textContent = `${fmtDate(m.date)} ${modeName(m)}`;
-    api.bind("mhStrikes").textContent = `${m.landed}/${m.thrown}`;
-    api.bind("mhScore").textContent = scoreText(m);
-    api.bind("mhDamage").textContent = m.damage;
-  }
-
-  // opponent name: at most 2 lines (34 px down to 20 px), like the Leaderboard tier
-  function fitName(el, text) {
-    el.textContent = text;
-    let size = 34;
-    el.style.fontSize = size + "px";
-    while (el.offsetHeight > Math.round(2 * size * 0.92) + 2 && size > 20) el.style.fontSize = --size + "px";
   }
 
   function reveal(row) {
@@ -134,7 +104,7 @@
   }
 
   function syncScrollbar() {
-    window.MTX_UI.syncScrollbar(api.bind("mhRows"), api.bind("mhScroll"), { thumb: api.bind("mhThumb") });
+    window.MTX_UI.syncScrollbar(api.bind("mhRows"), api.bind("mhScroll"), { thumb: api.bind("mhThumb"), top: -7, height: 772 });
   }
 
   function setTab(id, sound) {
@@ -210,7 +180,6 @@
   function focus(el) {
     if (!el?.classList?.contains("mh-row")) return;
     reveal(el);
-    showDetail(visible()[+el.dataset.idx]);
   }
 
   // Back: return to the Profile page it was opened from

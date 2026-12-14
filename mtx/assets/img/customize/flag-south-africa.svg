@@ -1,0 +1,27 @@
+<svg width="110" height="65" viewBox="0 0 110 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SOUTH AFRICA">
+<g id="Group">
+<path id="Vector" d="M109.845 0H0V64.08H109.845V0Z" fill="white"/>
+<g id="Clip path group">
+<mask id="mask0_1297_198007" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="110" height="65">
+<g id="clippath-24">
+<path id="Vector_2" d="M109.845 0H0V64.08H109.845V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_1297_198007)">
+<g id="Group_2">
+<path id="Vector_3" d="M19.2451 0L51.2841 21.3527H109.842V0H19.2451Z" fill="#D03033"/>
+<path id="Vector_4" d="M57.6928 25.6223H109.842V21.3535H51.2842L57.6928 25.6223Z" fill="white"/>
+<path id="Vector_5" d="M51.2842 42.7294H109.842V38.4453H57.6928L51.2842 42.7294Z" fill="white"/>
+<path id="Vector_6" d="M51.2841 42.7295L19.2451 64.08H109.842V42.7295H51.2841Z" fill="#1F189B"/>
+<path id="Vector_7" d="M0 21.3531H12.778L0 12.8242V21.3531Z" fill="black"/>
+<path id="Vector_8" d="M0 21.3535V42.7303H12.778L28.8007 32.0288L12.778 21.3535H0Z" fill="black"/>
+<path id="Vector_9" d="M0 42.7295V51.2431L12.778 42.7295H0Z" fill="black"/>
+<path id="Vector_10" d="M0 12.8252L28.8007 32.0293L0 51.2443V56.3713L36.5042 32.0293L0 7.69824V12.8252Z" fill="#F2B126"/>
+<path id="Vector_11" d="M0 0V7.69694L36.5042 32.028L0 56.37V64.08H11.5487L49.9962 38.4454H109.845V25.6215H49.9962L11.5487 0H0Z" fill="#32784C"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

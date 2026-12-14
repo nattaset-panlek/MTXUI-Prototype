@@ -9,7 +9,7 @@
      The old Perk / Special / Decisive submenus are gone: every category is picked on the hub itself.
 
      Top tabs Profile / Inventory / Loadout: LT / RT (keyboard Q / E).
-     Hub: LB / RB (keyboard Z / C) switch the tactical style (one preset per style; locked styles can't be edited).
+     Hub: LB / RB (keyboard Z / C) switch the tactical style (three presets per style; locked styles show the slot layout).
           Left: Special (green D-pad), Decisive (red D-pad), Signature Move (silver diamonds), Perk (diamond group).
           Arrows / LS move the focus over all 16 slots; keyboard 1-4 pick that slot of the focused category.
           The right side follows the focused category: 5 x 5 grid (3 rows visible, scrollable) + info panel.
@@ -29,9 +29,9 @@
   const STYLES = [
     { id: "phranakhon", name: "Phra Nakorn", color: "#e6003f" },
     { id: "south", name: "Chaiya", color: "#5fc8e6" },
-    { id: "isan", name: "Korat", color: "#c9ff00", req: "E Lv 30  S Lv 20  R Lv 10" },
-    { id: "north", name: "Tha Sao", color: "#4b00d6", req: "E Lv 40  S Lv 30  R Lv 15" },
-    { id: "west", name: "Lopburi", color: "#f96000", req: "E Lv 50  S Lv 40  R Lv 20" }
+    { id: "isan", name: "Korat", color: "#c9ff00" },
+    { id: "north", name: "Tha Sao", color: "#4b00d6" },
+    { id: "west", name: "Lopburi", color: "#f96000" }
   ];
   const KIND = { defend: ["Defend perk", "#4da3ff"], attack: ["Attack perk", "#ff4060"], sustain: ["Sustain perk", "#3fd28b"] };
   // Items per style come from the Skill Tree data (window.MTX_SKILLS, build-v6) and its unlock state (MTX_SKILLSTATE):
@@ -103,7 +103,7 @@
     { id: "decisive", label: "Decisive Move", grid: "Decisive move", color: C_DECISIVE },
     { id: "signature", label: "Signature Move", grid: "Signature move", color: C_SIGNATURE }
   ];
-  const PAGES = [{ label: "Profile", w: 260 }, { label: "Inventory", w: 260 }, { label: "Loadout", w: 260 }];
+  const PAGES = [{ label: "Profile", w: 260 }, { label: "Inventory", w: 260 }, { label: "Loadout", w: 260 }, { label: "Customize", w: 260 }];   // 3 = Customize (Figma 1296:158002, screen-customize-redesign.js)
   const ART = { special: "sp", decisive: "dc", signature: "sg" };
   // Hub B slot centres (frame px) in slot order 1-4 + the focus ring's diamond size (Selected Prismatic, 5 px out).
   // Special / Decisive = the D-pad cluster at scale .72 (MTX / Loadout Special Move 740:123018 at 168,290 / 583,290),
@@ -136,7 +136,7 @@
   // Selected-slot ring (720:32457 path, 8 px stroke, the slot art covers its inner half) in slot-box px
   const SLOT_PATH = "M563.816 243.569L530.894 211.373L497.972 243.569C492.748 248.675 489.789 255.148 489.084 261.814C482.269 262.498 475.646 265.393 470.422 270.499L437.5 302.695L470.422 334.89C475.646 339.997 482.269 342.891 489.084 343.575C489.789 350.241 492.748 356.714 497.972 361.82L530.894 394.016L563.816 361.82C569.04 356.714 571.999 350.241 572.704 343.575C579.519 342.891 586.142 339.997 591.365 334.89L624.288 302.695L591.365 270.499C586.142 265.393 579.519 262.498 572.704 261.814C571.999 255.148 569.04 248.675 563.816 243.569Z";
 
-  // one preset per style. perk: 4 slots (PERKS index | null); special / decisive: 4 D-pad slots (MOVES index | null)
+  // Each preset holds four slots in each Loadout group.
   // empty at start: items come from the Skill Tree (Equip there, or pick owned items here)
   const DEFAULT_PRESETS = {};
 
@@ -145,8 +145,13 @@
   let saved = JSON.parse(JSON.stringify(DEFAULT_PRESETS));     // last saved loadouts; leaving with a difference asks first
   // saved loadouts + equipped perk levels survive a reload (like the Skill Tree unlocks, MTX_SKILLSTATE); dev: MTX_LOADOUT.reset()
   const LKEY = "mtx.loadout.v1";
-  try { const o = JSON.parse(localStorage.getItem(LKEY) || "null"); if (o?.saved) { saved = o.saved; presets = JSON.parse(JSON.stringify(o.saved)); Object.assign(EQ_LV, o.eqLv || {}); } } catch { /* no storage */ }
-  const persist = () => { try { localStorage.setItem(LKEY, JSON.stringify({ saved, eqLv: EQ_LV })); } catch { /* private mode */ } };
+  // 3 loadout presets per style (user 2026-12-11): saved / presets[sid] = the active one; banks[sid] = { act, list } holds all 3
+  let banks = {};
+  const PRESETS_N = 3;
+  let preOpen = false, preFocus = 0;   // preset dropdown state (Y opens & locks focus until A select / B back)
+  try { const o = JSON.parse(localStorage.getItem(LKEY) || "null"); if (o?.saved) { saved = o.saved; presets = JSON.parse(JSON.stringify(o.saved)); Object.assign(EQ_LV, o.eqLv || {}); banks = o.banks || {}; } } catch { /* no storage */ }
+  const persist = () => { Object.keys(saved).forEach(sid => { const b = bank(sid); b.list[b.act] = JSON.parse(JSON.stringify(saved[sid])); }); try { localStorage.setItem(LKEY, JSON.stringify({ saved, eqLv: EQ_LV, banks })); } catch { /* private mode */ } };
+  function bank(sid) { const b = banks[sid] || (banks[sid] = { act: 0, list: [] }); for (let i = 0; i < PRESETS_N; i++) if (b.list[i] === undefined) b.list[i] = i === b.act && saved[sid] ? JSON.parse(JSON.stringify(saved[sid])) : null; return b; }
   let page = 2;                // 0 Profile, 1 Inventory, 2 Loadout
   let styleIdx = 0;
   let view = "hub";            // always "hub" since Hub B (kept for the open() / set() API)
@@ -177,6 +182,18 @@
   const clone = o => JSON.parse(JSON.stringify(o));
   const dirty = () => { const id = style().id; return JSON.stringify(preset()) !== JSON.stringify(saved[id] || { perk: [null, null, null, null], special: [null, null, null, null], decisive: [null, null, null, null], signature: [null, null, null, null] }); };
   const saveLoadout = () => { saved[style().id] = clone(preset()); persist(); rumble(60, .25); };
+  function setPreset(i) {
+    const sid = style().id, b = bank(sid);
+    i = (i + PRESETS_N) % PRESETS_N;
+    if (i === b.act) return;
+    if (saved[sid]) b.list[b.act] = clone(saved[sid]);
+    b.act = i;
+    if (b.list[i]) { saved[sid] = clone(b.list[i]); presets[sid] = clone(b.list[i]); } else { delete saved[sid]; delete presets[sid]; }
+    syncLists(); persist(); closeVideo(); info = null; pinned = false;
+    if (mode === "grid") mode = "slots";
+    rumble(30, .15); render();
+  }
+  const presetIdx = () => bank(style().id).act;
   const discardLoadout = () => { const id = style().id; if (saved[id]) presets[id] = clone(saved[id]); else delete presets[id]; };
   // unsaved changes: ask before the action that leaves this loadout (close, other tab, other style)
   function guard(action) {
@@ -189,10 +206,14 @@
       onClose: () => {}
     });
   }
-  const isLocked = s => !!s.req || !!window.MTX_SCREENS?.tactical?.isLocked?.(s.id);   // + Tactical lock (Dev tools > Unlock all Tactical styles)
+  const isLocked = s => !!window.MTX_SCREENS?.tactical?.isLocked?.(s.id);
   const count = arr => arr.filter(v => v != null).length;
   const owned = (tid, i) => i >= 0 && i < itemCount(tid) && (tid === "perk" ? !PERKS[i].locked : !!MOVE_OWN[tid][i]);
   const itemCount = tid => tid === "perk" ? PERKS.length : MOVES[tid].length;
+  // grid shows only owned skills, packed from the top left; empty cells after them get ids n, n+1, ... (n = item count)
+  const vis = (tid = T().id) => { const r = []; for (let i = 0; i < itemCount(tid); i++) if (owned(tid, i)) r.push(i); return r; };
+  const posOf = (c, tid = T().id) => { const v = vis(tid), n = itemCount(tid); return c < 0 ? -1 : c < n ? v.indexOf(c) : v.length + (c - n); };
+  const cellAt = (p, tid = T().id) => { const v = vis(tid); return p < v.length ? v[p] : itemCount(tid) + (p - v.length); };
   const itemName = (tid, i) => tid === "perk" ? PERKS[i].name : MOVES[tid][i];
   const moveDesc = (tid, i) => MOVE_DESC[tid]?.[i] || (tid === "signature" ? "Signature move details not defined yet." : "Move details not defined yet.");
   // move art: grid tile / D-pad slot (two boxer poses, as in the Figma frames)
@@ -216,10 +237,10 @@
   // move slot / grid tile = Skill Frame move slot (Move Slot 1174:121373 / 121391 / 121409, empty 1174:121379)
   const mvArt = (tid, v, size, o = {}) => SF.html({ type: tid, state: v == null ? "empty" : o.locked ? "locked" : "filled", size, cls: o.cls || "", attrs: o.attrs || "", equip: o.equip, equipLabel: o.equipLabel });
 
-  const PAGE_ORDER = [0, 2, 1];   // tab order (user 2026-11-13): Profile / Loadout / Inventory
-  const stepPage = a => PAGE_ORDER[(PAGE_ORDER.indexOf(page) + (a === "lt" ? -1 : 1) + 3) % 3];
+  const PAGE_ORDER = [0, 2, 3, 1];   // tab order (user 2026-11-13): Profile / Loadout / Inventory; Customize between Loadout and Inventory (Figma 1296:158002, 2026-12-11)
+  const stepPage = a => PAGE_ORDER[(PAGE_ORDER.indexOf(page) + (a === "lt" ? -1 : 1) + PAGE_ORDER.length) % PAGE_ORDER.length];
   // landing on Loadout always starts at group select (level 1), never inside a group
-  function goPage(p) { page = p; info = null; if (p === 2) { mode = "group"; slot = entrySlot(T().id); } render(); }
+  function goPage(p) { page = p; info = null; preOpen = false; if (p === 2) { mode = "group"; slot = entrySlot(T().id); } render(); }
   function tabsHtml(list, active, tabW) {
     const tabs = PAGE_ORDER.map(i => [list[i], i]).map(([t, i]) => `<span class="tl-tab${i === active ? " is-active" : ""}" data-tl-tab="${i}" style="width:${tabW(t)}px">${esc(t.label)}</span>`).join("");
     return `<nav class="tl-tabs" role="tablist">${glyph("lt")}${tabs}${glyph("rt")}</nav>`;
@@ -240,25 +261,33 @@
   function hintsHtml() {
     if (page === 0) return PL().hints(plCtx());   // Profile tab: container layout + Edit Layout (screen-profile-layout.js)
     if (page === 1) return INV().hints(invCtx());   // Inventory tab: its own bar (screen-loadout-inventory.js, hint set loadout.inventory)
+    if (page === 3) return CUS().hints(invCtx());   // Customize tab (screen-customize-redesign.js, hint set loadout.customize)
     const tabKeys = "lt+rt";
     let h;
-    if (page < 2) h = page === 0
+    if (page === 2 && preOpen) {
+      h = [["b", "Back"], ["a", "Select"], ["dall", "Move"]];
+    }
+    else if (page < 2) h = page === 0
       ? [["b", "Close"], ["a", { label: "Select", off: true }], ["y", "History"], ["x", { label: "Edit", off: true }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]]
       : [["b", "Close"], ["a", { label: "Select", off: true }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]];
-    else if (mode === "grid") {   // card always open: RS level (perk), Y video (moves)
-      h = [["b", "Cancel"], ["a", { label: equipLabel(), off: !owned(T().id, cell) }], ["dall", "Move"]];
-      if (T().id === "perk") h.push(["lt+rt", "Level"]);   // Q / E (RS still works)
+    else if (mode === "grid") {   // browsing: A Details, B Back; card open: A Equip, B Close, RS level (perk), Y video (moves)
+      if (!info) h = [["b", "Back"], ["a", { label: "Details", off: cell < 0 || cell >= itemCount(T().id) }], ["dall", "Move"], ["zl+zr", "Style"]];
+      else h = [["b", "Close"], ["a", { label: equipLabel(), off: !owned(T().id, cell) }]];
+      if (!info) {}   // browsing: no card keys
+      else if (T().id === "perk") h.push(["lt+rt", "Level"]);   // Q / E (RS still works)
       else { if (isFam(cell)) h.push(["lt+rt", "Tier"]); h.push(["y", { label: VID()?.isOpen() ? "Hide video" : "Video", off: cell >= itemCount(T().id) }]); }
       h.push(["menu", "Options"], ["view", "Friends"]);
     }
     else if (mode === "group") {                                                                         // 1174:118308 cc-hints + every key it uses
       // Style is gone from the bar: the style keys sit at both ends of the slice row (1174:122828 / 1174:122831)
       const locked = isLocked(style());
-      h = [["b", "Close"], ["a", { label: locked ? "Locked" : "Select", off: locked }], ["dall", "Move"], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]];
+      h = [["b", "Close"]];
+      if (!locked) h.push(["a", "Select"], ["dall", "Move"], ["y", "Preset"], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }]);
+      h.push(["zl+zr", "Style"], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]);
     }
     else {                                                                                               // 741:61711 + every key it uses
       const locked = isLocked(style()), filled = preset()[T().id][slot] != null;
-      h = [["b", "Back"], ["a", { label: "Select", off: locked }], ["dall", "Move"]];
+      h = [["b", "Back"], ["a", { label: "Select", off: locked }], ["dall", "Move"], ["y", "Preset"], ["zl+zr", "Style"]];
       if (device() === "kb") h.push(["n1-4", "Slot"]);
       h.push(["x", { label: "Remove", off: locked || !filled }], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }], ["menu", "Options"], ["view", "Friends"]);
     }
@@ -269,7 +298,7 @@
     h = h.filter(([k, v]) => !(k === tabKeys && (v?.label ?? v) === "Tab"));   // the tab row already shows its LT / RT keys: no Tab hint, any input (user 2026-12-04)
     // controller (user 2026-12-04): Select saves the loadout instead of RS, and never opens Friends here (Profile pages too)
     if (device() !== "kb") h = h.filter(([k]) => k !== "view").map(([k, v]) => k === "rs" && (v?.label ?? v) === "Save" ? ["view", v] : [k, v]);
-    const set = page < 2 ? (page === 0 ? "loadout.hub" : "loadout.page") : "loadout." + mode;   // listed in data/hints.js (labels stay here: Figma order)
+    const set = page < 2 ? (page === 0 ? "loadout.hub" : "loadout.page") : preOpen ? "loadout.preset" : "loadout." + mode;   // listed in data/hints.js (labels stay here: Figma order)
     return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${h.map(item).join("")}</nav>`;
   }
 
@@ -277,6 +306,8 @@
   const INV = () => window.MTX_LOADOUT_INV;
   // Profile tab (page 0) = screen-profile-layout.js (Figma 1184:131999, user 2026-12-08)
   const PL = () => window.MTX_PROFILE_LAYOUT;
+  // Customize tab (page 3) = screen-customize-redesign.js (Figma 1296:158002 ... 1297:195420, 2026-12-11)
+  const CUS = () => window.MTX_CUSTOMIZE.tab;
   const plCtx = () => ({ glyph, esc, rumble, device: device(), mouse: M(), render });
   let invOpened = false;   // set on open: the Inventory tab starts fresh (nothing picked by mouse) on every open
   const invCtx = (enter = false) => ({ glyph, esc, rumble, device: device(), mouse: M(), enter, render });
@@ -345,8 +376,7 @@
 
   // Special / Decisive D-pad cluster (563 x 640 art box, drawn at .72 on the hub). The centre hint is
   // MTX / D-pad Keys 740:131190 (num-pad 88 px at 158,158 of the .72 box), placed by hubHtml().
-  function clusterHtml(tid, x, y, scale) {
-    const loadout = preset()[tid];
+  function clusterHtml(tid, loadout, x, y, scale) {
     const slots = DPAD.map((d, si) => {
       const v = loadout[si];
       return `<div class="tl-slot" data-tl-type="${TYPES.findIndex(t => t.id === tid)}" data-tl-slot="${si}" style="left:${d.x}px;top:${d.y}px">
@@ -359,7 +389,8 @@
   // level 1: group focus ring (741:67733 / 741:68070 / 741:68407: 5 px stroke, white 4 % fill, 4 px inset).
   // After A the group ring goes; the slot ring shows on level 2 and stays on the slot being filled on level 3 (user).
   function ringHtml() {
-    if (page !== 2) return "";
+    if (page !== 2 || preOpen) return "";
+    if (mode === "group" && isLocked(style())) return "";   // locked style: no focus
     if (mode === "group") {
       const { c: [gx, gy], s: gs } = GROUP_GEO[T().id], gh = gs / 2;
       return `<svg class="tl-dring tl-gring" data-k="g${type}" style="left:${gx - gh}px;top:${gy - gh}px" width="${gs}" height="${gs}" viewBox="0 0 ${gs} ${gs}">
@@ -388,9 +419,10 @@
   }
 
   function hubHtml() {
-    const p = preset(), locked = isLocked(style()), pi = TYPES.findIndex(t => t.id === "perk"), B = 131.4;
+    const locked = isLocked(style()), p = preset(), pi = TYPES.findIndex(t => t.id === "perk"), B = 131.4;
     // perk cells = Perk Frame at Base 131.4 (instance 1174:118481 at x1.079, cells like Signature: 135 / 106)
     const perks = p.perk.map((v, i) => {
+      if (locked) v = null;
       const [cx, cy] = SLOT_GEO.perk.c[i];
       return `<div class="tl-pc${mode === "grid" && T().id === "perk" && i !== slot ? " is-dim" : ""}" data-tl-type="${pi}" data-tl-slot="${i}" style="left:${cx}px;top:${cy}px">${pfArt(v, B, `left:${-B / 2}px;top:${-B / 2}px`)}</div>`;
     }).join("");
@@ -399,13 +431,24 @@
     // mouse hit area per group = its 390 focus diamond, under the slots (hover / click picks the group)
     const hit = id => { const [x, y] = GROUP_GEO[id].c, h = GROUP_GEO[id].s / 2; return `<i class="tl-ghit" data-tl-ghit="${id}" style="left:${x - h}px;top:${y - h}px;width:${h * 2}px;height:${h * 2}px"></i>`; };
     const grp = (id, html) => `<div class="tl-grp${mode !== "group" && id !== t.id ? " is-faded" : ""}" data-g="${id}">${hit(id)}${html}</div>`;
-    const cl = id => clusterHtml(id, ...o(id), .72);
+    const cl = id => clusterHtml(id, locked ? [null, null, null, null] : p[id], ...o(id), .72);
     return `<div class="tl-hub${locked ? " is-locked" : ""}"><div class="tl-hub__body" data-figma="1174:118478 loadout summary">
       ${grp("special", cl("special") + numPadHtml(o("special")[0] + 158.5, o("special")[1] + 158.5))}
       ${grp("decisive", cl("decisive") + numPadHtml(o("decisive")[0] + 158.5, o("decisive")[1] + 158.5))}
       ${grp("signature", cl("signature"))}
       ${grp("perk", perks)}
       ${dimHtml()}${ringHtml()}
+    </div>
+    <div class="tl-pre${locked ? " is-off" : ""}${preOpen ? " is-open" : ""}" data-figma="loadout presets">
+      <button type="button" class="tl-pre__btn" data-tl-pre-toggle aria-haspopup="listbox" aria-expanded="${preOpen}"${locked ? " disabled" : ""}>
+        <span class="tl-pre__key">${glyph("y")}</span>
+        <span class="tl-pre__val">Preset ${presetIdx() + 1}</span>
+        <svg class="tl-pre__chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6L10.5 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+      ${preOpen ? `<div class="tl-pre__menu" role="listbox" aria-label="Loadout preset">${[0, 1, 2].map(i => {
+        const sel = i === presetIdx(), foc = !M() && i === preFocus;
+        return `<button type="button" class="tl-pre__opt${sel ? " is-sel" : ""}${foc ? " is-focus" : ""}" role="option" aria-selected="${sel}" data-tl-preset="${i}"><span>Preset ${i + 1}</span>${sel ? `<svg class="tl-pre__chk" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>` : ""}</button>`;
+      }).join("")}</div>` : ""}
     </div>
     <div class="tl-ghead" data-figma="1174:122818 grid-header">${esc(t.label)}</div>
     <div class="tl-gv${mode === "grid" ? "" : " is-idle"}" data-tl-gv data-figma="1174:122215 grid-col (2 rows visible, scrolls)">${gridHtml()}</div>
@@ -432,10 +475,11 @@
   const ringCell = () => !M() ? cell : hov >= 0 ? hov : pinned ? cell : -1;
   const gridCount = n => Math.max(3, Math.ceil(n / GCOLS)) * GCOLS;
   function gridHtml() {
-    const tid = T().id, loadout = preset()[tid], n = itemCount(tid), choosing = mode === "grid", N = gridCount(n);
+    const tid = T().id, loadout = preset()[tid], n = itemCount(tid), choosing = mode === "grid";
+    const preview = isLocked(style()), visible = preview ? [] : vis(tid), N = gridCount(visible.length);
     let cells = "";
-    for (let i = 0; i < N; i++) {
-      const x = +((i % GCOLS) * GX).toFixed(1), y = Math.floor(i / GCOLS) * GY;
+    for (let p = 0; p < N; p++) {
+      const i = p < visible.length ? visible[p] : n + p - visible.length, x = +((p % GCOLS) * GX).toFixed(1), y = Math.floor(p / GCOLS) * GY;
       const ring = choosing && ringCell() === i ? `<i class="tl-focus tl-focus--cell" data-k="c${type}-${i}"></i>` : "";
       if (i >= n) { cells += `<div class="tl-cell tl-cell--null" style="left:${x}px;top:${y}px" data-tl-cell="${i}">${ring}</div>`; continue; }
       const lock = !owned(tid, i), eq = loadout.indexOf(i);
@@ -446,7 +490,8 @@
         ${lock ? `<i class="tl-cell__dim"></i><img class="tl-cell__lock" src="${LO}pf2-lock.svg" alt="Locked">` : ""}${art}
         ${ring}</div>`;
     }
-    return `<div class="tl-grid" style="height:${N / GCOLS * GY - (GY - GCELL)}px">${cells}</div>`;
+    const empty = visible.length || preview ? "" : `<p class="tl-gempty">No unlocked ${tid === "perk" ? "perks" : "moves"} in this style yet</p>`;
+    return `<div class="tl-grid" style="height:${N / GCOLS * GY - (GY - GCELL)}px">${cells}${empty}</div>`;
   }
 
   // Info card (MTX / Perk Info Card 719:89368): ONE persistent element, built once in build(). While it is open,
@@ -475,9 +520,8 @@
   function syncInfo() {
     const el = root?.querySelector("[data-tl-info]");
     if (!el) return;
-    if (page === 2 && mode === "grid" && !info && cell >= 0) info = { lv: tabLv(cell) };   // grid: card always on
     if (!(info && page === 2 && mode === "grid" && cell >= 0 && cell < itemCount(T().id) && (pinned || !M()))) { el.hidden = true; infoItem = ""; return; }
-    const d = infoData(), cx = 60 + (cell % GCOLS) * GX,
+    const d = infoData(), cx = 60 + (posOf(cell) % GCOLS) * GX,
       left = VID()?.isOpen() ? VIDEO_CARD_X : cx - 16 - 513 >= 20 ? cx - 16 - 513 : cx + GCELL + 16,   // left of the cell, right of it near the left edge; video open: right of the video
       item = T().id + ":" + cell, opening = el.hidden;
     el.hidden = false;
@@ -509,7 +553,7 @@
     const sync = () => { gscroll = gv.scrollTop; window.MTX_UI?.syncScrollbar?.(gv, bar, { side: "right", gap: 4 }); };
     gv.addEventListener("scroll", sync, { passive: true });
     if (mode === "grid" && cell >= 0 && !M() && !window.MTX_POINTER?.isHoverPick?.()) {   // the mouse never scrolls the grid
-      const top = Math.floor(cell / GCOLS) * GY, h = GCELL + 12, want = top < gv.scrollTop ? top : top + h > gv.scrollTop + gv.clientHeight ? top + h - gv.clientHeight : gv.scrollTop;   // row + its 6 px focus margin
+      const top = Math.floor(posOf(cell) / GCOLS) * GY, h = GCELL + 12, want = top < gv.scrollTop ? top : top + h > gv.scrollTop + gv.clientHeight ? top + h - gv.clientHeight : gv.scrollTop;   // row + its 6 px focus margin
       if (want !== gv.scrollTop) gv.scrollTo({ top: want, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
     sync();
@@ -521,7 +565,7 @@
     if (!root) return;
     syncLists();
     const hub = page === 2;
-    const body = tabsHtml(PAGES, page, x => x.w) + (page === 0 ? PL().html(plCtx()) : page === 1 ? INV().html(invCtx(lastPage !== 1 || invOpened)) : hubHtml());
+    const body = tabsHtml(PAGES, page, x => x.w) + (page === 0 ? PL().html(plCtx()) : page === 1 ? INV().html(invCtx(lastPage !== 1 || invOpened)) : page === 3 ? CUS().html(invCtx(lastPage !== 3 || invOpened)) : hubHtml());
     root.querySelector("[data-tl-hubart]").hidden = true;   // 1174:118308 has no big style icon / fighter behind the hub
     // Loadout / Inventory use the Profile background the player picked (Manage content > Background, user 2026-12-08)
     const pbg = window.MTX_PROFILE_CONTENT?.bgImg?.(), bgEl = root.querySelector(".tl-bg");
@@ -535,6 +579,7 @@
     if (page === 0) PL().after(root.querySelector("[data-tl-view]"), plCtx());   // Profile: mouse hover, fighter
     else PL().leave?.();
     if (page === 1) INV().after(root.querySelector("[data-tl-view]"), invCtx());   // Inventory: scroll, scrollbar, hover
+    if (page === 3) CUS().after(root.querySelector("[data-tl-view]"), invCtx());   // Customize: scroll, scrollbar, hover
     animateRings(oldRings);
     const prevType = lastType;
     animate();
@@ -590,13 +635,15 @@
   }
 
   // switch style in place so the slices animate (old one shrinks, new one slides open, .2 s)
-  // LB / RB skip locked styles (user 2026-12-04: a style not unlocked yet cannot be moved to); none unlocked that way = stay
   function stepStyle(d) {
-    for (let k = 1; k < STYLES.length; k++) { const i = (styleIdx + d * k + STYLES.length * k) % STYLES.length; if (!isLocked(STYLES[i])) return i; }
-    return styleIdx;
+    return (styleIdx + d + STYLES.length) % STYLES.length;   // Z / C browse every style, locked ones too (user 2026-12-11)
   }
   function setStyle(i) {
     styleIdx = (i + STYLES.length) % STYLES.length;
+    preOpen = false;
+    closeVideo(); info = null; pinned = false; hov = -1;
+    if (isLocked(STYLES[styleIdx])) mode = "group";            // locked: preview the layout from the hub
+    else if (mode === "grid") mode = "slots";                 // another style's list: back to its slots
     const sw = root.querySelector("[data-tl-sw]");
     sw.querySelectorAll(".tl-slice").forEach((el, k) => el.classList.toggle("is-sel", k === styleIdx));
     const s = style();
@@ -652,12 +699,13 @@
   }
 
   function moveGrid(dir) {
-    let c = cell;
-    const N = gridCount(itemCount(T().id));
+    let c = posOf(cell);
+    const N = gridCount(vis().length);
     if (dir === "left" && c % GCOLS > 0) c--;
     else if (dir === "right" && c % GCOLS < GCOLS - 1) c++;
     else if (dir === "up" && c >= GCOLS) c -= GCOLS;
     else if (dir === "down" && c + GCOLS < N) c += GCOLS;
+    c = cellAt(c);
     if (c !== cell) { cell = c; if (info) info.lv = tabLv(c); }
   }
 
@@ -666,8 +714,8 @@
     const v = preset()[T().id][slot];
     mode = "grid"; pinned = false; hov = -1;
     if (byMouse) { cell = -1; info = null; return; }   // mouse: nothing picked, hover + click a skill to see its card
-    cell = v != null ? v : 0;
-    info = { lv: tabLv(cell) };
+    cell = v != null ? v : cellAt(0);
+    info = null;   // no card until A (user 2026-12-11)
   }
   // the tab the card opens on: perk Lv (equipped / owned), decisive family Tier (equipped / top owned); 0 = no tabs
   const isFam = c => T().id === "decisive" && !!famOf(style().id, IDS.decisive[c]);
@@ -718,17 +766,51 @@
 
   const DIRS = ["up", "down", "left", "right"];
   function handle(a) {
-    if (page === 0 && PL().handle(a, plCtx())) { render(); return; }   // Profile: Edit Layout keys (X opens it; tabs locked while editing)
+    if (page === 0) {
+      const handled = PL().handle(a, plCtx());
+      if (handled) { if (handled !== "in-place") render(); return; }
+    }
     if (a === "menu") { window.MTX_OPTIONS?.open?.(); return; }   // Start / Tab: Options, everywhere
+    // Preset dropdown focus trap (controller/kb): Y opens it; Up/Down moves; A selects; B cancels; nothing else escapes
+    if (page === 2 && preOpen) {
+      if (a === "up" || a === "down") {
+        preFocus = (preFocus + (a === "down" ? 1 : PRESETS_N - 1)) % PRESETS_N;
+        rumble(20, .1);
+        render();
+        return;
+      }
+      if (a === "a") {
+        const pick = preFocus;
+        preOpen = false;
+        if (pick !== presetIdx()) guard(() => setPreset(pick));
+        else render();
+        return;
+      }
+      if (a === "back") {
+        preOpen = false;
+        rumble(20, .1);
+        render();
+        return;
+      }
+      return;
+    }
     // View: keyboard F = Friends; controller Select = save the loadout (hub, when changed), nothing on the Profile pages (user 2026-12-04)
     if (a === "view") {
       if (device() === "kb") { window.MTX_FRIENDS?.open?.(); return; }
-      if (page >= 2 && mode !== "grid" && dirty()) { saveLoadout(); render(); }
+      if (page === 2 && mode !== "grid" && !isLocked(style()) && dirty()) { saveLoadout(); render(); }
       return;
     }
     // ---- Profile / Inventory
-    if (page < 2) {
-      if (page === 1 && INV().handle(a, invCtx())) { render(); return; }   // Inventory: category / grid / detail keys
+    if (a === "zl") a = "lb"; else if (a === "zr") a = "rb";   // keyboard Z / C
+    // Z / C (L2 / R2): previous / next style from any hub level; not while a skill card is open
+    if (page === 2 && (a === "lb" || a === "rb") && !(mode === "grid" && info)) { guard(() => setStyle(stepStyle(a === "lb" ? -1 : 1))); return; }
+    // Y on hub levels 1-2 = open preset dropdown & lock focus there until A selects or B goes back
+    if (page === 2 && a === "y" && mode !== "grid") { if (isLocked(style())) { rumble(80, .4); return; } preOpen = true; preFocus = presetIdx(); rumble(25, .12); render(); return; }
+    // locked style: nothing to interact with, only Z / C and B
+    if (page === 2 && isLocked(style()) && a !== "back" && !(a === "lt" || a === "rt")) { if (a === "a" || DIRS.includes(a)) rumble(80, .4); return; }
+    if (page !== 2) {
+      if (page === 1 && INV().handle(a, invCtx())) { render(); return; }
+      if (page === 3 && CUS().handle(a, invCtx())) { render(); return; }   // Customize: section / grid / zone keys   // Inventory: category / grid / detail keys
       if (a === "lt" || a === "rt") goPage(stepPage(a));
       else if (a === "back") close();
       else if (a === "y" && page === 0) { close(); api?.getScreen?.("history")?.openFromProfile?.(); }   // Match History; its Back reopens Profile
@@ -740,8 +822,17 @@
       if (VID()?.isBlocking?.()) { if (a === "back" || a === "y") { closeVideo(); render(); } return; }   // popup video takes every input
       // side video open: close it first (B / Y) before picking another skill or leaving the grid (user 2026-12-04)
       if (VID()?.isOpen() && (DIRS.includes(a) || a === "back")) { if (a === "back") { closeVideo(); render(); } else rumble(40, .2); return; }
-      if (cell < 0 && a !== "back") { if (!DIRS.includes(a)) return; cell = 0; hov = -1; info = { lv: tabLv(0) }; render(); return; }   // nothing picked yet (mouse entry): a key picks the first
-      if (DIRS.includes(a)) { hov = -1; moveGrid(a); if (VID()?.isOpen()) { closeVideo(); openVideo(); } }
+      if (cell < 0 && a !== "back") { if (!DIRS.includes(a)) return; cell = cellAt(0); hov = -1; info = null; render(); return; }   // nothing picked yet (mouse entry): a key picks the first
+      // skill list (user 2026-12-11): browsing shows no card; A opens it, A again equips, B closes it; no moves while it is open
+      if (!info) {
+        if (DIRS.includes(a)) { hov = -1; moveGrid(a); }
+        else if (a === "a") { if (cell >= itemCount(T().id)) return; info = { lv: tabLv(cell) }; pinned = M(); }
+        else if (a === "back") { mode = "slots"; pinned = false; }
+        else return;
+        render(); return;
+      }
+      if (DIRS.includes(a)) { rumble(40, .2); return; }
+      if (a === "back") { closeVideo(); pinned = false; info = null; render(); return; }
       else if (a === "back" && pinned && M()) { closeVideo(); pinned = false; info = null; }   // mouse: Close unpins the card, the list stays
       else if (a === "back") { closeVideo(); mode = "slots"; info = null; pinned = false; }
       else if ((a === "lt" || a === "rt") && tabCount(cell)) {   // Q / E (the card's bump keys): previous / next Lv or Tier tab
@@ -757,7 +848,6 @@
     // ---- hub level 1: group select
     if (mode === "group") {
       if (a === "lt" || a === "rt") { guard(() => goPage(stepPage(a))); return; }
-      if (a === "lb" || a === "rb") { const i = stepStyle(a === "lb" ? -1 : 1); if (i === styleIdx) rumble(80, .4); else guard(() => setStyle(i)); return; }
       if (a === "rs") { if (dirty()) { saveLoadout(); render(); } return; }
       if (DIRS.includes(a)) moveGroups(a);
       else if (a === "a") { if (isLocked(style())) { rumble(80, .4); return; } mode = "slots"; slot = M() ? -1 : entrySlot(T().id); }
@@ -798,11 +888,12 @@
   }
   // first key / pad press after the mouse only brings the selection back (nothing picked yet: slots / grid take the entry item)
   function wake(a) {
-    if (!DIRS.includes(a)) return false;
-    if (page === 0) { PL().wake(); render(); return true; }
+    if (!DIRS.includes(a) || preOpen) return false;
+    if (page === 0) { if (!PL().wake()) render(); return true; }
     if (page === 1) { INV().wake(); render(); return true; }
+    if (page === 3) { CUS().wake(); render(); return true; }
     if (page >= 2 && mode === "slots" && slot < 0) { slot = entrySlot(T().id); render(); return true; }
-    if (page >= 2 && mode === "grid" && cell < 0) { cell = 0; hov = -1; info = { lv: tabLv(0) }; render(); return true; }
+    if (page >= 2 && mode === "grid" && cell < 0) { cell = cellAt(0); hov = -1; info = null; render(); return true; }
     hov = -1; render(); return true;
   }
   // gamepad (app.js press): b4 LB, b5 RB, b6 LT, b7 RT, b11 RS
@@ -827,12 +918,21 @@
       if (e.target.closest(".nd__hints .hint-inline")?.querySelector(".glyph[data-btn=\"b\"]")) { handle("back"); return; }   // card Close
       return;
     }
-    if (page === 0 && PL().click(e, plCtx())) { render(); return; }   // Profile edit mode: slots, picker, locked tabs
-    if (page === 1 && !e.target.closest("[data-tl-tab]") && INV().click(e, invCtx())) { render(); return; }   // Inventory: category tabs, grid cells
+    if (page === 0) {
+      const handled = PL().click(e, plCtx());
+      if (handled) { if (handled !== "in-place") render(); return; }
+    }
+    if (page === 1 && !e.target.closest("[data-tl-tab]") && INV().click(e, invCtx())) { render(); return; }
+    if (page === 3 && !e.target.closest("[data-tl-tab]") && CUS().click(e, invCtx())) { render(); return; }   // Inventory: category tabs, grid cells
+    const preToggle = page === 2 && e.target.closest("[data-tl-pre-toggle]");
+    if (preToggle) { if (isLocked(style())) { rumble(80, .4); return; } preOpen = !preOpen; preFocus = presetIdx(); render(); return; }
+    const pre = page === 2 && e.target.closest("[data-tl-preset]");
+    if (pre) { if (isLocked(style())) { rumble(80, .4); return; } const i = +pre.dataset.tlPreset; preOpen = false; if (i !== presetIdx()) guard(() => setPreset(i)); else render(); return; }
+    if (page === 2 && preOpen) { preOpen = false; render(); return; }   // click outside dropdown closes it
     const t = e.target.closest("[data-tl-tab],[data-tl-style],[data-tl-slot],[data-tl-cell],[data-tl-ghit]");
     if (!t) { if (mode === "grid" && pinned && page === 2) { closeVideo(); pinned = false; info = null; render(); } return; }   // empty space: card closes
     if (t.dataset.tlTab != null) { const i = +t.dataset.tlTab; if (i === page) return; (page === 2 ? guard : f => f())(() => goPage(i)); return; }
-    else if (t.dataset.tlStyle != null) { const i = +t.dataset.tlStyle; if (isLocked(STYLES[i])) { rumble(80, .4); return; } if (i !== styleIdx) guard(() => setStyle(i)); return; }
+    else if (t.dataset.tlStyle != null) { const i = +t.dataset.tlStyle; if (i !== styleIdx) guard(() => setStyle(i)); return; }
     // hub (mouse): group select = a click anywhere on a group opens it with no slot picked; inside it a slot click opens
     // the skill list (nothing picked); a click on another group opens that group
     else if ((t.dataset.tlSlot != null && t.dataset.tlType != null || t.dataset.tlGhit != null) && page === 2) {
@@ -849,6 +949,7 @@
       const i = +t.dataset.tlCell;
       if (VID()?.isOpen()) { closeVideo(); render(); return; }   // video open: a click only closes it; pick another skill after (user 2026-12-04)
       closeVideo();
+      if (pinned && i === cell) { handle("a"); return; }   // second click on the same skill = Equip (user 2026-12-11)
       if (pinned) { pinned = false; info = null; hov = i; }   // card open: a click outside it only closes it; pick again after (user 2026-12-04)
       else if (i < itemCount(T().id)) { cell = i; hov = i; pinned = true; info = { lv: tabLv(i) }; } else { pinned = false; info = null; }
     }
@@ -861,6 +962,14 @@
   if (document.body) new MutationObserver(() => {
     const m = M(), flip = m !== lastMouse; lastMouse = m;
     if (!open) return;
+    if (page === 0 && root.querySelector(".pe-cards")) {
+      // Keep the cards attached when switching between mouse and keys so their animations can finish.
+      if (device() !== lastDevice) {
+        root.querySelector(".tl-hints").outerHTML = hintsHtml();
+        lastDevice = device();
+      }
+      return;
+    }
     if (page === 2 && device() !== lastDevice) render();
     else if (flip) { if (!m) hov = -1; render(); }
   }).observe(document.body, { attributes: true, attributeFilter: ["data-device", "class"] });
@@ -929,6 +1038,7 @@
   }
   function close() {
     open = false;
+    preOpen = false;
     closeVideo();
     PL()?.leave?.();
     if (root) root.hidden = true;
@@ -945,9 +1055,9 @@
   window.MTX_LOADOUT = {
     open: openOverlay, close, isOpen: () => open, pad, handle,
     // dev / compare helpers
-    state: () => ({ page, styleIdx, view, type, mode, slot, cell, info, presets }),
+    state: () => ({ page, styleIdx, view, type, mode, slot, cell, info, presets, banks, preset: presetIdx() }),
     set: o => { ({ page = page, styleIdx = styleIdx, view = view, type = type, mode = mode, slot = slot, cell = cell } = o); if ("info" in o) info = o.info; if ("scroll" in o) { gscroll = o.scroll; lastType = type; } if (o.presets) { presets = o.presets; saved = clone(o.presets); } if (root?.querySelector("[data-tl-sw]")) root.querySelector("[data-tl-sw]").innerHTML = ""; quietRings = true; render(); quietRings = false; },
-    reset: () => { presets = clone(DEFAULT_PRESETS); saved = clone(DEFAULT_PRESETS); Object.keys(EQ_LV).forEach(k => delete EQ_LV[k]); styleIdx = 0; persist(); },
+    reset: () => { presets = clone(DEFAULT_PRESETS); saved = clone(DEFAULT_PRESETS); banks = {}; Object.keys(EQ_LV).forEach(k => delete EQ_LV[k]); styleIdx = 0; persist(); },
     isDirty: () => dirty(),
     // Skill Tree link (screen-skilltree.js): equipped = in the style's saved loadout
     // equipped perk level (0 = not equipped / not a perk)

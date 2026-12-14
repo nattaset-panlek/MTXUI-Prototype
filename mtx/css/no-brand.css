@@ -17,17 +17,6 @@
 #s-attributes > .screen__safe > .attr__panel,
 #s-management > .screen__safe > .management__title,
 #s-management > .screen__safe > .sim__cards,
-#s-leaderboard > .screen__safe > .lb-clock,
-#s-leaderboard > .screen__safe > .lb__title,
-#s-leaderboard > .screen__safe > .lb__season,
-#s-leaderboard > .screen__safe > .lb-tabs,
-#s-leaderboard > .screen__safe > .lb-you,
-#s-leaderboard > .screen__safe > .lb-table,
-#s-history > .screen__safe > .mh__title,
-#s-history > .screen__safe > .lb__season,
-#s-history > .screen__safe > .lb-tabs,
-#s-history > .screen__safe > .mh-detail,
-#s-history > .screen__safe > .mh-table,
 #s-media > .screen__safe > .xprofile { margin-top: -95px }
 
 /* the profile card goes all the way up: its top lines up with the wallet (top-right, 48px) - same anchor on Main menu and Ultimate Fight */
@@ -39,18 +28,6 @@
 #s-mastery > .screen__safe > .mastery__title,
 #s-mastery > .screen__safe > .mastery__cards { margin-top: -90px }
 #s-attributes > .screen__safe > .attr__panel { margin-top: -61px }
-#s-leaderboard > .screen__safe > .lb-tabs,
-#s-history > .screen__safe > .lb-tabs { margin-top: -71px }
-/* Leaderboard / History: the tabs sit on the table, so the whole group moves by the tabs' limit */
-#s-leaderboard > .screen__safe > .lb-clock,
-#s-leaderboard > .screen__safe > .lb__title,
-#s-leaderboard > .screen__safe > .lb__season,
-#s-leaderboard > .screen__safe > .lb-you,
-#s-leaderboard > .screen__safe > .lb-table,
-#s-history > .screen__safe > .mh__title,
-#s-history > .screen__safe > .lb__season,
-#s-history > .screen__safe > .mh-detail,
-#s-history > .screen__safe > .mh-table { margin-top: -71px }
 
 /* no container may overlap another: each block moves with what it sits next to */
 #s-store > .screen__safe > .st-balance,

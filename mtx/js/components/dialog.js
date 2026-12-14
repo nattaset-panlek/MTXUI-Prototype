@@ -7,7 +7,7 @@
      primary / secondary can be { html } for a label with icons
      hold: ms        -> the Primary is hold-to-confirm (hold A for ms, the ring fills around the button; let go = nothing)
      closeHint       -> also show a B / Esc hint with this label (e.g. "Close"); B closes without running a button
-     holdLabel       -> the Confirm hint text while hold is on (default "Hold to confirm")
+     holdLabel       -> the Confirm hint text while hold is on (default "Confirm (Hold)")
      MTX_UI.dialog.release(action) -> app.js calls it on key / button up (ends an unfinished hold)
      MTX_UI.dialog.input(action) -> true while open (app.js routes every input here first) · close() · isOpen()
    Mouse / keyboard (body.input-mouse): opens with no button picked and the key hints hidden (CSS dialog.css), the buttons are
@@ -39,7 +39,7 @@
       root.addEventListener("click", e => { if (top()?.hold) return; const b = e.target.closest(".btn-cta[data-dlg]"); const d = top(); if (!b || !d) { const h = e.target.closest(".hint[data-dlg]"); if (h) input(h.dataset.dlg === "b" ? "back" : "a"); return; } d.focus = b.dataset.dlg === "a" ? 1 : 0; input("a"); });
     }
     const sk = d.secondaryKey || "b";
-    const ok = d.hold ? d.holdLabel || "Hold to confirm" : "Confirm";
+    const ok = d.hold ? d.holdLabel || "Confirm (Hold)" : "Confirm";
     const keys = [...(d.closeHint ? [["b", d.closeHint]] : []), ...(d.secondary ? [["ls", "Move"], ["a", ok]] : [["a", ok]])];
     root.hidden = false; root.classList.toggle("is-hold", !!d.hold);
     root.innerHTML = `<div class="dlg__scrim"></div><div class="dlg__wrap"><section class="dlg__panel" role="alertdialog" aria-label="${esc(d.title)}">

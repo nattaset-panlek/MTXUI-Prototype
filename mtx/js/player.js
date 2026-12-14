@@ -43,7 +43,7 @@
     e: { level: 25, xp: 2512 },
     s: { level: 12, xp: 1800 },
     r: { level: 12, xp: 2512 },
-    styles: { phranakhon: { level: 2, quests: 1 } },   // per style: Style Level 1-5 + quests done inside that level (default: Lv 1, 0)
+    styles: { phranakhon: { level: 1, quests: 0 } },   // new players start at Tactical Style Level 1
     personality: { professional: 0, boastful: 0, controversy: 0, cold: 0 },   // answers per tone (components/personality.js)
     skillTotal: 10,            // Skill points earned so far (S level ups); the Skill tree subtracts what its nodes cost
     rp: 612,                   // Rank Points

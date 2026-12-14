@@ -94,11 +94,11 @@ html:not([data-hud-style]) .level-chip--mini .level-chip__body::after{content:""
 .wallet__cell,.wallet__badge{cursor:pointer}
 
 /* ---------- Wallet (Figma "Currency" 236:4940, 250x62): rank badge, MTX Credit | Money ---------- */
-.wallet{position:relative;width:250px;height:62px;display:flex;align-items:center;padding-left:80px;box-sizing:border-box;border-radius:3px;background:rgb(0 0 0 / .5)}
+.wallet{position:relative;width:250px;height:62px;display:flex;align-items:center;justify-content:flex-end;padding-left:80px;box-sizing:border-box;border-radius:3px;background:rgb(0 0 0 / .5)}
 .wallet__badge{position:absolute;left:6px;top:-4px;width:70px;height:70px}
-.wallet__cell{width:82px;height:100%;display:flex;align-items:center;justify-content:center;gap:5px}
+.wallet__cell{width:82px;height:100%;display:flex;align-items:center;justify-content:flex-end;gap:5px;padding-inline:4px 8px;box-sizing:border-box}
 .wallet__divider{flex:none;width:1px;height:22px;background:#3a3e4a}
-.wallet__value{font:700 14px/1 var(--font-ui);color:#f6f1eb}
+.wallet__value{font:700 14px/1 var(--font-ui);color:#f6f1eb;text-align:right;font-variant-numeric:tabular-nums}
 .wallet__value--gold{color:#f6df2f}
 .wallet__cell img{flex:none}
 .wallet__tickets{display:none}
@@ -224,6 +224,8 @@ body.input-mouse .mode-card__pager .glyph:hover{transform:scale(1.15);filter:bri
    whatever script sets its top / height; the bar clips them. With no thumb the bar shows the whole track.
    Also used by the screen-only bars (cc / cc-sp / pe / st / cl / tr-sb): they keep their own place and size. */
 .scrollbar{position:absolute;width:7px}
+/* show rule: a bar shows only while its view overflows; scripts set [hidden] (MTX_UI.syncScrollbar / watchScrollbar). Hidden = no box, no pointer hit */
+:is(.scrollbar,.cc-scroll,.cc-sp__scroll,.pe-scroll,.st-scroll,.cl-scroll,.tr-sb)[hidden]{display:none!important}
 :is(.scrollbar,.cc-scroll,.cc-sp__scroll,.pe-scroll,.st-scroll,.cl-scroll,.tr-sb){overflow:hidden;background:none}
 :is(.scrollbar,.cc-scroll,.cc-sp__scroll,.pe-scroll,.st-scroll,.cl-scroll,.tr-sb):not(:has(> :is(.scrollbar__thumb,.cc-scroll > i,.cc-sp__scroll > i,.pe-scroll > i,.st-scroll > em,.cl-scroll > em,.tr-sb > i):not([hidden])))::before{content:"";position:absolute;left:2px;top:0;bottom:0;width:3px;background:var(--line-2)}
 .scrollbar__thumb{position:absolute;left:0;width:7px;height:99px;transition:top .15s}

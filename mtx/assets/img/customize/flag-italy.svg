@@ -1,0 +1,18 @@
+<svg width="111" height="65" viewBox="0 0 111 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ITALY">
+<g id="Clip path group">
+<mask id="mask0_1297_196077" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="111" height="65">
+<g id="clippath-15">
+<path id="Vector" d="M110.16 0H0V64.2583H110.16V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_1297_196077)">
+<g id="Group">
+<path id="Vector_2" d="M36.72 0H0V64.2583H36.72V0Z" fill="#009246"/>
+<path id="Vector_3" d="M73.4387 0H36.7188V64.2583H73.4387V0Z" fill="#F1F2F1"/>
+<path id="Vector_4" d="M110.16 0H73.4375V64.2583H110.16V0Z" fill="#CE2B37"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

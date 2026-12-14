@@ -126,7 +126,7 @@
       return `<div class="tr-hist__r${i === hf ? " is-focused" : ""}"><div class="tr-hist__th" style="background-image:url(${IMG}result-arena.jpg)"><img src="${AV(m.a.a)}" alt=""><img src="${AV(m.b.a)}" alt=""><span>${dur}</span></div><div class="tr-hist__t"><b>${esc(m.a.n)} vs ${esc(m.b.n)}</b><small>Winner ${esc(m.w.n)}${isHost(m.a) || isHost(m.b) ? YOU : ""}</small><small>${rn} ${views.toLocaleString("en-US")} views</small></div></div>`; };
     const cards = ready ? hist.slice(top, top + HIST_VIS).map((h, k) => row(h, k + top)).join("") + (hist.length > HIST_VIS ? `<div class="tr-sb tr-hist__sb"><i style="top:${top / hist.length * 100}%;height:${HIST_VIS / hist.length * 100}%"></i></div>` : "")
       : left.slice(0, 2).map((m, i) => streamCard(!i, `${m.a.n} vs ${m.b.n}`, name, "Live")).join("");
-    const keys = ready ? (last ? ["tournament.round", { menu: "Hold See winner" }] : ["tournament.round"]) : ["tournament.round.wait"];   // data/hints.js
+    const keys = ready ? (last ? ["tournament.round", { menu: "See winner (Hold)" }] : ["tournament.round"]) : ["tournament.round.wait"];   // data/hints.js
     return `${head("Live bracket")}<div class="tr-lab" style="position:absolute;left:60px;top:140px">${S.sim.fights ? "Host fighting" : "Host watching"}</div>${simBracket()}
       <div class="tr-side tr-side--live"><div class="tr-lab tr-lab--row">${ready ? `<span>Replay history ${hist.length}</span>` : `<span>Live now ${Math.min(2, left.length)}</span><span>Most watched</span>`}</div>${cards}</div>
       <div class="tr-next"><div class="tr-lab">${name}</div><b class="tex-text">${done} / ${all.length} done</b><div class="btn-cta btn-cta--key tr-next__cta${ready ? "" : " is-off"}" data-tr-next><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${window.MTX_UI.glyph("menu")}<span class="btn-cta__label">${last ? "See winner" : "Next round"}</span></div><small>${ready ? "Auto in 30:00" : "Locked until all matches end auto in 30:00"}</small></div>${hints(...keys)}`;
@@ -141,7 +141,7 @@
     const body = byes.length
       ? `${n} fighters ${(n - byes.length) / 2} matches. ${byes.map(i => `${P[i % 16]} (slot ${i + 1})`).join(", ")} has no opponent and wins by bye: straight through to Round of 16.`
       : `${n} fighters ${n / 2} matches. Every fighter has an opponent; the bracket locks and Round of 32 starts now.`;
-    window.MTX_UI.dialog.open({ title: byes.length ? "Start with a bye?" : "Start tournament?", body, primary: "Start", secondary: "Cancel", hold: 1200, holdLabel: "Hold to start",
+    window.MTX_UI.dialog.open({ title: byes.length ? "Start with a bye?" : "Start tournament?", body, primary: "Start", secondary: "Cancel", hold: 1200, holdLabel: "Start (Hold)",
       onPrimary: () => { if (byes.length) toast(`${P[byes[0] % 16]} advances (bye)`); go("bracket", { round: 1 }); } });
   }
   const P = ["Owen Price", "Sakda Fairtex", "SX.MTX", "Rafael Costa", "Hiro Tanabe", "Mateo Ruiz", "Petchdam K.", "Anucha K.", "Ploy Wongsakul", "Kru Somchai", "Nok Arena", "Diego Alvarez", "Yodkhun S.", "Iron Shin", "Lumpinee Kid", "Korat Brawler"];
@@ -263,7 +263,7 @@
           S.bscroll = Math.max(0, Math.min(max, Math.min(S.bscroll || 0, row * 292), Math.max(S.bscroll || 0, row * 292 + 260 + 24 - 820)));
           const th = max ? Math.max(120, 800 * 820 / total) : 800, tt = max ? (800 - th) * S.bscroll / max : 0;
           return `<div class="tr-grid"><div class="tr-grid__in" style="transform:translateY(-${S.bscroll}px)">${list.map((x, i) => `<div class="tr-card${i === S.sel ? " is-focused" : ""}"><div class="tr-card__art" style="background-image:url(${IMG}${x.art})"><div class="tr-shade"></div>${tag(x.tag, x.state === "live" ? "red" : "")}${tag(x.stats, x.stats === "Progression" ? "purple tr-card__s" : "w tr-card__s")}<span class="tr-card__n">${x.fill}</span></div><b>${esc(x.name)}</b><small>${esc(x.host)} ${x.prize}</small></div>`).join("")}</div></div>
-            <div class="tr-sb"><i style="top:${tt}px;height:${th}px"></i></div>`; })()}
+            ${max ? `<div class="tr-sb"><i style="top:${tt}px;height:${th}px"></i></div>` : ""}`; })()}
         ${hints("tournament.browse")}`; },
     filter: () => `${V.browse()}<div class="tr-dim"></div><div class="tr-msg tr-msg--filter"><div class="tr-msg__top"><h2>Filter tournaments</h2></div><div class="tr-msg__bot tr-msg__bot--col">${FILTER.map(([k, o], i) => `<div class="tr-row${S.ff === i ? " is-focused" : ""}"><span>${k}</span><i>‹</i><b>${o[S.filt[i]]}</b><i>›</i></div>`).join("")}<p class="tr-msg__note">Official tournaments always stay at the top</p><div class="tr-msg__btns">${btn("Reset", "sec")}${btn("Apply", "pri", 1)}</div></div></div><nav class="tr-popkeys tr-popkeys--filter">${window.MTX_UI.hintItems({ b: "Close", a: "Apply", x: "Reset", ls: "Move" })}</nav>`,
     overview: () => `${head("Tournament")}<div class="tr-ov__head" style="background-image:url(${IMG}result-arena.jpg)"><div class="tr-shade tr-shade--l"></div>${tag("Upcoming")}<b class="tex-text">MTX Bangkok Open</b><div class="tr-chips">${["Single elim", "32 fighters", "3 × 3:00"].map(c => `<span>${c}</span>`).join("")}<span class="purple">Progression</span><span class="y">Belt</span></div><div class="tr-host"><img src="${AV(2)}" alt=""><b>SX.MTX</b><small>Host</small></div></div>

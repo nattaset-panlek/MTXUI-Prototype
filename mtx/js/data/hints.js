@@ -52,15 +52,15 @@ window.MTX_HINTS = {
   "collection":         { screen: "Collection", keys: { b: "Back", a: "Flip", y: "Compare", ls: "Move" } },
   "collection.compare": { screen: "Collection", state: "Compare", keys: { b: "Back", a: "Flip", y: "Close" } },
   "collection.group":   { screen: "Collection", state: "Random Event group", keys: { b: "Back", "dl+dr": "Cards" } },
-  "event.interview":    { screen: "Interview event", keys: { a: "Hold Answer" } },   // Y Details off for now (user 2026-12-03)
-  "event.random":       { screen: "Random event", keys: { a: "Hold Answer" } },   // Y Details off for now (user 2026-12-03)
-  "event.socialPost":   { screen: "Social post event", keys: { a: "Hold Answer" } },   // Y Details off for now (user 2026-12-03)
+  "event.interview":    { screen: "Interview event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
+  "event.random":       { screen: "Random event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
+  "event.socialPost":   { screen: "Social post event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
   "event.compare":      { screen: "Event details", keys: { b: "Close", "dl+dr": "Other cards" } },
   "event.result":       { screen: "Simulate Day Result", keys: { a: "Continue" } },
   "event.resultPlaying": { screen: "Simulate Day Result", state: "Playing", keys: { a: "Skip" } },
-  "offer":              { screen: "Offer page", keys: { b: "Back", x: "Decline" } },
+  "offer":              { screen: "Offer page", keys: { b: "Decline" } },
   "offer.empty":        { screen: "Offer page", state: "No offer", keys: { b: "Continue" } },
-  "offer.card":         { screen: "Offer page", state: "Keys under the selected card", keys: { a: "Hold Choose", y: "Flip" } },
+  "offer.card":         { screen: "Offer page", state: "Keys under the selected card", keys: { a: "Choose (Hold)", y: "Flip" } },
   "media":              { screen: "Social media", keys: { b: "Back", ls: "Scroll" } },
   //#endregion
 
@@ -94,6 +94,8 @@ window.MTX_HINTS = {
   "loadout.profile.picker": { screen: "Loadout", state: "Profile slot picker", keys: { b: "Back", a: "Pick / Move", dlr: "Browse" }, note: "screen-profile-layout.js (Figma 1184:132995, Swap 1184:133924). A reads Swap on content already shown in another slot." },
   "loadout.page":       { screen: "Loadout", state: "Second page", keys: { b: "Close", a: { label: "Select", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout.js" },
   "loadout.inventory":  { screen: "Loadout", state: "Inventory", keys: { b: "Close", a: "Select", y: { label: "Info", off: true }, x: { label: "Filter", off: true }, "lb+rb": "Category", rs: { label: "Level", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout-inventory.js (Figma 787:77133 order): B Back in the detail panel, Y / X / RS not built yet (greyed), no LB RB with the mouse" },
+  "loadout.customize":  { screen: "Loadout", state: "Customize tab", keys: { b: "Close", a: "Equip", x: "Reset", menu: "Options", view: "Friends", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1296:158002): Gloves / Shorts / Prajied / Mongkol / Tattoos, RS rotate not built" },
+  "customize.character": { screen: "Customize Character", state: "Preset / Head / Body", keys: { b: "Back", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1297:192495 ...): Z C Section works on Head, not shown; Rotate = mouse drag / R-stick / R 45 deg, hint on controller only (PC_HIDE); A Select, Q E Tab and X Reset work, not shown; no Randomize (user 2026-12-11)" },
   "loadout.grid":       { screen: "Loadout", state: "Card grid", keys: { b: "Cancel", a: "Equip", dall: "Move", "lt+rt": "Level", y: "Video", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: Perk = LT RT Level; Moves = LT RT Tier (family) + Y Video / Hide video" },
   "loadout.group":      { screen: "Loadout", state: "Group", keys: { b: "Close", a: "Open", dall: "Move", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: A Locked (off) on a locked style, Save off when nothing changed, + Style / Tab keys" },
   "loadout.slots":      { screen: "Loadout", state: "Slots", keys: { b: "Back", a: "Select", dall: "Move", x: "Remove", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: keyboard adds 1-4 Slot" },
@@ -101,14 +103,14 @@ window.MTX_HINTS = {
 
   //#region Create Lobby
   "lobby.browse":       { screen: "Lobby", state: "Lobby list", keys: { b: "Back", a: "Join", y: "Create", lb: "Refresh", rb: "Find" } },
-  "lobby.room":         { screen: "Lobby", state: "Room (player)", keys: { b: "Leave", a: "Actions", x: "Ready", y: "Preset" }, note: "X [Ready / Unready]; + the selection key of the focused zone; private room adds LB [Show PIN / Hide PIN]" },
-  "lobby.room.host":    { screen: "Lobby", state: "Room (host)", keys: { b: "Leave", a: "Actions", x: "Ready", y: "Preset", rb: "Edit" }, note: "same as lobby.room" },
+  "lobby.room":         { screen: "Lobby", state: "Room (player)", keys: { b: "Leave", y: "Preset" }, note: "A Ready is shown on your card; Y Preset appears when available; other player / slot adds A Actions if available; private room adds LB PIN" },
+  "lobby.room.host":    { screen: "Lobby", state: "Room (host)", keys: { b: "Leave", y: "Preset", rb: "Edit" }, note: "same as lobby.room, + RB Edit" },
   "lobby.room.spec":    { screen: "Lobby", state: "Room (spectating)", keys: { b: "Leave", a: "Actions" }, note: "host adds RB Edit" },
-  "lobby.room.ready":   { screen: "Lobby", state: "Room (you are ready)", keys: { x: "Unready" } },
+  "lobby.room.ready":   { screen: "Lobby", state: "Room (you are ready)", keys: { a: "Unready" }, note: "host with both ready: A is the Start CTA, B Unready" },
   "lobby.room.menu":    { screen: "Lobby", state: "Room (player menu open)", keys: { b: "Close", a: "Confirm", ls: "Choose" } },
   "lobby.modal":        { screen: "Lobby", state: "Create / edit / PIN modal", keys: { b: "Cancel", a: "Confirm" }, note: "built from the modal's buttons + Up Down Digit (PIN) or Right Keyboard on a text row" },
   "lobby.stats":        { screen: "Lobby", state: "Statistics", keys: { a: "Continue", "lb+rb": "Round" } },
-  "lobby.standby":      { screen: "Lobby", state: "Standby (opponent)", keys: { x: "Hold to ready", y: "Player detail" }, note: "your own card: no keys" },
+  "lobby.standby":      { screen: "Lobby", state: "Standby (opponent)", keys: { a: "Ready (Hold)", y: "Player detail" }, note: "your own card: no keys" },
   "lobby.detail":       { screen: "Lobby", state: "Player detail", keys: { b: "Back", a: "Save", "lb+rb": "Change style" } },
   //#endregion
 
@@ -121,12 +123,12 @@ window.MTX_HINTS = {
   "tournament.wait":    { screen: "Tournament", state: "Waiting room", keys: { b: "Leave", x: "Ready", y: "Style" } },
   "tournament.out":     { screen: "Tournament", state: "Knocked out", keys: { b: "Leave", a: "Bracket" } },
   "tournament.time":    { screen: "Tournament", state: "Time picker", keys: { b: "Back", a: "Open", dud: "Change", dlr: "Field" }, note: "A [Save] when opened from the lobby" },
-  "tournament.lobby":   { screen: "Tournament lobby", state: "Entrants", keys: { b: "Back", ls: "Move", a: "Actions", "lb+rb": "Board", menu: "Hold to start" } },
-  "tournament.lobby.start": { screen: "Tournament lobby", state: "Start button", keys: { b: "Back", ls: "Move", a: "Hold to start" } },
+  "tournament.lobby":   { screen: "Tournament lobby", state: "Entrants", keys: { b: "Back", ls: "Move", a: "Actions", "lb+rb": "Board", menu: "Start (Hold)" } },
+  "tournament.lobby.start": { screen: "Tournament lobby", state: "Start button", keys: { b: "Back", ls: "Move", a: "Start (Hold)" } },
   "tournament.lobby.board": { screen: "Tournament lobby", state: "Board", keys: { b: "Back", ls: "Move", x: "Remove", y: "Random seed", "lb+rb": "Entrants", rs: "Edit time", view: "Settings" } },
   "tournament.lobby.carry": { screen: "Tournament lobby", state: "Board (moving a player)", keys: { b: "Cancel", ls: "Move", a: "Place", "lb+rb": "Entrants" } },
   "tournament.lobby.menu":  { screen: "Tournament lobby", state: "Player menu", keys: { b: "Close", ls: "Move", a: "Select" } },
-  "tournament.round":       { screen: "Tournament", state: "Round over (owner)", keys: { b: "Back", ls: "Move", a: "Watch replay", menu: "Hold Next round", y: "Pause" }, note: "Start [Hold See winner] after the final" },
+  "tournament.round":       { screen: "Tournament", state: "Round over (owner)", keys: { b: "Back", ls: "Move", a: "Watch replay", menu: "Next round (Hold)", y: "Pause" }, note: "Start [Hold See winner] after the final" },
   "tournament.round.wait":  { screen: "Tournament", state: "Round running (owner)", keys: { b: "Back", y: "Pause" } },
   "tournament.live.owner":  { screen: "Tournament", state: "Live bracket (owner)", keys: { b: "Back", a: "Next round", y: "Pause" } },
   "tournament.live.spect":  { screen: "Tournament", state: "Live bracket (spectator)", keys: { b: "Back", a: "Watch", ls: "Move", "lb+rb": "Streams", y: "Final" } },

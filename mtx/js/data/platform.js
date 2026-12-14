@@ -43,6 +43,8 @@
   // hint set id (data/hints.js) -> { key: true (always) | [labels] (only while the hint reads one of them) }.
   // To undo: delete the entry (or this whole list). Nothing on the screens has to change.
   const PC_HIDE = {
+    "customize.character": { rs: true },                // Customize Character: Rotate is a controller hint (mouse drags the fighter) (user 2026-12-11)
+    "loadout.customize":   { rs: true },                // Profile - Customize: same
     "main":        { a: true },                         // Main menu (after a character is picked): Space Confirm
     "career":      { a: true },                         // Ultimate Fight: Space Confirm
     "mastery":     { a: true },                         // Mode / Style hub (Attributes, Mastery, Reward, Quest cards): Space Confirm

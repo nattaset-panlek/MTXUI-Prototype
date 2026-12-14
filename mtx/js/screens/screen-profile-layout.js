@@ -241,9 +241,9 @@
     if (!mode) return "";
     const head = (t, sub) => `<header class="pe-head"><h1 class="pe-title">${esc(t)}</h1><p class="pe-sub">${esc(sub)}</p></header>`;
     if (mode === "choose") return `<div class="pe-scrim"></div><section class="pe" data-figma="1094:94387 Encounter look">${head("Edit Profile", "Choose what you want to change.")}
-      <div class="pe-cards">${CHOICES().map((c, k) => `<div class="pe-card focus-ring${k === chRow ? " is-focused" : ""}" data-pe-card="${k}"><i class="pe-card__bg"></i>
-        <b class="pe-card__t">${esc(c.title)}</b><p class="pe-card__b">${esc(c.body)}</p>
-        </div>`).join("")}</div></section>`;   // title + description only, no stat block (user 2026-12-08)
+      <div class="pe-cards">${CHOICES().map((c, k) => `<div class="mode-card tex focus-ring focus-ring--out pe-card pe-card--${c.id}${k === chRow ? " is-focused" : ""}" data-pe-card="${k}">
+        <h3 class="mode-card__title">${esc(c.title)}</h3><p class="mode-card__sub">${esc(c.body)}</p><span class="mode-card__fx"><i class="pe-card__art"></i></span>
+        </div>`).join("")}</div></section>`;   // MTX Mode Card + art icon (Figma frame 9 1184:135736, 2026-12-11)
     return `<div class="pe-scrim"></div><section class="pe">${head("Manage content", "Pick a block to choose what it shows.")}
       <div class="fz-menu pe-list" role="menu">${MANAGE().map((r, k) => `<div class="fz-act focus-ring${k === mgRow ? " is-focused" : ""}" data-pe-row="${k}" role="menuitem">${ICO.manage}<span>${esc(r.label)}</span><small>${esc(r.note)}</small></div>`).join("")}</div></section>`;
   }
@@ -359,6 +359,13 @@
   }
   // A on a stop: block -> context menu; free space -> picker
   function selectStop(p, y) { foc = { p, y }; if (at(p, y)) { menu = { row: ME() ? -1 : 0 }; fx = "fx-menu"; } else openPicker(p, y, null); }
+  function focusChoice(row) {
+    if (chRow === row) return;
+    chRow = row;
+    document.querySelectorAll("#tlOverlay .pe-cards [data-pe-card]").forEach(card => {
+      card.classList.toggle("is-focused", +card.dataset.peCard === row);
+    });
+  }
   function chooseEdit(k, ctx) {
     if (k === 0) { enter(); ctx.rumble(40, .2); }
     else { mode = null; MC().open("ach", () => { mode = "choose"; chRow = 1; fx = "fx-pe"; }); }   // first tab (Achievements; Name card tab removed 2026-12-08); back = edit menu
@@ -390,7 +397,7 @@
   //#endregion
 
   //#region [Input]
-  // returns true when the action was used here
+  // true requests a redraw; "in-place" consumes input with the existing DOM.
   const hasSong = () => !!where("walkout") && !!MC()?.profileSong?.() && !MC().profileSong().locked;
   function playSong(ctx) { MC()?.toggleProfileSong?.(() => ctx.render()); ctx.rumble?.(30, .15); ctx.render(); }
   function handle(a, ctx) {
@@ -398,9 +405,12 @@
     if (!edit) {
       if (mode === "choose") {
         if (a === "back") mode = null;
-        else if (a === "left" || a === "right") chRow = a === "left" ? 0 : 1;
-        else if (a === "a" && chRow < 0) chRow = 0;
-        else if (a === "a") chooseEdit(chRow, ctx);
+        else if (a === "a" && chRow >= 0) chooseEdit(chRow, ctx);
+        else {
+          if (a === "left" || a === "right") focusChoice(a === "left" ? 0 : 1);
+          else if (a === "a") focusChoice(0);
+          return "in-place";
+        }
         return true;
       }
       if (mode === "manage") {
@@ -462,6 +472,7 @@
     if (!edit && mode) {
       const c = e.target.closest("[data-pe-card]"), r = e.target.closest("[data-pe-row]");
       if (c) { chRow = +c.dataset.peCard; chooseEdit(chRow, ctx); }
+      else if (mode === "choose") return "in-place";
       else if (r) { mgRow = +r.dataset.peRow; toast(`${MANAGE()[mgRow].label} settings are not in this prototype yet`); }
       return true;
     }
@@ -486,7 +497,8 @@
   }
   function wake() {
     if (MC()?.isOpen()) { MC().wake(); return; }
-    if (mode === "choose" && chRow < 0) chRow = 0; if (mode === "manage" && mgRow < 0) mgRow = 0; if (menu && menu.row < 0) menu.row = 0;
+    if (mode === "choose") { if (chRow < 0) focusChoice(0); return true; }
+    if (mode === "manage" && mgRow < 0) mgRow = 0; if (menu && menu.row < 0) menu.row = 0;
     if (edit && !picker && !hold && !foc) foc = firstFoc();
     if (picker && picker.row < 0) { picker.row = 0; scrollTo(0, rows().length); }
   }
@@ -540,13 +552,15 @@
     restorePicker(view);
     mountChar(view);
     MC()?.after(view, ctx);
+    const enteringCards = view?.querySelector(".pl.fx-pe .pe-cards");
+    if (enteringCards) window.MTX_UI?.motion?.enterRow(enteringCards, view.closest("#tlOverlay"));
     if (bound) return;
     bound = true;
     const root = document.getElementById("tlOverlay");
     const live = () => window.MTX_LOADOUT?.isOpen?.() && window.MTX_LOADOUT.state().page === 0 && (edit || !!mode) && !MC()?.isOpen();
     window.MTX_POINTER?.hoverPick?.(root, "[data-pl-stop],[data-pl-row],[data-pl-act],[data-pe-card],[data-pe-row]", el => {
       const d = el.dataset;
-      if (d.peCard != null) { if (chRow !== +d.peCard) { chRow = +d.peCard; ctx.render(); } return; }
+      if (d.peCard != null) { focusChoice(+d.peCard); return; }
       if (d.peRow != null) { if (mgRow !== +d.peRow) { mgRow = +d.peRow; ctx.render(); } return; }
       if (d.plAct != null) { if (menu && menu.row !== +d.plAct) { menu.row = +d.plAct; ctx.render(); } return; }
       if (menu || hold) return;

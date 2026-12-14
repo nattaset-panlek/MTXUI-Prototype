@@ -777,6 +777,7 @@
       if (el.tagName === "INPUT") { if (document.activeElement !== el) { document.activeElement?.blur?.(); root.focus?.({ preventScroll: true }); } }
       else el.focus({ preventScroll: true });
     }
+    syncSideBars();
     const cap = $("[data-cc-caption]");
     if (cap) cap.textContent = el?.dataset.caption || "Skill moves";
     renderSkillPanel(el);
@@ -787,11 +788,7 @@
         const top = el.offsetTop, bottom = top + el.offsetHeight;
         if (top < grid.scrollTop) grid.scrollTop = top;
         else if (bottom > grid.scrollTop + grid.clientHeight) grid.scrollTop = bottom - grid.clientHeight;
-        const thumb = root.querySelector(".pe-scroll i"), max = grid.scrollHeight - grid.clientHeight;
-        if (thumb) {
-          thumb.parentElement.hidden = max <= 0;
-          thumb.style.top = (max > 0 ? grid.scrollTop / max * (389 - 70) : 0) + "px";
-        }
+        syncSideBars();
       }
       renderAchDetail(el);
       const pv = root.querySelector("[data-pe-sticker]");
@@ -811,13 +808,31 @@
     }
   }
 
+  // screen-only bars: each shows only while its grid overflows (re-checked on focus and when the grid changes)
+  function syncSideBars() {
+    const grid = root.querySelector(".pe-grid"), pe = root.querySelector(".pe-scroll"), thumb = pe?.querySelector("i");
+    if (grid && thumb) {   // Profile edit grid: scrolls (overflow hidden)
+      const max = grid.scrollHeight - grid.clientHeight;
+      pe.hidden = max <= 1;
+      if (!pe.hidden) thumb.style.top = grid.scrollTop / max * (389 - 70) + "px";
+      window.MTX_UI?.watchScrollbar?.(grid, syncSideBars);
+    }
+    const sg = root.querySelector(".cc-sp__grid"), sp = root.querySelector(".cc-sp__scroll");
+    if (sg && sp) {   // style moves grid: does not scroll; the bar shows only when the tiles run past its 470 px window
+      sp.hidden = false;
+      sp.hidden = sg.offsetHeight <= sp.clientHeight + 1;
+      window.MTX_UI?.watchScrollbar?.(sg, syncSideBars);
+    }
+  }
+
   function scrollPanel(y) {
     const view = $("[data-cc-panel]"), inner = $("[data-cc-list]");
     const max = Math.max(0, inner.scrollHeight - view.clientHeight);
     y = clamp(y, 0, max);
     inner.dataset.y = -y;
     inner.style.transform = `translateY(${-y}px)`;
-    $(".cc-scroll").classList.toggle("is-off", max === 0);   // no scrollbar when everything fits
+    $(".cc-scroll").hidden = max <= 1;   // no scrollbar when everything fits
+    window.MTX_UI?.watchScrollbar?.(view, () => scrollPanel(-(parseFloat(inner.dataset.y) || 0)));
     const thumb = $("[data-cc-thumb]");
     const ratio = Math.min(1, view.clientHeight / Math.max(1, inner.scrollHeight));
     thumb.style.height = (ratio * 100) + "%";
@@ -1132,6 +1147,7 @@
 
   // gamepad button key from app.js ("b4" = LB, "b6" = LT, "b8" = View)
   function handlePad(key, action) {
+    if (window.MTX_CUSTOMIZE?.isOpen?.()) return window.MTX_CUSTOMIZE.pad(key, action);   // Customize Character (redesign 2026-12-11)
     const map = { b4: "lb", b5: "rb", b6: "lt", b7: "rt", b8: "view", b9: "menu" };
     handle(map[key] || action);
   }
@@ -1297,9 +1313,13 @@
     document.querySelectorAll("[data-cc-launch]").forEach(h => h.setAttribute("aria-expanded", open));
   }
 
+  // open = this old overlay or the Customize Character redesign (screen-customize-redesign.js): app.js routes the pad here
   function isOpen() {
-    return open;
+    return open || !!window.MTX_CUSTOMIZE?.isOpen?.();
   }
+
+  // Create Character (2026-12-11): new fighter opens on Customize Character - Preset (Figma 1297:192495)
+  function openCreate(opts) { window.MTX_CUSTOMIZE?.openCharacter?.(opts); }
 
   function bindApi(coreApi) {
     api = coreApi;
@@ -1345,6 +1365,7 @@
     show,
     close,
     handle,
-    handlePad
+    handlePad,
+    openCreate
   };
 })();

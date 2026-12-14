@@ -178,7 +178,7 @@
       if (api.getFocused() === btn) api.setFocus(api.$(`#s-tactical .style-marker[data-id="${preview}"]`));
     }
     setHint("b", on ? "Zoom out" : "Back");
-    setHint("a", on ? (isMine() ? "Hold to enter" : "Hold to select") : "Choose style");
+    setHint("a", on ? (isMine() ? "Enter (Hold)" : "Select (Hold)") : "Choose style");
     setHintOff("a", false);
     renderPanel();
     moveCam();
@@ -359,7 +359,7 @@
         sel.removeAttribute("data-nav");
       } else if (zoomed) sel.setAttribute("data-nav", "");
       if (zoomed) {
-        setHint("a", locked ? "Locked" : isMine() ? "Hold to enter" : "Hold to select");
+        setHint("a", locked ? "Locked" : isMine() ? "Enter (Hold)" : "Select (Hold)");
         setHintOff("a", locked);
       }
     }

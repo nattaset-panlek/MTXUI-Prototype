@@ -7,6 +7,7 @@
    - the old screen stays on top while its parts slide back out to their edges, then fades to show the new one
    Transforms are added on top of each element's own (composite "add"), so CSS positioning is never disturbed.
 
+     MTX_UI.motion.enterRow(rowEl, screenEl)   cascade the cards of an overlay
      MTX_UI.motion.enter(screenEl)   after the screen is shown and its enter() has built its content
      MTX_UI.motion.leave(screenEl)   when it is hidden
      MTX_UI.motion.enabled           false = instant (also off with prefers-reduced-motion)
@@ -68,6 +69,27 @@
   }
   const wave = v => (v.nx * 0.65 + v.ny * 0.35) * WAVE_MS;
 
+  function enterPart(el, v, delay) {
+    stop(el);
+    const o = getComputedStyle(el).opacity, list = [
+      el.animate([{ transform: v.t }, { transform: "none" }], { duration: ENTER_MS, delay, easing: EASE_OUT, fill: "backwards", composite: "add" }),
+      el.animate([{ opacity: 0 }, { opacity: o }], { duration: ENTER_MS * 0.55, delay, easing: "ease-out", fill: "backwards" }),
+    ];
+    if (v.kind === "slide" && getComputedStyle(el).filter === "none")
+      list.push(el.animate([{ filter: "blur(6px)" }, { filter: "blur(0px)" }], { duration: ENTER_MS * 0.5, delay, easing: EASE_OUT, fill: "backwards" }));
+    keep(el, list);
+  }
+
+  // A menu overlay can play the same cascade without animating the screen underneath it.
+  motion.enterRow = (row, screen) => {
+    if (!on()) return;
+    const v = vector(row, screen.getBoundingClientRect(), ITEM_SLIDE);
+    const delay = START_MS + wave(v);
+    [...row.children].filter(shown).forEach((el, i) => {
+      enterPart(el, v, delay + Math.min(i, MAX_CASCADE) * CASCADE_MS);
+    });
+  };
+
   motion.enter = screen => {
     if (!on()) return;
     clearTimeout(leaving.get(screen)); screen.classList.remove("is-leaving"); stop(screen);   // shown again while still leaving
@@ -82,7 +104,6 @@
     }
     const parentVec = new Map();
     for (const { el, parent, i } of targets(screen)) {
-      stop(el);
       let v, delay;
       if (parent) {   // a row cascades from its row's side, one item after another
         if (!parentVec.has(parent)) parentVec.set(parent, vector(parent, sr, ITEM_SLIDE));
@@ -92,13 +113,7 @@
         v = vector(el, sr, SLIDE_IN);
         delay = START_MS + wave(v);
       }
-      const o = getComputedStyle(el).opacity, list = [
-        el.animate([{ transform: v.t }, { transform: "none" }], { duration: ENTER_MS, delay, easing: EASE_OUT, fill: "backwards", composite: "add" }),
-        el.animate([{ opacity: 0 }, { opacity: o }], { duration: ENTER_MS * 0.55, delay, easing: "ease-out", fill: "backwards" }),
-      ];
-      if (v.kind === "slide" && getComputedStyle(el).filter === "none")
-        list.push(el.animate([{ filter: "blur(6px)" }, { filter: "blur(0px)" }], { duration: ENTER_MS * 0.5, delay, easing: EASE_OUT, fill: "backwards" }));
-      keep(el, list);
+      enterPart(el, v, delay);
     }
   };
 

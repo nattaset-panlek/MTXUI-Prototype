@@ -1,0 +1,28 @@
+<svg width="110" height="64" viewBox="0 0 110 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="JAPAN">
+<g id="Clip path group">
+<mask id="mask0_1297_195937" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="110" height="64">
+<g id="clippath-1">
+<path id="Vector" d="M109.44 0H0V63.8407H109.44V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_1297_195937)">
+<g id="Group">
+<path id="Vector_2" d="M109.44 0H0V63.8407H109.44V0Z" fill="white"/>
+<g id="Clip path group_2">
+<mask id="mask1_1297_195937" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="110" height="64">
+<g id="clippath-2">
+<path id="Vector_3" d="M109.44 0H0V63.8407H109.44V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask1_1297_195937)">
+<g id="Group_2">
+<path id="Vector_4" d="M54.7276 12.7754C65.306 12.7754 73.871 21.3468 73.871 31.9188C73.871 42.4909 65.306 51.0879 54.7276 51.0879C44.1491 51.0879 35.5713 42.4909 35.5713 31.9188C35.5713 21.3468 44.1512 12.7754 54.7276 12.7754Z" fill="#AD0018"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

@@ -385,3 +385,41 @@
 .tl-anim-x .tl-hub__body > .tl-grp:nth-child(4) { animation-delay: 150ms }
 .tl-anim-x .tl-hub :is(.tl-ghead, .tl-gv, .tl-gsb) { animation: tl-enter-up .36s cubic-bezier(.2, .8, .2, 1) 120ms both }
 @media (prefers-reduced-motion: reduce) { .tl-anim-x .tl-hub :is(.tl-grp, .tl-ghead, .tl-gv, .tl-gsb) { animation: tl-x .2s ease-out both } }
+
+/* style with no unlocked skill for this group */
+.tl-gempty { position: absolute; left: 0; right: 0; top: 40px; margin: 0; text-align: center; color: var(--text-muted); font: 600 22px/1.2 var(--font-ui) }
+/* locked style (user 2026-12-11, rev): the same hub layout as an unlocked style with empty slots only (ghost), grid of empty
+   cells, nothing takes focus; Z / C and B only (screen-loadout.js) */
+.tl-hub.is-locked .tl-gv { opacity: .35 }
+.tl-hub.is-locked .tl-gsb { visibility: hidden }   /* ghost grid: nothing to scroll */
+.tl-hub.is-locked :is(.tl-slot, .tl-pc, .tl-cell, .tl-ghit) { pointer-events: none }
+/* loadout presets (2026-12-14): 3 per style dropdown; PC click opens normally, controller Y opens & traps focus until A/B */
+.tl-pre { position: absolute; left: 60px; top: 262px; z-index: 25 }
+.tl-pre__btn { min-width: 196px; height: 42px; padding: 0 14px; display: inline-flex; align-items: center; gap: 10px; box-sizing: border-box;
+  border: 1px solid #4e4e4e; border-radius: 3px; background: #16181f; color: #fff7e1; font: 700 18px/1 var(--font-ui);
+  letter-spacing: .5px; text-transform: uppercase; cursor: pointer }
+.tl-pre__val { flex: 1; text-align: left; line-height: 1; text-box: trim-both cap alphabetic }
+.tl-pre__key { display: inline-flex; flex: none }
+body.input-mouse .tl-pre__key { display: none }
+.tl-pre__chev { width: 12px; height: 8px; flex: none; color: #acacbb; transition: transform .16s ease-out }
+.tl-pre.is-open .tl-pre__btn { background: #232434; border-color: #fff7e1 }
+.tl-pre.is-open .tl-pre__chev { transform: rotate(180deg); color: #fff7e1 }
+body.input-mouse .tl-pre__btn:not(:disabled):hover { background: #232434; border-color: #fff7e1 }
+.tl-pre__menu { position: absolute; left: 0; top: calc(100% + 6px); min-width: 100%; padding: 6px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 6px; background: rgb(11 16 24 / .96); border: 1px solid #4e4e4e;
+  border-radius: 3px; box-shadow: 0 18px 40px rgb(0 0 0 / .7) }
+.tl-pre__opt { position: relative; height: 40px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; box-sizing: border-box; border: 1px solid transparent; border-radius: 2px; background: transparent;
+  color: #acacbb; font: 700 16px/1 var(--font-ui); letter-spacing: .5px; text-transform: uppercase; cursor: pointer; white-space: nowrap }
+.tl-pre__opt > span { line-height: 1; text-box: trim-both cap alphabetic }
+.tl-pre__opt.is-sel { color: #fff7e1 }
+.tl-pre__chk { width: 14px; height: 14px; flex: none; color: #f4dd2f }
+.tl-pre__opt.is-focus { background: #232434; border-color: #4e4e4e; color: #fff7e1 }
+.tl-pre__opt.is-focus::after { content: ""; position: absolute; inset: -5px; padding: 2px; border-radius: 4px;
+  background: var(--grad-focus-flow, var(--grad-focus)); background-size: 200% 100%;
+  animation: ring-flow var(--focus-flow-s, 3s) linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none }
+body.input-mouse .tl-pre__opt:hover { background: #232434; border-color: #4e4e4e; color: #fff7e1 }
+.tl-pre.is-off { opacity: .35 }
+.tl-pre.is-off .tl-pre__btn { cursor: default }
+@media (prefers-reduced-motion: reduce) { .tl-pre__opt.is-focus::after { animation: none } }

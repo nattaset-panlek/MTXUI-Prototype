@@ -77,7 +77,16 @@
 
   const claimedSet = () => new Set((api.store.get("rewards_claimed", "") || "").split(",").filter(Boolean));
   const REQ_R_LEVEL = { r2_0: 20, r2_4: 30 };   // placeholder: R Level needed
+  // Style Level lock (user 2026-12-14): the "Style Level n" group stays locked until the picked Tactical Style reaches level n
+  function styleNeed(it) {
+    if (claimedSet().has(it.id)) return 0;
+    const n = DB.rewardIds(styleId()).findIndex(ids => ids.includes(it.id)) + 1;
+    const cur = P()?.styleOf?.(styleId())?.level ?? 1;
+    return n > cur ? n : 0;
+  }
+  const lockText = it => styleNeed(it) ? ["Style LV", "Style Level"] : ["R LV", "R Level"];
   function lockLevel(it) {
+    if (styleNeed(it)) return styleNeed(it);
     const need = it.reqR || REQ_R_LEVEL[it.id] || 0;
     const have = P()?.get?.().r?.level ?? 0;
     return need > have && !claimedSet().has(it.id) ? need : 0;
@@ -86,7 +95,7 @@
   const rewardPrice = it => (it.prices.find(p => p.type === "r") || it.prices.find(p => p.type === "cash") || { val: 0 }).val;
   function rewardLabel(it) {
     if (claimedSet().has(it.id)) return UI().itemLabel("status", "Unlocked");
-    if (lockLevel(it)) return UI().itemLabel("locked", `R LV ${lockLevel(it)}`);
+    if (lockLevel(it)) return UI().itemLabel("locked", `${lockText(it)[0]} ${lockLevel(it)}`);
     return UI().itemLabel("r", fmt(rewardPrice(it)));
   }
 
@@ -219,6 +228,7 @@
     render();
     renderWallet();
     bindScroller();
+    syncTabLocks();
     document.querySelectorAll("#s-store [data-rw-tab]").forEach(t => t.addEventListener("click", () => goTab(t.dataset.rwTab)));
     document.addEventListener("mtx:platform", () => {   // platform preset: MTX Credit "Pay with ..." line (data/platform.js pointsPay)
       if (mode !== "points") return;
@@ -242,6 +252,17 @@
 
   // ---- tabs: Store | Rewards | MTX Credit (Figma lb-tabs). Store and MTX Credit are this screen in two modes. ----
   const TABS = ["store", "rewards", "points"];
+  const tabIsLocked = tab => tab === "rewards" && (window.MTX_NAV_LOCK?.skip() ?? true);
+
+  function syncTabLocks() {
+    const locked = tabIsLocked("rewards");
+    document.querySelectorAll('.rw-tabs [data-rw-tab="rewards"]').forEach(tab => {
+      tab.classList.toggle("is-locked", locked);
+      tab.setAttribute("aria-disabled", String(locked));
+    });
+    if (locked && mode === "rewards" && api.getCur() === "store") setMode("store");
+  }
+
   function applyMode(m) {
     mode = m;
     const scr = api.$("#s-store");
@@ -272,13 +293,18 @@
     try { fn(); } finally { if (m) m.enabled = was; }
   }
   function goTab(tab) {
+    if (tabIsLocked(tab)) return;
     if (api.getCur() === "store") setMode(tab);
     else { pendingMode = tab; instant(() => window.MTX?.show?.("store", false)); }
   }
   // Q / E (LT / RT): previous / next tab, wraps
-  const stepTab = (from, dir) => goTab(TABS[(TABS.indexOf(from) + dir + TABS.length) % TABS.length]);
+  function stepTab(from, dir) {
+    let i = TABS.indexOf(from);
+    do { i = (i + dir + TABS.length) % TABS.length; } while (tabIsLocked(TABS[i]));
+    goTab(TABS[i]);
+  }
   // pend(tab): the next time the Store opens it shows that tab (app.js maps show("rewards") to the Store's Rewards tab)
-  window.MTX_STORE_TABS = { go: goTab, step: stepTab, pend: tab => { pendingMode = tab; } };
+  window.MTX_STORE_TABS = { go: goTab, step: stepTab, syncLocks: syncTabLocks, pend: tab => { pendingMode = tab; } };
   function onInput(a) {
     if (a !== "lt" && a !== "rt") return false;
     stepTab(mode, a === "lt" ? -1 : 1);
@@ -323,7 +349,7 @@
   function enter() {
     // Figma 980:96284: Style Level 1 starts 4/5 unlocked (one time, older saves too)
     if (!api.store.get("rewards_fig1", "")) { api.store.set("rewards_claimed", "r0_0,r0_2,r0_3,r0_4"); api.store.set("rewards_fig1", "1"); }
-    applyMode(pendingMode || "store");
+    applyMode(pendingMode && !tabIsLocked(pendingMode) ? pendingMode : "store");
     pendingMode = null;
     rPoints = +api.store.get("store_r", rPoints) || 0;   // Rewards spends the same balance
     render();
@@ -380,6 +406,7 @@
     const bar = api.bind("storeScroll"), thumb = api.bind("storeThumb");
     if (!bar || !thumb || !api.bind("storeList")) return;
     const { list, y, max } = scrollState();
+    window.MTX_UI?.watchScrollbar?.(list.parentElement, updateScroller);   // re-check the show rule when the list changes
     const panel = list.parentElement;   // panel is as wide as its grid (3 or 4 columns): the bar follows its right edge
     bar.style.left = panel.offsetLeft + panel.offsetWidth + 42 + "px";   // 3 columns: x652 as in Figma
     bar.hidden = max <= 1;
@@ -535,7 +562,7 @@
   function openUnlock(item, el) {
     if (claimedSet().has(item.id)) { api.toast(`${item.name} already unlocked`); return false; }
     const need = lockLevel(item);
-    if (need) { api.toast(`Requires R Level ${need}`); api.rumble(60, 0.2); return false; }
+    if (need) { api.toast(`Requires ${lockText(item)[1]} ${need}`); api.rumble(60, 0.2); return false; }
     window.MTX_UI.dialog.open({
       title: `Unlock ${item.name}?`, body: `${DB.RARITY[item.rarity]?.label || ""} ${item.type}`,
       primary: priceBtn("r", rewardPrice(item)), secondary: "Cancel",

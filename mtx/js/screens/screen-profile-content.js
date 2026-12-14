@@ -54,7 +54,7 @@
   const DEF = { name: "SX.MTX", aka: "Lumpinee Rookie",
     pinned: ["wai-khru", "first-step", "clinch-king", "stadium-climber", null],
     show: ["lumpinee", "rajadamnern", "channel-7", "omnoi", "isan"],   // [middle, 4 around it]
-    song: "sarama", bg: "street", placed: {} };                          // placed: sticker id -> { x, y } on the Profile background (1920 x 1080 px)
+    song: "sarama", bg: "street", placed: {} };                          // placed: sticker id -> { x, y, s, r } on the Profile background (1920 x 1080 px; s = size 0.5-2, r = rotation deg)
   const PLAYER = () => window.MTX_PLAYER;
   const S = (() => { const o = JSON.parse(JSON.stringify(DEF)); try { Object.assign(o, PLAYER()?.get()?.profileContent || {}); } catch { /* */ } return o; })();
   const save = () => PLAYER()?.set?.({ profileContent: JSON.parse(JSON.stringify(S)) });
@@ -63,7 +63,11 @@
   let place = null;           // Stickers: { id, x, y } sticker being placed on the background (full screen)
   let render = () => {};      // last ctx.render (visual keyboard re-renders through it)
   const form = { v: { name: "", aka: "" }, vk: null };   // Name card: visual keyboard form (components/visual-keyboard.js)
-  const PW = 240, PH = 135;   // placed sticker size on the background
+  const PW = 240, PH = 135;   // placed sticker size on the background (at size 1)
+  // size / rotation (user 2026-12-14): LT / RT (Z / C) = size 50-200 % in 10 % steps, LB / RB (Q / E) = rotate in 15 deg steps;
+  // mouse: wheel = size, Shift + wheel = rotate. Kept per sticker in placed[id].s / .r
+  const SZ_MIN = .5, SZ_MAX = 2, SZ_STEP = .1, ROT_STEP = 15;
+  const stkXf = p => { const sz = p.s ?? 1, r = p.r ?? 0; return sz === 1 && !r ? "" : `;transform:rotate(${r}deg) scale(${sz})`; };
   const foc = {};             // tab -> focused stop key ("" = nothing, mouse entry)
   const scroll = {};          // tab -> grid scrollTop (kept across renders)
   let hov = null;             // mouse hover stop key (drives the detail)
@@ -219,8 +223,8 @@
     if (place) {   // Stickers > Place: the Profile background full screen with the stickers already on it; the new one follows the stick / pointer
       const o = byId(STICKERS, place.id), bg = byId(BGS, S.bg) || BGS[0];
       return `<section class="pmc pmc-place${f ? " " + f : ""}" data-figma="sticker place"><img class="pl-bg__img" src="mtx/assets/${bg.img}" alt=""><i class="pl-bg__tint"></i>
-        ${stickersHtml(place.id)}<img class="pmc-stk pmc-place__new" src="mtx/assets/${o.img}" alt="" style="left:${place.x}px;top:${place.y}px">
-        <header class="pmc-place__head"><b>Place sticker</b><span>${esc(o.name)}</span></header></section>`;
+        ${stickersHtml(place.id)}<img class="pmc-stk pmc-place__new" src="mtx/assets/${o.img}" alt="" style="left:${place.x}px;top:${place.y}px${stkXf(place)}">
+        <header class="pmc-place__head"><b>Place sticker</b><span>${esc(o.name)}</span><span class="pmc-place__xf">Size ${Math.round(place.s * 100)}%&nbsp;&nbsp;&nbsp;Rotate ${place.r}°</span></header></section>`;
     }
     return `<div class="pe-scrim pmc-scrim"></div><section class="pmc pmc--${tab}${pick ? " is-picking" : ""}${f ? " " + f : ""}" data-figma="1188:165074 Manage content">
       ${tab === "name" ? "" : `<i class="pmc-grad" aria-hidden="true"></i>`}<i class="pmc-tex" aria-hidden="true"></i>
@@ -241,7 +245,7 @@
     if (form.vk) return `<nav class="hint-bar tl-hints" data-hint-set="vk.text"></nav>`;   // the keyboard shows its own keys
     const s = cur(), o = s?.item;
     let h;
-    if (place) h = [["b", "Cancel"], ["a", "Stick"], ["dall", "Move"]];
+    if (place) h = [["b", "Cancel"], ["a", "Stick"], ["lb+rb", "Rotate"], ["zl+zr", "Size"], ["dall", "Move"]];
     else if (pick) h = [["b", "Cancel"], ["a", aLabel()], ["y", { label: owned ? "Show all" : "Owned only" }]];
     else {
       h = [["b", "Back"], ["a", aLabel()]];
@@ -275,10 +279,14 @@
   }
   function startPlace(o) {
     const p = S.placed[o.id] || { x: 960 - PW / 2, y: 540 - PH / 2 };
-    place = { id: o.id, x: p.x, y: p.y }; hov = null; fx = "fx-place";
+    place = { id: o.id, x: p.x, y: p.y, s: p.s ?? 1, r: p.r ?? 0 }; hov = null; fx = "fx-place";
   }
-  const clampPlace = () => { place.x = Math.max(0, Math.min(1920 - PW, place.x)); place.y = Math.max(0, Math.min(1080 - PH, place.y)); };
-  function stick(ctx) { S.placed[place.id] = { x: Math.round(place.x), y: Math.round(place.y) }; save(); place = null; fx = "fx-tab"; ctx.rumble(40, .2); }
+  // keep the scaled sticker on screen (centre stays put when it grows / shrinks; rotation ignored)
+  const clampPlace = () => { const dx = PW * (place.s - 1) / 2, dy = PH * (place.s - 1) / 2;
+    place.x = Math.max(dx, Math.min(1920 - PW - dx, place.x)); place.y = Math.max(dy, Math.min(1080 - PH - dy, place.y)); };
+  function resize(d) { const v = Math.round((place.s + d * SZ_STEP) * 10) / 10; place.s = Math.max(SZ_MIN, Math.min(SZ_MAX, v)); clampPlace(); }
+  function rotate(d) { place.r = ((place.r + d * ROT_STEP) % 360 + 540) % 360 - 180; }   // -180 .. 165
+  function stick(ctx) { S.placed[place.id] = { x: Math.round(place.x), y: Math.round(place.y), s: place.s, r: place.r }; save(); place = null; fx = "fx-tab"; ctx.rumble(40, .2); }
   function act(ctx) {
     const s = cur(), o = s?.item;
     if (tab === "name") {
@@ -396,6 +404,8 @@
     if (place) {
       if (a === "back") { place = null; fx = "fx-tab"; }
       else if (a === "a") stick(ctx);
+      else if (a === "lb" || a === "rb") resize(a === "rb" ? 1 : -1);    // LT / RT, Z / C
+      else if (a === "lt" || a === "rt") rotate(a === "rt" ? 1 : -1);    // LB / RB, Q / E
       else if (["up", "down", "left", "right"].includes(a)) { const d = 40; place.x += a === "left" ? -d : a === "right" ? d : 0; place.y += a === "up" ? -d : a === "down" ? d : 0; clampPlace(); }
       return true;
     }
@@ -440,9 +450,9 @@
         if (el) { const top = el.offsetTop - 8, bot = el.offsetTop + el.offsetHeight + 8; if (top < gv.scrollTop) gv.scrollTop = top; else if (bot > gv.scrollTop + gv.clientHeight) gv.scrollTop = bot - gv.clientHeight; }
       }
       scroll[tab] = gv.scrollTop;
-      const fix = () => { if (bar && !bar.hidden) { bar.style.top = bar.dataset.y + "px"; bar.style.height = bar.dataset.h + "px"; } };
-      UI().bindScrollbar(gv, bar, {}); fix();
-      gv.addEventListener("scroll", () => { scroll[tab] = gv.scrollTop; UI().syncScrollbar(gv, bar, {}); fix(); }, { passive: true });
+      const box = bar ? { top: +bar.dataset.y, height: +bar.dataset.h } : {};   // fixed Figma bar box; hidden when the grid fits
+      UI().bindScrollbar(gv, bar, box);
+      gv.addEventListener("scroll", () => { scroll[tab] = gv.scrollTop; UI().syncScrollbar(gv, bar, box); }, { passive: true });
     }
     if (bound) return;
     bound = true;
@@ -459,12 +469,20 @@
       place.x = p.x - PW / 2; place.y = p.y - PH / 2; clampPlace();
       const el = document.querySelector(".pmc-place__new"); if (el) { el.style.left = place.x + "px"; el.style.top = place.y + "px"; }
     });
+    // placing: wheel = size, Shift + wheel = rotate
+    root?.addEventListener("wheel", e => {
+      if (!open || !place) return;
+      e.preventDefault();
+      const d = (e.deltaY || e.deltaX) < 0 ? 1 : -1;
+      if (e.shiftKey) rotate(d); else resize(d);
+      render();
+    }, { passive: false });
   }
   //#endregion
 
   // Profile page background: the Background tab's pick + the stickers stuck on it (screen-profile-layout.js draws it)
   function stickersHtml(skip) {
-    return Object.entries(S.placed).filter(([id]) => id !== skip).map(([id, p]) => { const o = byId(STICKERS, id); return o ? `<img class="pmc-stk" src="mtx/assets/${o.img}" alt="" style="left:${p.x}px;top:${p.y}px">` : ""; }).join("");
+    return Object.entries(S.placed).filter(([id]) => id !== skip).map(([id, p]) => { const o = byId(STICKERS, id); return o ? `<img class="pmc-stk" src="mtx/assets/${o.img}" alt="" style="left:${p.x}px;top:${p.y}px${stkXf(p)}">` : ""; }).join("");
   }
   function profileBgHtml() {
     const o = byId(BGS, S.bg) || BGS[0];

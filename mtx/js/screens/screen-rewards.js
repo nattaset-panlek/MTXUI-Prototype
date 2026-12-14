@@ -110,7 +110,7 @@
     const it = getActiveTile();
     if (!it) return false;
     if (claimedSet.has(it.id)) { api.toast(`${it.title} already unlocked`); return false; }
-    if (lockLevel(it)) { api.toast(`Requires R Level ${lockLevel(it)}`); api.rumble(60, 0.2); return false; }
+    if (lockLevel(it)) { api.toast(`Requires ${lockText(it)[1]} ${lockLevel(it)}`); api.rumble(60, 0.2); return false; }
     window.MTX_UI.dialog.open({
       title: `Unlock ${it.title}?`, body: `${window.MTX_ITEMS.RARITY[it.rarity]?.label || ""} ${it.type}`,
       primary: priceBtn(rPrice(it)), secondary: "Cancel",
@@ -188,13 +188,7 @@
   const BAR = { top: 214, height: 751, min: 48 };
   function updateScrollbar() {
     const grid = api.$("#s-rewards .reward-grid"), bar = api.bind("rewardsScroll"), thumb = api.bind("rewardsThumb");
-    window.MTX_UI.syncScrollbar(grid, bar, { thumb });
-    if (!grid || !bar || bar.hidden) return;
-    const over = grid.scrollHeight - grid.clientHeight, h = Math.max(BAR.min, Math.round(BAR.height * grid.clientHeight / grid.scrollHeight));
-    bar.style.top = BAR.top + "px";
-    bar.style.height = BAR.height + "px";
-    thumb.style.height = h + "px";
-    thumb.style.top = Math.round(grid.scrollTop / over * (BAR.height - h)) + "px";
+    window.MTX_UI.syncScrollbar(grid, bar, { thumb, top: BAR.top, height: BAR.height, min: BAR.min });   // hidden when the grid fits
   }
 
   function renderPage() {
@@ -236,7 +230,16 @@
   // Placeholder demo data: R Level needed and new items (not specified yet)
   const REQ_R_LEVEL = { r2_0: 20, r2_4: 30 };
   const NEW_ITEMS = new Set(["r0_4", "r1_1"]);
+  // Style Level lock (user 2026-12-14): the "Style Level n" group stays locked until the picked Tactical Style reaches level n
+  function styleNeed(it) {
+    if (claimedSet.has(it.id)) return 0;
+    const n = PAGES.findIndex(p => p.ids.includes(it.id)) + 1;
+    const cur = window.MTX_PLAYER?.styleOf?.(styleId())?.level ?? 1;
+    return n > cur ? n : 0;
+  }
+  const lockText = it => styleNeed(it) ? ["Style LV", "Style Level"] : ["R LV", "R Level"];
   function lockLevel(it) {
+    if (styleNeed(it)) return styleNeed(it);
     const need = it.reqR || REQ_R_LEVEL[it.id] || 0;
     const have = window.MTX_PLAYER?.get?.().r?.level ?? 0;
     return need > have && !claimedSet.has(it.id) ? need : 0;
@@ -248,7 +251,7 @@
   // Rewards: owned > locked (R Level) > R price
   function labelHtml(it) {
     if (claimedSet.has(it.id)) return itemLabel("status", "Unlocked");
-    if (lockLevel(it)) return itemLabel("locked", `R LV ${lockLevel(it)}`);
+    if (lockLevel(it)) return itemLabel("locked", `${lockText(it)[0]} ${lockLevel(it)}`);
     return itemLabel("r", fmt(rPrice(it)));
   }
 

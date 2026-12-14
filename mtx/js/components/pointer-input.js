@@ -44,6 +44,7 @@
     if (window.MTX_SCREENS?.[screen.dataset.screen]?.isModalOpen?.()) return;   // a screen modal (Management) keeps its own focus
     const el = e.target.closest?.("[data-nav]");
     if (!el || !screen.contains(el) || el.offsetParent === null) return;
+    if (window.MTX_NAV_LOCK?.isSkip?.(el)) return;   // Dev "Skip locked": hovering a locked Reward card selects nothing
     const core = api();
     if (core && core.getFocused?.() !== el) { picking = true; try { core.setFocus(el); } finally { picking = false; } }
   }

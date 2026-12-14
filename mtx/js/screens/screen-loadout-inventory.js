@@ -10,8 +10,8 @@
    Items = existing MTX_ITEMS records, owned counts are mock data (replace with the real inventory). */
 (function () {
   //#region [Data]
-  const CATS = [
-    { id: "consumable", label: "Consumables", icon: "consumables", act: "Use", items: [["ticket_1", 3], ["ticket_5", 1], ["cash_pack", 2], ["pack_rookie", 1], ["pack_legend", 1], ["pack_gloves", 1],
+  const ALL_CATS = [
+    { id: "consumable", label: "Consumables", icon: "consumables", act: "Use", items: [["ticket_customize", 99], ["ticket_1", 3], ["ticket_5", 1], ["cash_pack", 2], ["pack_rookie", 1], ["pack_legend", 1], ["pack_gloves", 1],
       ["pack_ink", 2], ["pack_emote", 1], ["card_common", 6], ["card_rare", 4], ["card_epic", 2], ["card_legendary", 1]] },
     { id: "gloves", label: "Gloves", icon: "gloves", items: [["glove_mtx26", 1], ["glove_black", 1], ["glove_sakura", 1], ["glove_midnight", 1], ["glove_temple", 1], ["glove_shadow", 1],
       ["glove_golden", 1], ["glove_ironshin", 1], ["glove_ivory", 1], ["r0_0", 1], ["r0_1", 1], ["r1_1", 1], ["r2_1", 1]] },
@@ -22,12 +22,18 @@
     { id: "others", label: "Others", icon: "others", items: [["emote_waikhru", 1], ["emote_rammuay", 1], ["emote_victory", 1],
       ["cos_vinyl", 1], ["cos_belt_1", 1], ["r1_2", 1], ["r2_4", 1], ["r2_2", 1], ["stage_mtx", 1]] }
   ];
+  // Gloves / Shorts / Tattoo live in Profile > Customize now: hidden here for the time being (user 2026-12-11)
+  const IN_CUSTOMIZE = new Set(["gloves", "shorts", "tattoo"]);
+  const CATS = ALL_CATS.filter(c => !IN_CUSTOMIZE.has(c.id));
   const COLS = 6, PITCH = 168, CELL = 156, VIS_ROWS = 4;
+  // Character Customize Ticket count survives a reload (mock inventory, user 2026-12-11)
+  const TKEY = "mtx.ticket_customize";
+  try { const n = localStorage.getItem(TKEY); if (n != null) CATS[0].items[0][1] = +n; } catch { /* no storage */ }
   //#endregion
 
   //#region [State]
-  let cat = 1;            // CATS index (opens on Gloves, as Figma 1196:169826)
-  let railF = 1;          // rail focus (zone rail)
+  let cat = 0;            // CATS index (opens on Consumables; Gloves moved to Customize)
+  let railF = 0;          // rail focus (zone rail)
   let zone = "grid";      // rail | grid
   let cell = 0;           // picked item (-1 = none: opened by mouse)
   let hov = -1;           // mouse hover cell
@@ -51,7 +57,7 @@
     { label: "Newest", cmp: (p, q) => q[1] - p[1] },
     { label: "Rarity low", cmp: (p, q) => rank(q[0][0]) - rank(p[0][0]) || p[1] - q[1] }
   ];
-  const list = () => CATS[cat].items.filter(([id]) => DB()?.get(id)).map((e, i) => [e, i]).sort(SORTS[sortI].cmp).map(([e]) => e);
+  const list = () => CATS[cat].items.filter(([id, n]) => DB()?.get(id) && n > 0).map((e, i) => [e, i]).sort(SORTS[sortI].cmp).map(([e]) => e);
   const shown = ctx => ctx.mouse && hov >= 0 ? hov : cell;          // the item the detail panel shows
   const item = i => { const e = list()[i]; return e ? { rec: DB().get(e[0]), qty: e[1] } : null; };
   function setCat(i) { cat = (i + CATS.length) % CATS.length; railF = cat; cell = window.MTX_POINTER?.isMouse?.() ? -1 : 0; hov = -1; scroll = 0; }
@@ -60,7 +66,7 @@
   //#region [Builders]
   function railHtml(ctx) {
     const slots = CATS.map((c, i) => `<span class="tl-inv__rs${i === cat ? " is-active" : ""}${i === railF && zone === "rail" && !ctx.mouse ? " is-focus" : ""}" data-inv-cat="${i}" role="tab" aria-selected="${i === cat}" aria-label="${ctx.esc(c.label)}" title="${ctx.esc(c.label)}"><i class="tl-inv__ri" style="-webkit-mask-image:url('mtx/assets/img/inventory/cat-${c.icon}.svg');mask-image:url('mtx/assets/img/inventory/cat-${c.icon}.svg')" aria-hidden="true"></i></span>`).join("");
-    return `<nav class="tl-inv__rail" role="tablist" aria-orientation="vertical" data-figma="1196:169917"><span class="tl-inv__rk">${ctx.glyph("zl")}</span>${slots}<span class="tl-inv__rk">${ctx.glyph("zr")}</span></nav>`;
+    return `<nav class="tl-inv__rail" role="tablist" aria-orientation="horizontal" data-figma="1196:169917"><span class="tl-inv__rk">${ctx.glyph("zl")}</span>${slots}<span class="tl-inv__rk">${ctx.glyph("zr")}</span></nav>`;
   }
   function gridHtml(ctx) {
     const L = list(), n = Math.max(COLS * VIS_ROWS, Math.ceil(L.length / COLS) * COLS), ring = zone === "grid" || ctx.mouse ? shown(ctx) : -1;
@@ -101,7 +107,7 @@
   // No A Select hint (user 2026-12-08); Info (Y) and Level (RS) removed (user 2026-12-08).
   // Not built yet = greyed. Options / Friends = social bar (hintItem drops them).
   function hints(ctx) {
-    const none = cell < 0 && zone === "grid";
+    const none = cell < 0 && hov < 0 && zone === "grid";   // mouse: the hovered card counts (Space uses it)
     let h = [["b", "Close"], ...(CATS[cat].act && zone !== "rail" && !none ? [["a", CATS[cat].act]] : []),
       ["x", "Sort"], ["menu", "Options"], ["view", "Friends"]];
     // no Z / C Category hint: the rail shows its own Z / C keys (user 2026-12-08)
@@ -115,21 +121,35 @@
     if (a === "lb" || a === "rb") { setCat(cat + (a === "lb" ? -1 : 1)); if (cell < 0 && !window.MTX_POINTER?.isMouse?.()) cell = 0; ctx.rumble?.(30, .15); return true; }
     if (a === "x") { stepSort(); ctx.rumble?.(30, .15); return true; }   // Sort: next mode, back to the first item
     if (a === "y" || a === "rs") return true;               // Info / Level removed: swallow, no feedback
+    // mouse + keyboard: Space uses the hovered card (user 2026-12-11)
+    if (a === "a" && hov >= 0 && zone === "grid") {   /* hov is only set by the mouse (keys clear it) */ cell = hov; if (CATS[cat].act) { ctx.rumble?.(30, .15); use(list()[cell]); } return true; }
     if (cell < 0 && zone === "grid" && (DIRS.includes(a) || a === "a")) { cell = 0; hov = -1; zone = "grid"; return true; }   // nothing picked yet (mouse entry): a key picks the first
     if (zone === "rail") {
-      if (a === "up" || a === "down") { const n = railF + (a === "up" ? -1 : 1); if (n >= 0 && n < CATS.length) railF = n; return true; }
+      // horizontal rail above the grid (user 2026-12-11): left/right move, down goes to the grid
+      if (a === "left" || a === "right") { const n = railF + (a === "left" ? -1 : 1); if (n >= 0 && n < CATS.length) railF = n; return true; }
       if (a === "a") { if (railF !== cat) { setCat(railF); zone = "rail"; ctx.rumble?.(30, .15); } return true; }
-      if (a === "right") { zone = "grid"; if (cell < 0) cell = 0; return true; }
+      if (a === "down") { zone = "grid"; if (cell < 0) cell = 0; return true; }
       return DIRS.includes(a);
     }
     // grid
     hov = -1;
-    if (a === "up") { if (cell >= COLS) cell -= COLS; return true; }
+    if (a === "up") { if (cell >= COLS) cell -= COLS; else { zone = "rail"; railF = cat; } return true; }
     if (a === "down") { if (cell + COLS < N) cell += COLS; else if (Math.floor(cell / COLS) < Math.floor((N - 1) / COLS)) cell = N - 1; return true; }
-    if (a === "left") { if (cell % COLS > 0) cell--; else { zone = "rail"; railF = cat; } return true; }
+    if (a === "left") { if (cell % COLS > 0) cell--; return true; }
     if (a === "right") { if (cell % COLS < COLS - 1 && cell + 1 < N) cell++; return true; }   // the detail panel is info only: focus never goes there (user 2026-12-08)
-    if (a === "a") { if (CATS[cat].act) ctx.rumble?.(30, .15); return true; }                 // Use: not wired yet; other items have no A action
+    if (a === "a") { if (CATS[cat].act) { ctx.rumble?.(30, .15); use(list()[cell]); } return true; }   // Use: only the Customize ticket is wired; other items have no A action
     return false;
+  }
+
+  // Use the Character Customize Ticket: Profile closes, Customize Character opens on the fighter's current look (edit mode);
+  // Save there uses one ticket, Discard keeps it; either way Profile reopens on this Inventory cell
+  function use(e) {
+    if (!e || e[0] !== "ticket_customize" || !window.MTX_CUSTOMIZE) return;
+    const back = () => { hold = true; window.MTX_LOADOUT?.open({ page: 1 }); };
+    window.MTX_LOADOUT?.close();
+    window.MTX_CUSTOMIZE.openCharacter({ mode: "edit",
+      onDone: () => { e[1] = Math.max(0, e[1] - 1); try { localStorage.setItem(TKEY, e[1]); } catch { /* private mode */ } if (!list()[cell]) cell = 0; back(); },
+      onCancel: back });
   }
 
   // first pad press after the mouse: bring the selection back
@@ -137,12 +157,22 @@
 
   function stepSort() { sortI = (sortI + 1) % SORTS.length; sortFx = true; scroll = 0; hov = -1; if (cell >= 0) cell = 0; }
 
+  let lastClick = { i: -1, t: 0 };
   function click(e, ctx) {
     if (e.target.closest("[data-inv-sort]")) { stepSort(); return true; }
     const c = e.target.closest("[data-inv-cat]");
     if (c) { const i = +c.dataset.invCat; if (i !== cat) setCat(i); return true; }
     const g = e.target.closest("[data-inv-cell]");
-    if (g) { e.preventDefault(); cell = +g.dataset.invCell; hov = cell; zone = "grid"; return true; }
+    if (g) {
+      e.preventDefault();
+      const i = +g.dataset.invCell, now = performance.now();
+      // double click = Use. Timed here, not with "dblclick": the first click re-renders the grid, so the browser never pairs the two clicks
+      const dbl = lastClick.i === i && now - lastClick.t < 450;
+      lastClick = dbl ? { i: -1, t: 0 } : { i, t: now };
+      cell = i; hov = cell; zone = "grid";
+      if (dbl && CATS[cat].act) { ctx.rumble?.(30, .15); use(list()[cell]); }
+      return true;
+    }
     return !!e.target.closest(".tl-inv");   // empty space on the tab: nothing to do, but it is ours
   }
 
@@ -153,8 +183,7 @@
     gv.scrollTop = scroll;
     const sync = () => {
       scroll = gv.scrollTop;
-      window.MTX_UI?.syncScrollbar?.(gv, bar);
-      if (!bar.hidden) { bar.style.top = "202px"; bar.style.height = "594px"; }   // Figma scrollbar box 1196:169908
+      window.MTX_UI?.syncScrollbar?.(gv, bar, { top: 202, height: 594 });   // Figma scrollbar box 1196:169908; hidden when the grid fits
     };
     gv.addEventListener("scroll", sync, { passive: true });
     if (!ctx.mouse && zone === "grid" && cell >= 0) {

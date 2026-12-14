@@ -158,8 +158,18 @@
     else if (el && box) { const t = el.offsetTop, bt = t + el.offsetHeight; if (bt > box.scrollTop + box.clientHeight) box.scrollTop = bt - box.clientHeight + 20; if (t < box.scrollTop) box.scrollTop = Math.max(0, t - 60); }
     // scrollbar: thumb = visible share of the list, at the scroll position (Figma: 7 px yellow thumb on a 3 px track)
     const sb = root.querySelector(".st-scroll"), th = sb?.querySelector("em");
-    if (box && sb && th) { const H = sb.clientHeight, tH = Math.max(60, H * Math.min(1, box.clientHeight / box.scrollHeight)), max = box.scrollHeight - box.clientHeight;
-      th.style.height = `${tH}px`; th.style.top = `${max > 0 ? (H - tH) * box.scrollTop / max : 0}px`; th.hidden = max <= 0; }   // nothing to scroll: track only
+    if (box && sb && th) syncBar(box, sb, th);
+  }
+  // shown only while the list overflows (nothing to scroll: no bar at all); re-checked on scroll and when the list changes
+  function syncBar(box, sb, th) {
+    if (!box.isConnected) return;
+    const max = box.scrollHeight - box.clientHeight;
+    sb.hidden = max <= 1;
+    if (!box.dataset.sbBound) { box.dataset.sbBound = "1"; box.addEventListener("scroll", () => syncBar(box, sb, th), { passive: true }); }
+    window.MTX_UI?.watchScrollbar?.(box, () => syncBar(box, sb, th));
+    if (sb.hidden) return;
+    const H = sb.clientHeight, tH = Math.max(60, H * Math.min(1, box.clientHeight / box.scrollHeight));
+    th.style.height = `${tH}px`; th.style.top = `${(H - tH) * box.scrollTop / max}px`;
   }
   //#endregion
 

@@ -70,13 +70,25 @@
     window.MTX_CHARACTER3D?.setColor(color, metalness);
   }
 
+  // Create Character opens Customize Character - Preset (Figma 1297:192495, screen-customize-redesign.js); B there asks
+  // Create / Discard. Create fills the empty slot with the name / aka picked there (stats stay placeholder data).
   function createCharacter() {
+    const cust = window.MTX_SCREENS?.customize;
+    if (cust?.openCreate && window.MTX_CUSTOMIZE) {
+      const slotIdx = idx;
+      cust.openCreate({ onDone: v => addCharacter(slotIdx, v), onCancel: () => render() });
+      return;
+    }
+    addCharacter(idx);
+  }
+  function addCharacter(slotIdx, v) {
     const used = new Set(slots.filter(Boolean).map(c => c.id));
     const next = NEW_CHARACTERS.find(c => !used.has(c.id)) || NEW_CHARACTERS[NEW_CHARACTERS.length - 1];
-    slots[idx] = { ...next };
+    idx = slotIdx;
+    slots[idx] = { ...next, ...(v ? { name: v.name, aka: v.aka } : {}) };
     saveSlots();
     api.rumble?.(80, .35);
-    api.toast?.(`${next.name} created`);
+    api.toast?.(`${slots[idx].name} created`);
     render();
   }
 
