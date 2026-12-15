@@ -105,14 +105,14 @@
     if (v === "blocks") document.documentElement.dataset.walletStyle = v; else delete document.documentElement.dataset.walletStyle;
   }
 
-  // Currency icons: "new" (emblems, default 2026-12-14) or "original" (legacy 15px icons). localStorage "mtx.currencyIcons".
+  // Currency icons: "new" (emblems) or "original" (legacy 15px icons, default 2026-12-15). localStorage "mtx.currencyIcons".
   const IKEY = "mtx.currencyIcons";
   const ICON_MAP = {
     credit: { new: ["mtx/assets/svg/icon-credit.svg?v=2", 20, 20], original: ["mtx/assets/svg/icon-credit-orig.svg", 15, 15] },
     money:  { new: ["mtx/assets/svg/icon-money.svg?v=2",  20, 20], original: ["mtx/assets/svg/icon-money-orig.svg",  16, 9]  },
     rpoint: { new: ["mtx/assets/svg/icon-rpoint.svg?v=2", 20, 20], original: ["mtx/assets/svg/icon-rpoint-orig.svg", 15, 15] },
   };
-  const getIcons = () => { try { return localStorage.getItem(IKEY) === "original" ? "original" : "new"; } catch (e) { return "new"; } };
+  const getIcons = () => { try { return localStorage.getItem(IKEY) === "new" ? "new" : "original"; } catch (e) { return "original"; } };   // default original (user 2026-12-15)
   function applyIcons(v) {
     const mode = v === "original" ? "original" : "new";
     if (mode === "original") document.documentElement.dataset.currencyIcons = "original";

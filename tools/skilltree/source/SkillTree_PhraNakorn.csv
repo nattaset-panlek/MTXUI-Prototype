@@ -1,12 +1,12 @@
 Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldown(s),In-game Description
-0,Tier เริ่มต้น,Tier Initial,DSM,Trigger Use,Attack,Default,Tier เริ่มต้น,-,Tier Initial
+0,บาทาลูบพักตร์ ขั้น 1,Bata Loob Pak Tier 1,DSM,Trigger Use,Attack,Default,บาทาลูบพักตร์ ขั้น 1,-,Bata Loob Pak Tier 1
 1-1,Block Strength,Block Strength,Mini-Perk,Passive,Defend,1,Block Strength +10,-,Block Strength +10
 1-1-1,ชั้นเชิงสวนกลับ,Finesse Counter,Perk,Condition,Defend,1,หลังจากบล็อกการโจมตีสำเร็จการโจมตีครั้งถัดไป เพิ่มค่า strike speed 10 หน่วย,5,"After a successful block, the next attack gains +10 Strike Speed"
 ,,,,,,2,หลังจากบล็อกสำเร็จการโจมตีครั้งถัดไป เพิ่มค่า strike speed 20 หน่วย,,"After a successful block, the next attack gains +20 Strike Speed"
 ,,,,,,3,หลังบล็อกสำเร็จ การโจมตีครั้งถัดไป เพิ่มค่า strike speed 30 หน่วย และ DSM Gauge มากขึ้น 10% แต่ถ้าหากตั้งการ์ดแล้วโดนทลายการ์ด (Guard Break) จะเสีย Stamina ทั้งหมดทันที,,"After a successful block, the next attack gains +30 Strike Speed and builds 10% more DSM Gauge. However, if your guard is broken (Guard Break) while guarding, you instantly lose all Stamina."
 1-1-2,Critical Damage,Critical Damage,Mini-Perk,Passive,Attack,1,Critical Damage +10,-,Critical Damage +10
 ,Stamina Regeneration,Stamina Regeneration,Mini-Perk,Passive,Sustain,1,Stamina Regeneration +10,-,Stamina Regeneration +10
-,มอญยันหลัก Tier 1,Mon Yan Lak Tier 1,DSM,Trigger Use,Attack,1,มอญยันหลัก Tier 1,-,Mon Yan Lak Tier 1
+,นาคาบิดหาง Tier 1,Naka Bid Hang Tier 1,DSM,Trigger Use,Attack,1,นาคาบิดหาง Tier 1,-,Naka Bid Hang Tier 1
 1-2,Max Stamina,Max Stamina,Mini-Perk,Passive,Sustain,1,Max Stamina +10,-,Max Stamina +10
 1-2-1,ลมปราณฟื้นฟู,Restorative Breath,Perk,Condition,Sustain,1,เมื่อไม่ได้ขยับหรือออก action ใดๆ(ยกเว้น Head Movement) อัตราการฟื้นฟู Stamina เพิ่มขึ้น 10%,-,"While not moving or performing any action (except Head Movement), Stamina regeneration rate increases by 10%"
 ,,,,,,2,เมื่อไม่ได้ขยับหรือออก action ใดๆ(ยกเว้น Head Movement) อัตราการฟื้นฟู Stamina เพิ่มขึ้น 20%,,"While not moving or performing any action (except Head Movement), Stamina regeneration rate increases by 20%"
@@ -20,14 +20,14 @@ Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldow
 ,,,,,,3,โจมตีฮิตที่ 3 ในคอมโบชุดเดียวกันแล้ว จะเพิ่ม Combo Damage Multiplier อีก 0.4 เท่า สำหรับการโจมตีครั้งถัดไปจนกว่าสถานะคอมโบจะหมดลง และทำให้ศัตรูติดStagger แต่ตัวคูณในสูตร Stamina ของฮิตนี้จะดีดตัวขึ้นเป็น เพิ่มเป็น 2.5 เท่าทันที ,,"After landing the 3rd hit in the same combo, your next attack gains +0.4x Combo Damage Multiplier and Staggers the opponent. This effect lasts until the combo ends. However, your Stamina cost multiplier is immediately increased to 2.5x."
 2-1-2,Critical Rate,Critical Rate,Mini-Perk,Passive,Attack,1,Critical Rate +10,-,Critical Rate +10
 ,,,Signature Move,Trigger Use,Attack,1,,-,
-,มอญยันหลัก Tier 2,Mon Yan Lak Tier 2,DSM,Trigger Use,Attack,1,มอญยันหลัก Tier 2,-,Mon Yan Lak Tier 2
+,นาคาบิดหาง Tier 2,Naka Bid Hang Tier 2,DSM,Trigger Use,Attack,1,นาคาบิดหาง Tier 2,-,Naka Bid Hang Tier 2
 2-2,Hop Stamina Efficiency,Hop Stamina Efficiency,Mini-Perk,Passive,Sustain,1,Hop Stamina Efficiency +10,-,Hop Stamina Efficiency +10
 2-2-1,หลบหลีกพลิ้วไหว,Fluid Evasion,Perk,Condition,Defend,1,เมื่อกด Hop หลบหลีกการโจมตีของคู่ต่อสู้ได้ถูกจังหวะพอดี (Perfect Hop) จะลดค่า Stamina Cost ของการโจมตีครั้งถัดไปลง 15%,-,Hopping to evade an opponent's attack with perfect timing (Perfect Hop) reduces the Stamina Cost of your next attack by 15%
 ,,,,,,2,ผลของ Perfect Hop จะลดค่า Stamina Cost ของการโจมตีครั้งถัดไปเพิ่มขึ้นเป็น 30% และเพิ่มค่า Combo Efficiency อีก 10 หน่วยเป็นเวลา 5 วินาที,,Perfect Hop now reduces the Stamina Cost of your next attack by 30% and grants +10 Combo Efficiency for 5 seconds
 ,,,,,,3,การกด Perfect Hop สำเร็จ จะทำให้การโจมตีสวนกลับทันทีครั้งถัดไปไม่เสีย Stamina เลย และเพิ่มค่า Combo Efficiency อีก 20 หน่วยเป็นเวลา 5 วินาที แต่ถ้าหากกด Hop ผิดจังหวะ (โดนโจมตี) ความเสียหายที่ได้รับจากฮิตนั้นจะติดคริติคอลแน่นอน,,"A successful Perfect Hop makes your next immediate counterattack cost no Stamina and grants +20 Combo Efficiency for 5 seconds. However, if you mistime the Hop (and get hit), the damage from that hit is a guaranteed critical"
 2-2-2,Knee Power,Knee Power,Mini-Perk,Passive,Attack,1,Knee Power +5,-,Knee Power +5
 ,,,Special Move,Trigger Use,Attack,1,,-,
-,จระเข้ฟาดหาง Tier 1,Jorakhe Fad Hang Tier 1,DSM,Trigger Use,Attack,1,จระเข้ฟาดหาง Tier 1,-,Jorakhe Fad Hang Tier 1
+,ปักลูกทอย Tier 1,Pak Look Toi Tier 1,DSM,Trigger Use,Attack,1,ปักลูกทอย Tier 1,-,Pak Look Toi Tier 1
 3-1,Punch Power,Punch Power,Mini-Perk,Passive,Attack,1,Punch Power +5,-,Punch Power +5
 3-1-1,กับดักจับพยัคฆ์,Tiger Trap,Perk,Condition,Attack,1,การยกเลิกท่าตั้งการ์ดก่อนออกท่าโจมตี (Guard Cancel) จะทำให้ค่า damage Reduction ของศัตรู ลดลง 10% เป็นเวลา 5 วินาที ,8,Cancelling guard before attacking (Guard Cancel) reduces the enemy's Damage Reduction by 10% for 5 seconds
 ,,,,,,2,การยกเลิกท่าตั้งการ์ดก่อนออกท่าโจมตี (Guard Cancel) จะทำให้ค่า damage Reduction ของศัตรู ลดลง 20% เป็นเวลา 5 วินาที  และ เพิ่ม armor shred rate 5 หน่วย เป็นเวลา 5 วินาที ,,Cancelling guard before attacking (Guard Cancel) reduces the enemy's Damage Reduction by 20% for 5 seconds and grants +5 Armor Shred Rate for 5 seconds
@@ -41,7 +41,7 @@ Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldow
 3-2-2,รุกไล่ทำลาย,Relentless Assault,Perk,Condition,Sustain,1,เมื่อโจมตีด้วยท่าหนัก (Base Damage ตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟู Max Stamina 1 หน่วย,-,Landing a heavy move (Base Damage 13 or higher) restores 1 Max Stamina
 ,,,,,,2,เมื่อโจมตีด้วยท่าหนัก (Base Damage ตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟู Max Stamina 3 หน่วย,,Landing a heavy move (Base Damage 13 or higher) restores 3 Max Stamina
 ,,,,,,3,เมื่อโจมตีด้วยท่าหนัก (Base Damage ตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟู Max Stamina 6 หน่วย และเพิ่มอัตราคริ 10% เมื่อโจมตีด้วยท่าหนัก แต่จะแลกกับการลดmax hp 1 หน่วยลงทุกครั้งด้วย,,"Landing a heavy move (Base Damage 13 or higher) restores 6 Max Stamina and grants +10% crit rate on heavy moves, but each time also reduces Max HP by 1"
-,จระเข้ฟาดหาง Tier 2,Jorakhe Fad Hang Tier 2,DSM,Trigger Use,Attack,1,จระเข้ฟาดหาง Tier 2,-,Jorakhe Fad Hang Tier 2
+,ปักลูกทอย Tier 2,Pak Look Toi Tier 2,DSM,Trigger Use,Attack,1,ปักลูกทอย Tier 2,-,Pak Look Toi Tier 2
 4-2,Elbow Power,Elbow Power,Mini-Perk,Passive,Attack,1,Elbow Power +5,-,Elbow Power +5
 4-2-2,หักด่านป้องกัน,Defensive Breaker,Perk,Condition,Attack,1,เพิ่มค่า Clinch Control ขึ้น 10 หน่วย เมื่อพลังชีวิตต่ำกว่า 50%,-,Clinch Control +10 when HP is below 50%
 ,,,,,,2,เพิ่มค่า Clinch Control ขึ้น 20 หน่วย เมื่อพลังชีวิตต่ำกว่า 50%,,Clinch Control +20 when HP is below 50%
@@ -55,7 +55,7 @@ Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldow
 4-1-1,สมาธิตั้งมั่น,Steadfast Focus,Perk,Condition,Sustain,1,เมื่อ hp regen จะ regen maxhp ด้วย คิดเป็น 5%ของ maxhp ที่หายไป ต่อวินาที,-,"While HP is regenerating, Max HP also regenerates at 5% of missing Max HP per second"
 ,,,,,,2,เมื่อ hp regen จะ regen maxhp ด้วย คิดเป็น 10%ของ maxhp ที่หายไป ต่อวินาที,,"While HP is regenerating, Max HP also regenerates at 10% of missing Max HP per second"
 ,,,,,,3,เมื่อ hp regen จะ regen maxhp ด้วย คิดเป็น 20%ของ maxhp ที่หายไป ต่อวินาที แต่จะลด movement speed ลง 40%ในระหว่างที่ hp regen,,"While HP is regenerating, Max HP also regenerates at 20% of missing Max HP per second, but Movement Speed is reduced by 40% while HP is regenerating"
-,มอญยันหลัก Tier 3,Mon Yan Lak Tier 3,DSM,Trigger Use,Attack,1,มอญยันหลัก Tier 3,-,Mon Yan Lak Tier 3
+,นาคาบิดหาง Tier 3,Naka Bid Hang Tier 3,DSM,Trigger Use,Attack,1,นาคาบิดหาง Tier 3,-,Naka Bid Hang Tier 3
 5-1-2,สลับท่าทลาย,Alternating Breaker,Perk,Condition,Attack,1,การโจมตีท่าที่ไม่ซ้ำกับท่าที่แล้ว ใส่ศัตรูที่กำลังblock จะทำให้เกจบล๊อคศัตรูลดลงอีก 5%,-,Attacking a blocking enemy with a move different from your previous one reduces the enemy's Block Strength by an additional 5%
 ,,,,,,2,การโจมตีท่าที่ไม่ซ้ำกับท่าที่แล้ว ใส่ศัตรูที่กำลังblock จะทำให้เกจบล๊อคศัตรูลดลงอีก 15%,,Attacking a blocking enemy with a move different from your previous one reduces the enemy's Block Strength by an additional 15%
 ,,,,,,3,การโจมตีท่าที่ไม่ซ้ำกับท่าที่แล้ว ใส่ศัตรูที่กำลังblock จะทำให้เกจบล๊อคศัตรูลดลงอีก 30% แต่จะเพิ่มเวลาก่อนที่ stamina regen 2.5 วินาที,,"Attacking a blocking enemy with a move different from your previous one reduces the enemy's Block Strength by an additional 30%, but adds 2.5 seconds to the delay before Stamina regeneration starts"
@@ -69,4 +69,4 @@ Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldow
 5-2-1,คำรามพร้อมรบ,Warcry,Perk,Condition,Attack,1,หากค่า max HP และ Max Stamina อยู่ในระดับเกิน 80% ทั้งคู่ เพิ่ม part power ทุกส่วนและdamage reductionจะเพิ่มขึ้น 3%,-,"If both Max HP and Max Stamina are above 80%, Part Power on all parts and Damage Reduction increase by 3%"
 ,,,,,,2,หากค่า max HP และ Max Stamina อยู่ในระดับเกิน 80% เพิ่ม part power ทุกส่วนและdamage reductionจะเพิ่มขึ้น 7% และ dsm mastery 10%,,"If both Max HP and Max Stamina are above 80%, Part Power on all parts and Damage Reduction increase by 7%, and DSM Mastery by 10%"
 ,,,,,,3,หากค่า max HP และ Max Stamina อยู่ในระดับเกิน 80% เพิ่ม part power ทุกส่วน damage reductionเพิ่มขึ้น 12% และ dsm mastery 20% แต่ถ้ามีหลอดใดหลอดหนึ่ง ร่วงต่ำกว่า 60% จะถูกลดpart power ทุกส่วนและdamage reductionลง 10% และ dsm masteryลดลง 15% แทน,,"If both Max HP and Max Stamina are above 80%, Part Power on all parts and Damage Reduction increase by 12%, and DSM Mastery by 20%. However, if either bar drops below 60%, Part Power on all parts and Damage Reduction are instead reduced by 10%, and DSM Mastery by 15%"
-5-2,จระเข้ฟาดหาง Tier 3,Jorakhe Fad Hang Tier 3,DSM,Trigger Use,Attack,1,จระเข้ฟาดหาง Tier 3,-,Jorakhe Fad Hang Tier 3
+5-2,ปักลูกทอย Tier 3,Pak Look Toi Tier 3,DSM,Trigger Use,Attack,1,ปักลูกทอย Tier 3,-,Pak Look Toi Tier 3

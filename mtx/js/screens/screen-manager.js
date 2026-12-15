@@ -847,6 +847,7 @@
       hasSponsor: () => !!currentSponsor,
       hasManager: () => !!currentManager,
       currentManagerName: () => currentManager?.name || "",
+      currentManagerId: () => currentManager?.id || "",
       sponsorNote: () => `<b>${currentSponsor.name}</b>, ${sponsorStage === "deadline" ? `deadline in ${sponsorDeadlineLeft} days` : `${sponsorDaysLeft} days left`}`,
       hireManager(id) {
         const mgr = MG().manager(id);

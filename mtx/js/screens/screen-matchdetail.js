@@ -18,14 +18,10 @@
   const ROUNDS = 5;
   const ROUND_SEC = 180;
   const BAR = 380;           // a full bar (100 %) on each side of the centre line
-  const IMG = "mtx/assets/img/match/";
   const SVG = "mtx/assets/svg/";
   const STYLE_ID = { "Muay Phra Nakhon": "phranakhon", "Muay Chaiya": "south", "Muay Korat": "isan", "Muay Tha Sao": "north", "Muay Lopburi": "west" };
   const STYLE_NOTE = { phranakhon: "Balanced counter striking", south: "Fast elbows close range", isan: "Buffalo punch heavy power",
     north: "Quick feet speed kicks", west: "Clever feints combinations" };
-  // decisive-move art cut from the Figma "Style Icon" frames; other styles fall back to the generic decisive icons
-  const DECISIVE_ART = { isan: [1, 2, 3, 4].map(i => `${IMG}dec-korat-${i}.png`), phranakhon: [1, 2, 3].map(i => `${IMG}dec-phranakhon-${i}.png`) };
-  const decisiveArt = (sid, i) => (DECISIVE_ART[sid] || [1, 2, 3].map(n => `${SVG}moves/move-decisive-${n}.svg`))[i % (DECISIVE_ART[sid]?.length || 3)];
 
   // [label, key, section]
   const ROWS = [
@@ -265,9 +261,8 @@
 
   function card(kind, sid, i, s, corner) {
     if (!s) return `<div class="md-card is-empty" aria-label="Empty slot"><span>Empty</span></div>`;
-    // icon = Skill Frame standard (components/skill-frame.js): Move Slot of the type, perks = Perk Frame (tier by slot, mock)
-    const icon = kind === "perks" ? window.MTX_SKILL_FRAME.html({ type: "perk", tier: (i % 3) + 1, size: 28, cls: "md-card__icon", icon: `mtx/assets/svg/loadout/pf2-icon-${(i % 15) + 1}.svg` })
-      : window.MTX_SKILL_FRAME.html({ type: kind, size: 32, cls: "md-card__icon" });
+    // icon = Skill Slot (components/skill-frame.js slot): record by name from the skill data, slot 32 for every type (perk tier by slot, mock)
+    const icon = window.MTX_SKILL_FRAME.slot({ styleId: sid, id: s[0], frameType: kind === "perks" ? "perk" : kind, tier: (i % 3) + 1, size: 32, cls: "md-card__icon" });
     const stats = kind === "perks"
       ? `<span class="md-stat md-stat--active"><b>${s[1]}</b><small>Activated</small></span><span class="md-stat"><b>+${s[2]}</b><small>Dmg</small></span>`
       : `<span class="md-stat md-stat--${corner}"><b>${s[1]}</b><small>Landed</small></span><span class="md-stat"><b>${s[2]}</b><small>Used</small></span><span class="md-stat"><b>${s[3]}</b><small>Dmg</small></span>`;

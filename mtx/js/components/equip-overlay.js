@@ -34,15 +34,15 @@
 
   function slotHtml(k) {
     const s = st.info.slots[k], [dx, dy] = posOf(k);
-    const shown = st.phase === "done" && k === st.sel ? { name: st.info.name, lv: st.lv } : s;
+    const shown = st.phase === "done" && k === st.sel ? { name: st.info.name, lv: st.lv, id: st.info.id } : s;
     const tid = st.info.tid;
-    const art = SF().html(tid === "perk"
-      ? { type: "perk", state: shown ? "filled" : "empty", tier: Math.min(3, shown?.lv || 1), size: ART, icon: shown ? "mtx/assets/svg/loadout/pf2-icon-" + ((k % 15) + 1) + ".svg" : undefined }
-      : { type: tid, state: shown ? "filled" : "empty", size: ART });
+    // Skill Slot from the skill data (icon + frameType), same box for every type
+    const tier = tid === "perk" && shown ? Math.min(3, shown.lv || 1) : 0;
+    const art = SF().slot({ styleId: st.style, id: shown?.id, frameType: tid, state: shown ? "filled" : "empty", tier: tier || 1, size: ART });
     // pick: the slot this skill sits in now (another level / tier) dims; it empties when the skill goes to another slot
     const leaving = st.phase === "pick" && s?.self && k !== st.sel;
     const cls = ["eqo__slot", k === st.sel ? "is-sel" : "", st.phase === "done" && k === st.sel ? "is-new" : "", leaving ? "is-leaving" : ""].filter(Boolean).join(" ");
-    return `<button type="button" class="${cls}" data-k="${k}" data-tier="${tid === "perk" && shown ? Math.min(3, shown.lv || 1) : 0}" style="left:${960 + dx * STEP}px;top:${540 + dy * STEP}px" aria-label="${esc(shown ? shown.name : "Empty slot")}"><span class="eqo__art">${art}</span>${k !== st.sel ? "" : st.phase === "done"
+    return `<button type="button" class="${cls}" data-k="${k}" data-tier="${tier}" style="left:${960 + dx * STEP}px;top:${540 + dy * STEP}px;${SF().focus(tid, tier)}" aria-label="${esc(shown ? shown.name : "Empty slot")}"><span class="eqo__art">${art}</span>${k !== st.sel ? "" : st.phase === "done"
       ? `<i class="eqo__ring eqo__ring--lock"></i>`   // lock-in: the ring closes onto the slot (no white flash, user 2026-12-11)
       : `<i class="eqo__ring"></i><i class="eqo__ring eqo__ring--ripple"></i>`}</button>`;   // no name label under the slots here (user 2026-12-11)
   }

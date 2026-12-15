@@ -130,6 +130,7 @@
     });
     // Manager / Sponsor Choose page: Method(data) = page.open(kind, encounter); encounter null = nothing to choose
     const offer = window.MTX_OFFER.create(api, {
+      managerId: () => host.currentManagerId?.() || "",   // manager perks on the offer page (Reroll)
       replaceNote(kind) {
         if (kind === "spon") return host.hasSponsor() ? `Signing replaces your current contract: ${host.sponsorNote().replace(/<[^>]+>/g, "")}` : "";
         const cur = host.currentManagerName?.() || "";
@@ -686,6 +687,7 @@
     // notify = the player let go (show "Hold to decline" on a quick tap)
     function cancelDeclineHold(notify = false) {
       declineHold.cancel(notify);
+      offer.cancelReroll(notify);   // X let go on the offer page = stop the manager-perk Reroll hold
     }
 
     function decline() {

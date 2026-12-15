@@ -25,12 +25,11 @@
 .nd__art > :not(.nd__bg) { z-index: 1 }
 .nd__frame { position: absolute; left: 127px; top: 37px; width: 200px; height: 200px; object-fit: contain }
 .nd[data-kind="perk"] .nd__frame { top: 40px; height: 194px }
-/* Skill Frame standard (css/skill-frame.css): move slot 200 on the frame spot, perk Base 160 centred on 227,137 */
+/* Skill Slot (css/skill-frame.css): slot 200 on the frame spot for every frameType (perk Base 177.8) */
 .nd__sf { position: absolute; left: 127px; top: 37px; width: 200px; height: 200px; pointer-events: none }
 .nd__sf[hidden] { display: none }
-.nd__sf > .sf--perk { position: absolute; left: 20px; top: 20px }
 .nd__icon { position: absolute; left: 163px; top: 69px; width: 128px; height: 136px; object-fit: contain }
-.nd__video { position: absolute; left: 341px; top: 16px; height: 34px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 17px; background: rgb(0 0 0 / .7);
+.nd__video { position: absolute; right: 16px; top: 16px; height: 34px; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 8px; border-radius: 17px; background: rgb(0 0 0 / .7); white-space: nowrap;
   font: 500 15px/1 var(--font-ui); text-transform: uppercase; color: #9da4a5 }
 .nd__video .glyph { --g: 25px; font-size: 12px; margin: 0 }
 

@@ -366,11 +366,9 @@
   const SB_TIME = 25, SB_FINAL = 5, SB_OPP_READY_AT = 6, SB_LOAD_MS = 4000;
   const SB_IMG = IMG + "standby/";
   const SB_STYLES = [{ id: "phranakhon", title: "Phranakhon" }, { id: "south", title: "Chaiya" }, { id: "isan", title: "Korat" }, { id: "north", title: "Thasao" }, { id: "west", title: "Lopburi" }];
-  // slot art = Skill Frame standard (components/skill-frame.js): Move Slot per type, Active perk = Perk Frame (tier = slot, mock)
+  // slot art = Skill Slot (components/skill-frame.js slot): icon + frameType from the skill data, slot 52 for every type (perk tier = slot, mock)
   const SB_MOVES = [["Decisive move", "decisive"], ["Signature move", "signature"], ["Special move", "special"], ["Active perk", "perk"]];
-  const sbSlotArt = (kind, n) => kind === "perk"
-    ? window.MTX_SKILL_FRAME.html({ type: "perk", tier: ((n - 1) % 3) + 1, size: 44, cls: "cl-pd-sf", icon: `mtx/assets/svg/loadout/pf2-icon-${n}.svg` })
-    : window.MTX_SKILL_FRAME.html({ type: kind, size: 52, cls: "cl-pd-sf" });
+  const sbSlotArt = (kind, n, sid, id) => window.MTX_SKILL_FRAME.slot({ styleId: sid, id, frameType: kind, tier: ((n - 1) % 3) + 1, size: 52, cls: "cl-pd-sf" });
   const sbAttr = (overall, attacking, defending, striking, agility, endurance) => [["Overall", overall], ["Attacking", ...attacking], ["Defending", ...defending], ["Striking arts", ...striking], ["Agility", ...agility], ["Endurance", ...endurance]];
   const SB_ME = { record: "20-15-12", winRate: "80%", ovr: 88, flag: "th", style: 0, attr: sbAttr(88, [90, 3], [70], [90], [98, 18], [96]) };
   const SB_OPP = { record: "15-10-10", winRate: "75%", ovr: 88, flag: "th", style: 2, attr: sbAttr(88, [87], [78, 8], [97, 7], [80], [99, 3]) };
@@ -437,7 +435,8 @@
   function sbCard(f, right) {
     const st = SB_STYLES[f.style], side = right ? "r" : "l";
     const stats = f.attr.map(([k, v, d], i) => `<p class="cl-pd-stat" style="top:${[10, 86, 161, 236, 311, 386][i]}px"><span class="k">${k}</span>${d ? `<span class="d"><i></i><span data-sb-num="pd${side}${i}d">${d}</span></span>` : ""}<b class="${i === 0 ? "" : d ? "is-up" : "is-low"}" data-sb-num="pd${side}${i}">${v}</b></p>`).join("");
-    const moves = SB_MOVES.map(([t, kind], i) => `<div class="cl-pd-group" style="top:${[0, 122, 243, 364][i]}px"><h3>${t}</h3>${[1, 2, 3, 4].map(n => `<span class="cl-pd-slot">${sbSlotArt(kind, n)}</span>`).join("")}</div>`).join("");
+    const decisive = f.me ? window.MTX_LOADOUT?.equippedIds(st.id, "decisive") : [];
+    const moves = SB_MOVES.map(([t, kind], i) => `<div class="cl-pd-group" style="top:${[0, 122, 243, 364][i]}px"><h3>${t}</h3>${[1, 2, 3, 4].map(n => `<span class="cl-pd-slot">${sbSlotArt(kind, n, st.id, kind === "decisive" ? decisive?.[n - 1] : undefined)}</span>`).join("")}</div>`).join("");
     return `<section class="cl-pd-card cl-pd-card--${side}" data-style="${st.id}"><img class="cl-pd-art" src="${SB_IMG}pd_card_${side}.webp" alt=""><span class="cl-pd-clip"><img class="cl-pd-emblem" src="mtx/assets/svg/style-${st.id}-sel.svg" alt=""></span>
       <div class="cl-pd-stats">${stats}${[61, 136, 211, 286, 361].map(y => `<i style="top:${y}px"></i>`).join("")}</div><div class="cl-pd-moves">${moves}</div>
       <img class="cl-pd-plate" src="${SB_IMG}pd_plate_${side}.webp" alt=""><b class="cl-pd-name" data-sb-fit>${esc(f.plate)}</b><small class="cl-pd-sub">${esc(f.title)}</small>

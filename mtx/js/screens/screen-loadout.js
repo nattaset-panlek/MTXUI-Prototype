@@ -224,18 +224,19 @@
   //#endregion
 
   //#region [Builders]
-  // Perk Frame = shared Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md; board 1007:83007):
-  // Base + tier ring (Lv 1 Bronze, Lv 2 Silver, Lv 3 Gold, Empty flat #29292E, locked = Silver at .4) + the figure clipped
-  // by Mask Clip (pf2-icon-N = the grid cell's masked perk-icon group). i = PERKS index (null = empty slot), B = Base size,
-  // at = left / top of the Base box
+  // Skill Slot (components/skill-frame.js slot, docs/SKILL-FRAME-STANDARD.md): icon + frameType come from the skill data by id;
+  // one box size for perks and moves. Perk: tier frame = level (locked = Lv 2 frame at .4 with the Lv 1 art), empty = plus.
+  // i = PERKS index (null = empty slot), S = slot box, at = left / top of the box
   const SF = window.MTX_SKILL_FRAME;
-  function pfArt(i, B, at = "", eq = {}) {
-    if (i == null) return SF.html({ type: "perk", state: "empty", size: B, cls: "tl-pf2", style: at });
+  function pfArt(i, S, at = "", eq = {}) {
+    if (i == null) return SF.slot({ frameType: "perk", state: "empty", size: S, cls: "tl-pf2", style: at });
     const p = PERKS[i];
-    return SF.html({ type: "perk", state: p.locked ? "locked" : "filled", tier: p.locked ? 2 : p.lv, size: B, cls: "tl-pf2", style: at, icon: `${LO}pf2-icon-${(i % 15) + 1}.svg`, ...eq });
+    return SF.slot({ styleId: style().id, id: p.id, frameType: "perk", state: p.locked ? "locked" : "filled", tier: p.locked ? 2 : p.lv, artTier: p.locked ? 1 : p.lv, size: S, cls: "tl-pf2", style: at, ...eq });
   }
-  // move slot / grid tile = Skill Frame move slot (Move Slot 1174:121373 / 121391 / 121409, empty 1174:121379)
-  const mvArt = (tid, v, size, o = {}) => SF.html({ type: tid, state: v == null ? "empty" : o.locked ? "locked" : "filled", size, cls: o.cls || "", attrs: o.attrs || "", equip: o.equip, equipLabel: o.equipLabel });
+  const mvArt = (tid, v, size, o = {}) => SF.slot({
+    styleId: style().id, id: v == null ? undefined : IDS[tid][v], frameType: tid, state: v == null ? "empty" : o.locked ? "locked" : "filled",
+    size, cls: o.cls || "", attrs: o.attrs || "", equip: o.equip, equipLabel: o.equipLabel
+  });
 
   const PAGE_ORDER = [0, 2, 3, 1];   // tab order (user 2026-11-13): Profile / Loadout / Inventory; Customize between Loadout and Inventory (Figma 1296:158002, 2026-12-11)
   const stepPage = a => PAGE_ORDER[(PAGE_ORDER.indexOf(page) + (a === "lt" ? -1 : 1) + PAGE_ORDER.length) % PAGE_ORDER.length];
@@ -419,8 +420,8 @@
   }
 
   function hubHtml() {
-    const locked = isLocked(style()), p = preset(), pi = TYPES.findIndex(t => t.id === "perk"), B = 131.4;
-    // perk cells = Perk Frame at Base 131.4 (instance 1174:118481 at x1.079, cells like Signature: 135 / 106)
+    const locked = isLocked(style()), p = preset(), pi = TYPES.findIndex(t => t.id === "perk"), B = 188 * .72;
+    // perk cells = Skill Slot at the move slot size (188 in the .72 cluster = 135.4 on screen), centred on the cell
     const perks = p.perk.map((v, i) => {
       if (locked) v = null;
       const [cx, cy] = SLOT_GEO.perk.c[i];
@@ -474,6 +475,13 @@
   // grid ring: keys / pad = the focused cell; mouse = the hovered cell, else the pinned one
   const ringCell = () => !M() ? cell : hov >= 0 ? hov : pinned ? cell : -1;
   const gridCount = n => Math.max(3, Math.ceil(n / GCOLS)) * GCOLS;
+  // owned tier / level against its max, numbers only (user 2026-12-15): decisive family "Tier 2/3", perk "Lv 2/3"
+  function tierChip(tid, i) {
+    if (tid === "perk") { const p = PERKS[i]; return p && !p.locked ? `<span class="tl-cell__tier">Lv ${p.own}/3</span>` : ""; }
+    if (tid !== "decisive") return "";
+    const sid = style().id, fid = IDS.decisive[i], fam = famOf(sid, fid);
+    return fam ? `<span class="tl-cell__tier">Tier ${famTop(sid, fid)}/${fam.tiers.length}</span>` : "";
+  }
   function gridHtml() {
     const tid = T().id, loadout = preset()[tid], n = itemCount(tid), choosing = mode === "grid";
     const preview = isLocked(style()), visible = preview ? [] : vis(tid), N = gridCount(visible.length);
@@ -484,9 +492,9 @@
       if (i >= n) { cells += `<div class="tl-cell tl-cell--null" style="left:${x}px;top:${y}px" data-tl-cell="${i}">${ring}</div>`; continue; }
       const lock = !owned(tid, i), eq = loadout.indexOf(i);
       const fl = eq >= 0 ? slotFlag(tid, eq, i) : {};
-      const art = tid === "perk" ? pfArt(i, 76.8, "left:25.6px;top:13.6px", fl) : mvArt(tid, i, 78.7, { cls: "tl-cell__move", locked: lock, ...fl });
+      const art = tid === "perk" ? pfArt(i, 78.7, "left:24.6px;top:12.6px", fl) : mvArt(tid, i, 78.7, { cls: "tl-cell__move", locked: lock, ...fl });
       cells += `<div class="tl-cell${lock ? " is-locked" : ""}" style="left:${x}px;top:${y}px" data-tl-cell="${i}">
-        <i class="tl-cell__base"></i><span class="tl-cell__bar">${esc(itemName(tid, i))}</span>
+        <i class="tl-cell__base"></i><span class="tl-cell__bar">${esc(itemName(tid, i))}</span>${tierChip(tid, i)}
         ${lock ? `<i class="tl-cell__dim"></i><img class="tl-cell__lock" src="${LO}pf2-lock.svg" alt="Locked">` : ""}${art}
         ${ring}</div>`;
     }
@@ -939,8 +947,8 @@
       if (isLocked(style())) { rumble(80, .4); return; }
       const ti = t.dataset.tlGhit != null ? TYPES.findIndex(x => x.id === t.dataset.tlGhit) : +t.dataset.tlType, si = t.dataset.tlSlot != null ? +t.dataset.tlSlot : -1;
       closeVideo(); info = null; pinned = false; hov = -1;
-      if (mode === "group" || ti !== type) { type = ti; mode = "slots"; slot = -1; }
-      else if (si >= 0) { slot = si; enterGrid(true); }
+      if (si >= 0) { type = ti; slot = si; enterGrid(true); }   // a slot click opens its skill list from any level (mouse skips the group step)
+      else if (mode === "group" || ti !== type) { type = ti; mode = "slots"; slot = -1; }
       else if (mode === "grid") { pinned = false; }
       else return;
     }
@@ -1009,11 +1017,11 @@
         if (c && i !== hov) { hov = i; render(); }
         return;
       }
-      const g = el.closest(".tl-grp"); if (!g) return;
-      const ti = TYPES.findIndex(x => x.id === g.dataset.g);
-      if (mode === "group") { if (ti !== type) { type = ti; slot = entrySlot(T().id); render(); } return; }
-      const sl = e.target.closest("[data-tl-slot]");
-      if (sl && ti === type && +sl.dataset.tlSlot !== slot) { slot = +sl.dataset.tlSlot; render(); }
+      const g = el.closest(".tl-grp"); if (!g || isLocked(style()) || preOpen) return;
+      const ti = TYPES.findIndex(x => x.id === g.dataset.g), sl = e.target.closest("[data-tl-slot]");
+      // mouse skips the group step (user 2026-12-15): a slot under the pointer is picked straight away, any group
+      if (sl) { const si = +sl.dataset.tlSlot; if (mode !== "slots" || ti !== type || si !== slot) { mode = "slots"; type = ti; slot = si; render(); } return; }
+      if (mode === "group" && ti !== type) { type = ti; slot = entrySlot(T().id); render(); }
     }, { when: () => open && page === 2 && !otherOpen() });
   }
 
@@ -1095,6 +1103,10 @@
       persist();
       if (open) render();
       return k;
+    },
+    equippedIds(sid, tid) {
+      const ids = listsFor(sid).ids[tid] || [];
+      return (saved[sid]?.[tid] || []).map(index => ids[index] ?? null);
     },
     // Skill Tree equip overlay (equip-overlay.js): the node group and its 4 slots in slot order (null = empty)
     slotsFor(sid, nodeId) {

@@ -482,6 +482,7 @@ body.input-mouse .charsel__arrow:hover .charsel__chev {
 }
 
 .tab-card.is-locked .tab-card__art > img { filter: brightness(.55) }
+.tab-card:not(.is-locked) .tab-card__lock { display: none }
 .tab-card__lock {
   position: absolute;
   z-index: 1;
@@ -5621,6 +5622,7 @@ body.input-mouse .mq-row:hover, .mq-row.is-focused {
 
 /* focus: Figma gradient ring */
 .cc-item { position: relative; cursor: pointer }
+.cc-item.is-focused { isolation: isolate }
 .cc-item.is-focused::after {
   content: "";
   position: absolute;
@@ -5632,7 +5634,7 @@ body.input-mouse .mq-row:hover, .mq-row.is-focused {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  z-index: 3
+  z-index: -1
 }
 
 /* tiles */
@@ -5969,7 +5971,6 @@ body.input-mouse .mq-row:hover, .mq-row.is-focused {
 /* focus rings follow each shape:
    squares: ring sits under the centre diamond, so its inner corner is cut by the diamond's black frame
    diamond: the same gradient ring, rotated around the inner diamond */
-.cc-prof__sq.is-focused::after { z-index: 1 }
 .cc-prof__diamond.is-focused::after {
   inset: auto;
   left: 50%;
@@ -7232,7 +7233,6 @@ body.input-mouse .col-link:hover { box-shadow: inset 0 0 0 1px #8a8a8a }
 .md-card { position: relative; border-radius: 2px; background: rgb(0 0 0 / .62) }
 .md-card > * { position: absolute; margin: 0 }
 .md-card__icon, .md-card__hex { left: 12px; top: 12px; width: 32px; height: 32px; object-fit: contain }
-.md-card > .md-card__icon.sf--perk { left: 14px; top: 14px; width: 28px; height: 28px }   /* Skill Frame perk Base 28 in the 32 icon box */
 .md-card__hex img { width: 100%; height: 100% }
 .md-card__hex b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 17px/1 var(--font-display); text-transform: uppercase;
   background: linear-gradient(#acacbb, #4e4e56); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 7px rgb(246 223 47 / .55)) }
@@ -8043,7 +8043,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 .cl-pd-slot { position: absolute; top: 30px; width: 58px; height: 60px; background: url(../assets/img/standby/slot.png) 0 0/100% 100% }
 .cl-pd-slot:nth-of-type(1) { left: 0 } .cl-pd-slot:nth-of-type(2) { left: 71.5px } .cl-pd-slot:nth-of-type(3) { left: 143.5px } .cl-pd-slot:nth-of-type(4) { left: 215px }
 .cl-pd-card--r .cl-pd-slot:nth-of-type(1) { left: 0 } .cl-pd-card--r .cl-pd-slot:nth-of-type(2) { left: 72px } .cl-pd-card--r .cl-pd-slot:nth-of-type(3) { left: 144px } .cl-pd-card--r .cl-pd-slot:nth-of-type(4) { left: 215px }
-.cl-pd-slot > .cl-pd-sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Frame: move 52, perk Base 44 */
+.cl-pd-slot > .cl-pd-sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Slot 52 for every type */
 
 /* Custom Lobby transitions (screen-lobby.js render) */
 @keyframes cl-fade-in { from { opacity: 0 } }
@@ -8089,8 +8089,8 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 /* ---- Skill tree v4: one node per Perk (Lv 1-3) ----
    Owned perk face = MTX / Perk Frame 719:80514 art, user order Lv 1 copper, Lv 2 silver, Lv 3 gold + perk icon; locked / ready keep the lock / star faces.
    Detail panel for a perk = MTX / Perk Info Card 719:89368: level tabs, RS = Level, Lv 3 drawback. */
-.tnode>span.tnode__perk { display: none; width: 80px; height: 80px }
-.tnode__perk > .sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Frame perk, Base 88 */
+.tnode>span.tnode__perk { display: none; width: 92px; height: 92px }   /* Skill Slot 92 (same as moves) */
+.tnode__perk > .sf { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) }   /* Skill Slot 92 */
 /* before unlock a perk looks like any node (lock / ready quatrefoil); once owned the quatrefoil gives way to the level frame */
 .tnode--perk.is-owned>span.node { display: none }
 .tnode.is-owned>span.tnode__perk { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--lvc, #e08a4e) 55%, transparent)) }
@@ -8103,8 +8103,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 .tnode.is-upgradable .tnode__lv::after { content: " +"; color: var(--style-color) }
 
 /* DSM / SPE: normal node face until unlocked, then the Tactical Loadout slot art (Decisive red, Special lime) */
-.tnode>span.tnode__move { display: none; width: 84px; height: 84px }
-.tnode__move > .sf { width: 84px; height: 84px }   /* Skill Frame move slot */
+.tnode>span.tnode__move { display: none; width: 92px; height: 92px }
 .tnode--dsm.is-owned>span.node, .tnode--spe.is-owned>span.node, .tnode--sgm.is-owned>span.node { display: none }
 .tnode--dsm.is-owned>span.tnode__move, .tnode--spe.is-owned>span.tnode__move, .tnode--sgm.is-owned>span.tnode__move { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--mvc) 55%, transparent)) }
 .tnode--dsm { --mvc: #ff4060 }
@@ -8114,7 +8113,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 
 /* ---- Tree focus = Selected Prismatic outline in the node's own shape (no glow, no scale) ----
    .tnode__focus is a 3 px line ring: the face silhouette as a mask, minus the same silhouette 6 px smaller. */
-.tnode>span.tnode__focus { display: none; z-index: 3; pointer-events: none; background: var(--grad-focus);
+.tnode>span.tnode__focus { display: none; z-index: -1; pointer-events: none; background: var(--grad-focus);
   --fs: url(../assets/svg/node-shape.svg); width: 98px; height: 97px;
   -webkit-mask: var(--fs) center/100% 100% no-repeat, var(--fs) center/calc(100% - 6px) calc(100% - 6px) no-repeat;
   -webkit-mask-composite: xor; mask: var(--fs) center/100% 100% no-repeat, var(--fs) center/calc(100% - 6px) calc(100% - 6px) no-repeat; mask-composite: exclude }
@@ -8122,12 +8121,12 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 /* locked face: diamond */
 .tnode:not(.is-ready):not(.is-owned)>span.tnode__focus, .tnode--root>span.tnode__focus { --fs: linear-gradient(#000 0 0); width: 54px; height: 54px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; padding: 3px; box-sizing: border-box }
-.tnode--root>span.tnode__focus { width: 116px; height: 116px; display: none; z-index: 3 }
+.tnode--root>span.tnode__focus { width: 116px; height: 116px; display: none }
 .tnode--root.is-focused>span.tnode__focus, body.input-mouse .tnode--root:hover>span.tnode__focus { display: block }
 /* owned perk / DSM / SPE: the frame or slot art outline */
-.tnode--perk.is-owned>span.tnode__focus { --fs: var(--fm); width: 104px; height: 104px }
-.tnode--perk.is-owned[data-lv="3"]>span.tnode__focus { width: 112px; height: 112px }
-.tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus { --fs: var(--fm); width: 100px; height: 100px }
+.tnode--perk.is-owned>span.tnode__focus { --fs: var(--fm); width: calc(92px * var(--fk, 1.0582)); height: calc(92px * var(--fk, 1.0582)) }   /* outline + k from MTX_SKILL_FRAME.focus (Lv 3 wider) */
+/* move focus ring: outline + size from the Skill Slot component (MTX_SKILL_FRAME.focus, skill-frame.css), slot 92 */
+.tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus { --fs: var(--fm); width: calc(92px * var(--fk, 1.0582)); height: calc(92px * var(--fk, 1.0582)) }
 /* no glow / scale on focus any more */
 .tnode.is-focused .tnode__lock, body.input-mouse .tnode:hover .tnode__lock { transform: translate(-50%, -50%) scale(1.18); filter: none }
 .tnode.is-focused .tnode__lock::before, body.input-mouse .tnode:hover .tnode__lock::before { box-shadow: inset 0 0 0 4px #141414, inset 0 0 0 6px #3b3b3b, 0 0 0 3px #050505 }
@@ -8226,7 +8225,7 @@ body.input-mouse #s-skilltree .tl-info .tl-lv span:not(.is-on):hover { color: #f
 #s-skilltree .tnode.is-forged[data-forge="3"] .tnode__perk { animation: tnode-flash3 .8s ease-out }
 @keyframes tnode-flash2 { 0% { filter: brightness(2.3) } 100% { filter: none } }
 @keyframes tnode-flash3 { 0% { filter: brightness(2.8) } 30% { filter: brightness(1.6) } 45% { filter: brightness(2.4) } 100% { filter: none } }   /* no transform: it dropped the face's translate(-50%,-50%) and the node jumped */
-#s-skilltree .tnode>span.tnode__focus.tnode__burst { display: block; z-index: 4; transition: none; pointer-events: none; opacity: 0;
+#s-skilltree .tnode>span.tnode__focus.tnode__burst { display: block; transition: none; pointer-events: none; opacity: 0;
   transform: translate(-50%, -50%) scale(1); animation: tnode-burst .9s cubic-bezier(.15, .7, .3, 1) forwards }
 /* ripple back (user 2026-11-17 "where did the ripple go"): each ring grows out and fades, one ring per level, staggered as beats */
 @keyframes tnode-burst { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1) } 45% { opacity: .95 } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.1) } }
@@ -8867,10 +8866,31 @@ body.input-mouse :is(.ev-card, .sim-card):hover .mc--front .mc-logo { scale: 1.0
 /* A Choose / Y Flip under the selected card: pad / keyboard only (mouse clicks the card instead) */
 .offer__keys { left: 0; right: 0; top: calc(100% + 26px); position: absolute; display: none; justify-content: center; gap: 28px }
 .offer__slot.is-focused .offer__keys { display: flex }
+/* Manager perk Reroll (Talungtung Sahua, user 2026-12-15): hold X on the hint bar; a yellow line under the hint fills while held,
+   the selected card folds shut, swaps to the new sponsor offer and opens again (same scaleX fold as Y Flip). */
+#offerHints .hint { position: relative }
+#offerHints .hint.is-off { opacity: .4 }
+#offerHints .offer-hold { position: absolute; left: 0; bottom: -10px; height: 3px; width: var(--hold-p, 0%); background: #f4dd2f; opacity: 0; pointer-events: none }
+#offerHints .hint.is-holding .offer-hold { opacity: 1 }
+/* Reroll swap (user 2026-12-15, not a flip): the new card is revealed from the top right corner by a soft diagonal mask edge,
+   the old card under it dims out; offer-page.js removes the old card after .56 s */
+@property --rr { syntax: "<percentage>"; inherits: false; initial-value: 0% }
+.offer__slot > .ev-card.is-reroll-in { z-index: 1;
+  -webkit-mask: linear-gradient(225deg, #000 calc(var(--rr) - 30%), transparent var(--rr));
+  mask: linear-gradient(225deg, #000 calc(var(--rr) - 30%), transparent var(--rr));
+  animation: offer-reroll-wipe .52s cubic-bezier(.45,0,.2,1) both }
+.offer__slot > .ev-card.is-reroll-old { animation: offer-reroll-old .52s ease-in both }
+@keyframes offer-reroll-wipe { from { --rr: 0% } to { --rr: 130% } }
+@keyframes offer-reroll-old { to { opacity: 0; filter: brightness(.5) } }
+
+/* Simulate Day holds press the held object down (user 2026-12-15): Manager / Sponsor offer cards, Interview / Social mention
+   answers, Random Event cards, the Simulate day button. hold.js sets --hold-k 0..1 while held and springs it back on let go. */
+:is(.offer__slot > .ev-card, .iv-choice, .evc, .simulate-btn) { --hold-press: .045 }
+:is(.offer__slot > .ev-card, .iv-choice, .evc, .simulate-btn).is-holding { scale: calc(1 - var(--hold-k, 0) * var(--hold-press)) }
 body.input-mouse .offer__keys .hint:not([data-hint-key="y"]) { display: none }   /* mouse: only Flip, as Y Flip (see .mgmt-keys) */
 /* Figma 1025:87005 / 87007: gym photo blurred, scrim clear at the top to black at the bottom */
-.offer .bg-gym img { filter: blur(14px); transform: scale(1.06) }
-.offer .bg-scrim { background: linear-gradient(rgb(0 0 0 / .35), #000) !important }
+:is(.offer, #modalSocialRandomEvent) .bg-gym img { filter: blur(14px); transform: scale(1.06) }   /* Random Event uses the same bg (user 2026-12-15) */
+:is(.offer, #modalSocialRandomEvent) .bg-scrim { background: linear-gradient(rgb(0 0 0 / .35), #000) !important }
 .offer__empty { left: 0; top: 500px; width: 1920px; text-align: center; font: 700 40px/48px var(--font-ui); text-transform: uppercase; color: var(--text-muted) }
 /* Transition in (after the roll) / out (after Choose or Decline), offer-page.js (user 2026-12-01).
    In: page fades in, the background settles, title / sub slide from the left, cards deal up one by one (--i).
@@ -9382,6 +9402,10 @@ body.input-mouse .rh-hand .evc:hover::after { opacity: 1; scale: 1 }
 .evc--flip .evc__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden }
 .evc--flip .evc__face > * { position: absolute; margin: 0 }
 .evc--flip .evc__face--back { transform: rotateY(180deg) }
+/* Random Event art full bleed (user 2026-12-15: the face looked empty after the metal rim came off): the art fills the whole front
+   face and fades into the dark face under the title / description, so the text still reads */
+.evc--flip .evc__face:not(.evc__face--back) .evc__img { left: 0; top: 0; width: 100%; height: 100%; border-radius: inherit;
+  -webkit-mask: linear-gradient(#000 0 52%, rgb(0 0 0 / .45) 68%, transparent 86%); mask: linear-gradient(#000 0 52%, rgb(0 0 0 / .45) 68%, transparent 86%) }
 .evc--flip.is-focused .evc__face { animation: evc-rim 7s linear infinite }
 .evc.evc--flip .evc__face--back .evc__list { display: flex; flex-direction: column; gap: 15px; left: 28px; top: 39px; width: 374px }
 .evc--flip .evc__face--back .evc__grp { display: flex; flex-direction: column; gap: 5px }

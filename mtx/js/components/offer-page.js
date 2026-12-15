@@ -13,7 +13,12 @@
                                  ("ELevel >= 8"); a stat left out passes. No player = no requirement check.
        tier: 1-5, level: 0-n }   sponsor contract: fixed tier / level index (default: a random tier the player
                                  meets, level 1-3)
-   Input: Move picks a card, A = Choose -> confirm dialog, Y = Flip, B = Decline (dialog); X does nothing (user 2026-12-11).
+   Input: Move picks a card, A = Choose -> confirm dialog, Y = Flip, B = Decline (dialog); X does nothing (user 2026-12-11)
+   unless a manager perk gives it a job (below).
+   Manager perks (user 2026-12-15): PERKS lists buff lines that change the offer page. "Reroll" (Talungtung Sahua,
+   Business Planner): Sponsor page, hold X = the selected card turns into another random sponsor offer; uses / max on the
+   hint ("Reroll (Hold) 1/1"), greyed out at 0/1. Uses reset each time the page opens (= once per encounter).
+   host.managerId() says who is hired.
    Hint bar: B Decline only (Y Flip lives under the cards, user 2026-12-01).
    Motion: transition in on open (after the roll), out after Choose / Decline; input is ignored while it plays out.
    Pad / keyboard: the A Choose / Y Flip keys show under the selected card. Mouse: hover picks, click opens the confirm
@@ -66,6 +71,16 @@
   };
   const key = c => c.kind === "mgr" ? c.id : `${c.id}|${c.tier}|${c.li}`;
 
+  // buff line ("*" rows of MTX_MGMT_DATA) -> what it unlocks on the offer page; uses = per encounter
+  const PERKS = [
+    { id: "reroll", kind: "spon", uses: 1, test: /reroll the sponsor proposal/i }
+  ];
+  function perksOf(managerId) {
+    const m = (window.MTX_MGMT_DATA?.managers || []).find(x => x.id === managerId);
+    const lines = (m?.buffs || []).filter(b => b[0] === "*").map(b => String(b[1]));
+    return PERKS.filter(p => lines.some(t => p.test.test(t)));
+  }
+
   /* host (screen-manager.js through sim-events.js):
        choose(kind, card)   -> hire / sign it; returns the toast text (or "" = nothing happened)
        decline(kind)        -> the offer is declined (toast + day goes on)
@@ -74,7 +89,8 @@
   const animated = () => UI().motion?.enabled !== false && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function create(api, host) {
-    let kind = null, cards = [], index = 0, leaving = false, timer = 0;
+    let kind = null, cards = [], index = 0, leaving = false, timer = 0, encounter = null;
+    let reroll = null;   // { left, max } while the hired manager's perk applies to this page
     const root = () => api.$("#modalOffer");
     const slots = () => api.$$("#offerCards > .offer__slot");
     // hold A / mouse on a card to choose (user 2026-12-02): the focused card ring fills clockwise; let go or move = cancel
@@ -82,13 +98,67 @@
     const getHold = () => hold || (hold = UI().createHold({ ms: 1000, flash: "is-unlocked-flash",
       onDone: () => choose(),
       onCancel: ({ quick }) => { if (quick && kind) api.toast("Hold to choose"); } }));
-    const canHold = () => !!kind && !leaving && cards.length > 0;
+    const canHold = () => !!kind && !leaving && !rrBusy && cards.length > 0;
     function startHold(source) {
       const card = slots()[index]?.querySelector(".ev-card");
       if (!canHold() || !card) return false;
       return getHold().start(card, { source });
     }
     const cancelHold = () => { hold?.cancel(); };
+
+    // hold X = reroll the selected card (manager perk); the bar under the X hint fills while held
+    let rrHold = null;
+    const getRerollHold = () => rrHold || (rrHold = UI().createHold({ ms: 1000, flash: null,
+      onDone: () => doReroll(),
+      onCancel: ({ quick, notify }) => { if (quick && notify && kind) api.toast("Hold to reroll"); } }));
+    const rerollHint = () => api.$('#offerHints .hint[data-hint-key="x"]');
+    let rrBusy = false;   // the corner wipe is playing
+    const canReroll = () => !!reroll && reroll.left > 0 && !!kind && !leaving && !rrBusy && cards.length > 0 && !hold?.active;
+    function startReroll(source) {
+      if (!canReroll()) { if (reroll && reroll.left <= 0 && kind && !leaving) api.toast("Reroll already used this encounter"); return false; }
+      const el = rerollHint();
+      return !!el && getRerollHold().start(el, { source });
+    }
+    const cancelReroll = notify => { rrHold?.cancel(notify); };
+    const slotHtml = (c, i, keys) => `
+        <div class="offer__slot" data-i="${i}" style="--i:${i}" data-flow-id="${key(c)}">
+          <div class="ev-card ev-card--mc focus-ring" tabindex="0" aria-label="${MG().esc(c.name)}, Tier ${c.tier}">${MG().faces(key(c), { offer: true })}</div>
+          <div class="offer__keys" aria-hidden="true">${keys}</div>
+        </div>`;
+    function renderBar() {
+      const empty = !cards.length, bar = api.$("#offerHints");
+      const patch = reroll && !empty ? { x: { label: `Reroll (Hold) ${reroll.left}/${reroll.max}`, off: reroll.left <= 0 } } : null;
+      bar.innerHTML = UI().hintItems(empty ? "offer.empty" : "offer", { patch, after: '<i class="offer-hold" aria-hidden="true"></i>' });
+      bar.dataset.hintSet = empty ? "offer.empty" : "offer";
+    }
+    // a new random offer for the selected slot: a sponsor not on the page (the same sponsor at another tier / level only if none is left)
+    function doReroll() {
+      if (!reroll || reroll.left <= 0 || leaving || !cards[index]) return;
+      const cur = cards[index], onPage = cards.map(c => c.id);
+      const pool = calculate(kind, { ...(encounter || {}), count: 999, exclude: [...(encounter?.exclude || []), ...onPage] });
+      const next = pool[0] || calculate(kind, { ...(encounter || {}), count: 999 }).find(c => !cards.some(o => key(o) === key(c)));
+      if (!next) { api.toast("No other sponsor to offer"); return; }
+      reroll.left--;
+      cards[index] = next;
+      // the new card wipes in over the old one from the top right corner (soft diagonal edge), the old one dims away under it
+      const i = index, slot = slots()[i], tmp = document.createElement("div");
+      tmp.innerHTML = slotHtml(next, i, UI().hintItems("offer.card"));
+      const fresh = tmp.firstElementChild;
+      fresh.querySelectorAll(".sim-card__face--back").forEach(b => b.classList.add("ev-back"));
+      const old = slot?.querySelector(".ev-card"), card = fresh.querySelector(".ev-card");
+      if (slot && old && animated()) {
+        rrBusy = true;
+        slot.dataset.flowId = key(next);
+        card.classList.add("is-reroll-in", "is-focused");
+        old.classList.add("is-reroll-old");
+        old.after(card);
+        setTimeout(() => { old.remove(); card.classList.remove("is-reroll-in"); rrBusy = false; focus(i, true); }, 560);
+      } else if (slot) { slot.replaceWith(fresh); focus(i, true); }
+      renderBar();
+      api.rumble(90, 0.35);
+      api.toast(`Sponsor rerolled: ${cur.name} to ${next.name}`);
+      api.log(`Reroll (manager perk): ${cur.name} T${cur.tier} to ${next.name} T${next.tier}, ${reroll.left}/${reroll.max} left`, "action");
+    }
 
     function render() {
       const t = TEXT[kind], box = api.$("#offerCards"), empty = !cards.length;
@@ -99,23 +169,18 @@
       api.$("#offerEmpty").hidden = !empty;
       api.$("#offerEmpty").textContent = t.empty;
       const keys = UI().hintItems("offer.card");   // data/hints.js
-      box.innerHTML = cards.map((c, i) => `
-        <div class="offer__slot" data-i="${i}" style="--i:${i}" data-flow-id="${key(c)}">
-          <div class="ev-card ev-card--mc focus-ring" tabindex="0" aria-label="${MG().esc(c.name)}, Tier ${c.tier}">${MG().faces(key(c), { offer: true })}</div>
-          <div class="offer__keys" aria-hidden="true">${keys}</div>
-        </div>`).join("");
+      box.innerHTML = cards.map((c, i) => slotHtml(c, i, keys)).join("");
       box.querySelectorAll(".sim-card__face--back").forEach(b => b.classList.add("ev-back"));
       box.dataset.count = cards.length;
-      const bar = api.$("#offerHints");
-      bar.innerHTML = UI().hintItems(empty ? "offer.empty" : "offer"); bar.dataset.hintSet = empty ? "offer.empty" : "offer";
-      focus(0);
+      renderBar();
+      focus(0, true);
     }
 
-    function focus(i) {
+    function focus(i, force) {
       const list = slots();
       if (!list.length) return;
       const next = (i + list.length) % list.length;
-      if (next !== index) cancelHold();
+      if (next !== index) { cancelHold(); cancelReroll(false); }
       index = next;
       list.forEach((s, k) => {
         s.classList.toggle("is-focused", k === index);
@@ -123,9 +188,13 @@
       });
     }
 
-    function open(k, encounter) {
+    function open(k, enc) {
       kind = k === "manager" ? "mgr" : k === "sponsor" ? "spon" : k;
-      cards = calculate(kind, encounter);
+      encounter = enc;
+      cards = calculate(kind, enc);
+      // manager perk: fresh uses every encounter (= every time the page opens)
+      const perk = perksOf(host.managerId?.()).find(p => p.id === "reroll" && p.kind === kind);
+      reroll = perk ? { left: perk.uses, max: perk.uses } : null;
       clearTimeout(timer);
       leaving = false;
       render();
@@ -139,11 +208,12 @@
     function close() {
       if (!kind) return;
       cancelHold();
+      cancelReroll(false);
       clearTimeout(timer);
       const el = root();
       el.style.display = "none";
       el.classList.remove("is-entering", "is-leaving", "is-chosen");
-      kind = null; cards = []; index = 0; leaving = false;
+      kind = null; cards = []; index = 0; leaving = false; encounter = null; reroll = null;
     }
     // transition out, then close and hand over; input is ignored until then
     function leave(chosen, then) {
@@ -152,6 +222,7 @@
       const done = () => { close(); then(k); };
       if (!animated()) { done(); return; }
       leaving = true;
+      cancelReroll(false);
       clearTimeout(timer);
       const el = root();
       el.classList.remove("is-entering");
@@ -193,7 +264,7 @@
     const handleNav = dir => { if (leaving) return true; const d = { left: -1, right: 1 }[dir]; if (d) { focus(index + d); api.rumble(30, 0.15); } return true; };
     const handleConfirm = () => { if (leaving) return true; if (cards.length) { if (!hold?.active) api.toast("Hold to choose"); } else askDecline(); return true; };
     const handleCancel = () => { cancelHold(); askDecline(); return true; };
-    const handleAux = btn => { if (leaving) return true; if (btn === "y") flip(); return true; };
+    const handleAux = (btn, source) => { if (leaving) return true; if (btn === "y") flip(); if (btn === "x" && reroll) startReroll(source); return true; };
 
     function bind() {
       const box = api.$("#offerCards");
@@ -223,7 +294,8 @@
     }
 
     return { open, close, bind, flip, isOpen: () => !!kind, kind: () => kind, cards: () => cards.slice(),
-      handleNav, handleConfirm, handleCancel, handleAux, canHold, startHold, cancelHold };
+      handleNav, handleConfirm, handleCancel, handleAux, canHold, startHold, cancelHold,
+      cancelReroll, rerollState: () => reroll && { ...reroll } };
   }
 
   window.MTX_OFFER = { calculate, meets, create };

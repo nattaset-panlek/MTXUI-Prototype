@@ -880,18 +880,18 @@
   // Dev > Skill tree > Skill video: popup (current, centred, blocks input) or side panel (Figma 863:75488 V3)
   const skillVideoSel = $("#skillVideo");
   if (skillVideoSel) {
-    skillVideoSel.value = store.get("skillVideo", "popup");
+    skillVideoSel.value = store.get("skillVideo", "side");
     skillVideoSel.addEventListener("change", () => {
       store.set("skillVideo", skillVideoSel.value);
       window.MTX_SCREENS?.skilltree?.closeVideo?.();
       toast(`Skill video: ${skillVideoSel.value === "side" ? "side panel" : "popup"}`);
     });
   }
-  // Skill tree glow on / off (store key treeGlow, default on): .no-glow on the Mastery screen drops every glow
+  // Skill tree glow on / off (store key treeGlow, default off 2026-12-15): .no-glow on the Mastery screen drops every glow
   const treeGlowChk = $("#treeGlow");
   const applyTreeGlow = on => screens.skilltree?.classList.toggle("no-glow", !on);
   if (treeGlowChk) {
-    treeGlowChk.checked = String(store.get("treeGlow", "true")) !== "false";
+    treeGlowChk.checked = String(store.get("treeGlow", "false")) === "true";
     applyTreeGlow(treeGlowChk.checked);
     treeGlowChk.addEventListener("change", () => {
       store.set("treeGlow", treeGlowChk.checked);
@@ -946,11 +946,15 @@
   $("#device").value = deviceLock;
   $("#device").addEventListener("change", e => { deviceLock = e.target.value; store.set("device", deviceLock); setDevice(deviceLock === "auto" ? device : deviceLock); });
   const skipLockedEl = $("#navSkipLocked"), showLockedEl = $("#showLocked");
+  const rewardCard = $('#s-mastery .tab-card[data-id="reward"]');
+  const syncRewardCardLock = () => rewardCard?.classList.toggle("is-locked", lockSkip());
+  syncRewardCardLock();
   const refocusOffLocked = () => { if (focused && (isSkipNav(focused) || focused.offsetParent === null)) setFocus(navs().find(n => !isSkipNav(n)) || null); };
   if (skipLockedEl) {
     skipLockedEl.checked = lockSkip();
     skipLockedEl.addEventListener("change", () => {
       store.set("navSkipLocked", skipLockedEl.checked ? "on" : "off");
+      syncRewardCardLock();
       window.MTX_STORE_TABS?.syncLocks();
       refocusOffLocked();
       toast(`Skip locked: ${skipLockedEl.checked ? "on" : "off"}`);

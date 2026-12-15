@@ -1,6 +1,6 @@
 {
  "version": 6,
- "built": "2026-11-18",
+ "built": "2026-12-15",
  "layout": {
   "pack": "E",
   "dir": "down",
@@ -39,8 +39,8 @@
      "x": 0,
      "y": 0,
      "icon": "mtx/assets/svg/skill/thai_root.svg",
-     "name": "Tier Initial",
-     "th": "Tier เริ่มต้น",
+     "name": "Bata Loob Pak Tier 1",
+     "th": "บาทาลูบพักตร์ ขั้น 1",
      "desc": "Phra Nakorn core. Every branch of the tree starts here."
     },
     {
@@ -152,16 +152,20 @@
      "base": false,
      "x": -321,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
-     "name": "Mon Yan Lak",
-     "th": "มอญยันหลัก",
+     "name": "Naka Bid Hang",
+     "th": "นาคาบิดหาง",
      "family": "monyanlak",
      "tier": 1,
-     "desc": "\"The Mon holds up the pillar\": a straight push kick that stops the rush and opens the counter.",
+     "desc": "Raise a knee while catching the incoming kick.",
      "stats": {
       "baseDamage": 100,
       "damagePart": "Knee 40% / Punch 30% / Kick 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "naka-bid-hang"
      }
     },
     {
@@ -177,7 +181,6 @@
      "base": false,
      "x": -98,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Finesse Counter",
      "th": "ชั้นเชิงสวนกลับ",
      "cooldown": 5,
@@ -203,7 +206,9 @@
        "desc": "After a successful block, the next attack gains +30 Strike Speed and builds 10% more DSM Gauge. However, if your guard is broken (Guard Break) while guarding, you instantly lose all Stamina.",
        "descTh": "หลังบล็อกสำเร็จ การโจมตีครั้งถัดไป เพิ่มค่า strike speed 30 หน่วย และ DSM Gauge มากขึ้น 10% แต่ถ้าหากตั้งการ์ดแล้วโดนทลายการ์ด (Guard Break) จะเสีย Stamina ทั้งหมดทันที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-1.svg"
     },
     {
      "id": "pn_rest",
@@ -218,7 +223,6 @@
      "base": false,
      "x": 98,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Restorative Breath",
      "th": "ลมปราณฟื้นฟู",
      "cooldown": 0,
@@ -244,7 +248,9 @@
        "desc": "While not moving or performing any action (except Head Movement), Stamina regeneration rate increases by 40%. However, if you are hit while this effect is active, you are immediately put into the Stagger animation.",
        "descTh": "เมื่อไม่ได้ขยับหรือออก action ใดๆ(ยกเว้น Head Movement) อัตราการฟื้นฟู Stamina เพิ่มขึ้น 40% แต่ถ้าหากถูกโจมตีระหว่างเอฟเฟคนี้ทำงาน จะติด animation Stagger ทันที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-2.svg"
     },
     {
      "id": "pn13_maxstaeff",
@@ -283,7 +289,6 @@
      "base": false,
      "x": 327,
      "y": 400,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Te Tad",
      "th": "",
      "desc": "Signature move of the Phra Nakorn style: a slicing round kick that cuts across the guard.",
@@ -296,7 +301,8 @@
        "y"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "pn15_dsmB1",
@@ -311,7 +317,6 @@
      "base": false,
      "x": 321,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Salab Fan Pla",
      "th": "สลับฟันปลา",
      "family": "salabfanpla",
@@ -321,6 +326,11 @@
       "baseDamage": 100,
       "damagePart": "Punch 50% / Elbow 30% / Kick 20%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "salab-fan-pla"
      }
     },
     {
@@ -408,7 +418,6 @@
      "base": false,
      "x": -421,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Teep Trong",
      "th": "",
      "desc": "Signature move of the Phra Nakorn style: a straight push kick that keeps the rush away.",
@@ -421,7 +430,8 @@
        "b"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "pn20_dsmA2",
@@ -436,16 +446,20 @@
      "base": false,
      "x": -503,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
-     "name": "Mon Yan Lak",
-     "th": "มอญยันหลัก",
+     "name": "Naka Bid Hang",
+     "th": "นาคาบิดหาง",
      "family": "monyanlak",
      "tier": 2,
-     "desc": "\"The Mon holds up the pillar\": a straight push kick that stops the rush and opens the counter.",
+     "desc": "Raise a knee while catching the incoming kick.",
      "stats": {
       "baseDamage": 125,
       "damagePart": "Knee 40% / Punch 30% / Kick 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "naka-bid-hang"
      }
     },
     {
@@ -461,7 +475,6 @@
      "base": false,
      "x": -101,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Triple Rhythm Press",
      "th": "รุกไล่สามจังหวะ",
      "cooldown": 0,
@@ -487,7 +500,26 @@
        "desc": "After landing the 3rd hit in the same combo, your next attack gains +0.4x Combo Damage Multiplier and Staggers the opponent. This effect lasts until the combo ends. However, your Stamina cost multiplier is immediately increased to 2.5x.",
        "descTh": "โจมตีฮิตที่ 3 ในคอมโบชุดเดียวกันแล้ว จะเพิ่ม Combo Damage Multiplier อีก 0.4 เท่า สำหรับการโจมตีครั้งถัดไปจนกว่าสถานะคอมโบจะหมดลง และทำให้ศัตรูติดStagger แต่ตัวคูณในสูตร Stamina ของฮิตนี้จะดีดตัวขึ้นเป็น เพิ่มเป็น 2.5 เท่าทันที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icons": [
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_trip-lv1"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_trip-lv2"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_trip-lv3"
+      }
+     ],
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+      "cell": "pn_trip-lv1"
+     }
     },
     {
      "id": "pn_fluid",
@@ -502,7 +534,6 @@
      "base": false,
      "x": 101,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Fluid Evasion",
      "th": "หลบหลีกพลิ้วไหว",
      "cooldown": 0,
@@ -528,7 +559,9 @@
        "desc": "A successful Perfect Hop makes your next immediate counterattack cost no Stamina and grants +20 Combo Efficiency for 5 seconds. However, if you mistime the Hop (and get hit), the damage from that hit is a guaranteed critical.",
        "descTh": "การกด Perfect Hop สำเร็จ จะทำให้การโจมตีสวนกลับทันทีครั้งถัดไปไม่เสีย Stamina เลย และเพิ่มค่า Combo Efficiency อีก 20 หน่วยเป็นเวลา 5 วินาที แต่ถ้าหากกด Hop ผิดจังหวะ (โดนโจมตี) ความเสียหายที่ได้รับจากฮิตนั้นจะติดคริติคอลแน่นอน"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-4.svg"
     },
     {
      "id": "pn27_knee",
@@ -567,7 +600,6 @@
      "base": false,
      "x": 421,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Jumping Knee",
      "th": "",
      "desc": "A leaping knee that closes the distance in one beat.",
@@ -576,6 +608,11 @@
       "target": "Head",
       "stamina": 28,
       "placeholder": true
+     },
+     "frameType": "special",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Special/sheet.png?v=sp1",
+      "cell": "flying-knee-l"
      }
     },
     {
@@ -591,16 +628,20 @@
      "base": false,
      "x": 503,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
-     "name": "Jorakhe Fad Hang",
-     "th": "จระเข้ฟาดหาง",
+     "name": "Pak Look Toi",
+     "th": "ปักลูกทอย",
      "family": "jorakhefadhang",
      "tier": 1,
-     "desc": "\"The crocodile whips its tail\": a spinning back kick that ends the exchange.",
+     "desc": "A body-level kick across a raised guard.",
      "stats": {
       "baseDamage": 100,
       "damagePart": "Kick 70% / Elbow 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "pak-look-toi"
      }
     },
     {
@@ -664,7 +705,6 @@
      "base": false,
      "x": -278,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Tiger Trap",
      "th": "กับดักจับพยัคฆ์",
      "cooldown": 8,
@@ -690,7 +730,9 @@
        "desc": "Cancelling guard before attacking (Guard Cancel) reduces the enemy's Damage Reduction by 30% and grants +15 Armor Shred Rate for 5 seconds. However, if that attack misses, you are slowed by 50% for 5 seconds.",
        "descTh": "การยกเลิกท่าตั้งการ์ดก่อนออกท่าโจมตี (Guard Cancel) จะทำให้ค่า damage Reduction ของศัตรู ลดลง 30% และ เพิ่ม armor shred rate 15 หน่วย เป็นเวลา 5 วินาที แต่ถ้าการโจมตีนั้นไม่โดน จะถูก slow 50% 5 วินาที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-5.svg"
     },
     {
      "id": "pn35_spe2",
@@ -705,7 +747,6 @@
      "base": false,
      "x": -229,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Spinning Elbow",
      "th": "",
      "desc": "A spinning back elbow that turns the exchange around in one beat.",
@@ -714,6 +755,11 @@
       "target": "Head",
       "stamina": 25,
       "placeholder": true
+     },
+     "frameType": "special",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Special/sheet.png?v=sp1",
+      "cell": "spin-elbow-r"
      }
     },
     {
@@ -729,7 +775,6 @@
      "base": false,
      "x": 0,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Counter-Catch Pivot",
      "th": "ทลายเหลี่ยมบาทา",
      "cooldown": 0,
@@ -755,7 +800,26 @@
        "desc": "A successful Leg Catch instantly raises your combo level to maximum. However, if you fail (miss or mistime it), you become Vulnerable for 5 seconds.",
        "descTh": "การ leg catch สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที แต่ถ้ากดพลาด (ไม่โดนหรือไม่ถูกจังหวะ) จะติดสถานะ เปราะบาง 5 วินาที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icons": [
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_cc-lv1"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_cc-lv2"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_cc-lv3"
+      }
+     ],
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+      "cell": "pn_cc-lv1"
+     }
     },
     {
      "id": "pn39_dsmB2",
@@ -770,7 +834,6 @@
      "base": false,
      "x": 0,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Salab Fan Pla",
      "th": "สลับฟันปลา",
      "family": "salabfanpla",
@@ -780,6 +843,11 @@
       "baseDamage": 125,
       "damagePart": "Punch 50% / Elbow 30% / Kick 20%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "salab-fan-pla"
      }
     },
     {
@@ -795,7 +863,6 @@
      "base": false,
      "x": 278,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Relentless Assault",
      "th": "รุกไล่ทำลาย",
      "cooldown": 0,
@@ -821,7 +888,9 @@
        "desc": "Landing a heavy move (Base Damage 13 or higher) restores 6 Max Stamina and grants +10% crit rate on heavy moves, but each time also reduces Max HP by 1.",
        "descTh": "เมื่อโจมตีด้วยท่าหนัก (Base Damage ตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟู Max Stamina 6 หน่วย และเพิ่มอัตราคริ 10% เมื่อโจมตีด้วยท่าหนัก แต่จะแลกกับการลดmax hp 1 หน่วยลงทุกครั้งด้วย"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-7.svg"
     },
     {
      "id": "pn43_dsmC2",
@@ -836,16 +905,20 @@
      "base": false,
      "x": 229,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
-     "name": "Jorakhe Fad Hang",
-     "th": "จระเข้ฟาดหาง",
+     "name": "Pak Look Toi",
+     "th": "ปักลูกทอย",
      "family": "jorakhefadhang",
      "tier": 2,
-     "desc": "\"The crocodile whips its tail\": a spinning back kick that ends the exchange.",
+     "desc": "A body-level kick across a raised guard.",
      "stats": {
       "baseDamage": 125,
       "damagePart": "Kick 70% / Elbow 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "pak-look-toi"
      }
     },
     {
@@ -861,7 +934,6 @@
      "base": false,
      "x": -160,
      "y": 1640,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Sok Tad",
      "th": "",
      "desc": "Signature move of the Phra Nakorn style: a horizontal elbow that breaks a high guard.",
@@ -874,7 +946,8 @@
        "a"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "pn45_elbow",
@@ -913,7 +986,6 @@
      "base": false,
      "x": -261,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Steadfast Focus",
      "th": "สมาธิตั้งมั่น",
      "cooldown": 0,
@@ -939,7 +1011,9 @@
        "desc": "While HP is regenerating, Max HP also regenerates at 20% of missing Max HP per second, but Movement Speed is reduced by 40% while HP is regenerating.",
        "descTh": "เมื่อ hp regen จะ regen maxhp ด้วย คิดเป็น 20%ของ maxhp ที่หายไป ต่อวินาที แต่จะลด movement speed ลง 40%ในระหว่างที่ hp regen"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-8.svg"
     },
     {
      "id": "pn49_dsmA3",
@@ -954,16 +1028,20 @@
      "base": false,
      "x": -258,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
-     "name": "Mon Yan Lak",
-     "th": "มอญยันหลัก",
+     "name": "Naka Bid Hang",
+     "th": "นาคาบิดหาง",
      "family": "monyanlak",
      "tier": 3,
-     "desc": "\"The Mon holds up the pillar\": a straight push kick that stops the rush and opens the counter.",
+     "desc": "Raise a knee while catching the incoming kick.",
      "stats": {
       "baseDamage": 150,
       "damagePart": "Knee 40% / Punch 30% / Kick 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "naka-bid-hang"
      }
     },
     {
@@ -979,7 +1057,6 @@
      "base": false,
      "x": 0,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Three-Step Pacing",
      "th": "ย่างสามขุม",
      "cooldown": 0,
@@ -1005,7 +1082,9 @@
        "desc": "Walking for 3 seconds or more increases the DSM Gauge by 5% per second until you stop walking, attack, or get hit. However, DSM damage is reduced to 60%, and each hit you take also reduces the DSM Gauge by 1%.",
        "descTh": "การเดินเป็นเวลา3วินาทีขึ้นไปจะช่วยเพิ่ม dsm gauge 5% ต่อวินาที จนกว่าจะหยุดเดิน, กดโจมตีหรือโดนโจมตี แต่ Damage จาก dsm จะลดลงเหลือ 60% และถ้าโดนโจมตีจะลดหลอดdsmลงด้วยครั้งละ 1%"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-9.svg"
     },
     {
      "id": "pn53_spe3",
@@ -1020,7 +1099,6 @@
      "base": false,
      "x": 0,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Superman Punch",
      "th": "",
      "desc": "A jumping cross thrown off a faked kick.",
@@ -1029,6 +1107,11 @@
       "target": "Head",
       "stamina": 22,
       "placeholder": true
+     },
+     "frameType": "special",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Special/sheet.png?v=sp1",
+      "cell": "superman-punch"
      }
     },
     {
@@ -1044,7 +1127,6 @@
      "base": false,
      "x": 261,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Defensive Breaker",
      "th": "หักด่านป้องกัน",
      "cooldown": 0,
@@ -1070,7 +1152,9 @@
        "desc": "Clinch Control +40 when HP is below 50%. However, while in the Clinch, the Stamina bar drains 2x faster.",
        "descTh": "เพิ่มค่า Clinch Control ขึ้น 40 หน่วย เมื่อพลังชีวิตต่ำกว่า 50% แต่ในระหว่างที่กอดคอ (Clinch) หลอด Stamina จะลดลงไวขึ้นเป็น 2 เท่า"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-10.svg"
     },
     {
      "id": "pn57_dsmB3",
@@ -1085,7 +1169,6 @@
      "base": false,
      "x": 258,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Salab Fan Pla",
      "th": "สลับฟันปลา",
      "family": "salabfanpla",
@@ -1095,6 +1178,11 @@
       "baseDamage": 150,
       "damagePart": "Punch 50% / Elbow 30% / Kick 20%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "salab-fan-pla"
      }
     },
     {
@@ -1110,7 +1198,6 @@
      "base": false,
      "x": -270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Alternating Breaker",
      "th": "สลับท่าทลาย",
      "cooldown": 0,
@@ -1136,7 +1223,9 @@
        "desc": "Attacking a blocking enemy with a move different from your previous one reduces the enemy's Block Strength by an additional 30%, but adds 2.5 seconds to the delay before Stamina regeneration starts.",
        "descTh": "การโจมตีท่าที่ไม่ซ้ำกับท่าที่แล้ว ใส่ศัตรูที่กำลังblock จะทำให้เกจบล๊อคศัตรูลดลงอีก 30% แต่จะเพิ่มเวลาก่อนที่ stamina regen 2.5 วินาที"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-11.svg"
     },
     {
      "id": "pn_odds",
@@ -1151,7 +1240,6 @@
      "base": false,
      "x": -90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Against All Odds",
      "th": "หลังผิงฝา",
      "cooldown": 0,
@@ -1177,7 +1265,9 @@
        "desc": "When HP is below 30%, gain +40 Damage Reduction until the round ends or HP recovers above 70%. However, Strike Speed is reduced to 0 and Part Power to 50%.",
        "descTh": "เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับdamage reductionเพิ่มขึ้น 40 จนกว่าจะจบ round หรือ มีhpกลับมามากกว่า 70% แต่ stat strike speed จะลดลงเหลือ 0 และ part power ลดลง 50%"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-12.svg"
     },
     {
      "id": "pn64_spe4",
@@ -1192,7 +1282,6 @@
      "base": false,
      "x": -180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Flying Kick",
      "th": "",
      "desc": "A flying round kick that ends the exchange.",
@@ -1201,6 +1290,11 @@
       "target": "Body",
       "stamina": 30,
       "placeholder": true
+     },
+     "frameType": "special",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Special/sheet.png?v=sp1",
+      "cell": "tornado-kick"
      }
     },
     {
@@ -1216,7 +1310,6 @@
      "base": false,
      "x": 90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Warcry",
      "th": "คำรามพร้อมรบ",
      "cooldown": 0,
@@ -1242,7 +1335,9 @@
        "desc": "If both Max HP and Max Stamina are above 80%, Part Power on all parts and Damage Reduction increase by 12%, and DSM Mastery by 20%. However, if either bar drops below 60%, Part Power on all parts and Damage Reduction are instead reduced by 10%, and DSM Mastery by 15%.",
        "descTh": "หากค่า max HP และ Max Stamina อยู่ในระดับเกิน 80% เพิ่ม part power ทุกส่วน damage reductionเพิ่มขึ้น 12% และ dsm mastery 20% แต่ถ้ามีหลอดใดหลอดหนึ่ง ร่วงต่ำกว่า 60% จะถูกลดpart power ทุกส่วนและdamage reductionลง 10% และ dsm masteryลดลง 15% แทน"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-13.svg"
     },
     {
      "id": "pn_flaw",
@@ -1257,7 +1352,6 @@
      "base": false,
      "x": 270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Flawless Execution",
      "th": "เจนจบกระบวนท่า",
      "cooldown": 0,
@@ -1283,7 +1377,26 @@
        "desc": "Successfully landing a DSM instantly restores 50% Stamina and Max Stamina, plus 25% Armor on all parts. However, if the finishing move misses or is dodged, you can no longer build DSM Gauge until the round ends.",
        "descTh": "เมื่อกดใช้ท่า DSM สำเร็จ จะฟื้นฟู Stamina และ max stamina ทันที 50% และ armor ทุกส่วน 25% แต่ถ้าท่า DSM นั้นพลาดเป้าหรือโดนหลบได้ จะไม่สามารถเก็บเกจ DSM ได้อีกเลยจนกว่าจะจบ round"
       }
-     ]
+     ],
+     "frameType": "perk",
+     "icons": [
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_flaw-lv1"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_flaw-lv2"
+      },
+      {
+       "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+       "cell": "pn_flaw-lv3"
+      }
+     ],
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1",
+      "cell": "pn_flaw-lv1"
+     }
     },
     {
      "id": "pn71_dsmC3",
@@ -1298,16 +1411,20 @@
      "base": false,
      "x": 180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
-     "name": "Jorakhe Fad Hang",
-     "th": "จระเข้ฟาดหาง",
+     "name": "Pak Look Toi",
+     "th": "ปักลูกทอย",
      "family": "jorakhefadhang",
      "tier": 3,
-     "desc": "\"The crocodile whips its tail\": a spinning back kick that ends the exchange.",
+     "desc": "A body-level kick across a raised guard.",
      "stats": {
       "baseDamage": 150,
       "damagePart": "Kick 70% / Elbow 30%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "pak-look-toi"
      }
     },
     {
@@ -1324,16 +1441,20 @@
      "granted": true,
      "x": 0,
      "y": 140,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "tier": 1,
      "family": "pn_granted",
-     "name": "Hak Nguang Aiyara",
-     "th": "หักงวงไอยรา",
-     "desc": "Granted with the style: a trap-and-break on the opponent's arm. Not bought or upgraded in the tree.",
+     "name": "Bata Loob Pak",
+     "th": "บาทาลูบพักตร์",
+     "desc": "A high push kick. Granted with the style.",
      "stats": {
       "baseDamage": 90,
       "damagePart": "Elbow 50% / Knee 50%",
       "placeholder": true
+     },
+     "frameType": "decisive",
+     "icon": {
+      "sheet": "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1",
+      "cell": "bata-loob-pak"
      }
     }
    ],
@@ -1678,8 +1799,8 @@
    "families": {
     "monyanlak": {
      "id": "monyanlak",
-     "name": "Mon Yan Lak",
-     "th": "มอญยันหลัก",
+     "name": "Naka Bid Hang",
+     "th": "นาคาบิดหาง",
      "tiers": [
       "pn6_dsmA1",
       "pn20_dsmA2",
@@ -1698,8 +1819,8 @@
     },
     "jorakhefadhang": {
      "id": "jorakhefadhang",
-     "name": "Jorakhe Fad Hang",
-     "th": "จระเข้ฟาดหาง",
+     "name": "Pak Look Toi",
+     "th": "ปักลูกทอย",
      "tiers": [
       "pn29_dsmC1",
       "pn43_dsmC2",
@@ -1830,7 +1951,6 @@
      "base": false,
      "x": -506,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "cy_dsma",
@@ -1841,7 +1961,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_1_1_1",
@@ -1856,7 +1977,6 @@
      "base": false,
      "x": -90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-1-1",
      "th": "",
      "cooldown": 0,
@@ -1884,7 +2004,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-1.svg"
     },
     {
      "id": "cy_1_2_1",
@@ -1899,7 +2021,6 @@
      "base": false,
      "x": 90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-2-1",
      "th": "",
      "cooldown": 0,
@@ -1927,7 +2048,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-2.svg"
     },
     {
      "id": "cy_1_2_2",
@@ -1962,7 +2085,6 @@
      "base": false,
      "x": 506,
      "y": 400,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 1-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -1976,7 +2098,8 @@
        "y"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "cy_1_2_2p2",
@@ -1991,7 +2114,6 @@
      "base": false,
      "x": 506,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "cy_dsmb",
@@ -2002,7 +2124,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_2_1",
@@ -2077,7 +2200,6 @@
      "base": false,
      "x": -506,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 2-1-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2091,7 +2213,8 @@
        "b"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "cy_2_1_2p2",
@@ -2106,7 +2229,6 @@
      "base": false,
      "x": -506,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "cy_dsma",
@@ -2117,7 +2239,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_2_1_1",
@@ -2132,7 +2255,6 @@
      "base": false,
      "x": -169,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-1-1",
      "th": "",
      "cooldown": 0,
@@ -2160,7 +2282,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-3.svg"
     },
     {
      "id": "cy_2_2_1",
@@ -2175,7 +2299,6 @@
      "base": false,
      "x": 169,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-2-1",
      "th": "",
      "cooldown": 0,
@@ -2203,7 +2326,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-4.svg"
     },
     {
      "id": "cy_2_2_2",
@@ -2238,7 +2363,6 @@
      "base": false,
      "x": 506,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 2-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2248,7 +2372,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "cy_2_2_2p2",
@@ -2263,7 +2388,6 @@
      "base": false,
      "x": 506,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "cy_dsmc",
@@ -2274,7 +2398,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_3_1",
@@ -2309,7 +2434,6 @@
      "base": false,
      "x": 270,
      "y": 1220,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 3-2",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2323,7 +2447,8 @@
        "a"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "cy_3_1_1",
@@ -2338,7 +2463,6 @@
      "base": false,
      "x": -405,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-1",
      "th": "",
      "cooldown": 0,
@@ -2366,7 +2490,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-5.svg"
     },
     {
      "id": "cy_3_1_1p1",
@@ -2381,7 +2507,6 @@
      "base": false,
      "x": -405,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 3-1-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2391,7 +2516,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "cy_3_1_2_3_2_1",
@@ -2406,7 +2532,6 @@
      "base": false,
      "x": 0,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-2/3-2-1",
      "th": "",
      "cooldown": 0,
@@ -2434,7 +2559,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-6.svg"
     },
     {
      "id": "cy_3_1_2_3_2_1p1",
@@ -2449,7 +2576,6 @@
      "base": false,
      "x": 0,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "cy_dsmb",
@@ -2460,7 +2586,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_3_2_2",
@@ -2475,7 +2602,6 @@
      "base": false,
      "x": 405,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-2-2",
      "th": "",
      "cooldown": 0,
@@ -2503,7 +2629,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-7.svg"
     },
     {
      "id": "cy_3_2_2p1",
@@ -2518,7 +2646,6 @@
      "base": false,
      "x": 405,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "cy_dsmc",
@@ -2529,7 +2656,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_4_1",
@@ -2544,7 +2672,6 @@
      "base": false,
      "x": -270,
      "y": 1640,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 4-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2558,7 +2685,8 @@
        "x"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "cy_4_2",
@@ -2593,7 +2721,6 @@
      "base": false,
      "x": -405,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-1",
      "th": "",
      "cooldown": 0,
@@ -2621,7 +2748,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-8.svg"
     },
     {
      "id": "cy_4_1_1p1",
@@ -2636,7 +2765,6 @@
      "base": false,
      "x": -405,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "cy_dsma",
@@ -2647,7 +2775,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_4_1_2_4_2_1",
@@ -2662,7 +2791,6 @@
      "base": false,
      "x": 0,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-2,4-2-1",
      "th": "",
      "cooldown": 0,
@@ -2690,7 +2818,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-9.svg"
     },
     {
      "id": "cy_4_1_2_4_2_1p1",
@@ -2705,7 +2835,6 @@
      "base": false,
      "x": 0,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Special 4-1-2,4-2-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2715,7 +2844,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "cy_4_2_2",
@@ -2730,7 +2860,6 @@
      "base": false,
      "x": 405,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-2-2",
      "th": "",
      "cooldown": 0,
@@ -2758,7 +2887,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-10.svg"
     },
     {
      "id": "cy_4_2_2p1",
@@ -2773,7 +2904,6 @@
      "base": false,
      "x": 405,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "DSM B",
      "th": "",
      "family": "cy_dsmb",
@@ -2784,7 +2914,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_5_1_2",
@@ -2799,7 +2930,6 @@
      "base": false,
      "x": -270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-2",
      "th": "",
      "cooldown": 0,
@@ -2827,7 +2957,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-11.svg"
     },
     {
      "id": "cy_5_1_1",
@@ -2842,7 +2974,6 @@
      "base": false,
      "x": -90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-1",
      "th": "",
      "cooldown": 0,
@@ -2870,7 +3001,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-12.svg"
     },
     {
      "id": "cy_5_1",
@@ -2885,7 +3018,6 @@
      "base": false,
      "x": -180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 5-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -2895,7 +3027,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "cy_5_2_1",
@@ -2910,7 +3043,6 @@
      "base": false,
      "x": 90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-1",
      "th": "",
      "cooldown": 0,
@@ -2938,7 +3070,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-13.svg"
     },
     {
      "id": "cy_5_2_2",
@@ -2953,7 +3087,6 @@
      "base": false,
      "x": 270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-2",
      "th": "",
      "cooldown": 0,
@@ -2981,7 +3114,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-14.svg"
     },
     {
      "id": "cy_5_2",
@@ -2996,7 +3131,6 @@
      "base": false,
      "x": 180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "cy_dsmc",
@@ -3007,7 +3141,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "cy_dsm_granted",
@@ -3023,7 +3158,6 @@
      "granted": true,
      "x": 0,
      "y": 140,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "tier": 1,
      "family": "cy_granted",
      "name": "Granted DSM",
@@ -3034,7 +3168,8 @@
       "baseDamage": 90,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     }
    ],
    "edges": [
@@ -3530,7 +3665,6 @@
      "base": false,
      "x": -270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "kr_dsma",
@@ -3541,7 +3675,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_1_1_1",
@@ -3556,7 +3691,6 @@
      "base": false,
      "x": -90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-1-1",
      "th": "",
      "cooldown": 0,
@@ -3584,7 +3718,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-1.svg"
     },
     {
      "id": "kr_1_2_1",
@@ -3599,7 +3735,6 @@
      "base": false,
      "x": 90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-2-1",
      "th": "",
      "cooldown": 0,
@@ -3627,7 +3762,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-2.svg"
     },
     {
      "id": "kr_1_2_2",
@@ -3662,7 +3799,6 @@
      "base": false,
      "x": 270,
      "y": 400,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 1-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -3676,7 +3812,8 @@
        "y"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "kr_1_2_2p2",
@@ -3691,7 +3828,6 @@
      "base": false,
      "x": 270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "kr_dsmb",
@@ -3702,7 +3838,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_2_1",
@@ -3777,7 +3914,6 @@
      "base": false,
      "x": -496,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 2-1-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -3791,7 +3927,8 @@
        "b"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "kr_2_1_2p2",
@@ -3806,7 +3943,6 @@
      "base": false,
      "x": -506,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "kr_dsma",
@@ -3817,7 +3953,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_2_1_1",
@@ -3832,7 +3969,6 @@
      "base": false,
      "x": -157,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-1-1",
      "th": "",
      "cooldown": 0,
@@ -3860,7 +3996,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-3.svg"
     },
     {
      "id": "kr_2_2_1",
@@ -3875,7 +4013,6 @@
      "base": false,
      "x": 157,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-2-1",
      "th": "",
      "cooldown": 0,
@@ -3903,7 +4040,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-4.svg"
     },
     {
      "id": "kr_2_2_2",
@@ -3938,7 +4077,6 @@
      "base": false,
      "x": 496,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 2-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -3948,7 +4086,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "kr_2_2_2p2",
@@ -3963,7 +4102,6 @@
      "base": false,
      "x": 506,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "kr_dsmc",
@@ -3974,7 +4112,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_3_1",
@@ -4009,7 +4148,6 @@
      "base": false,
      "x": 268,
      "y": 1220,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 3-2",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -4023,7 +4161,8 @@
        "a"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "kr_3_1_1",
@@ -4038,7 +4177,6 @@
      "base": false,
      "x": -389,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-1",
      "th": "",
      "cooldown": 0,
@@ -4066,7 +4204,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-5.svg"
     },
     {
      "id": "kr_3_1_1p1",
@@ -4081,7 +4221,6 @@
      "base": false,
      "x": -363,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 3-1-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -4091,7 +4230,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "kr_3_1_2_3_2_1",
@@ -4106,7 +4246,6 @@
      "base": false,
      "x": 0,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-2/3-2-1",
      "th": "",
      "cooldown": 0,
@@ -4134,7 +4273,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-6.svg"
     },
     {
      "id": "kr_3_1_2_3_2_1p1",
@@ -4149,7 +4290,6 @@
      "base": false,
      "x": 0,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "kr_dsmb",
@@ -4160,7 +4300,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_3_2_2",
@@ -4175,7 +4316,6 @@
      "base": false,
      "x": 389,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-2-2",
      "th": "",
      "cooldown": 0,
@@ -4203,7 +4343,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-7.svg"
     },
     {
      "id": "kr_3_2_2p1",
@@ -4218,7 +4360,6 @@
      "base": false,
      "x": 363,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "kr_dsmc",
@@ -4229,7 +4370,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_4_1",
@@ -4244,7 +4386,6 @@
      "base": false,
      "x": -194,
      "y": 1640,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 4-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -4258,7 +4399,8 @@
        "x"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "kr_4_2",
@@ -4293,7 +4435,6 @@
      "base": false,
      "x": -216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-1",
      "th": "",
      "cooldown": 0,
@@ -4321,7 +4462,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-8.svg"
     },
     {
      "id": "kr_4_1_1p1",
@@ -4336,7 +4479,6 @@
      "base": false,
      "x": -216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "kr_dsma",
@@ -4347,7 +4489,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_4_1_2_4_2_1",
@@ -4362,7 +4505,6 @@
      "base": false,
      "x": 0,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-2,4-2-1",
      "th": "",
      "cooldown": 0,
@@ -4390,7 +4532,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-9.svg"
     },
     {
      "id": "kr_4_1_2_4_2_1p1",
@@ -4405,7 +4549,6 @@
      "base": false,
      "x": 0,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Special 4-1-2,4-2-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -4415,7 +4558,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "kr_4_2_2",
@@ -4430,7 +4574,6 @@
      "base": false,
      "x": 216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-2-2",
      "th": "",
      "cooldown": 0,
@@ -4458,7 +4601,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-10.svg"
     },
     {
      "id": "kr_4_2_2p1",
@@ -4473,7 +4618,6 @@
      "base": false,
      "x": 216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "DSM B",
      "th": "",
      "family": "kr_dsmb",
@@ -4484,7 +4628,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_5_1_2",
@@ -4499,7 +4644,6 @@
      "base": false,
      "x": -270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-2",
      "th": "",
      "cooldown": 0,
@@ -4527,7 +4671,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-11.svg"
     },
     {
      "id": "kr_5_1_1",
@@ -4542,7 +4688,6 @@
      "base": false,
      "x": -90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-1",
      "th": "",
      "cooldown": 0,
@@ -4570,7 +4715,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-12.svg"
     },
     {
      "id": "kr_5_1",
@@ -4585,7 +4732,6 @@
      "base": false,
      "x": -180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 5-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -4595,7 +4741,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "kr_5_2_1",
@@ -4610,7 +4757,6 @@
      "base": false,
      "x": 90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-1",
      "th": "",
      "cooldown": 0,
@@ -4638,7 +4784,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-13.svg"
     },
     {
      "id": "kr_5_2_2",
@@ -4653,7 +4801,6 @@
      "base": false,
      "x": 270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-2",
      "th": "",
      "cooldown": 0,
@@ -4681,7 +4828,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-14.svg"
     },
     {
      "id": "kr_5_2",
@@ -4696,7 +4845,6 @@
      "base": false,
      "x": 180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "kr_dsmc",
@@ -4707,7 +4855,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "kr_dsm_granted",
@@ -4723,7 +4872,6 @@
      "granted": true,
      "x": 0,
      "y": 140,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "tier": 1,
      "family": "kr_granted",
      "name": "Granted DSM",
@@ -4734,7 +4882,8 @@
       "baseDamage": 90,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     }
    ],
    "edges": [
@@ -5230,7 +5379,6 @@
      "base": false,
      "x": -270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "ts_dsma",
@@ -5241,7 +5389,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_1_1_1",
@@ -5256,7 +5405,6 @@
      "base": false,
      "x": -90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-1-1",
      "th": "",
      "cooldown": 0,
@@ -5284,7 +5432,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-1.svg"
     },
     {
      "id": "ts_1_2_1",
@@ -5299,7 +5449,6 @@
      "base": false,
      "x": 90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-2-1",
      "th": "",
      "cooldown": 0,
@@ -5327,7 +5476,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-2.svg"
     },
     {
      "id": "ts_1_2_2",
@@ -5362,7 +5513,6 @@
      "base": false,
      "x": 270,
      "y": 400,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 1-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5376,7 +5526,8 @@
        "y"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "ts_1_2_2p2",
@@ -5391,7 +5542,6 @@
      "base": false,
      "x": 270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "ts_dsmb",
@@ -5402,7 +5552,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_2_1",
@@ -5477,7 +5628,6 @@
      "base": false,
      "x": -419,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 2-1-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5491,7 +5641,8 @@
        "b"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "ts_2_1_2p2",
@@ -5506,7 +5657,6 @@
      "base": false,
      "x": -488,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "ts_dsma",
@@ -5517,7 +5667,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_2_1_1",
@@ -5532,7 +5683,6 @@
      "base": false,
      "x": -118,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-1-1",
      "th": "",
      "cooldown": 0,
@@ -5560,7 +5710,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-3.svg"
     },
     {
      "id": "ts_2_2_1",
@@ -5575,7 +5727,6 @@
      "base": false,
      "x": 118,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Block Combo",
      "th": "",
      "cooldown": 0,
@@ -5603,7 +5754,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "คอมโบโดยการบล๊อค ทำให้ counter ต่อไปแรงมากๆ"
+     "desc": "คอมโบโดยการบล๊อค ทำให้ counter ต่อไปแรงมากๆ",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-4.svg"
     },
     {
      "id": "ts_2_2_2",
@@ -5638,7 +5791,6 @@
      "base": false,
      "x": 419,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 2-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5648,7 +5800,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "ts_2_2_2p2",
@@ -5663,7 +5816,6 @@
      "base": false,
      "x": 488,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "ts_dsmc",
@@ -5674,7 +5826,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_3_1",
@@ -5709,7 +5862,6 @@
      "base": false,
      "x": 241,
      "y": 1220,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 3-2",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5723,7 +5875,8 @@
        "a"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "ts_3_1_1",
@@ -5738,7 +5891,6 @@
      "base": false,
      "x": -309,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-1",
      "th": "",
      "cooldown": 0,
@@ -5766,7 +5918,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-5.svg"
     },
     {
      "id": "ts_3_1_1p1",
@@ -5781,7 +5935,6 @@
      "base": false,
      "x": -257,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 3-1-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5791,7 +5944,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "ts_3_1_2_3_2_1",
@@ -5806,7 +5960,6 @@
      "base": false,
      "x": 0,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-2/3-2-1",
      "th": "",
      "cooldown": 0,
@@ -5834,7 +5987,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-6.svg"
     },
     {
      "id": "ts_3_1_2_3_2_1p1",
@@ -5849,7 +6004,6 @@
      "base": false,
      "x": 0,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "ts_dsmb",
@@ -5860,7 +6014,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_3_2_2",
@@ -5875,7 +6030,6 @@
      "base": false,
      "x": 309,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-2-2",
      "th": "",
      "cooldown": 0,
@@ -5903,7 +6057,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-7.svg"
     },
     {
      "id": "ts_3_2_2p1",
@@ -5918,7 +6074,6 @@
      "base": false,
      "x": 257,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "ts_dsmc",
@@ -5929,7 +6084,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_4_1",
@@ -5944,7 +6100,6 @@
      "base": false,
      "x": -144,
      "y": 1640,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 4-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -5958,7 +6113,8 @@
        "x"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "ts_4_2",
@@ -5993,7 +6149,6 @@
      "base": false,
      "x": -216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-1",
      "th": "",
      "cooldown": 0,
@@ -6021,7 +6176,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-8.svg"
     },
     {
      "id": "ts_4_1_1p1",
@@ -6036,7 +6193,6 @@
      "base": false,
      "x": -216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "ts_dsma",
@@ -6047,7 +6203,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_4_1_2_4_2_1",
@@ -6062,7 +6219,6 @@
      "base": false,
      "x": 0,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-2,4-2-1",
      "th": "",
      "cooldown": 0,
@@ -6090,7 +6246,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-9.svg"
     },
     {
      "id": "ts_4_1_2_4_2_1p1",
@@ -6105,7 +6263,6 @@
      "base": false,
      "x": 0,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Special 4-1-2,4-2-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -6115,7 +6272,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "ts_4_2_2",
@@ -6130,7 +6288,6 @@
      "base": false,
      "x": 216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-2-2",
      "th": "",
      "cooldown": 0,
@@ -6158,7 +6315,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-10.svg"
     },
     {
      "id": "ts_4_2_2p1",
@@ -6173,7 +6332,6 @@
      "base": false,
      "x": 216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "DSM B",
      "th": "",
      "family": "ts_dsmb",
@@ -6184,7 +6342,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_5_1_2",
@@ -6199,7 +6358,6 @@
      "base": false,
      "x": -270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-2",
      "th": "",
      "cooldown": 0,
@@ -6227,7 +6385,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-11.svg"
     },
     {
      "id": "ts_5_1_1",
@@ -6242,7 +6402,6 @@
      "base": false,
      "x": -90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-1",
      "th": "",
      "cooldown": 0,
@@ -6270,7 +6429,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-12.svg"
     },
     {
      "id": "ts_5_1",
@@ -6285,7 +6446,6 @@
      "base": false,
      "x": -180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 5-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -6295,7 +6455,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "ts_5_2_1",
@@ -6310,7 +6471,6 @@
      "base": false,
      "x": 90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-1",
      "th": "",
      "cooldown": 0,
@@ -6338,7 +6498,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-13.svg"
     },
     {
      "id": "ts_5_2_2",
@@ -6353,7 +6515,6 @@
      "base": false,
      "x": 270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-2",
      "th": "",
      "cooldown": 0,
@@ -6381,7 +6542,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-14.svg"
     },
     {
      "id": "ts_5_2",
@@ -6396,7 +6559,6 @@
      "base": false,
      "x": 180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "ts_dsmc",
@@ -6407,7 +6569,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "ts_dsm_granted",
@@ -6423,7 +6586,6 @@
      "granted": true,
      "x": 0,
      "y": 140,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "tier": 1,
      "family": "ts_granted",
      "name": "Granted DSM",
@@ -6434,7 +6596,8 @@
       "baseDamage": 90,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     }
    ],
    "edges": [
@@ -6930,7 +7093,6 @@
      "base": false,
      "x": -270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "lb_dsma",
@@ -6941,7 +7103,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_1_1_1",
@@ -6956,7 +7119,6 @@
      "base": false,
      "x": -90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-1-1",
      "th": "",
      "cooldown": 0,
@@ -6984,7 +7146,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-1.svg"
     },
     {
      "id": "lb_1_2_1",
@@ -6999,7 +7163,6 @@
      "base": false,
      "x": 90,
      "y": 280,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 1-2-1",
      "th": "",
      "cooldown": 0,
@@ -7027,7 +7190,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-2.svg"
     },
     {
      "id": "lb_1_2_2",
@@ -7062,7 +7227,6 @@
      "base": false,
      "x": 270,
      "y": 400,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 1-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7076,7 +7240,8 @@
        "y"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "lb_1_2_2p2",
@@ -7091,7 +7256,6 @@
      "base": false,
      "x": 270,
      "y": 520,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "lb_dsmb",
@@ -7102,7 +7266,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_2_1",
@@ -7177,7 +7342,6 @@
      "base": false,
      "x": -378,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 2-1-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7191,7 +7355,8 @@
        "b"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "lb_2_1_2p2",
@@ -7206,7 +7371,6 @@
      "base": false,
      "x": -453,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "lb_dsma",
@@ -7217,7 +7381,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_2_1_1",
@@ -7232,7 +7397,6 @@
      "base": false,
      "x": -109,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 2-1-1",
      "th": "",
      "cooldown": 0,
@@ -7260,7 +7424,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-3.svg"
     },
     {
      "id": "lb_2_2_1",
@@ -7275,7 +7441,6 @@
      "base": false,
      "x": 109,
      "y": 820,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Charge",
      "th": "",
      "cooldown": 0,
@@ -7303,7 +7468,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "กด R เพื่อรำ(ชาร์จพลัง) ได้ 1stack ต่อครั้งที่ได้(ต่อวิ) ทำให้การโจมตีครั้งถัดไป หากถูกโจมตี stack จะหายครึ่งหนึ่ง เพิ่มความเสียหายตาม per stack (max 20stack) Tier 3 = 20 stack = 100% maxhp (โจมตีแล้วนับ stack ใหม่) (ไม่เป็น flat นะ ต้องเป็นทวีคูณเรื่อยๆ stack น้อย dmg น้อย เยอะๆค่อยทวีคูณ)"
+     "desc": "กด R เพื่อรำ(ชาร์จพลัง) ได้ 1stack ต่อครั้งที่ได้(ต่อวิ) ทำให้การโจมตีครั้งถัดไป หากถูกโจมตี stack จะหายครึ่งหนึ่ง เพิ่มความเสียหายตาม per stack (max 20stack) Tier 3 = 20 stack = 100% maxhp (โจมตีแล้วนับ stack ใหม่) (ไม่เป็น flat นะ ต้องเป็นทวีคูณเรื่อยๆ stack น้อย dmg น้อย เยอะๆค่อยทวีคูณ)",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-4.svg"
     },
     {
      "id": "lb_2_2_2",
@@ -7338,7 +7505,6 @@
      "base": false,
      "x": 378,
      "y": 940,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 2-2-2+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7348,7 +7514,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "lb_2_2_2p2",
@@ -7363,7 +7530,6 @@
      "base": false,
      "x": 453,
      "y": 1060,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "lb_dsmc",
@@ -7374,7 +7540,8 @@
       "baseDamage": 100,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_3_1",
@@ -7409,7 +7576,6 @@
      "base": false,
      "x": 219,
      "y": 1220,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 3-2",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7423,7 +7589,8 @@
        "a"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "lb_3_1_1",
@@ -7438,7 +7605,6 @@
      "base": false,
      "x": -280,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-1",
      "th": "",
      "cooldown": 0,
@@ -7466,7 +7632,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-5.svg"
     },
     {
      "id": "lb_3_1_1p1",
@@ -7481,7 +7649,6 @@
      "base": false,
      "x": -242,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 3-1-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7491,7 +7658,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "lb_3_1_2_3_2_1",
@@ -7506,7 +7674,6 @@
      "base": false,
      "x": 0,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-1-2/3-2-1",
      "th": "",
      "cooldown": 0,
@@ -7534,7 +7701,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-6.svg"
     },
     {
      "id": "lb_3_1_2_3_2_1p1",
@@ -7549,7 +7718,6 @@
      "base": false,
      "x": 0,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "DSM B",
      "th": "",
      "family": "lb_dsmb",
@@ -7560,7 +7728,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_3_2_2",
@@ -7575,7 +7744,6 @@
      "base": false,
      "x": 280,
      "y": 1360,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 3-2-2",
      "th": "",
      "cooldown": 0,
@@ -7603,7 +7771,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-7.svg"
     },
     {
      "id": "lb_3_2_2p1",
@@ -7618,7 +7788,6 @@
      "base": false,
      "x": 242,
      "y": 1480,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "lb_dsmc",
@@ -7629,7 +7798,8 @@
       "baseDamage": 125,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_4_1",
@@ -7644,7 +7814,6 @@
      "base": false,
      "x": -144,
      "y": 1640,
-     "icon": "mtx/assets/svg/skill/thai_sgm.svg",
      "name": "Signature 4-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7658,7 +7827,8 @@
        "x"
       ],
       "placeholder": true
-     }
+     },
+     "frameType": "signature"
     },
     {
      "id": "lb_4_2",
@@ -7693,7 +7863,6 @@
      "base": false,
      "x": -216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-1",
      "th": "",
      "cooldown": 0,
@@ -7721,7 +7890,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-8.svg"
     },
     {
      "id": "lb_4_1_1p1",
@@ -7736,7 +7907,6 @@
      "base": false,
      "x": -216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "name": "DSM A",
      "th": "",
      "family": "lb_dsma",
@@ -7747,7 +7917,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_4_1_2_4_2_1",
@@ -7762,7 +7933,6 @@
      "base": false,
      "x": 0,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-1-2,4-2-1",
      "th": "",
      "cooldown": 0,
@@ -7790,7 +7960,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-9.svg"
     },
     {
      "id": "lb_4_1_2_4_2_1p1",
@@ -7805,7 +7977,6 @@
      "base": false,
      "x": 0,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_dsm_b.svg",
      "name": "Special 4-1-2,4-2-1+1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7815,7 +7986,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "lb_4_2_2",
@@ -7830,7 +8002,6 @@
      "base": false,
      "x": 216,
      "y": 1780,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 4-2-2",
      "th": "",
      "cooldown": 0,
@@ -7858,7 +8029,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-10.svg"
     },
     {
      "id": "lb_4_2_2p1",
@@ -7873,7 +8046,6 @@
      "base": false,
      "x": 216,
      "y": 1900,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "DSM B",
      "th": "",
      "family": "lb_dsmb",
@@ -7884,7 +8056,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_5_1_2",
@@ -7899,7 +8072,6 @@
      "base": false,
      "x": -270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-2",
      "th": "",
      "cooldown": 0,
@@ -7927,7 +8099,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-11.svg"
     },
     {
      "id": "lb_5_1_1",
@@ -7942,7 +8116,6 @@
      "base": false,
      "x": -90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-1-1",
      "th": "",
      "cooldown": 0,
@@ -7970,7 +8143,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-12.svg"
     },
     {
      "id": "lb_5_1",
@@ -7985,7 +8160,6 @@
      "base": false,
      "x": -180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_spe.svg",
      "name": "Special 5-1",
      "th": "",
      "desc": "Not defined in the wiki yet.",
@@ -7995,7 +8169,8 @@
       "target": "Body",
       "stamina": 20,
       "placeholder": true
-     }
+     },
+     "frameType": "special"
     },
     {
      "id": "lb_5_2_1",
@@ -8010,7 +8185,6 @@
      "base": false,
      "x": 90,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-1",
      "th": "",
      "cooldown": 0,
@@ -8038,7 +8212,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-13.svg"
     },
     {
      "id": "lb_5_2_2",
@@ -8053,7 +8229,6 @@
      "base": false,
      "x": 270,
      "y": 2080,
-     "icon": "mtx/assets/svg/skill/thai_tier1.svg",
      "name": "Perk 5-2-2",
      "th": "",
      "cooldown": 0,
@@ -8081,7 +8256,9 @@
       }
      ],
      "placeholder": true,
-     "desc": "Not defined in the wiki yet."
+     "desc": "Not defined in the wiki yet.",
+     "frameType": "perk",
+     "icon": "mtx/assets/svg/loadout/pf2-icon-14.svg"
     },
     {
      "id": "lb_5_2",
@@ -8096,7 +8273,6 @@
      "base": false,
      "x": 180,
      "y": 2240,
-     "icon": "mtx/assets/svg/skill/thai_dsm_c.svg",
      "name": "DSM C",
      "th": "",
      "family": "lb_dsmc",
@@ -8107,7 +8283,8 @@
       "baseDamage": 150,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     },
     {
      "id": "lb_dsm_granted",
@@ -8123,7 +8300,6 @@
      "granted": true,
      "x": 0,
      "y": 140,
-     "icon": "mtx/assets/svg/skill/thai_dsm_a.svg",
      "tier": 1,
      "family": "lb_granted",
      "name": "Granted DSM",
@@ -8134,7 +8310,8 @@
       "baseDamage": 90,
       "damagePart": "TBD",
       "placeholder": true
-     }
+     },
+     "frameType": "decisive"
     }
    ],
    "edges": [
@@ -8506,6 +8683,115 @@
       "lb_5_2"
      ]
     }
+   }
+  }
+ },
+ "sheets": {
+  "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1": {
+   "cell": 256,
+   "cols": 2,
+   "rows": 2,
+   "width": 512,
+   "height": 512,
+   "cells": {
+    "bata-loob-pak": [
+     0,
+     0
+    ],
+    "naka-bid-hang": [
+     1,
+     0
+    ],
+    "salab-fan-pla": [
+     0,
+     1
+    ],
+    "pak-look-toi": [
+     1,
+     1
+    ]
+   }
+  },
+  "mtx/assets/img/skills/Phranakhon/Perk/sheet.png?v=sp1": {
+   "cell": 256,
+   "cols": 3,
+   "rows": 3,
+   "width": 768,
+   "height": 768,
+   "cells": {
+    "pn_trip-lv1": [
+     0,
+     0
+    ],
+    "pn_trip-lv2": [
+     1,
+     0
+    ],
+    "pn_trip-lv3": [
+     2,
+     0
+    ],
+    "pn_cc-lv1": [
+     0,
+     1
+    ],
+    "pn_cc-lv2": [
+     1,
+     1
+    ],
+    "pn_cc-lv3": [
+     2,
+     1
+    ],
+    "pn_flaw-lv1": [
+     0,
+     2
+    ],
+    "pn_flaw-lv2": [
+     1,
+     2
+    ],
+    "pn_flaw-lv3": [
+     2,
+     2
+    ]
+   }
+  },
+  "mtx/assets/img/skills/Phranakhon/Special/sheet.png?v=sp1": {
+   "cell": 256,
+   "cols": 3,
+   "rows": 3,
+   "width": 768,
+   "height": 768,
+   "cells": {
+    "flying-knee-l": [
+     0,
+     0
+    ],
+    "spin-elbow-r": [
+     1,
+     0
+    ],
+    "superman-punch": [
+     2,
+     0
+    ],
+    "tornado-kick": [
+     0,
+     1
+    ],
+    "question-mark-kick-r": [
+     1,
+     1
+    ],
+    "spin-punch-r": [
+     2,
+     1
+    ],
+    "axe-kick-r": [
+     0,
+     2
+    ]
    }
   }
  }

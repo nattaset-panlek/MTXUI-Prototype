@@ -142,7 +142,7 @@
     api.bind("mqDone").textContent = done;
     api.bind("mqNeed").textContent = `/${need}`;
     // max level: the Cleared stamp reads Maxed (user 2026-12-11)
-    api.bind("mqCleared").textContent = max ? "Maxed" : "Cleared";
+    api.bind("mqCleared").textContent = max ? "Mastered" : "Cleared";
     api.bind("mqClearedNote").textContent = max ? "Max Tactical Style Level" : `All ${need} quests completed`;
     api.bind("mqRank").textContent = `Rank up to Style Level ${pad(lv + 1)}`;
     // line art of the Style Level shown (Figma 972:75246 content 01-05)
@@ -283,10 +283,10 @@
     const locked = isLocked(lv);
     return `<div class="qs-max${locked ? " is-locked" : ""}" data-figma="new: Maxed card">` +
       `<span class="qs-max__glow" aria-hidden="true"></span>` +
-      `<p class="qs-max__kicker">${name} Tactical Style</p>` +
+      `<p class="qs-max__kicker">${locked ? `${name} Tactical Style` : `You have completed all ${name} Tactical Style trials.`}</p>` +   // wording user 2026-12-15
       `<p class="qs-max__level tex-scratched">${pad(MAX_LEVEL)}</p>` +
-      `<p class="qs-max__title tex-scratched">${locked ? "Max Level" : "Maxed"}</p>` +
-      `<p class="qs-max__note">${locked ? `Clear Style Level ${pad(MAX_LEVEL - 1)} to max ${name}` : `All ${total} quests completed`}</p></div>`;
+      `<p class="qs-max__title tex-scratched">${locked ? "Locked" : "Mastered"}</p>` +
+      `<p class="qs-max__note">${locked ? `Rank up from Style Level ${pad(MAX_LEVEL - 1)} to unlock.` : `You have mastered the ${name} Style.`}</p></div>`;   // wording user 2026-12-15
   }
 
   // level tabs = Figma lb-tabs 977:75799 (MTX / Tab): Q / E (LT / RT) or a click; not focus stops
@@ -324,6 +324,7 @@
 
   function renderList() {
     const list = api.bind("mqList"), lv = viewLevel, qs = tabQuests(lv);
+    const lockNote = api.bind("mqLockNote"); if (lockNote) lockNote.textContent = `Rank up from Style Level ${pad(Math.max(1, lv - 1))} to unlock.`;   // wording user 2026-12-15
     api.bind("mqTracking").textContent = `Tracked ${tracked.size}/${MAX_TRACK}`;   // Figma 978:79742
     api.bind("mqTracking").hidden = !qs.length;   // Maxed card: nothing to track
     if (!qs.length) {

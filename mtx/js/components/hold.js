@@ -15,6 +15,8 @@
      hold.start(el, { ctx, source: "keyboard" | "gamepad" | "mouse", extra: [otherEls] })   // false if already holding
      hold.cancel(notify)               // false if not holding
      hold.active / hold.source / hold.el / hold.ctx
+   Press feel (user 2026-12-15): the held element also gets --hold-k (0 .. 1, eased). CSS that sets --hold-press (e.g. .045) on
+   an element scales it down by k * press while held (Simulate Day cards); on let go / done it springs back to 1.
 */
 (function () {
   const UI = window.MTX_UI = window.MTX_UI || {};
@@ -63,6 +65,10 @@
 
     function clear(st) {
       cancelAnimationFrame(st.raf);
+      const el = st.el, k = el ? parseFloat(el.style.getPropertyValue("--hold-k")) || 0 : 0;
+      if (el) el.style.setProperty("--hold-k", "0");
+      const press = el && k ? parseFloat(getComputedStyle(el).getPropertyValue("--hold-press")) || 0 : 0;
+      if (press && el.animate) el.animate([{ scale: String(1 - k * press) }, { scale: "1" }], { duration: 220, easing: "cubic-bezier(.2,.9,.3,1.35)" });
       [st.el, ...st.extra].forEach(e => e && e.classList.remove("is-holding"));
       setVars(st.el, "0%");
     }
@@ -85,6 +91,7 @@
           // CTA pill: even speed along the ring; anything else (bars, round rings): the eased value as is
           const v = st.el?.classList?.contains("btn-cta") ? ringAngle(st.el, e) : e * 100;
           setVars(st.el, v.toFixed(2) + "%");
+          st.el?.style?.setProperty("--hold-k", e.toFixed(3));
           if (o.steps) {
             // light, even ticks; only the last one is a bit stronger (no "second confirm" in the middle)
             const k = Math.floor(e * o.steps);

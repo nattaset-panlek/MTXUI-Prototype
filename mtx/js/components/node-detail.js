@@ -75,8 +75,10 @@
     // perk = Perk Frame of the level tab (Base 160 centred on 227,137), moves = Move Slot 200 on the type frame spot
     const sf = q("sf"), SF = window.MTX_SKILL_FRAME, std = SF && !m.frame && SF_KINDS.includes(m.kind);
     fr.hidden = !!std; sf.hidden = !std;
-    sf.innerHTML = !std ? "" : m.kind === "perk" ? SF.html({ type: "perk", tier: m.lv || 1, size: 160 }) : SF.html({ type: m.kind, size: 200, icon: false });
-    q("icon").src = `${ND}icon-${art}.svg`;
+    // same Skill Slot as the tree / loadout slot: record from the skill data (icon + frameType), tier = Lv tab, slot 200
+    sf.innerHTML = !std ? "" : SF.slot({ styleId: m.styleId, node: m.node, frameType: m.kind, tier: m.lv || 1, size: 200 });
+    q("icon").hidden = !!std;
+    if (!std) q("icon").src = `${ND}icon-${art}.svg`;
     q("video").hidden = !m.video;
     const vl = q("video").querySelector("span:last-child");
     if (vl) vl.textContent = m.videoOn ? "Playing" : "Video";
@@ -111,7 +113,7 @@
   // Dev Tools > Skill tree > Skill video: "popup" (this one, blocks input) or "side" (Figma 863:75488 V3: a panel that slides
   // out left from behind the card, full card height, 18 px gap; the tree stays live, B / Y close it).
   let vid = null, vidTimer = 0, vidMode = "popup", scrim = null;
-  const videoMode = () => window.MTX?.api?.store?.get?.("skillVideo", "popup") === "side" ? "side" : "popup";
+  const videoMode = () => window.MTX?.api?.store?.get?.("skillVideo", "side") === "side" ? "side" : "popup";
   function startClock(el, length) {
     clearInterval(vidTimer);
     const t0 = performance.now(), time = el.querySelector(".nd-video__time");
@@ -224,7 +226,7 @@
     const { S, n } = hit, tc = COLOR[n.kind], st = n.stats || {}, own = lvOf(sid, n.id);
     const isMove = n.kind === "decisive" || n.kind === "signature" || n.kind === "special";
     const m = { kind: n.kind, label: KIND_LABEL[n.kind], name: n.kind === "core" ? `${S.name} core` : n.name, video: isMove, tabs: null, rows: [],
-      cta: o.cta ?? null, videoOn: !!o.videoOn, hints: o.hints ?? [["b", "Close"]], node: n, owned: own };
+      cta: o.cta ?? null, videoOn: !!o.videoOn, hints: o.hints ?? [["b", "Close"]], styleId: sid, node: n, owned: own };
     if (n.kind === "core") {
       m.rows = [{ t: "desc", text: n.desc }];
     } else if (n.kind === "attribute") {

@@ -35,7 +35,7 @@
   // owned faces = Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md; Figma Perk Frame 1007:83007):
   // perk = Perk Frame at Base 88 (Lv 1 Bronze, Lv 2 Silver, Lv 3 Gold), moves = Move Slot at 84
   const LO = "mtx/assets/svg/loadout/", SF = window.MTX_SKILL_FRAME;
-  const PERK_BASE = 88, MOVE_SIZE = 84;
+  const SLOT = 92;   // Skill Slot box (skill-frame.js) for every perk / move face; was perk Base 88 / move 84
   const MV_TYPE = { dsm: "decisive", spe: "special", sgm: "signature" };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -620,12 +620,12 @@
       ? `<a class="tnode tnode--root" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y) + ROOT_DY}px;--fs:url(../assets/svg/style-node-${coreStyle}-shape.svg)">
           <span class="tnode__focus" aria-hidden="true"></span><span class="node-core"><span class="node-core__circle"></span><img class="node-core__emblem" data-bind="coreEmblem" src="mtx/assets/svg/style-node-${coreStyle}.svg" alt=""></span>
           <span class="tnode__label">${esc(n.name)}</span></a>`
-      : `<a class="tnode tnode--${n.type}" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y)}px${MV_TYPE[n.type] ? ";--fm:url(../assets/svg/skill-frame/move-shape.svg)" : ""}">
+      : `<a class="tnode tnode--${n.type}" data-nav data-id="${n.id}" data-fn="toggleSkill" style="left:${n.x}px;top:${DY(n.y)}px${MV_TYPE[n.type] ? ";" + SF.focus(MV_TYPE[n.type]) : ""}">
           <span class="tnode__focus" aria-hidden="true"></span>
           <span class="tnode__lock"></span>
           <span class="tnode__star"><i class="glow"></i><i class="edge"></i><i class="fill"></i></span>
           <span class="node"><span class="node__glow"></span><span class="node__shape"></span><span class="node__ring"></span><span class="node__lock"></span><span class="node__figure"></span></span>
-          ${MV_TYPE[n.type] ? `<span class="tnode__move">${SF.html({ type: MV_TYPE[n.type], size: MOVE_SIZE })}</span>` : ""}
+          ${MV_TYPE[n.type] ? `<span class="tnode__move">${SF.slot({ styleId, node: n, size: SLOT })}</span>` : ""}
           ${n.levels ? `<span class="tnode__perk">${perkFace(n, 1)}</span>` : ""}
           <span class="tnode__label">${esc(nodeLabel(n))}${n.levels ? ' <em class="tnode__lv"></em>' : ""}</span></a>`).join("");
 
@@ -659,14 +659,12 @@
     if (rail) rail.innerHTML = GATES.map((y, i) => `<i style="top:${DY(y) / (maxY + 60) * 620 - 6}px"></i>`).join("") + "<b></b>";
   }
 
-  // perk art: the loadout's 10 perk icons, in tree order (perks 11-14 reuse them; mock art)
-  // perk figure = the Loadout's masked perk icons (pf2-icon-1..15, Mask Clip), in tree order (mock art)
-  const perkIcon = n => Math.max(0, TREE.nodes.filter(x => x.levels).indexOf(n)) % 15 + 1;
   // Equipment Chip flag (Skill Frame, Figma 1201:126755) under the perk / move face: perk = equipped level, moves = "E"; 0 removes it
   const flagText = id => !isEquipped(id) ? 0 : TN.get(id)?.levels ? LOADOUT()?.equippedLevel?.(styleId, id) || 1 : "E";
   function setFlag(t, num) {
-    const sf = t.querySelector(".tnode__perk > .sf, .tnode__move > .sf");
+    let sf = t.querySelector(".tnode__perk > .sf, .tnode__move > .sf");
     if (!sf) return;
+    sf = sf.querySelector(":scope > .sf__pk") || sf;   // perk: flag sits on the Base box
     let fl = sf.querySelector(":scope > .sf__flag");
     const el = sf.querySelector(":scope > .sf__elab");
     if (!num) { fl?.remove(); el?.remove(); return; }
@@ -678,12 +676,12 @@
     const ne = tmp.querySelector(".sf__elab");   // Edge Label twin (Dev tools > Equipped tag)
     if (el) el.replaceWith(ne); else nf.after(ne);
   }
-  const perkFace = (n, lv) => SF.html({ type: "perk", tier: Math.max(1, lv), size: PERK_BASE, icon: `${LO}pf2-icon-${perkIcon(n)}.svg` });
+  const perkFace = (n, lv) => SF.slot({ styleId, node: n, tier: Math.max(1, lv), size: SLOT });   // icon + frame from the skill data
 
   // owned perk face = MTX / Perk Frame of its level; the label shows "Lv N"
   function setPerkFace(t, n, lv) {
     const pk = t.querySelector(".tnode__perk"), tag = t.querySelector(".tnode__lv");
-    t.style.setProperty("--fm", "url(../assets/svg/skill-frame/perk-base.svg)");   // focus ring = Perk Frame Base outline (url from mtx/css/)
+    SF.focus("perk", lv).split(";").forEach(d => { const [k, v] = d.split(":"); t.style.setProperty(k, v); });   // focus ring = Perk Base outline, size from the component
     if (pk && pk.firstElementChild?.dataset.tier !== String(Math.max(1, lv))) { pk.innerHTML = perkFace(n, lv); if (lv) setFlag(t, flagText(n.id)); }
     t.dataset.lv = lv;
     // equipped level (Loadout) -> data-eq-lv for the tag look (no text on the node, user 2026-11-18; tag design pending)
@@ -698,7 +696,7 @@
     api.$("#s-skilltree .tree-info").style.setProperty("--tc", TYPE_COLOR[n.type]);
     const tactical = api.getScreen("tactical");
     const curStyle = tactical?.getSelStyle() || "phranakhon";
-    api.bind("tiIcon").src = n.type === "root" ? `mtx/assets/svg/style-${curStyle}-sel.svg` : n.icon;
+    api.bind("tiIcon").src = n.type === "root" ? `mtx/assets/svg/style-${curStyle}-sel.svg` : SF.skillIcon(styleId, n) || n.icon;
     api.bind("tiType").textContent = TYPE_NAME[n.type] || n.type;
     api.bind("tiName").textContent = nodeLabel(n);
     const st = api.bind("tiState");
@@ -802,6 +800,7 @@
     if (cat === "decisive") {
       const fam = Object.values(FAMILIES()).find(f => f.name === name);
       if (fam) nodes = fam.tiers.map(id => TN.get(id));
+      else nodes = TREE.nodes.filter(n => n.granted && n.name === name);
     } else if (cat === "signature" || cat === "special") {
       const slots = TREE.nodes.filter(n => n.kind === cat).sort(byY);
       const hit = slots.find(n => n.name === name) || slots[i % (slots.length || 1)];
@@ -817,7 +816,7 @@
       name: first.kind === "decisive" ? first.name : name,
       desc: first.desc,
       code: first.kind === "decisive" ? first.th : "",
-      icon: first.icon,
+      icon: SF.skillIcon(styleId, first) || first.icon,
       tiers: nodes.length,
       owned: ownedN.length,
       stats: stats.filter(([, v]) => v != null).map(([k, v]) => [k, String(v)]),

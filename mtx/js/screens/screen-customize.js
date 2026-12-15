@@ -167,12 +167,18 @@
       // technique families of the Mastery Skill tree (screen-skilltree.js), so the skill panel can show each one
       moves: ["Finesse Counter", "Restorative Breath", "Triple Rhythm Press", "Fluid Evasion", "Tiger Trap", "Counter-Catch Pivot", "Relentless Assault", "Steadfast Focus", "Defensive Breaker", "Three-Step Pacing"] }
   ];
-  // move / perk art = Skill Frame standard (components/skill-frame.js, docs/SKILL-FRAME-STANDARD.md): Move Slot of the type,
-  // Active perk = Perk Frame Lv 1 with the Loadout perk figure (pf2-icon); size = the old icon box
+  // move / perk art = Skill Slot (components/skill-frame.js slot, docs/SKILL-FRAME-STANDARD.md): icon + frameType from the skill
+  // data by id / name, one box size for every type
   const SF = window.MTX_SKILL_FRAME;
-  const moveIcon = (cat, i, size, locked) => cat.id === "perk"
-    ? SF.html({ type: "perk", tier: 1, size: size * .85, state: locked ? "locked" : "filled", icon: `mtx/assets/svg/loadout/pf2-icon-${(i % 15) + 1}.svg` })
-    : SF.html({ type: cat.id, size, state: locked ? "locked" : "filled" });
+  // Existing preset slots are saved by position. Map the Phra Nakorn slots to their current skills.
+  const PN_PRESET_DECISIVE = { 0: "monyanlak", 1: "salabfanpla", 3: "pn_dsm_granted", 6: "jorakhefadhang" };
+  const presetMoveId = (cat, i) => editSid === "phranakhon" && cat.id === "decisive" ? PN_PRESET_DECISIVE[i] : undefined;
+  function presetMoveName(cat, i) {
+    const id = presetMoveId(cat, i);
+    const style = id && window.MTX_SKILLS?.styles?.[editSid];
+    return style?.families[id]?.name || style?.nodes.find(n => n.id === id)?.name || cat.moves[i];
+  }
+  const moveIcon = (cat, i, size, locked) => SF.slot({ styleId: editSid, id: presetMoveId(cat, i) || cat.moves[i], frameType: cat.id, tier: 1, size, state: locked ? "locked" : "filled" });
   // In-fight input of each equipped slot (slot 1-4 of a move type), shown on the selected tile's corner.
   // PLACEHOLDER until the combat control scheme is final: one held modifier per move type + Y / B / A / X.
   const SLOT_KEYS = {
@@ -636,10 +642,10 @@
         <h4>${c.label}</h4>
         <div class="cc-sp__slots">${Array.from({ length: c.slots }, (_, i) => {
           const m = draft[c.id][i];
-          return `<span class="cc-sp__slot${c.id === "decisive" ? " is-decisive" : ""}">${m != null ? moveIcon(c, m, c.id === "decisive" ? 74 : 66).replace("<span ", `<span role="img" aria-label="${esc(c.moves[m])}" `) : ""}</span>`;
+          return `<span class="cc-sp__slot${c.id === "decisive" ? " is-decisive" : ""}">${m != null ? moveIcon(c, m, 72).replace("<span ", `<span role="img" aria-label="${esc(presetMoveName(c, m))}" `) : ""}</span>`;
         }).join("")}</div>
       </div>`).join("");
-    const list = cat.moves.map((m, i) => [m, i]).filter(([, i]) => !state.showOwned || i < unlocked);
+    const list = cat.moves.map((_, i) => [presetMoveName(cat, i), i]).filter(([, i]) => !state.showOwned || i < unlocked);
     // equipped tile: a big grey "SELECTED" veil over the art (the slot's input is only announced, not drawn)
     const keysOf = i => (SLOT_KEYS[cat.id]?.[eq.indexOf(i)] || "").split("+").filter(Boolean);
     const selected = () => `<span class="cc-move__sel" aria-hidden="true">Selected</span>`;
@@ -933,8 +939,8 @@
     }
     if (kind === "move") {
       const cat = MOVE_CATS[moveCat], eq = draft[cat.id];
-      if (eq.includes(val)) { eq.splice(eq.indexOf(val), 1); announce(`${cat.moves[val]} unequipped`); }
-      else if (eq.length < cat.slots) { eq.push(val); announce(`${cat.moves[val]} equipped`); }
+      if (eq.includes(val)) { eq.splice(eq.indexOf(val), 1); announce(`${presetMoveName(cat, val)} unequipped`); }
+      else if (eq.length < cat.slots) { eq.push(val); announce(`${presetMoveName(cat, val)} equipped`); }
       else { api.toast?.(`${cat.label} slots are full unequip one first`); announce("Slots full"); return; }
       rerender(); api.rumble?.(60, .25); return;   // saved by Save / Create preset
     } else if (kind === "tattoo") {
@@ -1222,11 +1228,11 @@
     if (!panel || !el || !el.classList.contains("cc-move")) return;
     const q = n => panel.querySelector(`[data-cc-skill="${n}"]`);
     const cat = MOVE_CATS[moveCat], i = +el.dataset.val || [...el.parentElement.children].indexOf(el);
-    const name = cat.moves[i] ?? el.dataset.movename;
+    const name = presetMoveName(cat, i) ?? el.dataset.movename;
     const m = api.getScreen?.("skilltree")?.getMastery?.(cat.id, name, i);
-    // big art = the focused tile's Skill Frame redrawn at 150 (perk Base 127.5)
+    // big art = the focused tile's Skill Slot redrawn at 150 (same slot box for every type)
     const sf = el.querySelector(".sf");
-    q("move").innerHTML = sf ? sf.outerHTML.replace(/--sf:[0-9.]+px/, `--sf:${sf.classList.contains("sf--perk") ? 127.5 : 150}px`) : "";
+    q("move").innerHTML = sf ? sf.outerHTML.replace(/--sf:[0-9.]+px/, "--sf:150px") : "";
     q("name").textContent = m ? m.name : name;
     q("kind").textContent = m ? [cat.id === "perk" ? cat.label : m.kind, m.code].filter(Boolean).join(" ") : cat.label;
     q("tier").textContent = !m ? "Not in this Mastery tree"

@@ -49,10 +49,10 @@ button{font:inherit;color:inherit}
    (Comment, layout / nav / text editing, nav graph). Text fields keep the text cursor. */
 body:not(.cmt-on):not(.layout-editing):not(.nav-editing):not(.text-editing):not(.dev-text-picking):not(.nav-graph-open) #stage :is(*, *::before, *::after):not(input):not(textarea),
 body:not(.cmt-on):not(.layout-editing):not(.nav-editing):not(.text-editing):not(.dev-text-picking):not(.nav-graph-open) #stage{cursor:default!important}
-.focus-ring{position:relative}
+.focus-ring{position:relative;isolation:isolate}
 .focus-ring::after{content:"";position:absolute;inset:0;padding:var(--focus-w);border-radius:inherit;background:var(--grad-focus);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:0;transition:opacity .1s;pointer-events:none;z-index:3}
+  opacity:0;transition:opacity .1s;pointer-events:none;z-index:-1}
 .focus-ring.is-focused::after{opacity:1}
 .focus-ring--out::after{inset:calc(var(--focus-w) * -1)}
 /* Global rule (user 2026-11-24): every focus ring sits OUTSIDE its element with the same clear gap (--focus-gap), whatever
