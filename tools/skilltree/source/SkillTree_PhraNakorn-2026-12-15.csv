@@ -1,0 +1,117 @@
+Chapter / Chunk,Name TH,Name EN,Type,Usage,Genre / Tag,Level,Description,Cooldown(s),In-game Description,Next Node (ปลดล็อคต่อได้)
+0,บาทาลูบพักตร์ ขั้น 1,Bata Loob Pak Tier 1,DSM,Trigger Use,Attack,Default,บาทาลูบพักตร์ ขั้น 1,-,Bata Loob Pak Tier 1,"→ Block Strength
+→ Max Stamina"
+1-1,ความทนทานของการบล็อก,Block Strength,Mini-Perk,Passive,Defend,1,ความทนทานของการบล็อก +10,-,Block Strength +10,"→ Critical Damage
+→ Finesse Counter T1"
+1-1-1,ชั้นเชิงสวนกลับ,Finesse Counter,Perk,Condition,Defend,1,หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 15 หน่วย,7,"After a successful block, your next counterattack gains +15 Strike Speed.","→ Finesse Counter T2
+↔ Restorative Breath T1"
+,,,,,,2,หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 30 หน่วย,,"After a successful block, your next counterattack gains +30 Strike Speed.",→ Finesse Counter T3
+,,,,,,3,หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 60 หน่วย และได้รับเกจท่าไม้ตายจากการโจมตีครั้งนั้นมากขึ้น 10% แต่ถ้าโดนทลายการ์ด (Guard Break) ระหว่างตั้งการ์ด จะเสียพลังกายทั้งหมดทันที,,"After a successful block, your next counterattack gains +60 Strike Speed and builds 10% more DSM Gauge. However, if your guard is broken (Guard Break), you instantly lose all Stamina.",→ Combo Timer Duration
+1-1-2,ความเสียหายคริติคอล,Critical Damage,Mini-Perk,Passive,Attack,1,ความเสียหายคริติคอล +10,-,Critical Damage +10,→ Stamina Regeneration
+,อัตราการฟื้นฟูพลังกาย,Stamina Regeneration,Mini-Perk,Passive,Sustain,1,อัตราการฟื้นฟูพลังกาย +10,-,Stamina Regeneration +10,→ Naka Bid Hang Tier 1
+,นาคาบิดหาง ขั้น 1,Naka Bid Hang Tier 1,DSM,Trigger Use,Attack,1,นาคาบิดหาง ขั้น 1,,Naka Bid Hang Tier 1,→ Combo Timer Duration
+1-2,พลังกายสูงสุด,Max Stamina,Mini-Perk,Passive,Sustain,1,พลังกายสูงสุด +10,-,Max Stamina +10,"→ Restorative Breath T1
+→ Damage Reduction"
+1-2-1,ลมปราณฟื้นฟู,Restorative Breath,Perk,Condition,Sustain,1,เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 10%,-,Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 10%.,"→ Restorative Breath T2
+↔ Finesse Counter T1"
+,,,,,,2,เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 20%,,Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 20%.,→ Restorative Breath T3
+,,,,,,3,เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 40% แต่ถ้าถูกโจมตีระหว่างที่เอฟเฟกต์นี้ทำงาน จะติดอนิเมชันเสียหลัก (Stagger) ทันที,,"Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 40%. However, if you are hit while this effect is active, you are instantly Staggered.",→ Hop Stamina Efficiency
+1-2-2,การลดทอนความเสียหาย,Damage Reduction,Mini-Perk,Passive,Defend,1,การลดทอนความเสียหาย +10,-,Damage Reduction +10,→ Knee Leg Catch
+,จับขาแทงเข่า,Knee Leg Catch,Signature Move,Trigger Use,Attack,1,จับขาแทงเข่า,-,Knee Leg Catch,→ Salab Fan Pla Tier 1
+,สลับฟันปลา ขั้น 1,Salab Fan Pla Tier 1,DSM,Trigger Use,Attack,1,สลับฟันปลา ขั้น 1,-,Salab Fan Pla Tier 1,→ Hop Stamina Efficiency
+2-1,ช่วงเวลาคอมโบ,Combo Timer Duration,Mini-Perk,Passive,Sustain,1,ช่วงเวลาคอมโบ +10,-,Combo Timer Duration +10,"→ Punch Power
+→ Triple Rhythm Press T1"
+2-1-1,รุกไล่สามจังหวะ,Triple Rhythm Press,Perk,Condition,Attack,1,เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.1 เท่า,-,Landing the 3rd hit of a combo gives your next attack in the same combo +0.1x Combo Damage Multiplier.,"→ Triple Rhythm Press T2
+↔ Fluid Evasion T1"
+,,,,,,2,เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.2 เท่า,,Landing the 3rd hit of a combo gives your next attack in the same combo +0.2x Combo Damage Multiplier.,→ Triple Rhythm Press T3
+,,,,,,3,เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.4 เท่า และทำให้คู่ต่อสู้เสียหลัก (Stagger) แต่การโจมตีครั้งนั้นจะใช้พลังกายเพิ่มเป็น 2.5 เท่า,,"Landing the 3rd hit of a combo gives your next attack in the same combo +0.4x Combo Damage Multiplier and makes it Stagger the opponent. However, that attack costs 2.5x Stamina.",→ Kick Power
+2-1-2,พลังหมัด,Punch Power,Mini-Perk,Passive,Attack,1,พลังหมัด +5,-,Punch Power +5,→ Amped Straight Punch
+,หมัดตรงเสริมพลัง,Amped Straight Punch,Signature Move,Trigger Use,Attack,1,หมัดตรงเสริมพลัง,-,Amped Straight Punch,→ Naka Bid Hang Tier 2
+,นาคาบิดหาง ขั้น 2,Naka Bid Hang Tier 2,DSM,Trigger Use,Attack,1,นาคาบิดหาง ขั้น 2,-,Naka Bid Hang Tier 2,→ Kick Power
+2-2,ประสิทธิภาพการใช้พลังกายในการพุ่ง,Hop Stamina Efficiency,Mini-Perk,Passive,Sustain,1,ประสิทธิภาพการใช้พลังกายในการพุ่ง +10,-,Hop Stamina Efficiency +10,"→ Fluid Evasion T1
+→ Elbow Power"
+2-2-1,หลบหลีกพลิ้วไหว,Fluid Evasion,Perk,Condition,Defend,1,เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 15%,5,A Perfect Hop (hopping away from an attack with perfect timing) reduces the Stamina Cost of your next attack within 5 seconds by 15%.,"→ Fluid Evasion T2
+↔ Triple Rhythm Press T1"
+,,,,,,2,เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 30% และได้รับพลังคอมโบเพิ่มขึ้น 10 หน่วยเป็นเวลา 5 วินาที,,A Perfect Hop reduces the Stamina Cost of your next attack within 5 seconds by 30% and grants +10 Combo Power for 5 seconds.,→ Fluid Evasion T3
+,,,,,,3,เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 100% และได้รับพลังคอมโบเพิ่มขึ้น 20 หน่วยเป็นเวลา 5 วินาที แต่ถ้ากดพุ่งผิดจังหวะ (โดนโจมตี) ความเสียหายจากฮิตนั้นจะติดคริติคอลแน่นอน,,"A Perfect Hop makes your next attack within 5 seconds cost no Stamina and grants +20 Combo Power for 5 seconds. However, if you mistime the Hop and get hit, that hit is a guaranteed Critical.",→ Elbow Leg Catch
+2-2-2,พลังศอก,Elbow Power,Mini-Perk,Passive,Attack,1,พลังศอก +5,-,Elbow Power +5,→ Spin Elbow R
+,ศอกกลับขวา,Spin Elbow R,Special Move,Trigger Use,Attack,1,ศอกกลับขวา,-,Spin Elbow R,→ Pak Look Toi Tier 1
+,ปักลูกทอย ขั้น 1,Pak Look Toi Tier 1,DSM,Trigger Use,Attack,1,ปักลูกทอย ขั้น 1,,Pak Look Toi Tier 1,→ Elbow Leg Catch
+3-1,พลังเตะ,Kick Power,Mini-Perk,Passive,Attack,1,พลังเตะ +5,-,Kick Power +5,"→ Tiger Trap T1
+→ Relentless Assault T1"
+3-1-1,กับดักจับพยัคฆ์,Tiger Trap,Perk,Condition,Attack,1,หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 10% เป็นเวลา 5 วินาที,8,Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 10% for 5 seconds.,→ Tiger Trap T2
+,,,,,,2,หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 20% และเพิ่มอัตราการทำลายเกราะ 5 หน่วย เป็นเวลา 5 วินาที,,"Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 20% and grants +5 Armor Shred, both for 5 seconds.",→ Tiger Trap T3
+,,,,,,3,หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 40% และเพิ่มอัตราการทำลายเกราะ 15 หน่วย เป็นเวลา 5 วินาที แต่ถ้าการโจมตีนั้นไม่โดน จะติดสถานะเปิดช่องโหว่ (Exposed) ทำให้ไม่สามารถบล็อกได้เป็นเวลา 5 วินาที,,"Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 40% and grants +15 Armor Shred, both for 5 seconds. However, if that attack misses, you become Exposed and cannot Block for 5 seconds.",→ Question Mark Kick R
+,ลูกเตะเครื่องหมายคำถาม,Question Mark Kick R,Special Move,Trigger Use,Attack,1,ลูกเตะเครื่องหมายคำถาม,-,Question Mark Kick R,→ Critical Rate
+3-1-2,รุกไล่ทำลาย,Relentless Assault,Perk,Condition,Sustain,1,เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 1 หน่วย,-,Landing a heavy move (Base Damage 13 or higher) restores 1 Max Stamina.,"→ Relentless Assault T2
+↔ Counter-Catch Pivot T1"
+,,,,,,2,เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 3 หน่วย,,Landing a heavy move (Base Damage 13 or higher) restores 3 Max Stamina.,→ Relentless Assault T3
+,,,,,,3,เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 6 หน่วย และเพิ่มอัตราการคริติคอล 10% ให้ท่าหนัก แต่ต้องแลกกับการลดพลังชีวิตสูงสุดลง 1 หน่วยทุกครั้ง,,"Landing a heavy move (Base Damage 13 or higher) restores 6 Max Stamina and grants +10% Critical Rate on heavy moves. However, each heavy move you land also reduces your Max HP by 1.",→ Salab Fan Pla Tier 2
+,สลับฟันปลา ขั้น 2,Salab Fan Pla Tier 2,DSM,Trigger Use,Attack,1,สลับฟันปลา ขั้น 2,-,Salab Fan Pla Tier 2,"→ Critical Rate
+→ Amped Body Kick"
+3-2,จับขาหมุนศอก,Elbow Leg Catch,Signature Move,Trigger Use,Attack,1,จับขาหมุนศอก,-,Elbow Leg Catch,"→ Counter-Catch Pivot T1
+→ Lingering Elbow T1"
+3-2-1,ทลายเหลี่ยมบาทา,Counter-Catch Pivot,Perk,Condition,Defend,1,การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที,-,A successful Leg Catch instantly raises your Combo Level to max.,"→ Counter-Catch Pivot T2
+↔ Relentless Assault T1"
+,,,,,,2,การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที และเพิ่มช่วงเวลาคอมโบ 10 หน่วย,,A successful Leg Catch instantly raises your Combo Level to max and grants +10 Combo Timer Duration.,→ Counter-Catch Pivot T3
+,,,,,,3,การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที และเพิ่มช่วงเวลาคอมโบ 40 หน่วย แต่ถ้ากดพลาด (ไม่โดนหรือไม่ถูกจังหวะ) จะติดสถานะเปราะบาง (Vulnerable) 5 วินาที,,"A successful Leg Catch instantly raises your Combo Level to max and grants +40 Combo Timer Duration. However, if the Leg Catch fails (misses or is mistimed), you become Vulnerable for 5 seconds.",→ Spin Punch R
+,หมัดกลับขวา,Spin Punch R,Special Move,Trigger Use,Attack,1,หมัดกลับขวา,-,Spin Punch R,"→ Amped Body Kick
+→ Knee Power"
+3-2-2,ศอกฝากรอย,Lingering Elbow,Perk,Condition,Attack,1,เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 7% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที,-,Landing 3 consecutive Elbows in the same combo deals an extra 7% of the original damage as true damage over 3 seconds (Damage over Time).,→ Lingering Elbow T2
+,,,,,,2,เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 12% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที,,Landing 3 consecutive Elbows in the same combo deals an extra 12% of the original damage as true damage over 3 seconds (Damage over Time).,→ Lingering Elbow T3
+,,,,,,3,เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 20% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที แต่ท่าศอกจะใช้พลังกายมากกว่าปกติ 2 เท่า,,"Landing 3 consecutive Elbows in the same combo deals an extra 20% of the original damage as true damage over 3 seconds (Damage over Time). However, your Elbow moves cost 2x Stamina.",→ Pak Look Toi Tier 2
+,ปักลูกทอย ขั้น 2,Pak Look Toi Tier 2,DSM,Trigger Use,Attack,1,ปักลูกทอย ขั้น 2,-,Pak Look Toi Tier 2,→ Knee Power
+4-1,อัตราการคริติคอล,Critical Rate,Mini-Perk,Passive,Attack,1,อัตราการคริติคอล +10,-,Critical Rate +10,"→ Vital Strike T1
+→ Three-Step Pacing T1"
+4-1-1,ชี้จุดตาย,Vital Strike,Perk,Condition,Attack,1,ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 5% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล,-,Each non-Critical attack grants a stacking +5% Critical Rate until you are hit or land a Critical Hit.,→ Vital Strike T2
+,,,,,,2,ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 10% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล,,Each non-Critical attack grants a stacking +10% Critical Rate until you are hit or land a Critical Hit.,→ Vital Strike T3
+,,,,,,3,ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 20% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล และหากโจมตี 3 ครั้งติดกันโดยไม่ติดคริติคอลเลย การโจมตีครั้งถัดไปจะติดคริติคอลแน่นอน แต่ความเสียหายคริติคอลจะลดลง 50%,,"Each non-Critical attack grants a stacking +20% Critical Rate until you are hit or land a Critical Hit. If 3 attacks in a row fail to crit, your next attack is a guaranteed Critical Hit. However, your Critical Damage is reduced by 50%.",→ Naka Bid Hang Tier 3
+,นาคาบิดหาง ขั้น 3,Naka Bid Hang Tier 3,DSM,Trigger Use,Attack,1,นาคาบิดหาง ขั้น 3,-,Naka Bid Hang Tier 3,"→ Steadfast Focus T1
+→ Alternating Breaker T1"
+4-1-2,ย่างสามขุม,Three-Step Pacing,Perk,Condition,Sustain,1,การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 1% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี,-,"Walking for 3 seconds or longer builds 1% DSM Gauge per second until you stop walking, attack, or get hit.","→ Three-Step Pacing T2
+↔ Indrajit Phlaeng Sorn T1"
+,,,,,,2,การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 2% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี,,"Walking for 3 seconds or longer builds 2% DSM Gauge per second until you stop walking, attack, or get hit.",→ Three-Step Pacing T3
+,,,,,,3,การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 5% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี แต่ความเสียหายจากท่าไม้ตายจะลดลงเหลือ 60% และทุกครั้งที่โดนโจมตีจะลดเกจท่าไม้ตายลง 1%,,"Walking for 3 seconds or longer builds 5% DSM Gauge per second until you stop walking, attack, or get hit. However, your DSM damage is reduced to 60%, and each hit you take removes 1% DSM Gauge.","→ Naka Bid Hang Tier 3
+→ Superman Punch"
+,หมัดซุปเปอร์แมน,Superman Punch,Special Move,Trigger Use,Attack,1,หมัดซุปเปอร์แมน,-,Superman Punch,"→ Alternating Breaker T1
+→ Warcry T1"
+4-2,เตะลำตัวเสริมพลัง,Amped Body Kick,Signature Move,Trigger Use,Attack,1,เตะลำตัวเสริมพลัง,-,Amped Body Kick,→ Indrajit Phlaeng Sorn T1
+4-2-1,อินทรชิตแผลงศร,Indrajit Phlaeng Sorn,Perk,Condition,Attack,1,เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.1%,-,Landing a Body Kick reduces the opponent's Max Stamina by 0.1% per hit.,"→ Indrajit Phlaeng Sorn T2
+↔ Three-Step Pacing T1
+↔ Knee Storm T1"
+,,,,,,2,เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.2%,,Landing a Body Kick reduces the opponent's Max Stamina by 0.2% per hit.,→ Indrajit Phlaeng Sorn T3
+,,,,,,3,เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.5% และลดอัตราการฟื้นฟูพลังกายของคู่ต่อสู้ 25% นาน 5 วินาที แต่ท่าเตะลำตัวจะใช้พลังกายเพิ่มขึ้น 50% และได้รับความเสียหายจากการถูกจับขา (Leg Catch) เพิ่มเป็น 2 เท่า,,"Landing a Body Kick reduces the opponent's Max Stamina by 0.5% per hit and reduces their Stamina Regeneration by 25% for 5 seconds. However, you take 2x damage from attacks while your leg is caught (Leg Catch).","→ Superman Punch
+→ Salab Fan Pla Tier 3"
+,สลับฟันปลา ขั้น 3,Salab Fan Pla Tier 3,DSM,Trigger Use,Attack,1,สลับฟันปลา ขั้น 3,-,Salab Fan Pla Tier 3,"→ Warcry T1
+→ Flawless Execution T1"
+4-3,พลังเข่า,Knee Power,Mini-Perk,Passive,Attack,1,พลังเข่า +5,-,Knee Power +5,"→ Knee Storm T1
+→ Never Back Down T1"
+4-3-1,พายุเข่าวงใน,Knee Storm,Perk,Condition,Attack,1,เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 5% ต่อ stack (สูงสุด 3 stack),-,Each Knee landed during the same Clinch increases Knee damage by 5% per stack (max 3 stacks).,"→ Knee Storm T2
+↔ Indrajit Phlaeng Sorn T1"
+,,,,,,2,เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 7% ต่อ stack (สูงสุด 4 stack),,Each Knee landed during the same Clinch increases Knee damage by 7% per stack (max 4 stacks).,→ Knee Storm T3
+,,,,,,3,เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 12% ต่อ stack (สูงสุด 5 stack) แต่หลอดบล็อกจะลดลง 30% ในการกอดคอและเพิ่มเวลาคูลดาวน์ 5 วินาทีในการพุ่งจับคอ,,"Each Knee landed during the same Clinch increases Knee damage by 12% per stack (max 5 stacks). However, your Guard Gauge is reduced by 30% while in the Clinch, and your Clinch Grab cooldown is increased by 5 seconds.","→ Salab Fan Pla Tier 3
+→ Flying Knee L"
+,เข่าลอยซ้าย,Flying Knee L,Special Move,Trigger Use,Attack,1,เข่าลอยซ้าย,-,Flying Knee L,"→ Flawless Execution T1
+→ Against All Odds T1"
+4-3-2,สู้ยิบตา,Never Back Down,Perk,Condition,Attack,1,เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 10 หน่วย,-,"While your HP is below 50%, gain +10 Clinch Control.",→ Never Back Down T2
+,,,,,,2,เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 20 หน่วย,,"While your HP is below 50%, gain +20 Clinch Control.",→ Never Back Down T3
+,,,,,,3,เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 40 หน่วย แต่ระหว่างที่ปล้ำวงใน พลังกายจะลดลงเร็วขึ้น 2 เท่า,,"While your HP is below 50%, gain +40 Clinch Control. However, your Stamina drains 2x faster while in the Clinch.",→ Flying Knee L
+5-1-1,สมาธิตั้งมั่น,Steadfast Focus,Perk,Condition,Sustain,1,ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 2% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที,-,"While your HP is regenerating, you also recover 2% of your lost Max HP per second.",→ Steadfast Focus T2
+,,,,,,2,ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 5% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที,,"While your HP is regenerating, you also recover 5% of your lost Max HP per second.",→ Steadfast Focus T3
+,,,,,,3,ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 10% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที แต่ความเร็วเคลื่อนที่จะลดลง 40% ระหว่างที่พลังชีวิตกำลังฟื้นฟู,,"While your HP is regenerating, you also recover 10% of your lost Max HP per second. However, your Movement Speed is reduced by 40% while your HP is regenerating.",→ Tornado Kick
+5-1-2,สลับท่าทลาย,Alternating Breaker,Perk,Condition,Attack,1,การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 8%,-,Hitting a blocking opponent with a different move from your last one drains an extra 8% of their Guard Gauge.,→ Alternating Breaker T2
+,,,,,,2,การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 15%,,Hitting a blocking opponent with a different move from your last one drains an extra 15% of their Guard Gauge.,→ Alternating Breaker T3
+,,,,,,3,การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 30% แต่พลังกายจะเริ่มฟื้นฟูช้าลง 1.5 วินาที,,"Hitting a blocking opponent with a different move from your last one drains an extra 30% of their Guard Gauge. However, your Stamina regeneration starts 1.5 seconds later.",→ Tornado Kick
+5-1,ลูกเตะทอร์นาโด,Tornado Kick,Special Move,Trigger Use,Attack,1,ลูกเตะทอร์นาโด,-,Tornado Kick,— (จบสาย / End)
+5-2-1,คำรามพร้อมรบ,Warcry,Perk,Condition,Attack,1,หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 3%,-,"While both your Max HP and Max Stamina are above 80%, gain +3% Part Power on all parts and +3% Damage Reduction.",→ Warcry T2
+,,,,,,2,หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 7% และอัตราการชาร์จท่าไม้ตาย 10%,,"While both your Max HP and Max Stamina are above 80%, gain +7% Part Power on all parts, +7% Damage Reduction, and +10% DSM Charge.",→ Warcry T3
+,,,,,,3,หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 12% และอัตราการชาร์จท่าไม้ตาย 20% แต่ถ้าหลอดใดหลอดหนึ่งร่วงต่ำกว่า 60% จะลดค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหายลง 10% และอัตราการชาร์จท่าไม้ตายลง 15% แทน,,"While both your Max HP and Max Stamina are above 80%, gain +12% Part Power on all parts, +12% Damage Reduction, and +20% DSM Charge. However, if either one drops below 60%, you instead get -10% Part Power on all parts, -10% Damage Reduction, and -15% DSM Charge.",→ Pak Look Toi Tier 3
+5-2-2 / 5-3-1,เจนจบกระบวนท่า,Flawless Execution,Perk,Condition,Sustain,1,เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 5% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป,-,Successfully landing a DSM instantly restores 5% Stamina and Max Stamina per DSM bar spent.,→ Flawless Execution T2
+,,,,,,2,เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 8% และเกราะทุกส่วน 5% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป,,"Successfully landing a DSM instantly restores 8% Stamina and Max Stamina, plus 5% Armor on all parts, per DSM bar spent.",→ Flawless Execution T3
+,,,,,,3,เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 12% และเกราะทุกส่วน 10% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป แต่ถ้าท่าไม้ตายนั้นพลาดเป้าหรือโดนหลบ จะไม่สามารถเก็บเกจท่าไม้ตายได้อีกจนกว่าจะจบยก,,"Successfully landing a DSM instantly restores 12% Stamina and Max Stamina, plus 10% Armor on all parts, per DSM bar spent. However, if the DSM misses or is dodged, you can no longer build DSM Gauge until the round ends.","→ Pak Look Toi Tier 3
+→ Axe Kick R"
+5-2,ปักลูกทอย ขั้น 3,Pak Look Toi Tier 3,DSM,Trigger Use,Attack,1,ปักลูกทอย ขั้น 3,-,Pak Look Toi Tier 3,— (จบสาย / End)
+5-3-2,หลังผิงฝา,Against All Odds,Perk,Condition,Defend,1,เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 15 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70%,-,"When your HP drops below 30%, gain +15 Damage Reduction until the round ends or your HP recovers above 70%.",→ Against All Odds T2
+,,,,,,2,เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 25 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70%,,"When your HP drops below 30%, gain +25 Damage Reduction until the round ends or your HP recovers above 70%.",→ Against All Odds T3
+,,,,,,3,เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 40 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70% แต่ค่าความเร็วโจมตีจะลดลงเหลือ 0 และพลังโจมตีลดลง 50%,,"When your HP drops below 30%, gain +40 Damage Reduction until the round ends or your HP recovers above 70%. However, your Strike Speed stat drops to 0 and your Part Power is reduced by 50%.",→ Axe Kick R
+5-3,เตะตอกส้นขวา,Axe Kick R,Special Move,Trigger Use,Attack,1,เตะตอกส้นขวา,-,Axe Kick R,— (จบสาย / End)

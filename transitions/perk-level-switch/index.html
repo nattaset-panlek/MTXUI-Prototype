@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perk Level Switch</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- paths resolve from the prototype root, same as index.html (skill-frame.js uses mtx/assets/...) -->
+<base href="../../">
+<link rel="stylesheet" href="mtx/css/tokens.css">
+<link rel="stylesheet" href="mtx/css/skill-frame.css">
+<style>
+  /* Perk level switch: 4 transition options side by side (Node Detail card, Q / E between Lv 1-3).
+     Not wired into the prototype; the user picks one first. */
+  :root { --bg: #0a0b0e; --panel: #060606; --line: #2a2c33; --dim: #8a8f9c; --ink: #16181f; --gold: #f4dd2f; --buff: var(--status-buff, #3fd28b) }
+  * { box-sizing: border-box }
+  html, body { margin: 0; background: var(--bg); color: #e5e5e5; font-family: var(--font-ui); }
+  .top { display: flex; align-items: center; gap: 28px; padding: 24px 32px 8px; flex-wrap: wrap }
+  .top h1 { margin: 0; font: 400 28px/1 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: #f6f1eb }
+  .top .sub { font: 500 14px/1 var(--font-ui); color: var(--dim); letter-spacing: .04em; text-transform: uppercase }
+  .ctl { display: flex; gap: 10px; align-items: center; margin-left: auto; flex-wrap: wrap }
+  .ctl button, .ctl select { background: #16181f; color: #e5e5e5; border: 1px solid #3a3d4f; font: 600 14px/1 var(--font-ui); padding: 9px 14px; cursor: pointer; text-transform: uppercase; letter-spacing: .03em }
+  .ctl button:hover { border-color: var(--gold); color: var(--gold) }
+  .ctl button.is-on { background: var(--gold); color: var(--ink); border-color: var(--gold) }
+  .key { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; margin-right: 6px; border: 1px solid currentColor; font: 700 12px/1 var(--font-ui) }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(300px, 1fr)); gap: 20px; padding: 16px 32px 40px }
+  @media (max-width: 1400px) { .grid { grid-template-columns: repeat(2, minmax(300px, 1fr)) } }
+
+  /* one option = a mini Node Detail card */
+  .opt { display: flex; flex-direction: column; gap: 12px }
+  .opt__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+  .opt__name { font: 400 20px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: #f6f1eb }
+  .opt__time { font: 600 13px/1 var(--font-ui); color: var(--dim); white-space: nowrap }
+  .opt__desc { margin: 0; font: 500 14px/20px var(--font-ui); color: var(--dim); min-height: 40px }
+  .card { position: relative; background: var(--panel); box-shadow: inset 0 0 0 2px rgb(212 212 212 / .25); padding: 22px 22px 24px; overflow: hidden }
+  .card__kind { font: 400 22px/1 var(--font-display); text-transform: uppercase; color: #e5e5e5; margin: 0 0 14px }
+  .art { position: relative; height: 210px; display: grid; place-items: center; background: #0d0f14; box-shadow: inset 0 0 0 3px #1f1f1f; overflow: hidden }
+  .art__slot { position: relative; width: 168px; height: 168px; display: grid; place-items: center }
+  .art__slot > .layer { position: absolute; inset: 0; display: grid; place-items: center }
+  .sweep { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .0) 38%, rgb(255 244 200 / .75) 50%, rgb(255 255 255 / 0) 62%, transparent 70%);
+    mix-blend-mode: screen; transform: translateX(-120%) }
+  .card__name { margin: 16px 0 12px; font: 400 30px/1 var(--font-display); text-transform: uppercase; color: #f6f1eb; white-space: nowrap; overflow: hidden; text-overflow: clip }
+  .tabs { position: relative; display: flex; gap: 8px; margin-bottom: 14px }
+  .tabs__pill { position: absolute; left: 0; top: 0; height: 28px; width: calc((100% - 16px) / 3); background: var(--gold); z-index: 0 }
+  .tab { position: relative; z-index: 1; flex: 1; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgb(172 172 187 / .5); font: 700 18px/1 var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: #acacbb; transition: color .12s }
+  .tab b { display: block; line-height: 1; text-box: trim-both cap alphabetic; margin-right: -1px; font: inherit }
+  .tab.is-on { color: var(--ink); box-shadow: none }
+  .panel { position: relative; min-height: 176px; padding: 14px 16px; background: rgb(22 24 31 / .47); box-shadow: inset 0 0 0 1px #454545 }
+  .fx { display: flex; flex-direction: column; align-items: flex-start; gap: 8px }
+  .fx + .fx { margin-top: 12px }
+  .fx__tag { padding: 2px 8px 1px; font: 600 15px/15px var(--font-ui); text-transform: uppercase; color: var(--ink); background: var(--buff) }
+  .fx--flaw .fx__tag { background: var(--status-flaw-tag, #ff4060) }
+  .fx p { margin: 0; font: 600 14px/20px var(--font-ui); color: #c1c1c1 }
+  .fx--flaw p { color: #fff }
+  .num { color: var(--buff); font-weight: inherit; display: inline-block }
+  .paren { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+  .opt__keys { display: flex; gap: 8px }
+  .opt__keys button { flex: 1; background: transparent; color: #acacbb; border: 1px solid #3a3d4f; font: 600 13px/1 var(--font-ui); padding: 8px 0; cursor: pointer; text-transform: uppercase }
+  .opt__keys button:hover { color: var(--gold); border-color: var(--gold) }
+  .note { padding: 0 32px 32px; font: 500 14px/22px var(--font-ui); color: var(--dim); max-width: 1100px }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Perk Level Switch</h1>
+  <span class="sub">Node Detail card, Q and E between Lv 1 to Lv 3</span>
+  <div class="ctl">
+    <label class="sub" for="perk">Perk</label>
+    <select id="perk"></select>
+    <button data-step="-1"><span class="key">Q</span>Prev Lv</button>
+    <button data-step="1"><span class="key">E</span>Next Lv</button>
+    <button id="replay"><span class="key">R</span>Replay</button>
+    <button id="slow"><span class="key">S</span>Slow 4x</button>
+    <button id="rm"><span class="key">M</span>Reduced motion</button>
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="note">Q and E drive all four cards at once so the options can be compared on the same press. Mash Q or E: every option
+  is interruptible (a new press finishes the running one at once and starts from the new state). Reduced motion previews the fallback
+  that every option uses when the system asks for less motion: a 150 ms cross-fade of frame, art and text, tab jumps.</p>
+
+<script src="mtx/js/data/skills-data.js"></script>
+<script src="mtx/js/components/skill-frame.js"></script>
+<script>
+(function () {
+  "use strict";
+  const SF = window.MTX_SKILL_FRAME;
+  const STYLE = "phranakhon";
+  const PERKS = window.MTX_SKILLS.styles[STYLE].nodes.filter(n => n.frameType === "perk" && n.levels && n.levels.length === 3);
+  const EASE_OUT = "cubic-bezier(.16,1,.3,1)", EASE_IO = "cubic-bezier(.65,0,.35,1)", EASE_IN = "cubic-bezier(.7,0,.84,0)";
+
+  // The 4 options. ms = total time of one switch; each plays on a card from (old level) to (new level), dir = -1 Q / +1 E.
+  const OPTIONS = [
+    { id: "sweep", name: "A Tier sweep", ms: 340,
+      desc: "Old frame cross-fades to the new tier frame while a light sweep runs across it. Art holds still. Tab pill glides, text cross-fades, numbers count up." },
+    { id: "punch", name: "B Scale punch", ms: 300,
+      desc: "Slot dips to 92 percent, the frame and art swap at the bottom, then it settles with a small 6 percent overshoot. Text pops in, numbers count up." },
+    { id: "slide", name: "C Directional slide", ms: 280,
+      desc: "Follows the key: E pushes the slot and text to the left and brings the next level in from the right, Q does the reverse. Tab pill slides the same way." },
+    { id: "stagger", name: "D Stagger build", ms: 380,
+      desc: "Frame first, then art, then the text lines one after another (60 ms apart), each fading up 8 px. Reads as the perk being rebuilt one layer at a time." }
+  ];
+
+  let perk = PERKS.find(p => p.id === "pn_cc") || PERKS[0];
+  let lv = 1, slow = 1, reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = [];
+
+  // ---------- text: numbers green, bracket text bold + underlined (same as the Node Detail card) ----------
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fx = t => esc(t).replace(/\(([^()]*)\)/g, (m, c) => `(<span class="paren">${c}</span>)`)
+    .replace(/([+-]?\d+(?:\.\d+)?)(%?)(?![^<]*>)/g, (m, n, p) => `<b class="num" data-n="${n}" data-p="${p}">${n}${p}</b>`);
+  const slotHtml = l => SF.html({ type: "perk", tier: l, icon: (perk.icons || [])[l - 1] || perk.icon || false, size: 168 });
+  const textHtml = l => {
+    const L = perk.levels[l - 1];
+    return `<div class="fx"><span class="fx__tag">Buff</span><p>${fx(L.buff)}</p></div>` +
+      (L.flaw ? `<div class="fx fx--flaw"><span class="fx__tag">Flaw</span><p>${fx(L.flaw)}</p></div>` : "");
+  };
+
+  function build() {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = OPTIONS.map(o => `
+      <section class="opt" data-opt="${o.id}">
+        <div class="opt__head"><span class="opt__name">${o.name}</span><span class="opt__time">${o.ms} ms</span></div>
+        <p class="opt__desc">${o.desc}</p>
+        <div class="card">
+          <p class="card__kind">Perk</p>
+          <div class="art"><div class="art__slot"><div class="layer cur">${slotHtml(lv)}</div></div><div class="sweep"></div></div>
+          <h2 class="card__name">${esc(perk.name)}</h2>
+          <div class="tabs"><i class="tabs__pill"></i>${[1, 2, 3].map(k => `<span class="tab${k === lv ? " is-on" : ""}" data-lv="${k}"><b>Lv ${k}</b></span>`).join("")}</div>
+          <div class="panel"><div class="txt cur">${textHtml(lv)}</div></div>
+        </div>
+        <div class="opt__keys"><button data-step="-1">Q</button><button data-replay>Replay</button><button data-step="1">E</button></div>
+      </section>`).join("");
+    cards.length = 0;
+    grid.querySelectorAll(".opt").forEach((el, i) => {
+      const c = { el, opt: OPTIONS[i], anims: [], timers: [] };
+      cards.push(c);
+      placePill(c, lv, false);
+      el.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => switchOne(c, lv, clamp(lv + +b.dataset.step), +b.dataset.step, true)));
+      el.querySelector("[data-replay]").addEventListener("click", () => replayOne(c));
+      el.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { const to = +t.dataset.lv; if (to !== lv) switchAll(to); }));
+    });
+  }
+
+  const clamp = l => Math.min(3, Math.max(1, l));
+  const D = ms => ms * slow;
+  function placePill(c, l, anim, dir) {
+    const pill = c.el.querySelector(".tabs__pill"), tab = c.el.querySelector(`.tab[data-lv="${l}"]`);
+    const x = tab.offsetLeft;
+    c.el.querySelectorAll(".tab").forEach(t => t.classList.toggle("is-on", +t.dataset.lv === l));
+    if (!anim) { pill.style.transform = `translateX(${x}px)`; return; }
+    return x;
+  }
+
+  // ---------- interrupt: finish whatever runs on this card, drop ghosts ----------
+  function settle(c) {
+    c.anims.forEach(a => { try { a.cancel(); } catch (e) {} });
+    c.anims = [];
+    c.timers.forEach(clearTimeout); c.timers = [];
+    c.el.querySelectorAll(".ghost").forEach(g => g.remove());
+    c.el.querySelectorAll(".cur").forEach(e => { e.style.opacity = ""; e.style.transform = ""; });
+  }
+  const play = (c, el, frames, opts) => { if (!el) return; const a = el.animate(frames, { fill: "none", ...opts, duration: D(opts.duration), delay: D(opts.delay || 0) }); c.anims.push(a); return a; };
+
+  // swap a layer: old one becomes a ghost on top, new content goes into .cur; returns [ghost, cur]
+  function swap(c, sel, html) {
+    const cur = c.el.querySelector(sel + ".cur");
+    const ghost = cur.cloneNode(true);
+    ghost.classList.remove("cur"); ghost.classList.add("ghost");
+    ghost.style.position = "absolute"; ghost.style.inset = sel === ".txt" ? "14px 16px auto 16px" : "0";
+    cur.parentNode.appendChild(ghost);
+    cur.innerHTML = html;
+    return [ghost, cur];
+  }
+
+  // numbers count up from the old level's value at the same position
+  function countUp(c, from, to, ms, delay = 0) {
+    const old = [...from.querySelectorAll(".num")].map(n => +n.dataset.n);
+    to.querySelectorAll(".num").forEach((n, i) => {
+      const a = old[i], b = +n.dataset.n, p = n.dataset.p, dec = (n.dataset.n.split(".")[1] || "").length;
+      if (a == null || a === b || isNaN(a)) return;
+      const t0 = performance.now() + D(delay), dur = D(ms);
+      n.textContent = a.toFixed(dec) + p;
+      const step = now => {
+        const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
+        n.textContent = (a + (b - a) * e).toFixed(dec) + p;
+        if (k < 1 && n.isConnected) c.timers.push(setTimeout(() => requestAnimationFrame(step), 0)); else n.textContent = b.toFixed(dec) + p;
+      };
+      requestAnimationFrame(step);
+      // fallback: the final value always lands, even if frames stop (hidden tab) mid-count
+      c.timers.push(setTimeout(() => { n.textContent = b.toFixed(dec) + p; }, D(delay + ms) + 40));
+    });
+  }
+
+  function pillTo(c, l, ms, easing, delay = 0) {
+    const pill = c.el.querySelector(".tabs__pill");
+    const from = new DOMMatrix(getComputedStyle(pill).transform).m41;
+    const x = placePill(c, l, true);
+    pill.style.transform = `translateX(${x}px)`;
+    return play(c, pill, [{ transform: `translateX(${from}px)` }, { transform: `translateX(${x}px)` }], { duration: ms, easing, delay });
+  }
+
+  // ---------- the options ----------
+  const RUN = {
+    reduced(c, from, to) {
+      const [gs, cs] = swap(c, ".art__slot .layer", slotHtml(to)), [gt, ct] = swap(c, ".txt", textHtml(to));
+      placePill(c, to, false);
+      for (const [g, n] of [[gs, cs], [gt, ct]]) {
+        play(c, g, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "linear", fill: "forwards" });
+        play(c, n, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "linear" });
+      }
+      return 150;
+    },
+    sweep(c, from, to) {
+      const [gs, cs] = swap(c, ".art__slot .layer", slotHtml(to)), [gt, ct] = swap(c, ".txt", textHtml(to));
+      // only the frame changes look: ghost frame fades over the new one, the art is the same image so it reads as holding still
+      play(c, gs, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: EASE_IO, fill: "forwards" });
+      play(c, c.el.querySelector(".sweep"), [{ opacity: 0, transform: "translateX(-120%)" }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { opacity: 0, transform: "translateX(120%)" }], { duration: 340, easing: EASE_IO });
+      pillTo(c, to, 240, EASE_OUT);
+      play(c, gt, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: EASE_IN, fill: "forwards" });
+      play(c, ct, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: EASE_OUT, delay: 100 });
+      countUp(c, gt, ct, 240, 100);
+      return 340;
+    },
+    punch(c, from, to) {
+      const slot = c.el.querySelector(".art__slot");
+      const [gs, cs] = swap(c, ".art__slot .layer", slotHtml(to)), [gt, ct] = swap(c, ".txt", textHtml(to));
+      // swap happens at the dip (110 ms): ghost visible until then
+      play(c, gs, [{ opacity: 1 }, { opacity: 1, offset: .99 }, { opacity: 0 }], { duration: 110, easing: "linear", fill: "forwards" });
+      play(c, cs, [{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], { duration: 110, easing: "linear" });
+      play(c, slot, [{ transform: "scale(1)" }, { transform: "scale(.92)", offset: .37 }, { transform: "scale(1.06)", offset: .7 }, { transform: "scale(1)" }], { duration: 300, easing: EASE_IO });
+      placePill(c, to, false);
+      play(c, c.el.querySelector(".tabs__pill"), [{ transform: getComputedStyle(c.el.querySelector(".tabs__pill")).transform + " scaleY(.6)" }, { transform: getComputedStyle(c.el.querySelector(".tabs__pill")).transform }], { duration: 180, easing: EASE_OUT, delay: 110 });
+      play(c, gt, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: EASE_IN, fill: "forwards" });
+      play(c, ct, [{ opacity: 0, transform: "scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 190, easing: EASE_OUT, delay: 110 });
+      countUp(c, gt, ct, 190, 110);
+      return 300;
+    },
+    slide(c, from, to, dir) {
+      const d = dir >= 0 ? -1 : 1;   // E (+1): content leaves to the left, enters from the right
+      const [gs, cs] = swap(c, ".art__slot .layer", slotHtml(to)), [gt, ct] = swap(c, ".txt", textHtml(to));
+      play(c, gs, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${d * 56}px)` }], { duration: 160, easing: EASE_IN, fill: "forwards" });
+      play(c, cs, [{ opacity: 0, transform: `translateX(${-d * 56}px)` }, { opacity: 1, transform: "none" }], { duration: 220, easing: EASE_OUT, delay: 60 });
+      play(c, gt, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${d * 24}px)` }], { duration: 140, easing: EASE_IN, fill: "forwards" });
+      play(c, ct, [{ opacity: 0, transform: `translateX(${-d * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 200, easing: EASE_OUT, delay: 80 });
+      pillTo(c, to, 220, EASE_OUT);
+      return 280;
+    },
+    stagger(c, from, to) {
+      const [gs, cs] = swap(c, ".art__slot .layer", slotHtml(to)), [gt, ct] = swap(c, ".txt", textHtml(to));
+      play(c, gs, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: EASE_IN, fill: "forwards" });
+      play(c, gt, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: EASE_IN, fill: "forwards" });
+      const frame = cs.querySelector(".sf__frame"), art = cs.querySelector(".sf__art, .sf__icon");
+      play(c, frame, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: EASE_OUT, delay: 40 });
+      play(c, art, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: EASE_OUT, delay: 100 });
+      pillTo(c, to, 200, EASE_OUT, 40);
+      const lines = [...ct.querySelectorAll(".fx__tag, .fx p")];
+      lines.forEach((el, i) => play(c, el, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: EASE_OUT, delay: 160 + i * 60, fill: "backwards" }));
+      countUp(c, gt, ct, 200, 160);
+      return 380;
+    }
+  };
+
+  function switchOne(c, from, to, dir, own) {
+    if (to === from) return;
+    settle(c);
+    const ms = (reduced ? RUN.reduced : RUN[c.opt.id])(c, from, to, dir);
+    c.timers.push(setTimeout(() => c.el.querySelectorAll(".ghost").forEach(g => g.remove()), D(ms) + 30));
+    if (own) syncOthers(c, to);
+  }
+  // a per-card button moves the shared level too, the other cards jump without animation
+  function syncOthers(src, to) {
+    lv = to;
+    cards.forEach(c => { if (c === src) return; settle(c); c.el.querySelector(".art__slot .cur").innerHTML = slotHtml(to); c.el.querySelector(".txt.cur").innerHTML = textHtml(to); placePill(c, to, false); });
+  }
+  function switchAll(to, dir) {
+    to = clamp(to);
+    if (to === lv) return;
+    const from = lv; lv = to;
+    cards.forEach(c => switchOne(c, from, to, dir ?? Math.sign(to - from), false));
+  }
+  function replayOne(c) {
+    const back = lv === 1 ? 2 : lv - 1, keep = lv;
+    settle(c);
+    c.el.querySelector(".art__slot .cur").innerHTML = slotHtml(back);
+    c.el.querySelector(".txt.cur").innerHTML = textHtml(back);
+    placePill(c, back, false);
+    requestAnimationFrame(() => switchOne(c, back, keep, Math.sign(keep - back), false));
+  }
+
+  // ---------- controls ----------
+  const sel = document.getElementById("perk");
+  sel.innerHTML = PERKS.map(p => `<option value="${p.id}"${p === perk ? " selected" : ""}>${esc(p.name)}</option>`).join("");
+  sel.addEventListener("change", () => { perk = PERKS.find(p => p.id === sel.value); lv = 1; build(); });
+  document.querySelectorAll(".ctl [data-step]").forEach(b => b.addEventListener("click", () => switchAll(lv + +b.dataset.step, +b.dataset.step)));
+  document.getElementById("replay").addEventListener("click", () => cards.forEach(replayOne));
+  const slowBtn = document.getElementById("slow"), rmBtn = document.getElementById("rm");
+  slowBtn.addEventListener("click", () => { slow = slow === 1 ? 4 : 1; slowBtn.classList.toggle("is-on", slow > 1); });
+  rmBtn.classList.toggle("is-on", reduced);
+  rmBtn.addEventListener("click", () => { reduced = !reduced; rmBtn.classList.toggle("is-on", reduced); });
+  addEventListener("keydown", e => {
+    if (e.target?.closest?.("select")) return;
+    const k = e.key.toLowerCase();
+    if (k === "q") switchAll(lv - 1, -1);
+    else if (k === "e") switchAll(lv + 1, 1);
+    else if (k === "r") cards.forEach(replayOne);
+    else if (k === "s") slowBtn.click();
+    else if (k === "m") rmBtn.click();
+  });
+  // gamepad LB / RB = Q / E
+  let padPrev = {};
+  (function poll() {
+    const gp = navigator.getGamepads?.()[0];
+    if (gp) { [[4, -1], [5, 1]].forEach(([b, s]) => { const d = gp.buttons[b]?.pressed; if (d && !padPrev[b]) switchAll(lv + s, s); padPrev[b] = d; }); }
+    requestAnimationFrame(poll);
+  })();
+
+  build();
+  window.PERK_SWITCH = { switchAll, OPTIONS };
+})();
+</script>
+</body>
+</html>

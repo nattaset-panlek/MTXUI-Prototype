@@ -202,7 +202,31 @@
 
   /* ---------- graph ---------- */
   // nodes: [{id, x, y}] in tree px (drawn y); edges: [{from, to}]. Links bend as soft S-curves (sign alternates per link).
+  // path mode: "curve" = soft S-curves (New look), "line" = run along the Old link line (def.pts, the octilinear SVG path; Old + Astral)
+  let pathMode = "curve", lastGraph = null;
+  function setPath(mode) {
+    mode = mode === "line" ? "line" : "curve";
+    if (mode === pathMode) return;
+    pathMode = mode;
+    if (lastGraph) setGraph(...lastGraph);
+  }
+  // even samples along a polyline; tangent from the neighbours, so a corner turns over one sample
+  function polySamples(pts) {
+    const seg = [], acc = [0];
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); seg.push(l); acc.push(acc[i - 1] + l); }
+    const total = acc[acc.length - 1] || 1, at = d => {
+      let i = 1; while (i < pts.length - 1 && acc[i] < d) i++;
+      const t = seg[i - 1] ? (d - acc[i - 1]) / seg[i - 1] : 0, p = pts[i - 1], q = pts[i];
+      return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t };
+    };
+    const P = Array.from({ length: SEG + 1 }, (_, k) => at(total * k / SEG));
+    return P.map((p, k) => {
+      const a = P[Math.max(0, k - 1)], b = P[Math.min(SEG, k + 1)], tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1;
+      return { u: k / SEG, x: p.x, y: p.y, tx: tx / tl, ty: ty / tl, nx: -ty / tl, ny: tx / tl };
+    });
+  }
   function setGraph(nodes, list) {
+    lastGraph = [nodes, list];
     const N = new Map(nodes.map(n => [n.id, n]));
     const old = new Map(edges.map(e => [e.key, e.rt]));
     edges = []; byNode = new Map();
@@ -213,8 +237,9 @@
       const s = i % 2 ? 1 : -1, b1 = .2 * s, b2 = -.18 * s;
       const c1 = { x: a.x + dx * .32 + nx * len * b1, y: a.y + dy * .32 + ny * len * b1 };
       const c2 = { x: a.x + dx * .68 + nx * len * b2, y: a.y + dy * .68 + ny * len * b2 };
-      const samples = [];
-      for (let k = 0; k <= SEG; k++) {
+      const line = pathMode === "line" && def.pts?.length > 1;
+      const samples = line ? polySamples(def.pts) : [];
+      if (!line) for (let k = 0; k <= SEG; k++) {
         const u = k / SEG, iu = 1 - u;
         const px = iu * iu * iu * a.x + 3 * iu * iu * u * c1.x + 3 * iu * u * u * c2.x + u * u * u * b.x;
         const py = iu * iu * iu * a.y + 3 * iu * iu * u * c1.y + 3 * iu * u * u * c2.y + u * u * u * b.y;
@@ -442,7 +467,7 @@
   addEventListener("resize", () => { if (on && ready) resize(); });
 
   const api = window.MTX_SILK = {
-    DEFAULTS, attach, enable, setGraph, setStates, surge, snap, setColor, set,
+    DEFAULTS, attach, enable, setGraph, setPath, setStates, surge, snap, setColor, set,
     focus(id) { if (focusId !== id) { focusId = id || null; dirty = true; } },
     get: () => ({ ...cfg }),
     colors: () => ({ a: colA.slice(), b: colB.slice(), c: colC.slice() }),   // current (lerped) tones, for checks

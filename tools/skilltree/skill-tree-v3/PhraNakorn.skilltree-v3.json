@@ -1,0 +1,2545 @@
+{
+  "nodes": [
+    {
+      "id": "pn_bata_loob_pak_tier_1",
+      "label": "Bata Loob Pak Tier 1",
+      "kind": "active",
+      "role": "base",
+      "x": 0,
+      "y": 0,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Bata Loob Pak Tier 1",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "บาทาลูบพักตร์ ขั้น 1",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "0",
+        "descriptionTH": "บาทาลูบพักตร์ ขั้น 1"
+      }
+    },
+    {
+      "id": "pn_block_strength",
+      "label": "Block Strength",
+      "kind": "passive",
+      "role": "normal",
+      "x": -200,
+      "y": 300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Block Strength +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "ความทนทานของการบล็อก",
+        "usage": "Passive",
+        "tag": "Defend",
+        "chunk": "1-1",
+        "descriptionTH": "ความทนทานของการบล็อก +10"
+      }
+    },
+    {
+      "id": "pn_finesse_counter_tier_1",
+      "label": "Finesse Counter Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 440,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "After a successful block, your next counterattack gains +15 Strike Speed.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชั้นเชิงสวนกลับ ขั้น 1",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "1-1-1",
+        "descriptionTH": "หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 15 หน่วย",
+        "tier": 1,
+        "cooldown": "7",
+        "linkedWith": "Restorative Breath Tier 1"
+      }
+    },
+    {
+      "id": "pn_finesse_counter_tier_2",
+      "label": "Finesse Counter Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 560,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "After a successful block, your next counterattack gains +30 Strike Speed.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชั้นเชิงสวนกลับ ขั้น 2",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "1-1-1",
+        "descriptionTH": "หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 30 หน่วย",
+        "tier": 2,
+        "cooldown": "7"
+      }
+    },
+    {
+      "id": "pn_finesse_counter_tier_3",
+      "label": "Finesse Counter Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 680,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "After a successful block, your next counterattack gains +60 Strike Speed and builds 10% more DSM Gauge. However, if your guard is broken (Guard Break), you instantly lose all Stamina.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชั้นเชิงสวนกลับ ขั้น 3",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "1-1-1",
+        "descriptionTH": "หลังจากบล็อกการโจมตีสำเร็จ การโจมตีสวนกลับครั้งถัดไปจะได้รับความเร็วโจมตีเพิ่มขึ้น 60 หน่วย และได้รับเกจท่าไม้ตายจากการโจมตีครั้งนั้นมากขึ้น 10% แต่ถ้าโดนทลายการ์ด (Guard Break) ระหว่างตั้งการ์ด จะเสียพลังกายทั้งหมดทันที",
+        "tier": 3,
+        "cooldown": "7"
+      }
+    },
+    {
+      "id": "pn_critical_damage",
+      "label": "Critical Damage",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 440,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Critical Damage +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "ความเสียหายคริติคอล",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "1-1-2",
+        "descriptionTH": "ความเสียหายคริติคอล +10"
+      }
+    },
+    {
+      "id": "pn_stamina_regeneration",
+      "label": "Stamina Regeneration",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 560,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Stamina Regeneration +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "อัตราการฟื้นฟูพลังกาย",
+        "usage": "Passive",
+        "tag": "Sustain",
+        "chunk": "",
+        "descriptionTH": "อัตราการฟื้นฟูพลังกาย +10"
+      }
+    },
+    {
+      "id": "pn_naka_bid_hang_tier_1",
+      "label": "Naka Bid Hang Tier 1",
+      "kind": "active",
+      "role": "normal",
+      "x": -375,
+      "y": 680,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Naka Bid Hang Tier 1",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "นาคาบิดหาง ขั้น 1",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "นาคาบิดหาง ขั้น 1"
+      }
+    },
+    {
+      "id": "pn_max_stamina",
+      "label": "Max Stamina",
+      "kind": "passive",
+      "role": "normal",
+      "x": 200,
+      "y": 300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Max Stamina +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "พลังกายสูงสุด",
+        "usage": "Passive",
+        "tag": "Sustain",
+        "chunk": "1-2",
+        "descriptionTH": "พลังกายสูงสุด +10"
+      }
+    },
+    {
+      "id": "pn_restorative_breath_tier_1",
+      "label": "Restorative Breath Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 440,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 10%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ลมปราณฟื้นฟู ขั้น 1",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "1-2-1",
+        "descriptionTH": "เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 10%",
+        "tier": 1,
+        "linkedWith": "Finesse Counter Tier 1"
+      }
+    },
+    {
+      "id": "pn_restorative_breath_tier_2",
+      "label": "Restorative Breath Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 560,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 20%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ลมปราณฟื้นฟู ขั้น 2",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "1-2-1",
+        "descriptionTH": "เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 20%",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_restorative_breath_tier_3",
+      "label": "Restorative Breath Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 680,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Staying still for more than 2 seconds without taking any action (except Head Movement) increases HP Regeneration by 40%. However, if you are hit while this effect is active, you are instantly Staggered.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ลมปราณฟื้นฟู ขั้น 3",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "1-2-1",
+        "descriptionTH": "เมื่อไม่ขยับหรือไม่ออกท่าใดๆ ยกเว้นโยกหลบ (Head Movement) เกิน 2 วินาที อัตราการฟื้นฟูพลังชีวิตจะเพิ่มขึ้น 40% แต่ถ้าถูกโจมตีระหว่างที่เอฟเฟกต์นี้ทำงาน จะติดอนิเมชันเสียหลัก (Stagger) ทันที",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_damage_reduction",
+      "label": "Damage Reduction",
+      "kind": "passive",
+      "role": "normal",
+      "x": 375,
+      "y": 440,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Damage Reduction +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "การลดทอนความเสียหาย",
+        "usage": "Passive",
+        "tag": "Defend",
+        "chunk": "1-2-2",
+        "descriptionTH": "การลดทอนความเสียหาย +10"
+      }
+    },
+    {
+      "id": "pn_knee_leg_catch",
+      "label": "Knee Leg Catch",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 560,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 8,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Knee Leg Catch",
+      "extras": {
+        "type": "Signature Move",
+        "nameTH": "จับขาแทงเข่า",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "จับขาแทงเข่า"
+      }
+    },
+    {
+      "id": "pn_salab_fan_pla_tier_1",
+      "label": "Salab Fan Pla Tier 1",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 680,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Salab Fan Pla Tier 1",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "สลับฟันปลา ขั้น 1",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "สลับฟันปลา ขั้น 1"
+      }
+    },
+    {
+      "id": "pn_combo_timer_duration",
+      "label": "Combo Timer Duration",
+      "kind": "passive",
+      "role": "normal",
+      "x": -200,
+      "y": 840,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Combo Timer Duration +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "ช่วงเวลาคอมโบ",
+        "usage": "Passive",
+        "tag": "Sustain",
+        "chunk": "2-1",
+        "descriptionTH": "ช่วงเวลาคอมโบ +10"
+      }
+    },
+    {
+      "id": "pn_triple_rhythm_press_tier_1",
+      "label": "Triple Rhythm Press Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 980,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing the 3rd hit of a combo gives your next attack in the same combo +0.1x Combo Damage Multiplier.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่สามจังหวะ ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "2-1-1",
+        "descriptionTH": "เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.1 เท่า",
+        "tier": 1,
+        "linkedWith": "Fluid Evasion Tier 1"
+      }
+    },
+    {
+      "id": "pn_triple_rhythm_press_tier_2",
+      "label": "Triple Rhythm Press Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 1100,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing the 3rd hit of a combo gives your next attack in the same combo +0.2x Combo Damage Multiplier.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่สามจังหวะ ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "2-1-1",
+        "descriptionTH": "เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.2 เท่า",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_triple_rhythm_press_tier_3",
+      "label": "Triple Rhythm Press Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 1220,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing the 3rd hit of a combo gives your next attack in the same combo +0.4x Combo Damage Multiplier and makes it Stagger the opponent. However, that attack costs 2.5x Stamina.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่สามจังหวะ ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "2-1-1",
+        "descriptionTH": "เมื่อโจมตีโดนฮิตที่ 3 ในคอมโบ การโจมตีครั้งถัดไปในคอมโบชุดเดียวกันจะได้รับตัวคูณความเสียหายคอมโบเพิ่มขึ้น 0.4 เท่า และทำให้คู่ต่อสู้เสียหลัก (Stagger) แต่การโจมตีครั้งนั้นจะใช้พลังกายเพิ่มเป็น 2.5 เท่า",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_punch_power",
+      "label": "Punch Power",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 980,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Punch Power +5",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "พลังหมัด",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "2-1-2",
+        "descriptionTH": "พลังหมัด +5"
+      }
+    },
+    {
+      "id": "pn_amped_straight_punch",
+      "label": "Amped Straight Punch",
+      "kind": "active",
+      "role": "normal",
+      "x": -375,
+      "y": 1100,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 8,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Amped Straight Punch",
+      "extras": {
+        "type": "Signature Move",
+        "nameTH": "หมัดตรงเสริมพลัง",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "หมัดตรงเสริมพลัง"
+      }
+    },
+    {
+      "id": "pn_naka_bid_hang_tier_2",
+      "label": "Naka Bid Hang Tier 2",
+      "kind": "active",
+      "role": "normal",
+      "x": -375,
+      "y": 1220,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Naka Bid Hang Tier 2",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "นาคาบิดหาง ขั้น 2",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "นาคาบิดหาง ขั้น 2"
+      }
+    },
+    {
+      "id": "pn_hop_stamina_efficiency",
+      "label": "Hop Stamina Efficiency",
+      "kind": "passive",
+      "role": "normal",
+      "x": 200,
+      "y": 840,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Hop Stamina Efficiency +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "ประสิทธิภาพการใช้พลังกายในการพุ่ง",
+        "usage": "Passive",
+        "tag": "Sustain",
+        "chunk": "2-2",
+        "descriptionTH": "ประสิทธิภาพการใช้พลังกายในการพุ่ง +10"
+      }
+    },
+    {
+      "id": "pn_fluid_evasion_tier_1",
+      "label": "Fluid Evasion Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 980,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A Perfect Hop (hopping away from an attack with perfect timing) reduces the Stamina Cost of your next attack within 5 seconds by 15%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลบหลีกพลิ้วไหว ขั้น 1",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "2-2-1",
+        "descriptionTH": "เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 15%",
+        "tier": 1,
+        "cooldown": "5",
+        "linkedWith": "Triple Rhythm Press Tier 1"
+      }
+    },
+    {
+      "id": "pn_fluid_evasion_tier_2",
+      "label": "Fluid Evasion Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 1100,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A Perfect Hop reduces the Stamina Cost of your next attack within 5 seconds by 30% and grants +10 Combo Power for 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลบหลีกพลิ้วไหว ขั้น 2",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "2-2-1",
+        "descriptionTH": "เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 30% และได้รับพลังคอมโบเพิ่มขึ้น 10 หน่วยเป็นเวลา 5 วินาที",
+        "tier": 2,
+        "cooldown": "5"
+      }
+    },
+    {
+      "id": "pn_fluid_evasion_tier_3",
+      "label": "Fluid Evasion Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 1220,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A Perfect Hop makes your next attack within 5 seconds cost no Stamina and grants +20 Combo Power for 5 seconds. However, if you mistime the Hop and get hit, that hit is a guaranteed Critical.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลบหลีกพลิ้วไหว ขั้น 3",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "2-2-1",
+        "descriptionTH": "เมื่อพุ่งหลบตรงจังหวะ (Perfect Hop) สำเร็จ การโจมตีครั้งถัดไปภายใน 5 วินาทีจะใช้พลังกายลดลง 100% และได้รับพลังคอมโบเพิ่มขึ้น 20 หน่วยเป็นเวลา 5 วินาที แต่ถ้ากดพุ่งผิดจังหวะ (โดนโจมตี) ความเสียหายจากฮิตนั้นจะติดคริติคอลแน่นอน",
+        "tier": 3,
+        "cooldown": "5"
+      }
+    },
+    {
+      "id": "pn_elbow_power",
+      "label": "Elbow Power",
+      "kind": "passive",
+      "role": "normal",
+      "x": 375,
+      "y": 980,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Elbow Power +5",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "พลังศอก",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "2-2-2",
+        "descriptionTH": "พลังศอก +5"
+      }
+    },
+    {
+      "id": "pn_spin_elbow_r",
+      "label": "Spin Elbow R",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 1100,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Spin Elbow R",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "ศอกกลับขวา",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "ศอกกลับขวา"
+      }
+    },
+    {
+      "id": "pn_pak_look_toi_tier_1",
+      "label": "Pak Look Toi Tier 1",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 1220,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Pak Look Toi Tier 1",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "ปักลูกทอย ขั้น 1",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "ปักลูกทอย ขั้น 1"
+      }
+    },
+    {
+      "id": "pn_kick_power",
+      "label": "Kick Power",
+      "kind": "passive",
+      "role": "normal",
+      "x": -200,
+      "y": 1380,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Kick Power +5",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "พลังเตะ",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "3-1",
+        "descriptionTH": "พลังเตะ +5"
+      }
+    },
+    {
+      "id": "pn_tiger_trap_tier_1",
+      "label": "Tiger Trap Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 1520,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 10% for 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "กับดักจับพยัคฆ์ ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-1-1",
+        "descriptionTH": "หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 10% เป็นเวลา 5 วินาที",
+        "tier": 1,
+        "cooldown": "8"
+      }
+    },
+    {
+      "id": "pn_tiger_trap_tier_2",
+      "label": "Tiger Trap Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 1640,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 20% and grants +5 Armor Shred, both for 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "กับดักจับพยัคฆ์ ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-1-1",
+        "descriptionTH": "หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 20% และเพิ่มอัตราการทำลายเกราะ 5 หน่วย เป็นเวลา 5 วินาที",
+        "tier": 2,
+        "cooldown": "8"
+      }
+    },
+    {
+      "id": "pn_tiger_trap_tier_3",
+      "label": "Tiger Trap Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -375,
+      "y": 1760,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully attacking within 2 seconds of lowering your guard reduces the opponent's Damage Reduction by 40% and grants +15 Armor Shred, both for 5 seconds. However, if that attack misses, you become Exposed and cannot Block for 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "กับดักจับพยัคฆ์ ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-1-1",
+        "descriptionTH": "หลังจากลดการ์ดลง หากออกท่าโจมตีโดนภายใน 2 วินาที จะทำให้การลดทอนความเสียหายของคู่ต่อสู้ลดลง 40% และเพิ่มอัตราการทำลายเกราะ 15 หน่วย เป็นเวลา 5 วินาที แต่ถ้าการโจมตีนั้นไม่โดน จะติดสถานะเปิดช่องโหว่ (Exposed) ทำให้ไม่สามารถบล็อกได้เป็นเวลา 5 วินาที",
+        "tier": 3,
+        "cooldown": "8"
+      }
+    },
+    {
+      "id": "pn_question_mark_kick_r",
+      "label": "Question Mark Kick R",
+      "kind": "active",
+      "role": "normal",
+      "x": -375,
+      "y": 1880,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Question Mark Kick R",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "ลูกเตะเครื่องหมายคำถาม",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "ลูกเตะเครื่องหมายคำถาม"
+      }
+    },
+    {
+      "id": "pn_relentless_assault_tier_1",
+      "label": "Relentless Assault Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 1520,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a heavy move (Base Damage 13 or higher) restores 1 Max Stamina.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่ทำลาย ขั้น 1",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "3-1-2",
+        "descriptionTH": "เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 1 หน่วย",
+        "tier": 1,
+        "linkedWith": "Counter-Catch Pivot Tier 1"
+      }
+    },
+    {
+      "id": "pn_relentless_assault_tier_2",
+      "label": "Relentless Assault Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 1640,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a heavy move (Base Damage 13 or higher) restores 3 Max Stamina.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่ทำลาย ขั้น 2",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "3-1-2",
+        "descriptionTH": "เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 3 หน่วย",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_relentless_assault_tier_3",
+      "label": "Relentless Assault Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -125,
+      "y": 1760,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a heavy move (Base Damage 13 or higher) restores 6 Max Stamina and grants +10% Critical Rate on heavy moves. However, each heavy move you land also reduces your Max HP by 1.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "รุกไล่ทำลาย ขั้น 3",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "3-1-2",
+        "descriptionTH": "เมื่อโจมตีด้วยท่าหนัก (ความเสียหายพื้นฐานตั้งแต่ 13 ขึ้นไป) สำเร็จ จะฟื้นฟูพลังกายสูงสุด 6 หน่วย และเพิ่มอัตราการคริติคอล 10% ให้ท่าหนัก แต่ต้องแลกกับการลดพลังชีวิตสูงสุดลง 1 หน่วยทุกครั้ง",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_salab_fan_pla_tier_2",
+      "label": "Salab Fan Pla Tier 2",
+      "kind": "active",
+      "role": "normal",
+      "x": -125,
+      "y": 1880,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Salab Fan Pla Tier 2",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "สลับฟันปลา ขั้น 2",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "สลับฟันปลา ขั้น 2"
+      }
+    },
+    {
+      "id": "pn_elbow_leg_catch",
+      "label": "Elbow Leg Catch",
+      "kind": "active",
+      "role": "normal",
+      "x": 200,
+      "y": 1380,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 8,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Elbow Leg Catch",
+      "extras": {
+        "type": "Signature Move",
+        "nameTH": "จับขาหมุนศอก",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "3-2",
+        "descriptionTH": "จับขาหมุนศอก"
+      }
+    },
+    {
+      "id": "pn_counter_catch_pivot_tier_1",
+      "label": "Counter-Catch Pivot Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 1520,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A successful Leg Catch instantly raises your Combo Level to max.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ทลายเหลี่ยมบาทา ขั้น 1",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "3-2-1",
+        "descriptionTH": "การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที",
+        "tier": 1,
+        "linkedWith": "Relentless Assault Tier 1"
+      }
+    },
+    {
+      "id": "pn_counter_catch_pivot_tier_2",
+      "label": "Counter-Catch Pivot Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 1640,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A successful Leg Catch instantly raises your Combo Level to max and grants +10 Combo Timer Duration.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ทลายเหลี่ยมบาทา ขั้น 2",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "3-2-1",
+        "descriptionTH": "การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที และเพิ่มช่วงเวลาคอมโบ 10 หน่วย",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_counter_catch_pivot_tier_3",
+      "label": "Counter-Catch Pivot Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 125,
+      "y": 1760,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "A successful Leg Catch instantly raises your Combo Level to max and grants +40 Combo Timer Duration. However, if the Leg Catch fails (misses or is mistimed), you become Vulnerable for 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ทลายเหลี่ยมบาทา ขั้น 3",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "3-2-1",
+        "descriptionTH": "การจับขา (Leg Catch) สำเร็จจะเพิ่มระดับคอมโบเป็นระดับสูงสุดทันที และเพิ่มช่วงเวลาคอมโบ 40 หน่วย แต่ถ้ากดพลาด (ไม่โดนหรือไม่ถูกจังหวะ) จะติดสถานะเปราะบาง (Vulnerable) 5 วินาที",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_spin_punch_r",
+      "label": "Spin Punch R",
+      "kind": "active",
+      "role": "normal",
+      "x": 125,
+      "y": 1880,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Spin Punch R",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "หมัดกลับขวา",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "หมัดกลับขวา"
+      }
+    },
+    {
+      "id": "pn_lingering_elbow_tier_1",
+      "label": "Lingering Elbow Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 375,
+      "y": 1520,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing 3 consecutive Elbows in the same combo deals an extra 7% of the original damage as true damage over 3 seconds (Damage over Time).",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ศอกฝากรอย ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-2-2",
+        "descriptionTH": "เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 7% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_lingering_elbow_tier_2",
+      "label": "Lingering Elbow Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 375,
+      "y": 1640,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing 3 consecutive Elbows in the same combo deals an extra 12% of the original damage as true damage over 3 seconds (Damage over Time).",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ศอกฝากรอย ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-2-2",
+        "descriptionTH": "เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 12% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_lingering_elbow_tier_3",
+      "label": "Lingering Elbow Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 375,
+      "y": 1760,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing 3 consecutive Elbows in the same combo deals an extra 20% of the original damage as true damage over 3 seconds (Damage over Time). However, your Elbow moves cost 2x Stamina.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ศอกฝากรอย ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "3-2-2",
+        "descriptionTH": "เมื่อโจมตีต่อเนื่องด้วยศอกครบ 3 ครั้งในคอมโบเดียวกัน จะสร้างความเสียหายจริงเพิ่มอีก 20% ของความเสียหายเดิม เป็นความเสียหายต่อเนื่อง (Damage over Time) ภายใน 3 วินาที แต่ท่าศอกจะใช้พลังกายมากกว่าปกติ 2 เท่า",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_pak_look_toi_tier_2",
+      "label": "Pak Look Toi Tier 2",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 1880,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Pak Look Toi Tier 2",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "ปักลูกทอย ขั้น 2",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "ปักลูกทอย ขั้น 2"
+      }
+    },
+    {
+      "id": "pn_critical_rate",
+      "label": "Critical Rate",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2040,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Critical Rate +10",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "อัตราการคริติคอล",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "4-1",
+        "descriptionTH": "อัตราการคริติคอล +10"
+      }
+    },
+    {
+      "id": "pn_vital_strike_tier_1",
+      "label": "Vital Strike Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2180,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each non-Critical attack grants a stacking +5% Critical Rate until you are hit or land a Critical Hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชี้จุดตาย ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-1-1",
+        "descriptionTH": "ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 5% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_vital_strike_tier_2",
+      "label": "Vital Strike Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each non-Critical attack grants a stacking +10% Critical Rate until you are hit or land a Critical Hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชี้จุดตาย ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-1-1",
+        "descriptionTH": "ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 10% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_vital_strike_tier_3",
+      "label": "Vital Strike Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2420,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each non-Critical attack grants a stacking +20% Critical Rate until you are hit or land a Critical Hit. If 3 attacks in a row fail to crit, your next attack is a guaranteed Critical Hit. However, your Critical Damage is reduced by 50%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ชี้จุดตาย ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-1-1",
+        "descriptionTH": "ทุกครั้งที่โจมตีที่ไม่ติดคริติคอล จะเพิ่มอัตราการคริติคอลสะสมครั้งละ 20% จนกว่าจะถูกโจมตีหรือโจมตีติดคริติคอล และหากโจมตี 3 ครั้งติดกันโดยไม่ติดคริติคอลเลย การโจมตีครั้งถัดไปจะติดคริติคอลแน่นอน แต่ความเสียหายคริติคอลจะลดลง 50%",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_naka_bid_hang_tier_3",
+      "label": "Naka Bid Hang Tier 3",
+      "kind": "active",
+      "role": "normal",
+      "x": -360,
+      "y": 2540,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Naka Bid Hang Tier 3",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "นาคาบิดหาง ขั้น 3",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "นาคาบิดหาง ขั้น 3"
+      }
+    },
+    {
+      "id": "pn_three_step_pacing_tier_1",
+      "label": "Three-Step Pacing Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2180,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Walking for 3 seconds or longer builds 1% DSM Gauge per second until you stop walking, attack, or get hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ย่างสามขุม ขั้น 1",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "4-1-2",
+        "descriptionTH": "การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 1% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี",
+        "tier": 1,
+        "linkedWith": "Indrajit Phlaeng Sorn Tier 1"
+      }
+    },
+    {
+      "id": "pn_three_step_pacing_tier_2",
+      "label": "Three-Step Pacing Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Walking for 3 seconds or longer builds 2% DSM Gauge per second until you stop walking, attack, or get hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ย่างสามขุม ขั้น 2",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "4-1-2",
+        "descriptionTH": "การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 2% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_three_step_pacing_tier_3",
+      "label": "Three-Step Pacing Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2420,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Walking for 3 seconds or longer builds 5% DSM Gauge per second until you stop walking, attack, or get hit. However, your DSM damage is reduced to 60%, and each hit you take removes 1% DSM Gauge.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "ย่างสามขุม ขั้น 3",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "4-1-2",
+        "descriptionTH": "การเดินเป็นเวลา 3 วินาทีขึ้นไปจะเพิ่มเกจท่าไม้ตาย 5% ต่อวินาที จนกว่าจะหยุดเดิน กดโจมตี หรือโดนโจมตี แต่ความเสียหายจากท่าไม้ตายจะลดลงเหลือ 60% และทุกครั้งที่โดนโจมตีจะลดเกจท่าไม้ตายลง 1%",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_superman_punch",
+      "label": "Superman Punch",
+      "kind": "active",
+      "role": "normal",
+      "x": -140,
+      "y": 2540,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Superman Punch",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "หมัดซุปเปอร์แมน",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "หมัดซุปเปอร์แมน"
+      }
+    },
+    {
+      "id": "pn_amped_body_kick",
+      "label": "Amped Body Kick",
+      "kind": "active",
+      "role": "normal",
+      "x": 0,
+      "y": 2040,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 8,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Amped Body Kick",
+      "extras": {
+        "type": "Signature Move",
+        "nameTH": "เตะลำตัวเสริมพลัง",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "4-2",
+        "descriptionTH": "เตะลำตัวเสริมพลัง"
+      }
+    },
+    {
+      "id": "pn_indrajit_phlaeng_sorn_tier_1",
+      "label": "Indrajit Phlaeng Sorn Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2180,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a Body Kick reduces the opponent's Max Stamina by 0.1% per hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "อินทรชิตแผลงศร ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-2-1",
+        "descriptionTH": "เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.1%",
+        "tier": 1,
+        "linkedWith": "Three-Step Pacing Tier 1, Knee Storm Tier 1"
+      }
+    },
+    {
+      "id": "pn_indrajit_phlaeng_sorn_tier_2",
+      "label": "Indrajit Phlaeng Sorn Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a Body Kick reduces the opponent's Max Stamina by 0.2% per hit.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "อินทรชิตแผลงศร ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-2-1",
+        "descriptionTH": "เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.2%",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_indrajit_phlaeng_sorn_tier_3",
+      "label": "Indrajit Phlaeng Sorn Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2420,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Landing a Body Kick reduces the opponent's Max Stamina by 0.5% per hit and reduces their Stamina Regeneration by 25% for 5 seconds. However, you take 2x damage from attacks while your leg is caught (Leg Catch).",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "อินทรชิตแผลงศร ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-2-1",
+        "descriptionTH": "เมื่อเตะลำตัวโดน จะลดพลังกายสูงสุดของคู่ต่อสู้ครั้งละ 0.5% และลดอัตราการฟื้นฟูพลังกายของคู่ต่อสู้ 25% นาน 5 วินาที แต่ท่าเตะลำตัวจะใช้พลังกายเพิ่มขึ้น 50% และได้รับความเสียหายจากการถูกจับขา (Leg Catch) เพิ่มเป็น 2 เท่า",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_salab_fan_pla_tier_3",
+      "label": "Salab Fan Pla Tier 3",
+      "kind": "active",
+      "role": "normal",
+      "x": 140,
+      "y": 2540,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Salab Fan Pla Tier 3",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "สลับฟันปลา ขั้น 3",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "สลับฟันปลา ขั้น 3"
+      }
+    },
+    {
+      "id": "pn_knee_power",
+      "label": "Knee Power",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2040,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "rect",
+      "iconPath": "SkillIcon/Icon_Attribute.png",
+      "description": "Knee Power +5",
+      "extras": {
+        "type": "Mini-Perk",
+        "nameTH": "พลังเข่า",
+        "usage": "Passive",
+        "tag": "Attack",
+        "chunk": "4-3",
+        "descriptionTH": "พลังเข่า +5"
+      }
+    },
+    {
+      "id": "pn_knee_storm_tier_1",
+      "label": "Knee Storm Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2180,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each Knee landed during the same Clinch increases Knee damage by 5% per stack (max 3 stacks).",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "พายุเข่าวงใน ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-1",
+        "descriptionTH": "เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 5% ต่อ stack (สูงสุด 3 stack)",
+        "tier": 1,
+        "linkedWith": "Indrajit Phlaeng Sorn Tier 1"
+      }
+    },
+    {
+      "id": "pn_knee_storm_tier_2",
+      "label": "Knee Storm Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each Knee landed during the same Clinch increases Knee damage by 7% per stack (max 4 stacks).",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "พายุเข่าวงใน ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-1",
+        "descriptionTH": "เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 7% ต่อ stack (สูงสุด 4 stack)",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_knee_storm_tier_3",
+      "label": "Knee Storm Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2420,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Each Knee landed during the same Clinch increases Knee damage by 12% per stack (max 5 stacks). However, your Guard Gauge is reduced by 30% while in the Clinch, and your Clinch Grab cooldown is increased by 5 seconds.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "พายุเข่าวงใน ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-1",
+        "descriptionTH": "เข่าที่โจมตีโดนในการปล้ำวงในครั้งเดียวกัน จะเพิ่มความเสียหายจากเข่า 12% ต่อ stack (สูงสุด 5 stack) แต่หลอดบล็อกจะลดลง 30% ในการกอดคอและเพิ่มเวลาคูลดาวน์ 5 วินาทีในการพุ่งจับคอ",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_flying_knee_l",
+      "label": "Flying Knee L",
+      "kind": "active",
+      "role": "normal",
+      "x": 360,
+      "y": 2540,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Flying Knee L",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "เข่าลอยซ้าย",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "",
+        "descriptionTH": "เข่าลอยซ้าย"
+      }
+    },
+    {
+      "id": "pn_never_back_down_tier_1",
+      "label": "Never Back Down Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2180,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is below 50%, gain +10 Clinch Control.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สู้ยิบตา ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 10 หน่วย",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_never_back_down_tier_2",
+      "label": "Never Back Down Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2300,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is below 50%, gain +20 Clinch Control.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สู้ยิบตา ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 20 หน่วย",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_never_back_down_tier_3",
+      "label": "Never Back Down Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2420,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is below 50%, gain +40 Clinch Control. However, your Stamina drains 2x faster while in the Clinch.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สู้ยิบตา ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "4-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 50% จะเพิ่มทักษะปล้ำวงใน 40 หน่วย แต่ระหว่างที่ปล้ำวงใน พลังกายจะลดลงเร็วขึ้น 2 เท่า",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_steadfast_focus_tier_1",
+      "label": "Steadfast Focus Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2700,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is regenerating, you also recover 2% of your lost Max HP per second.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สมาธิตั้งมั่น ขั้น 1",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-1-1",
+        "descriptionTH": "ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 2% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_steadfast_focus_tier_2",
+      "label": "Steadfast Focus Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2820,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is regenerating, you also recover 5% of your lost Max HP per second.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สมาธิตั้งมั่น ขั้น 2",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-1-1",
+        "descriptionTH": "ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 5% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_steadfast_focus_tier_3",
+      "label": "Steadfast Focus Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -500,
+      "y": 2940,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While your HP is regenerating, you also recover 10% of your lost Max HP per second. However, your Movement Speed is reduced by 40% while your HP is regenerating.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สมาธิตั้งมั่น ขั้น 3",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-1-1",
+        "descriptionTH": "ขณะที่พลังชีวิตกำลังฟื้นฟู จะฟื้นฟูพลังชีวิตสูงสุดด้วย คิดเป็น 10% ของพลังชีวิตสูงสุดที่เสียไปต่อวินาที แต่ความเร็วเคลื่อนที่จะลดลง 40% ระหว่างที่พลังชีวิตกำลังฟื้นฟู",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_alternating_breaker_tier_1",
+      "label": "Alternating Breaker Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2700,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Hitting a blocking opponent with a different move from your last one drains an extra 8% of their Guard Gauge.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สลับท่าทลาย ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-1-2",
+        "descriptionTH": "การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 8%",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_alternating_breaker_tier_2",
+      "label": "Alternating Breaker Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2820,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Hitting a blocking opponent with a different move from your last one drains an extra 15% of their Guard Gauge.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สลับท่าทลาย ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-1-2",
+        "descriptionTH": "การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 15%",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_alternating_breaker_tier_3",
+      "label": "Alternating Breaker Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": -250,
+      "y": 2940,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Hitting a blocking opponent with a different move from your last one drains an extra 30% of their Guard Gauge. However, your Stamina regeneration starts 1.5 seconds later.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "สลับท่าทลาย ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-1-2",
+        "descriptionTH": "การโจมตีด้วยท่าที่ไม่ซ้ำกับท่าก่อนหน้าใส่คู่ต่อสู้ที่กำลังบล็อก จะทำให้เกจการ์ดของคู่ต่อสู้ลดลงเพิ่มอีก 30% แต่พลังกายจะเริ่มฟื้นฟูช้าลง 1.5 วินาที",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_tornado_kick",
+      "label": "Tornado Kick",
+      "kind": "active",
+      "role": "normal",
+      "x": -375,
+      "y": 3060,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Tornado Kick",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "ลูกเตะทอร์นาโด",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "5-1",
+        "descriptionTH": "ลูกเตะทอร์นาโด"
+      }
+    },
+    {
+      "id": "pn_warcry_tier_1",
+      "label": "Warcry Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2700,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While both your Max HP and Max Stamina are above 80%, gain +3% Part Power on all parts and +3% Damage Reduction.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "คำรามพร้อมรบ ขั้น 1",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-2-1",
+        "descriptionTH": "หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 3%",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_warcry_tier_2",
+      "label": "Warcry Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2820,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While both your Max HP and Max Stamina are above 80%, gain +7% Part Power on all parts, +7% Damage Reduction, and +10% DSM Charge.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "คำรามพร้อมรบ ขั้น 2",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-2-1",
+        "descriptionTH": "หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 7% และอัตราการชาร์จท่าไม้ตาย 10%",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_warcry_tier_3",
+      "label": "Warcry Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 0,
+      "y": 2940,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "While both your Max HP and Max Stamina are above 80%, gain +12% Part Power on all parts, +12% Damage Reduction, and +20% DSM Charge. However, if either one drops below 60%, you instead get -10% Part Power on all parts, -10% Damage Reduction, and -15% DSM Charge.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "คำรามพร้อมรบ ขั้น 3",
+        "usage": "Condition",
+        "tag": "Attack",
+        "chunk": "5-2-1",
+        "descriptionTH": "หากพลังชีวิตสูงสุดและพลังกายสูงสุดอยู่เกิน 80% ทั้งคู่ จะเพิ่มค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหาย 12% และอัตราการชาร์จท่าไม้ตาย 20% แต่ถ้าหลอดใดหลอดหนึ่งร่วงต่ำกว่า 60% จะลดค่าพลังโจมตีทุกส่วนและการลดทอนความเสียหายลง 10% และอัตราการชาร์จท่าไม้ตายลง 15% แทน",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_flawless_execution_tier_1",
+      "label": "Flawless Execution Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2700,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully landing a DSM instantly restores 5% Stamina and Max Stamina per DSM bar spent.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "เจนจบกระบวนท่า ขั้น 1",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-2-2 / 5-3-1",
+        "descriptionTH": "เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 5% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_flawless_execution_tier_2",
+      "label": "Flawless Execution Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2820,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully landing a DSM instantly restores 8% Stamina and Max Stamina, plus 5% Armor on all parts, per DSM bar spent.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "เจนจบกระบวนท่า ขั้น 2",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-2-2 / 5-3-1",
+        "descriptionTH": "เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 8% และเกราะทุกส่วน 5% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_flawless_execution_tier_3",
+      "label": "Flawless Execution Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 250,
+      "y": 2940,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Successfully landing a DSM instantly restores 12% Stamina and Max Stamina, plus 10% Armor on all parts, per DSM bar spent. However, if the DSM misses or is dodged, you can no longer build DSM Gauge until the round ends.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "เจนจบกระบวนท่า ขั้น 3",
+        "usage": "Condition",
+        "tag": "Sustain",
+        "chunk": "5-2-2 / 5-3-1",
+        "descriptionTH": "เมื่อใช้ท่าไม้ตายสำเร็จ จะฟื้นฟูพลังกายและพลังกายสูงสุดทันที 12% และเกราะทุกส่วน 10% ต่อเกจท่าไม้ตาย 1 หลอดที่ใช้ไป แต่ถ้าท่าไม้ตายนั้นพลาดเป้าหรือโดนหลบ จะไม่สามารถเก็บเกจท่าไม้ตายได้อีกจนกว่าจะจบยก",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_pak_look_toi_tier_3",
+      "label": "Pak Look Toi Tier 3",
+      "kind": "active",
+      "role": "normal",
+      "x": 120,
+      "y": 3060,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 6,
+      "iconPath": "SkillIcon/Icon_KeySkill.png",
+      "description": "Pak Look Toi Tier 3",
+      "extras": {
+        "type": "DSM",
+        "nameTH": "ปักลูกทอย ขั้น 3",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "5-2",
+        "descriptionTH": "ปักลูกทอย ขั้น 3"
+      }
+    },
+    {
+      "id": "pn_against_all_odds_tier_1",
+      "label": "Against All Odds Tier 1",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2700,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "When your HP drops below 30%, gain +15 Damage Reduction until the round ends or your HP recovers above 70%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลังผิงฝา ขั้น 1",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "5-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 15 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70%",
+        "tier": 1
+      }
+    },
+    {
+      "id": "pn_against_all_odds_tier_2",
+      "label": "Against All Odds Tier 2",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2820,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "When your HP drops below 30%, gain +25 Damage Reduction until the round ends or your HP recovers above 70%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลังผิงฝา ขั้น 2",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "5-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 25 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70%",
+        "tier": 2
+      }
+    },
+    {
+      "id": "pn_against_all_odds_tier_3",
+      "label": "Against All Odds Tier 3",
+      "kind": "passive",
+      "role": "normal",
+      "x": 500,
+      "y": 2940,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "circle",
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "When your HP drops below 30%, gain +40 Damage Reduction until the round ends or your HP recovers above 70%. However, your Strike Speed stat drops to 0 and your Part Power is reduced by 50%.",
+      "extras": {
+        "type": "Perk",
+        "nameTH": "หลังผิงฝา ขั้น 3",
+        "usage": "Condition",
+        "tag": "Defend",
+        "chunk": "5-3-2",
+        "descriptionTH": "เมื่อพลังชีวิตต่ำกว่า 30% จะได้รับการลดทอนความเสียหายเพิ่มขึ้น 40 หน่วย จนกว่าจะจบยก หรือพลังชีวิตกลับมามากกว่า 70% แต่ค่าความเร็วโจมตีจะลดลงเหลือ 0 และพลังโจมตีลดลง 50%",
+        "tier": 3
+      }
+    },
+    {
+      "id": "pn_axe_kick_r",
+      "label": "Axe Kick R",
+      "kind": "active",
+      "role": "normal",
+      "x": 375,
+      "y": 3060,
+      "isActive": false,
+      "linkStyle": "curve",
+      "shape": "poly",
+      "polySides": 4,
+      "iconPath": "SkillIcon/Icon_Skill.png",
+      "description": "Axe Kick R",
+      "extras": {
+        "type": "Special Move",
+        "nameTH": "เตะตอกส้นขวา",
+        "usage": "Trigger Use",
+        "tag": "Attack",
+        "chunk": "5-3",
+        "descriptionTH": "เตะตอกส้นขวา"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "pn_bata_loob_pak_tier_1",
+      "to": "pn_block_strength",
+      "style": "curve"
+    },
+    {
+      "id": "e2",
+      "from": "pn_bata_loob_pak_tier_1",
+      "to": "pn_max_stamina",
+      "style": "curve"
+    },
+    {
+      "id": "e3",
+      "from": "pn_block_strength",
+      "to": "pn_critical_damage",
+      "style": "curve"
+    },
+    {
+      "id": "e4",
+      "from": "pn_block_strength",
+      "to": "pn_finesse_counter_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e5",
+      "from": "pn_finesse_counter_tier_1",
+      "to": "pn_finesse_counter_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e6",
+      "from": "pn_finesse_counter_tier_2",
+      "to": "pn_finesse_counter_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e7",
+      "from": "pn_finesse_counter_tier_3",
+      "to": "pn_combo_timer_duration",
+      "style": "curve"
+    },
+    {
+      "id": "e8",
+      "from": "pn_critical_damage",
+      "to": "pn_stamina_regeneration",
+      "style": "curve"
+    },
+    {
+      "id": "e9",
+      "from": "pn_stamina_regeneration",
+      "to": "pn_naka_bid_hang_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e10",
+      "from": "pn_naka_bid_hang_tier_1",
+      "to": "pn_combo_timer_duration",
+      "style": "curve"
+    },
+    {
+      "id": "e11",
+      "from": "pn_max_stamina",
+      "to": "pn_restorative_breath_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e12",
+      "from": "pn_max_stamina",
+      "to": "pn_damage_reduction",
+      "style": "curve"
+    },
+    {
+      "id": "e13",
+      "from": "pn_restorative_breath_tier_1",
+      "to": "pn_restorative_breath_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e14",
+      "from": "pn_restorative_breath_tier_2",
+      "to": "pn_restorative_breath_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e15",
+      "from": "pn_restorative_breath_tier_3",
+      "to": "pn_hop_stamina_efficiency",
+      "style": "curve"
+    },
+    {
+      "id": "e16",
+      "from": "pn_damage_reduction",
+      "to": "pn_knee_leg_catch",
+      "style": "curve"
+    },
+    {
+      "id": "e17",
+      "from": "pn_knee_leg_catch",
+      "to": "pn_salab_fan_pla_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e18",
+      "from": "pn_salab_fan_pla_tier_1",
+      "to": "pn_hop_stamina_efficiency",
+      "style": "curve"
+    },
+    {
+      "id": "e19",
+      "from": "pn_combo_timer_duration",
+      "to": "pn_punch_power",
+      "style": "curve"
+    },
+    {
+      "id": "e20",
+      "from": "pn_combo_timer_duration",
+      "to": "pn_triple_rhythm_press_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e21",
+      "from": "pn_triple_rhythm_press_tier_1",
+      "to": "pn_triple_rhythm_press_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e22",
+      "from": "pn_triple_rhythm_press_tier_2",
+      "to": "pn_triple_rhythm_press_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e23",
+      "from": "pn_triple_rhythm_press_tier_3",
+      "to": "pn_kick_power",
+      "style": "curve"
+    },
+    {
+      "id": "e24",
+      "from": "pn_punch_power",
+      "to": "pn_amped_straight_punch",
+      "style": "curve"
+    },
+    {
+      "id": "e25",
+      "from": "pn_amped_straight_punch",
+      "to": "pn_naka_bid_hang_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e26",
+      "from": "pn_naka_bid_hang_tier_2",
+      "to": "pn_kick_power",
+      "style": "curve"
+    },
+    {
+      "id": "e27",
+      "from": "pn_hop_stamina_efficiency",
+      "to": "pn_fluid_evasion_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e28",
+      "from": "pn_hop_stamina_efficiency",
+      "to": "pn_elbow_power",
+      "style": "curve"
+    },
+    {
+      "id": "e29",
+      "from": "pn_fluid_evasion_tier_1",
+      "to": "pn_fluid_evasion_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e30",
+      "from": "pn_fluid_evasion_tier_2",
+      "to": "pn_fluid_evasion_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e31",
+      "from": "pn_fluid_evasion_tier_3",
+      "to": "pn_elbow_leg_catch",
+      "style": "curve"
+    },
+    {
+      "id": "e32",
+      "from": "pn_elbow_power",
+      "to": "pn_spin_elbow_r",
+      "style": "curve"
+    },
+    {
+      "id": "e33",
+      "from": "pn_spin_elbow_r",
+      "to": "pn_pak_look_toi_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e34",
+      "from": "pn_pak_look_toi_tier_1",
+      "to": "pn_elbow_leg_catch",
+      "style": "curve"
+    },
+    {
+      "id": "e35",
+      "from": "pn_kick_power",
+      "to": "pn_tiger_trap_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e36",
+      "from": "pn_kick_power",
+      "to": "pn_relentless_assault_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e37",
+      "from": "pn_tiger_trap_tier_1",
+      "to": "pn_tiger_trap_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e38",
+      "from": "pn_tiger_trap_tier_2",
+      "to": "pn_tiger_trap_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e39",
+      "from": "pn_tiger_trap_tier_3",
+      "to": "pn_question_mark_kick_r",
+      "style": "curve"
+    },
+    {
+      "id": "e40",
+      "from": "pn_question_mark_kick_r",
+      "to": "pn_critical_rate",
+      "style": "curve"
+    },
+    {
+      "id": "e41",
+      "from": "pn_relentless_assault_tier_1",
+      "to": "pn_relentless_assault_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e42",
+      "from": "pn_relentless_assault_tier_2",
+      "to": "pn_relentless_assault_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e43",
+      "from": "pn_relentless_assault_tier_3",
+      "to": "pn_salab_fan_pla_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e44",
+      "from": "pn_salab_fan_pla_tier_2",
+      "to": "pn_critical_rate",
+      "style": "curve"
+    },
+    {
+      "id": "e45",
+      "from": "pn_salab_fan_pla_tier_2",
+      "to": "pn_amped_body_kick",
+      "style": "curve"
+    },
+    {
+      "id": "e46",
+      "from": "pn_elbow_leg_catch",
+      "to": "pn_counter_catch_pivot_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e47",
+      "from": "pn_elbow_leg_catch",
+      "to": "pn_lingering_elbow_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e48",
+      "from": "pn_counter_catch_pivot_tier_1",
+      "to": "pn_counter_catch_pivot_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e49",
+      "from": "pn_counter_catch_pivot_tier_2",
+      "to": "pn_counter_catch_pivot_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e50",
+      "from": "pn_counter_catch_pivot_tier_3",
+      "to": "pn_spin_punch_r",
+      "style": "curve"
+    },
+    {
+      "id": "e51",
+      "from": "pn_spin_punch_r",
+      "to": "pn_amped_body_kick",
+      "style": "curve"
+    },
+    {
+      "id": "e52",
+      "from": "pn_spin_punch_r",
+      "to": "pn_knee_power",
+      "style": "curve"
+    },
+    {
+      "id": "e53",
+      "from": "pn_lingering_elbow_tier_1",
+      "to": "pn_lingering_elbow_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e54",
+      "from": "pn_lingering_elbow_tier_2",
+      "to": "pn_lingering_elbow_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e55",
+      "from": "pn_lingering_elbow_tier_3",
+      "to": "pn_pak_look_toi_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e56",
+      "from": "pn_pak_look_toi_tier_2",
+      "to": "pn_knee_power",
+      "style": "curve"
+    },
+    {
+      "id": "e57",
+      "from": "pn_critical_rate",
+      "to": "pn_vital_strike_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e58",
+      "from": "pn_critical_rate",
+      "to": "pn_three_step_pacing_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e59",
+      "from": "pn_vital_strike_tier_1",
+      "to": "pn_vital_strike_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e60",
+      "from": "pn_vital_strike_tier_2",
+      "to": "pn_vital_strike_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e61",
+      "from": "pn_vital_strike_tier_3",
+      "to": "pn_naka_bid_hang_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e62",
+      "from": "pn_naka_bid_hang_tier_3",
+      "to": "pn_steadfast_focus_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e63",
+      "from": "pn_naka_bid_hang_tier_3",
+      "to": "pn_alternating_breaker_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e64",
+      "from": "pn_three_step_pacing_tier_1",
+      "to": "pn_three_step_pacing_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e65",
+      "from": "pn_three_step_pacing_tier_2",
+      "to": "pn_three_step_pacing_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e66",
+      "from": "pn_three_step_pacing_tier_3",
+      "to": "pn_naka_bid_hang_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e67",
+      "from": "pn_three_step_pacing_tier_3",
+      "to": "pn_superman_punch",
+      "style": "curve"
+    },
+    {
+      "id": "e68",
+      "from": "pn_superman_punch",
+      "to": "pn_alternating_breaker_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e69",
+      "from": "pn_superman_punch",
+      "to": "pn_warcry_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e70",
+      "from": "pn_amped_body_kick",
+      "to": "pn_indrajit_phlaeng_sorn_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e71",
+      "from": "pn_indrajit_phlaeng_sorn_tier_1",
+      "to": "pn_indrajit_phlaeng_sorn_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e72",
+      "from": "pn_indrajit_phlaeng_sorn_tier_2",
+      "to": "pn_indrajit_phlaeng_sorn_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e73",
+      "from": "pn_indrajit_phlaeng_sorn_tier_3",
+      "to": "pn_superman_punch",
+      "style": "curve"
+    },
+    {
+      "id": "e74",
+      "from": "pn_indrajit_phlaeng_sorn_tier_3",
+      "to": "pn_salab_fan_pla_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e75",
+      "from": "pn_salab_fan_pla_tier_3",
+      "to": "pn_warcry_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e76",
+      "from": "pn_salab_fan_pla_tier_3",
+      "to": "pn_flawless_execution_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e77",
+      "from": "pn_knee_power",
+      "to": "pn_knee_storm_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e78",
+      "from": "pn_knee_power",
+      "to": "pn_never_back_down_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e79",
+      "from": "pn_knee_storm_tier_1",
+      "to": "pn_knee_storm_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e80",
+      "from": "pn_knee_storm_tier_2",
+      "to": "pn_knee_storm_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e81",
+      "from": "pn_knee_storm_tier_3",
+      "to": "pn_salab_fan_pla_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e82",
+      "from": "pn_knee_storm_tier_3",
+      "to": "pn_flying_knee_l",
+      "style": "curve"
+    },
+    {
+      "id": "e83",
+      "from": "pn_flying_knee_l",
+      "to": "pn_flawless_execution_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e84",
+      "from": "pn_flying_knee_l",
+      "to": "pn_against_all_odds_tier_1",
+      "style": "curve"
+    },
+    {
+      "id": "e85",
+      "from": "pn_never_back_down_tier_1",
+      "to": "pn_never_back_down_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e86",
+      "from": "pn_never_back_down_tier_2",
+      "to": "pn_never_back_down_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e87",
+      "from": "pn_never_back_down_tier_3",
+      "to": "pn_flying_knee_l",
+      "style": "curve"
+    },
+    {
+      "id": "e88",
+      "from": "pn_steadfast_focus_tier_1",
+      "to": "pn_steadfast_focus_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e89",
+      "from": "pn_steadfast_focus_tier_2",
+      "to": "pn_steadfast_focus_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e90",
+      "from": "pn_steadfast_focus_tier_3",
+      "to": "pn_tornado_kick",
+      "style": "curve"
+    },
+    {
+      "id": "e91",
+      "from": "pn_alternating_breaker_tier_1",
+      "to": "pn_alternating_breaker_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e92",
+      "from": "pn_alternating_breaker_tier_2",
+      "to": "pn_alternating_breaker_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e93",
+      "from": "pn_alternating_breaker_tier_3",
+      "to": "pn_tornado_kick",
+      "style": "curve"
+    },
+    {
+      "id": "e94",
+      "from": "pn_warcry_tier_1",
+      "to": "pn_warcry_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e95",
+      "from": "pn_warcry_tier_2",
+      "to": "pn_warcry_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e96",
+      "from": "pn_warcry_tier_3",
+      "to": "pn_pak_look_toi_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e97",
+      "from": "pn_flawless_execution_tier_1",
+      "to": "pn_flawless_execution_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e98",
+      "from": "pn_flawless_execution_tier_2",
+      "to": "pn_flawless_execution_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e99",
+      "from": "pn_flawless_execution_tier_3",
+      "to": "pn_pak_look_toi_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e100",
+      "from": "pn_flawless_execution_tier_3",
+      "to": "pn_axe_kick_r",
+      "style": "curve"
+    },
+    {
+      "id": "e101",
+      "from": "pn_against_all_odds_tier_1",
+      "to": "pn_against_all_odds_tier_2",
+      "style": "curve"
+    },
+    {
+      "id": "e102",
+      "from": "pn_against_all_odds_tier_2",
+      "to": "pn_against_all_odds_tier_3",
+      "style": "curve"
+    },
+    {
+      "id": "e103",
+      "from": "pn_against_all_odds_tier_3",
+      "to": "pn_axe_kick_r",
+      "style": "curve"
+    }
+  ],
+  "edgeSeq": 104
+}

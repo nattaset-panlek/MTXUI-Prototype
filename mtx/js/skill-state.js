@@ -7,6 +7,9 @@
   const D = window.MTX_SKILLS || { styles: {} };
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { stored = {}; }
+  // data rev per style (build-v6 styles[sid].rev): a rebuilt tree (new sheet, new spots / ids) starts that style's unlocks over
+  stored._rev = stored._rev || {};
+  Object.entries(D.styles).forEach(([sid, st]) => { if (st.rev && stored._rev[sid] !== st.rev) { delete stored[sid]; stored._rev[sid] = st.rev; } });
   const maps = {}, subs = [];
   let last = JSON.stringify(stored);
 
@@ -21,7 +24,7 @@
   }
   // persist + tell listeners, only when something changed
   function save() {
-    Object.entries(maps).forEach(([sid, m]) => {
+    Object.entries(maps).forEach(([sid, m]) => {   // (stored._rev is kept as is)
       stored[sid] = Object.fromEntries([...m].filter(([id]) => !nodesOf(sid).find(n => n.id === id)?.base));
     });
     const now = JSON.stringify(stored);

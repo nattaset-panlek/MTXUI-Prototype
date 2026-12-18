@@ -66,7 +66,7 @@
     showChk.checked = String(get("treeSilkPanel", "true")) !== "false";
     showChk.addEventListener("change", () => { put("treeSilkPanel", showChk.checked); syncVis(); });
   }
-  const isNew = () => scr.classList.contains("tree-look-new");
+  const isNew = () => scr.classList.contains("tree-look-new") || scr.classList.contains("tree-look-mix");   // panel in New and Old + Astral
   function syncVis() {
     panel.hidden = !(isNew() && scr.classList.contains("is-active") && (!showChk || showChk.checked));
   }
@@ -74,19 +74,23 @@
 
   function apply(look, quiet) {
     let ok = true;
-    if (look === "new") ok = SILK.enable(true);
+    // mix (2026-12-15, trial): Old link lines at 50 % + the ribbons at 50 % on top, yantra hidden (screens.css .tree-look-mix)
+    SILK.setPath?.(look === "mix" ? "line" : "curve");   // mix: ribbons run along the Old lines
+    if (look === "new" || look === "mix") ok = SILK.enable(true);
     else SILK.enable(false);
     const val = ok ? look : "old";
     scr.classList.toggle("tree-look-new", val === "new");
+    scr.classList.toggle("tree-look-mix", val === "mix");
+    scr.classList.toggle("tree-look-oldplus", val === "oldplus");   // Old A+: Old + flowing links (screen-skilltree flowHold / flowInLinks)
     sel.value = val;
     syncVis();
-    if (!quiet) toast(ok ? `Skill tree look: ${val === "new" ? "New (Astral Silk)" : "Old"}` : "WebGL not available: Old look");
+    if (!quiet) toast(ok ? `Skill tree look: ${{ new: "New Astral Silk", mix: "Old + Astral", oldplus: "Old A+" }[val] || "Old"}` : "WebGL not available: Old look");
     return ok;
   }
-  SILK.onFail = () => { scr.classList.remove("tree-look-new"); sel.value = "old"; put("treeLook", "old"); syncVis(); toast("Ribbon VFX stopped (WebGL): Old look"); };
+  SILK.onFail = () => { scr.classList.remove("tree-look-new", "tree-look-mix"); sel.value = "old"; put("treeLook", "old"); syncVis(); toast("Ribbon VFX stopped (WebGL): Old look"); };
   sel.addEventListener("change", () => { if (apply(sel.value)) put("treeLook", sel.value); else put("treeLook", "old"); });
 
   syncPanel();
-  apply(get("treeLook", "old") === "new" ? "new" : "old", true);
+  apply(["new", "mix", "oldplus"].includes(get("treeLook", "old")) ? get("treeLook", "old") : "old", true);
   window.MTX_SCREENS?.skilltree?.updateTree?.();   // push link states to the ribbons
 })();

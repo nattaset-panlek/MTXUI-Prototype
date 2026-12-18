@@ -333,7 +333,6 @@
     }
     // Store | Rewards | MTX Credit tabs (Figma lb-tabs 980:96425); MTX Credit has no screen yet
     // tab hub lives in screen-store.js (Store and MTX Credit are one screen)
-    document.querySelectorAll("#s-rewards [data-rw-tab]").forEach(t => t.addEventListener("click", () => window.MTX_STORE_TABS?.go(t.dataset.rwTab)));
     // Tactical style changed: other Style Level rewards (screen re-renders now if it is open, else on enter)
     document.addEventListener("mtx:style", () => {
       if (pagesStyle === styleId()) return;
@@ -349,8 +348,7 @@
   // Q / E (LT / RT): Store | Rewards | MTX Credit tabs
   function onInput(a) {
     if (a !== "lt" && a !== "rt") return false;
-    window.MTX_STORE_TABS?.step("rewards", a === "lt" ? -1 : 1);
-    return true;
+    return false;   // stand-alone screen (Ultimate Fight > Card Reward): Q / E have no tabs here
   }
 
   window.MTX_SCREENS.rewards = {

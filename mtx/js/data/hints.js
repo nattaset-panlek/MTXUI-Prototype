@@ -17,8 +17,8 @@ window.MTX_HINTS = {
   "intro":              { screen: "Intro", keys: { b: { label: "Quit", only: "introQuit" } } },
   "login.login":        { screen: "Login", state: "Login", keys: { b: { label: "Quit", only: "introQuit" }, a: "Select" } },
   "login.signup":       { screen: "Login", state: "Sign up", keys: { b: "Back", a: "Select" } },
-  "charselect.empty":   { screen: "Character Select", state: "Empty slot", keys: { b: "Back", "lt+rt": "Character" } },
-  "charselect.filled":  { screen: "Character Select", state: "Character in slot", keys: { b: "Back", x: "Remove", "lt+rt": "Character" }, note: "keyboard shows I for Remove" },
+  "charselect.empty":   { screen: "Character Select", state: "Empty slot", keys: { b: "Exit", "lt+rt": "Character" } },
+  "charselect.filled":  { screen: "Character Select", state: "Character in slot", keys: { b: "Exit", x: "Remove", "lt+rt": "Character" }, note: "keyboard shows I for Remove" },
   //#endregion
 
   //#region Main / Career
@@ -35,7 +35,7 @@ window.MTX_HINTS = {
   "mastery":            { screen: "Mastery", keys: { b: "Back", a: "Confirm", ls: "Move" } },
   "tactical":           { screen: "Tactical Style", keys: { b: "Back", a: "Choose", ls: "Move" } },
   "skilltree":          { screen: "Skill tree", keys: { b: "Back", "lt+rt": "Level", ls: "Move" } },   // no "A Details" (user 2026-12-04); A still opens the card
-  "attributes":         { screen: "Attributes", keys: { b: "Back", "dl+dr": "Adjust" } },
+  "attributes":         { screen: "Attributes", keys: { b: "Back", y: "Details", "dl+dr": "Adjust" } },
   "quests":             { screen: "Quests", keys: { b: "Back", a: "Track", ls: "Move" } },
   //#endregion
 
@@ -50,8 +50,9 @@ window.MTX_HINTS = {
   "management.socialCard": { screen: "Management", state: "Social card focused (joins the bar)", keys: { a: "View Social" } },
   "management.flip":    { screen: "Management", state: "Key under the focused card", keys: { y: "Flip" } },
   "collection":         { screen: "Collection", keys: { b: "Back", a: "Flip", y: "Compare", ls: "Move" } },
-  "collection.compare": { screen: "Collection", state: "Compare", keys: { b: "Back", a: "Flip", y: "Close" } },
-  "collection.group":   { screen: "Collection", state: "Random Event group", keys: { b: "Back", "dl+dr": "Cards" } },
+  "collection.evt":     { screen: "Collection", state: "Random Event tab", keys: { b: "Back", ls: "Move" } },   // A Open comes from the pack focus hint
+  "collection.compare": { screen: "Collection", state: "Compare", keys: { b: "Back", a: "Flip" } },
+  "collection.group":   { screen: "Collection", state: "Random Event pack", keys: { b: "Back", y: "Flip", "dl+dr": "Cards" } },
   "event.interview":    { screen: "Interview event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
   "event.random":       { screen: "Random event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
   "event.socialPost":   { screen: "Social post event", keys: { a: "Answer (Hold)" } },   // Y Details off for now (user 2026-12-03)
@@ -94,7 +95,7 @@ window.MTX_HINTS = {
   "loadout.profile.picker": { screen: "Loadout", state: "Profile slot picker", keys: { b: "Back", a: "Pick / Move", dlr: "Browse" }, note: "screen-profile-layout.js (Figma 1184:132995, Swap 1184:133924). A reads Swap on content already shown in another slot." },
   "loadout.page":       { screen: "Loadout", state: "Second page", keys: { b: "Close", a: { label: "Select", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout.js" },
   "loadout.inventory":  { screen: "Loadout", state: "Inventory", keys: { b: "Close", a: "Select", y: { label: "Info", off: true }, x: { label: "Filter", off: true }, "lb+rb": "Category", rs: { label: "Level", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout-inventory.js (Figma 787:77133 order): B Back in the detail panel, Y / X / RS not built yet (greyed), no LB RB with the mouse" },
-  "loadout.customize":  { screen: "Loadout", state: "Customize tab", keys: { b: "Close", a: "Equip", x: "Reset", menu: "Options", view: "Friends", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1296:158002): Gloves / Shorts / Prajied / Mongkol / Tattoos, RS rotate not built" },
+  "loadout.customize":  { screen: "Loadout", state: "Customize tab", keys: { b: "Close", a: "Equip", x: "Reset", menu: "Options", view: "Friends", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1296:158002): Gloves / Shorts / Prajied / Mongkol / Ankle / Hairstyle / Facial Hair / Tattoos (Hairstyle + Facial Hair moved from Customize Character 2026-12-15, Color row like the Tattoo Area row); Rotate = mouse drag / R-stick" },
   "customize.character": { screen: "Customize Character", state: "Preset / Head / Body", keys: { b: "Back", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1297:192495 ...): Z C Section works on Head, not shown; Rotate = mouse drag / R-stick / R 45 deg, hint on controller only (PC_HIDE); A Select, Q E Tab and X Reset work, not shown; no Randomize (user 2026-12-11)" },
   "loadout.grid":       { screen: "Loadout", state: "Card grid", keys: { b: "Cancel", a: "Equip", dall: "Move", "lt+rt": "Level", y: "Video", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: Perk = LT RT Level; Moves = LT RT Tier (family) + Y Video / Hide video" },
   "loadout.group":      { screen: "Loadout", state: "Group", keys: { b: "Close", a: "Open", dall: "Move", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: A Locked (off) on a locked style, Save off when nothing changed, + Style / Tab keys" },

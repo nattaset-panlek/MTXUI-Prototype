@@ -574,7 +574,7 @@
       if (reset) { imgs.forEach(i => { i.classList.remove("is-on"); i.removeAttribute("src"); }); return; }
       const h = hand[index];
       if (!h) return;
-      const url = window.MTX_EVENT_CARD.art(h.ev);
+      const url = window.MTX_EVENT_CARD.art(h.ev, h.variant);   // the shown variant's own picture
       const on = imgs.find(i => i.classList.contains("is-on"));
       if (on && on.getAttribute("src") === url) return;
       const next = imgs.find(i => i !== on);
@@ -753,7 +753,7 @@
         if (!h) { close(); return; }
         const { ev, variant: v } = h;
         const fx = [...(v?.instant || []), ...(v?.continuous || [])].map(x => x.text).join(", ");
-        host.seenEvent?.(ev.id);   // Collection, Random Event
+        host.seenEvent?.(ev.id, v?.id);   // Collection, Random Event packs (variant = the card inside the pack)
         host.nextDay(0);
         close();
         api.log(`Random event picked ${v?.id || ev.id} "${ev.name}" (${ev.type}): ${fx || "no effect"}`, "action");

@@ -37,7 +37,20 @@
   }
 
   // the card's picture (per type for now); also the Random Event page background (sim-events.js setHandArt)
-  const art = ev => `${ART}${(TYPE[ev?.type] || TYPE["Trade Off"]).pool}.webp`;
+  // own art per event (user 2026-12-17): MTX_Random_Events PNGs, label band cut off, 1536 x 768 WebP in
+  // 2026-12-18: 168 events replaced by the MTX_Event_Cards portraits (cream frame + label cut, 600 x 738 WebP q70);
+  //   the rest keep the 1536 x 768 art until their new card arrives (object-fit cover handles both).
+  // assets/img/events/random-event/art/<id>.webp; an event with several variants has one picture per variant, <id>-<n>.webp.
+  // Falls back to the type picture.
+  const OWN = "mtx/assets/img/events/random-event/art/";
+  const typeArt = ev => `${ART}${(TYPE[ev?.type] || TYPE["Trade Off"]).pool}.webp`;
+  function art(ev, v) {
+    if (!ev?.id) return typeArt(ev);
+    const list = ev.variants || [];
+    if (list.length < 2) return `${OWN}${ev.id}.webp`;
+    const i = Math.max(0, list.indexOf(v || list[0]));
+    return `${OWN}${ev.id}-${i + 1}.webp`;
+  }
 
   // ---- One card style only (user 2026-12-04): Silver Flip. Front = Figma mockups "Mockup - Random Event - Front - <Type>"
   // 1171:115356 / 115388 / 115420 / 115452 / 115484 (never expands), back = "Random Event Card Silver Foil Scratch/Back"
@@ -69,11 +82,12 @@
     return `<div class="evc evc--flip focus-ring" tabindex="0" style="--evc-acc:${t.color}" data-type="${esc(ev.type)}" data-rows="${all.length}" ${attrs}>
         <div class="evc__flipper">
           <div class="evc__face evc--silver">
-            <div class="evc__img"><img src="${art(ev)}" alt="" loading="lazy"></div>
-            <div class="evc__text"><div class="evc__titlerow"><i class="evc__type evc__lock-icon--${t.pool}" role="img" aria-label="${esc(t.chip)}"></i><b class="evc__title">${esc(ev.name)}</b></div><p class="evc__quote">${esc(quote)}</p></div>
+            <div class="evc__img"><img src="${art(ev, v)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${typeArt(ev)}'"></div>
+            <i class="evc__wm evc__lock-icon--${t.pool}" aria-hidden="true"></i>
+            <div class="evc__text"><div class="evc__titlerow"><b class="evc__title" aria-label="${esc(t.chip)}: ${esc(ev.name)}">${esc(ev.name)}</b></div><p class="evc__quote">${esc(quote)}</p></div>
             <div class="evc__sum">${sumHtml()}</div>
           </div>
-          <div class="evc__face evc__face--back evc--silver" aria-hidden="true"><div class="evc__list">${back}</div></div>
+          <div class="evc__face evc__face--back evc--silver" aria-hidden="true"><i class="evc__wm evc__lock-icon--${t.pool}" aria-hidden="true"></i><div class="evc__list">${back}</div></div>
         </div>
         <span class="mgmt-keys evc__keys" aria-hidden="true">${window.MTX_UI?.hintItems?.("management.flip") || ""}</span>
       </div>`;
@@ -89,6 +103,18 @@
   }
 
   const html = (ev, variant, attrs = "") => flipCard(ev, variant || ev.variants?.[0], attrs);
+
+  // Front title 36 px uppercase, 2 lines (Figma 1371:142883). A few names need 3 lines: those drop to 30 px (class evc__title--fit),
+  // checked when a card enters the page.
+  const fitIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { fitIO.unobserve(e.target); if (e.target.scrollHeight > e.target.clientHeight + 2) e.target.classList.add("evc__title--fit"); } });
+  function fitTitles(root) {
+    for (const t of root.querySelectorAll?.(".evc--flip .evc__face:not(.evc__face--back) .evc__title:not(.evc__title--fit)") || []) {
+      if (!t.clientHeight) { fitIO.observe(t); continue; }   // in a hidden screen: check once it shows
+      if (t.scrollHeight > t.clientHeight + 2) t.classList.add("evc__title--fit");
+    }
+  }
+  new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) fitTitles(n.matches?.(".evc--flip") ? n.parentNode || n : n); })
+    .observe(document.documentElement, { childList: true, subtree: true });
 
   // Silver Flip: a right click turns the card over too, anywhere it is shown (pick page, Collection); not in any hint (user 2026-12-04)
   document.addEventListener("contextmenu", e => {

@@ -1,0 +1,255 @@
+{
+  "_note": "Chapter bands like the old v3-export layout: gate stats on top, then columns. A name ending in * expands to its Tier 1-3 nodes. Edit x positions or column order here, then re-run the converter.",
+  "rowGap": 120,
+  "gateGap": 140,
+  "chapterGap": 160,
+  "chapters": [
+    {
+      "gates": [
+        [
+          0,
+          "Bata Loob Pak Tier 1"
+        ]
+      ]
+    },
+    {
+      "gates": [
+        [
+          -200,
+          "Block Strength"
+        ],
+        [
+          200,
+          "Max Stamina"
+        ]
+      ],
+      "columns": [
+        [
+          -375,
+          [
+            "Critical Damage",
+            "Stamina Regeneration",
+            "Naka Bid Hang Tier 1"
+          ]
+        ],
+        [
+          -125,
+          [
+            "Finesse Counter*"
+          ]
+        ],
+        [
+          125,
+          [
+            "Restorative Breath*"
+          ]
+        ],
+        [
+          375,
+          [
+            "Damage Reduction",
+            "Knee Leg Catch",
+            "Salab Fan Pla Tier 1"
+          ]
+        ]
+      ]
+    },
+    {
+      "gates": [
+        [
+          -200,
+          "Combo Timer Duration"
+        ],
+        [
+          200,
+          "Hop Stamina Efficiency"
+        ]
+      ],
+      "columns": [
+        [
+          -375,
+          [
+            "Punch Power",
+            "Amped Straight Punch",
+            "Naka Bid Hang Tier 2"
+          ]
+        ],
+        [
+          -125,
+          [
+            "Triple Rhythm Press*"
+          ]
+        ],
+        [
+          125,
+          [
+            "Fluid Evasion*"
+          ]
+        ],
+        [
+          375,
+          [
+            "Elbow Power",
+            "Spin Elbow R",
+            "Pak Look Toi Tier 1"
+          ]
+        ]
+      ]
+    },
+    {
+      "gates": [
+        [
+          -200,
+          "Kick Power"
+        ],
+        [
+          200,
+          "Elbow Leg Catch"
+        ]
+      ],
+      "columns": [
+        [
+          -375,
+          [
+            "Tiger Trap*",
+            "Question Mark Kick R"
+          ]
+        ],
+        [
+          -125,
+          [
+            "Relentless Assault*",
+            "Salab Fan Pla Tier 2"
+          ]
+        ],
+        [
+          125,
+          [
+            "Counter-Catch Pivot*",
+            "Spin Punch R"
+          ]
+        ],
+        [
+          375,
+          [
+            "Lingering Elbow*",
+            "Pak Look Toi Tier 2"
+          ]
+        ]
+      ]
+    },
+    {
+      "gates": [
+        [
+          -250,
+          "Critical Rate"
+        ],
+        [
+          0,
+          "Amped Body Kick"
+        ],
+        [
+          250,
+          "Knee Power"
+        ]
+      ],
+      "columns": [
+        [
+          -500,
+          [
+            "Vital Strike*",
+            "Naka Bid Hang Tier 3"
+          ]
+        ],
+        [
+          -250,
+          [
+            "Three-Step Pacing*",
+            "Superman Punch"
+          ]
+        ],
+        [
+          0,
+          [
+            "Indrajit Phlaeng Sorn*",
+            "Salab Fan Pla Tier 3"
+          ]
+        ],
+        [
+          250,
+          [
+            "Knee Storm*"
+          ]
+        ],
+        [
+          500,
+          [
+            "Never Back Down*"
+          ]
+        ]
+      ],
+      "finals": [
+        [
+          375,
+          "Flying Knee L"
+        ]
+      ]
+    },
+    {
+      "columns": [
+        [
+          -500,
+          [
+            "Steadfast Focus*"
+          ]
+        ],
+        [
+          -250,
+          [
+            "Alternating Breaker*"
+          ]
+        ],
+        [
+          0,
+          [
+            "Warcry*"
+          ]
+        ],
+        [
+          250,
+          [
+            "Flawless Execution*"
+          ]
+        ],
+        [
+          500,
+          [
+            "Against All Odds*"
+          ]
+        ]
+      ],
+      "finals": [
+        [
+          -375,
+          "Tornado Kick"
+        ],
+        [
+          125,
+          "Pak Look Toi Tier 3"
+        ],
+        [
+          375,
+          "Axe Kick R"
+        ]
+      ]
+    }
+  ],
+  "xOverrides": {
+    "_note": "x set by hand in the editor (user, 2026-12-15)",
+    "Naka Bid Hang Tier 3": -360,
+    "Superman Punch": -140,
+    "Salab Fan Pla Tier 3": 140,
+    "Flying Knee L": 360,
+    "Pak Look Toi Tier 3": 120
+  }
+}

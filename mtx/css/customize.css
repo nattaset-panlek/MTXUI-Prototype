@@ -191,3 +191,6 @@
 .cz-slot.is-selected .cz-slot__txt, .cz-slot.is-focused .cz-slot__txt { color: #f6f1eb }
 /* empty slots fill the cosmetic grid: plain dark slot, not faded out */
 .cz-cell.is-empty { opacity: 1; background: #16181f; box-shadow: inset 0 0 0 1px #2c2f38 }
+/* cosmetic item with no art yet (Facial Hair): its name centred over the card art (user 2026-12-15) */
+.cz-cell__txt { position: absolute; left: 0; right: 0; top: 0; height: 113px; display: grid; place-items: center; font: 600 16px/1 var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb; pointer-events: none }
+.cz-cell:has(.is-focused) .cz-cell__txt, .cz-cell.is-eq .cz-cell__txt { color: #f6f1eb }

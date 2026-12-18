@@ -11,6 +11,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const stage = $("#stage");
+  // the stage never scrolls (overflow hidden, but focus() / scrollIntoView still move it when another screen is taller than 1080):
+  // a moved stage pushed the open screen and its overlays off centre, e.g. the Collection pack view (user 2026-12-17)
+  stage?.addEventListener("scroll", () => { if (stage.scrollTop || stage.scrollLeft) { stage.scrollTop = 0; stage.scrollLeft = 0; } });
   const bind = (name, scope = document) => $(`[data-bind="${name}"]`, scope);
   const store = {
     get(k, d) { try { return localStorage.getItem("mtx." + k) ?? d; } catch (e) { return d; } },
@@ -47,6 +50,9 @@
   const GLYPHS = {
     xbox: { a: "A", b: "B", x: "X", y: "Y", ls: "LS", rs: "RS", lb: "LB", rb: "RB", lt: "LB", rt: "RB", zl: "LT", zr: "RT", menu: "Menu", dl: "Left", dr: "Right", du: "Up", dd: "Down", dud: "Up / Down", dlr: "Left / Right", dall: "D-pad" },
     ps:   { a: "✕", b: "○", x: "□", y: "△", ls: "L", rs: "R", lb: "L1", rb: "R1", lt: "L1", rt: "R1", zl: "L2", zr: "R2", menu: "Options", dl: "Left", dr: "Right", du: "Up", dd: "Down", dud: "Up / Down", dlr: "Left / Right", dall: "D-pad", view: "Share" },
+    // unknown pads (pad-learn.js, Dev > Input > Unknown pad): Switch letters by role (Confirm A, Back B, left Y, top X) | generic neutral names
+    switch:  { a: "A", b: "B", x: "Y", y: "X", ls: "L", rs: "R", lb: "L", rb: "R", lt: "L", rt: "R", zl: "ZL", zr: "ZR", menu: "+", view: "−", dl: "Left", dr: "Right", du: "Up", dd: "Down", dud: "Up / Down", dlr: "Left / Right", dall: "D-pad" },
+    generic: { a: "A", b: "B", x: "X", y: "Y", ls: "LS", rs: "RS", lb: "L1", rb: "R1", lt: "L1", rt: "R1", zl: "L2", zr: "R2", menu: "Start", view: "Select", dl: "Left", dr: "Right", du: "Up", dd: "Down", dud: "Up / Down", dlr: "Left / Right", dall: "D-pad" },
     kb:   { a: "Space", b: "Esc", x: "X", y: "Y", ls: "WASD", rs: "R", lb: "Q", rb: "E", lt: "Q", rt: "E", zl: "Z", zr: "C", menu: "Tab", dl: "A", dr: "D", du: "W", dd: "S", dud: "W/S", dlr: "A/D", dall: "WASD", view: "F" },
   };
   // PlayStation glyphs come in two icon sets (assets/img/pad/ps5 | ps4); body[data-pad] picks one
@@ -110,7 +116,12 @@
     while (logList.children.length > 200) logList.lastChild.remove();
     logCount.textContent = ++logN;
   }
-  const toast = m => log(m, "result");
+  // toast(): log + the Mini toast on stage (components/toast.js). Invalid actions get the warning icon.
+  const INVALID = /^(no |not |locked|can't|cannot|unknown|select at least|fullscreen isn't)/i;
+  const toastText = m => (/no skill points/i.test(m) ? "Not enough Skill Points" : m);
+  // "Hold <key> to ..." hints (Skill tree unlock, holdHint) stay in the log only: the hint bar already shows them (user 2026-12-16)
+  const LOG_ONLY = /^hold /i;
+  const toast = m => { log(m, "result"); if (LOG_ONLY.test(String(m))) return; window.MTX_TOAST?.mini(toastText(String(m)), { icon: INVALID.test(String(m)) ? "warn" : "none" }); };
 
   /* ---------------------------------------------------------------- stage fit + ratio */
   const RATIOS = { "16:9": 1920, "21:9": 2520 };
@@ -171,7 +182,6 @@
   //#endregion
 
   function show(key, push = true, viaWipe = false) {
-    if (key === "rewards" && window.MTX_STORE_TABS) { window.MTX_STORE_TABS.pend("rewards"); key = "store"; }   // Rewards is a tab of the one Store
     if (push && key === "main" && cur !== "main" && findLeaveGuard(() => show(key, push), true)) return;
     // video screen transitions (components/screen-wipe.js, e.g. Main <-> Ultimate Fight): the change runs under the video full cover
     if (!viaWipe && window.MTX_UI?.wipe?.route(cur, key, () => show(key, push, true), screens[key])) return;
@@ -651,6 +661,14 @@
   const prev = {}, held = {};
   function activePad() { const ps = navigator.getGamepads ? navigator.getGamepads() : []; return padIndex != null ? ps[padIndex] : null; }
   function detect(gp) {
+    // non-standard pad (R36H and other generic HID pads): its learned map + the glyph set picked for it (pad-learn.js)
+    if (window.MTX_PADMAP?.unknown(gp)) {
+      padType = window.MTX_PADMAP.glyphs(gp.id); if (padType === "ps") psModel = "ps5";
+      const c = $("#padChip"); c.classList.add("on");
+      c.textContent = window.MTX_PADMAP.learned(gp.id) ? "Unknown pad (learned)" : "Unknown pad";
+      if (!window.MTX_PADMAP.learned(gp.id)) toast("Unknown controller: learn its buttons in Dev > System > Input");
+      setDevice(padType === "ps" ? psModel : padType); wake(); return;
+    }
     padType = /054c|dualsense|dualshock|playstation|wireless controller/i.test(gp.id) ? "ps" : "xbox";
     // DualSense (PS5) reports product 0ce6 / 0df2 (Edge); everything else from Sony is treated as a DualShock 4
     if (padType === "ps") psModel = /0ce6|0df2|dualsense/i.test(gp.id) ? "ps5" : "ps4";
@@ -659,6 +677,7 @@
     setDevice(padType === "ps" ? psModel : padType); wake();
   }
   addEventListener("gamepadconnected", e => { padIndex = e.gamepad.index; detect(e.gamepad); });
+  window.MTX_PADMAP_onChange = () => { const gp = activePad(); if (gp) detect(gp); };   // pad learned / glyphs picked in Dev
   addEventListener("gamepaddisconnected", e => {
     if (e.gamepad.index !== padIndex) return;
     padIndex = null; const c = $("#padChip"); c.classList.remove("on"); c.textContent = "Controller disconnected"; wake();
@@ -779,8 +798,8 @@
   function loop(now) {
     const ps = navigator.getGamepads ? navigator.getGamepads() : [];
     if (padIndex == null) for (const gp of ps) if (gp && gp.buttons.some(b => b.pressed)) { padIndex = gp.index; detect(gp); break; }
-    const gp = activePad();
-    if (gp && !window.MTX_COMMENTS?.locked?.()) {   // Dev comments: Comment mode locks the prototype (dev-comments.js)
+    const raw = activePad(), gp = window.MTX_PADMAP ? window.MTX_PADMAP.wrap(raw) : raw;   // unknown pad: learned map -> standard layout
+    if (gp && !window.MTX_COMMENTS?.locked?.() && !window.MTX_PADMAP?.learning?.()) {   // Learn mode owns the pad   // Dev comments: Comment mode locks the prototype (dev-comments.js)
       // one button's error must not stop the loop, or the pad stays dead until a reload
       const safePress = (key, down, action, label) => {
         try { press(key, down, action, label, now); }

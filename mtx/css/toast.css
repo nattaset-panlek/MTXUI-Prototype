@@ -1,0 +1,66 @@
+/* Toast component (Figma "Toast - Event Alert Cards 2026-12-15" 1359:114699).
+   Cards 710 x 135: Reward Mail 1358:114586, Friend Invite 1359:114606, Item Received 1359:114672.
+   Mini 1359:114698: 52 high, icon + one line, width hugs the text.
+   Lanes: cards top right under the HUD, mini bottom centre above the hint bar. */
+.mtx-toasts { position: absolute; inset: 0; pointer-events: none; z-index: 10000 } /* top of the prototype UI (layout marquee is 9999) */
+.mtx-toasts__lane { position: absolute; display: flex; flex-direction: column; gap: 12px }
+.mtx-toasts__lane--card { right: 61px; top: 48px; align-items: flex-end }
+.mtx-toasts__lane--mini { left: 0; right: 0; bottom: 120px; align-items: center }
+
+.mtx-toast { position: relative; overflow: hidden; background: #0b1018; color: #fff7e1; font-family: var(--font-ui) }
+
+/* In / out transition (user 2026-12-17, replaces the old cream-bar transition). No transition unless the lane or root has .is-anim
+   (mini lane always; cards with Dev > Transitions > Toast transition).
+   In: punch in, .26 s: mini rises 14 px from 94 %, overshoots 2 px / 102 %, settles; cards come 28 px from the right.
+   Out: .18 s, short drop / push and fade. */
+.mtx-toast-wrap { position: relative }
+.mtx-toast-wrap:not(.is-in) > .mtx-toast { visibility: hidden }
+.is-anim .mtx-toast-wrap > .mtx-toast { visibility: visible; opacity: 0 }
+.is-anim .mtx-toast-wrap.is-in > .mtx-toast { animation: toast-in-mini .26s cubic-bezier(.2, .9, .3, 1) both }
+.is-anim .mtx-toast-wrap--card.is-in > .mtx-toast { animation-name: toast-in-card }
+.is-anim .mtx-toast-wrap.is-out > .mtx-toast { animation: toast-out-mini .18s cubic-bezier(.5, 0, .9, .4) both }
+.is-anim .mtx-toast-wrap--card.is-out > .mtx-toast { animation-name: toast-out-card }
+.mtx-toast-wrap.is-out:not(.is-anim .mtx-toast-wrap) > .mtx-toast { visibility: hidden }
+@keyframes toast-in-mini { 0% { opacity: 0; transform: translateY(14px) scale(.94) } 60% { opacity: 1; transform: translateY(-2px) scale(1.02) } 100% { opacity: 1; transform: none } }
+@keyframes toast-out-mini { from { opacity: 1; transform: none } to { opacity: 0; transform: translateY(8px) scale(.97) } }
+@keyframes toast-in-card { 0% { opacity: 0; transform: translateX(28px) scale(.97) } 60% { opacity: 1; transform: translateX(-3px) scale(1.01) } 100% { opacity: 1; transform: none } }
+@keyframes toast-out-card { from { opacity: 1; transform: none } to { opacity: 0; transform: translateX(16px) } }
+/* grunge texture: 710 x 326.1 from the top, 10 percent (Figma "grunge texture"); dark scratch = Figma bg #0e121a after the texture */
+.mtx-toast__tex { position: absolute; left: 0; top: 0; width: 100%; height: 326px; border-radius: 3px;
+  background: var(--tex-scratch, url(../assets/img/tex-scratch.webp)) center / cover; opacity: .1 }
+
+/* ---------- card ---------- */
+.mtx-toast--card { width: 710px; height: 135px }
+.mtx-toast__orn { position: absolute; right: 0; top: 0; width: 256px; height: 135px;
+  background: url(../assets/img/toast-ornament.svg) 0 0 / 256px 135px no-repeat; opacity: .05; mix-blend-mode: lighten }   /* Figma export: 0.05 effective */
+.mtx-toast__title { position: absolute; left: 21px; top: 17px; width: 444px; font: 700 19px/24px var(--font-ui); letter-spacing: .4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mtx-toast__text { position: absolute; left: 21px; top: 44px; width: 444px; max-height: 54px; overflow: hidden;
+  font: 600 13px/18px var(--font-ui); letter-spacing: .5px; color: #8a8d99; text-transform: uppercase }
+.mtx-toast__status { position: absolute; left: 21px; top: 103px; width: 444px; font: 600 13px/18px var(--font-ui); letter-spacing: .5px;
+  text-transform: uppercase; white-space: pre }
+/* Item Received: gold title, 4 px higher (Figma y 13 / 42) */
+.mtx-toast--item .mtx-toast__title { top: 13px; background: linear-gradient(95deg, #f2df57, #f3ad3b 50%, #f2df57);
+  -webkit-background-clip: text; background-clip: text; color: transparent }
+.mtx-toast--item .mtx-toast__text { top: 42px }
+/* Friend Invite keys: hint-bar at 470, 99 (225 x 27, gap 41) */
+.mtx-toast__keys { position: absolute; left: 470px; top: 99px; height: 27px; display: flex; align-items: center; gap: 41px }
+
+/* ---------- mini (invalid action) ---------- */
+.mtx-toast--mini { height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 24px 0 20px }
+.mtx-toast--mini .mtx-toast__tex { height: 100% }
+.mtx-toast__icon { position: relative; flex: 0 0 24px; width: 24px; height: 24px }
+.mtx-toast__msg { position: relative; font: 700 19px/1 var(--font-ui); letter-spacing: .4px; text-transform: uppercase; white-space: nowrap;
+  text-box: trim-both cap alphabetic }
+
+@media (prefers-reduced-motion: reduce) {   /* fade only */
+  .is-anim .mtx-toast-wrap > .mtx-toast, .is-anim .mtx-toast-wrap.is-in > .mtx-toast, .is-anim .mtx-toast-wrap.is-out > .mtx-toast { animation: none; transform: none; transition: opacity .15s linear }
+  .is-anim .mtx-toast-wrap.is-in:not(.is-out) > .mtx-toast { opacity: 1 }
+}
+
+/* Dev: "Toast" menu in the top tools bar (#tools .row), next to Now Playing */
+.toast-dev { position: relative; display: inline-flex }
+.toast-dev__menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 50; display: flex; flex-direction: column; gap: 4px; min-width: 150px;
+  padding: 6px; background: rgb(20 20 20 / .95); border: 1px solid #3a3a3a; border-radius: 8px }
+.toast-dev__menu[hidden] { display: none }
+.toast-dev__menu .chip { text-align: left }

@@ -44,7 +44,6 @@
   // The one Store: three groups, one per tab (user 2026-11-26)
   const STORE = {
     store: SECTIONS,
-    get rewards() { return rewardSections(); },
     points: POINTS
   };
   const firstOf = m => m === "points" ? "pts_champion"   // Figma 1198:170925: focus on the bundle
@@ -251,7 +250,7 @@
   }
 
   // ---- tabs: Store | Rewards | MTX Credit (Figma lb-tabs). Store and MTX Credit are this screen in two modes. ----
-  const TABS = ["store", "rewards", "points"];
+  const TABS = ["store", "points"];   // Rewards moved to Ultimate Fight > Card Reward (screen-rewards.js), user 2026-12-16
   const tabIsLocked = tab => tab === "rewards" && (window.MTX_NAV_LOCK?.skip() ?? true);
 
   function syncTabLocks() {

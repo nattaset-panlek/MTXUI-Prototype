@@ -142,9 +142,9 @@
 
   function onBack() {
     window.MTX_UI.dialog.open({
-      title: "Leave Character Select?",
+      title: "Exit Character Select?",
       body: "You will go back to the Login screen.",
-      primary: "Leave",
+      primary: "Exit",
       secondary: "Cancel",
       onPrimary: () => window.MTX_LOGOUT?.(),
     });

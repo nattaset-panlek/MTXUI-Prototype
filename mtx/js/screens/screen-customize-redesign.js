@@ -92,27 +92,7 @@
       slots("brow", "Eyebrows", "brow", Array.from({ length: 4 }, (_, i) => ({ name: `Eyebrows ${i + 1}`, art: `eyebrow-${i + 1}`, wide: 1 })),
         { of: "Style", desc: "Eyebrow shape. Uses the hair color.", def: 0 })
     ] },
-    hair: { tab: 1, sub: 3, zoom: "hair", blocks: [
-      { t: "label", text: "Hairstyle" },
-      slots("hair", "Hairstyle", "hair", Array.from({ length: 8 }, (_, i) => ({ name: `Hairstyle ${i + 1}`, art: `hair-${i + 1}` })),
-        { of: "Style", desc: "Hair color applies to every style.", def: 3 }),
-      { t: "link", key: "hairColor", target: "hairColor", colorList: HAIR_COLORS, label: "Hair Color", desc: "Applies to the hair and the eyebrows. Press A to pick a color." },
-      // Facial Hair = slots like the other parts (user 2026-12-11); no art in the file yet: the slot shows the name
-      { t: "label", text: "Facial Hair" },
-      slots("facial", "Facial Hair", "hair", ["None", "Stubble", "Goatee", "Moustache"].map(n => ({ name: n, text: n })),
-        { of: "Style", desc: "Beard or moustache. None keeps the face clean.", def: 0 }),
-      { t: "link", key: "facialColor", target: "facialColor", colorList: HAIR_COLORS, label: "Facial Hair Color", desc: "Color of the facial hair. Pick a facial hair first.", off: s => !s.facial }
-    ] },
-    hairColor: { tab: 1, sub: 3, zoom: "hair", back: "hair", backKey: "hairColor", blocks: [
-      { t: "label", text: "Hair color" },
-      slots("hairColor", "Hair color", "skin", HAIR_COLORS.map(c => ({ name: c.name, color: c.hex })),
-        { of: "Color", desc: "Applies to the hair and the eyebrows.", def: 0 })
-    ] },
-    facialColor: { tab: 1, sub: 3, zoom: "hair", back: "hair", backKey: "facialColor", blocks: [
-      { t: "label", text: "Facial hair color" },
-      slots("facialColor", "Facial hair color", "skin", HAIR_COLORS.map(c => ({ name: c.name, color: c.hex })),
-        { of: "Color", desc: "Color of the facial hair.", def: 0 })
-    ] },
+    // Hair (Hairstyle, Facial Hair and their colors) moved to Profile - Customize (user 2026-12-15): changed any time, no ticket
     body: { tab: 2, label: "Body type", blocks: [
       { t: "label", text: "Body type" },
       slots("bodyType", "Body type", "body", Array.from({ length: 4 }, (_, i) => ({ name: `Body type ${i + 1}`, art: `body-${i + 1}` })),
@@ -122,7 +102,7 @@
     ] }
   };
   const TABS = ["Preset", "Head", "Body"];
-  const HEAD_SUBS = [["skin", "Skin", "sub-skin"], ["face", "Head & Face", "sub-face"], ["eyes", "Eyes", "sub-eyes"], ["hair", "Hair", "sub-hair"]];
+  const HEAD_SUBS = [["skin", "Skin", "sub-skin"], ["face", "Head & Face", "sub-face"], ["eyes", "Eyes", "sub-eyes"]];
   const TAB_PAGE = ["preset", "skin", "body"];
 
   // Profile - Customize (cosmetics). Gloves = Figma 1296:158002 names / rarities / art; the others have no art in Figma yet.
@@ -139,8 +119,13 @@
     { id: "mongkol", label: "Mongkol", items: noArt("Mongkol"), eq: 0 },
     // Ankle (user 2026-12-11): items worn around the foot (ankle wraps, anklets); no art yet
     { id: "ankle", label: "Ankle", items: noArt("Ankle"), eq: 0 },
+    // Hairstyle / Facial Hair (moved from Customize Character, user 2026-12-15): same grid, a Color row on top (zones row, label "Color")
+    { id: "hair", label: "Hairstyle", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), zoom: "hair",
+      items: Array.from({ length: 8 }, (_, i) => ({ id: `cz_hair_${i}`, name: `Hairstyle ${i + 1}`, rarity: "normal", img: `customize/hair-${i + 1}`, desc: "Hairstyle. The color applies to the hair and the eyebrows." })), eq: 3 },
+    { id: "facial", label: "Facial Hair", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), zoom: "head",
+      items: ["None", "Stubble", "Goatee", "Moustache"].map((n, i) => ({ id: `cz_facial_${i}`, name: n, text: n, rarity: "normal", img: "", desc: i ? "Facial hair. Uses the color above." : "No facial hair. The face stays clean." })), eq: 0 },
     // Tattoos: placed by Area (user 2026-12-11, was "Zone"). No locked slots anywhere: only owned items, the rest of the grid is empty slots
-    { id: "tattoos", label: "Tattoos", zones: ["Chest", "Back", "Arm left", "Arm right"],
+    { id: "tattoos", label: "Tattoos", zoneLabel: "Area", zones: ["Chest", "Back", "Arm left", "Arm right"],
       items: [{ id: "cz_tattoo_skull", name: "Skull", rarity: "normal", img: "customize/tattoo-skull", desc: "Chest area. One tattoo per area." }], eq: 0 }
   ];
   //#endregion
@@ -562,7 +547,7 @@
   // Transitions (2026-12-11, house enter = loadout.css tl-enter-g / tl-enter-up): page enter rides .tl-anim-x; the rest is derived
   // from what changed since the last render (P.last), so a render plays each one once and a plain re-render plays nothing.
   // Mouse hover patches classes in place (hoverPatch), it never re-renders, so it cannot cut an enter animation.
-  const P = { cat: 0, zone: "grid", cell: 0, hov: -1, scroll: 0, eq: KIT.map(k => k.eq), zoneV: 0, bound: false, last: null, deny: -1, zStep: 0 };
+  const P = { cat: 0, zone: "grid", cell: 0, hov: -1, scroll: 0, eq: KIT.map(k => k.eq), zv: KIT.map(() => 0), bound: false, last: null, deny: -1, zStep: 0 };
   const K = () => KIT[P.cat];
   const pShown = ctx => ctx.mouse && P.hov >= 0 ? P.hov : P.cell;
   function kitDetail(sh, cls) {
@@ -606,10 +591,10 @@
     let cells = "";
     for (let i = 0; i < n; i++) {
       const it = k.items[i], cls = (i === eq ? " is-eq" : "") + (eqNew && i === eq ? " is-equip" : "") + (i === deny ? " is-deny" : "");
-      cells += it ? `<span class="cz-cell${cls}" style="--r:${Math.min(4, Math.floor(i / 4))}" data-czk-cell="${i}">${kitCard(it, i === ring ? "is-focused" + (ringIn ? " cz-ring-in" : "") : "")}${i === eq ? CHECK : ""}</span>` : `<span class="cz-cell is-empty" style="--r:${Math.min(4, Math.floor(i / 4))}" aria-hidden="true"></span>`;
+      cells += it ? `<span class="cz-cell${cls}" style="--r:${Math.min(4, Math.floor(i / 4))}" data-czk-cell="${i}">${kitCard(it, i === ring ? "is-focused" + (ringIn ? " cz-ring-in" : "") : "")}${it.text ? `<span class="cz-cell__txt">${esc(it.text)}</span>` : ""}${i === eq ? CHECK : ""}</span>` : `<span class="cz-cell is-empty" style="--r:${Math.min(4, Math.floor(i / 4))}" aria-hidden="true"></span>`;
     }
     const zv = zStep ? ` class="cz-optv" style="--d:${zStep}"` : "";
-    const zoneRow = k.zones ? `<div class="cz-row cz-row--opt${P.zone === "zone" ? " is-focused" : ""}" style="top:266px" data-czk-zone role="option" aria-label="Area"><span class="cz-row__label">Area</span><span class="cz-row__opt"><i class="cz-chev cz-chev--l" data-czk-zstep="-1"></i><b${zv}>${esc(k.zones[P.zoneV])}</b><i class="cz-chev cz-chev--r" data-czk-zstep="1"></i></span></div>` : "";
+    const zoneRow = k.zones ? `<div class="cz-row cz-row--opt${P.zone === "zone" ? " is-focused" : ""}" style="top:266px" data-czk-zone role="option" aria-label="${esc(k.zoneLabel)}"><span class="cz-row__label">${esc(k.zoneLabel)}</span><span class="cz-row__opt"><i class="cz-chev cz-chev--l" data-czk-zstep="-1"></i><b${zv}>${esc(k.zones[P.zv[P.cat]])}</b><i class="cz-chev cz-chev--r" data-czk-zstep="1"></i></span></div>` : "";
     const detail = kitDetail(sh, dCls);
     // camera (user 2026-12-11): only Tattoos zooms, to the picked zone; render with the last zoom, after() moves it (transition)
     return `<section class="cz cz--tab" data-zoom="${P.lastZoom || "full"}"${anim ? ` data-anim="${anim}"` : ""}>
@@ -631,9 +616,9 @@
     const k = K(), N = k.items.length;
     if (a === "lb" || a === "rb") { setCat(P.cat + (a === "lb" ? -1 : 1)); ctx.rumble?.(30, .15); return true; }
     if (a === "rs" || a === "y") return true;   // Y does nothing here (no Randomize); swallowed so the Profile overlay does not act on it
-    if (a === "x") { P.eq[P.cat] = KIT[P.cat].eq; if (k.zones) P.zoneV = 0; ctx.rumble?.(30, .15); return true; }
+    if (a === "x") { P.eq[P.cat] = KIT[P.cat].eq; if (k.zones) P.zv[P.cat] = 0; ctx.rumble?.(30, .15); return true; }
     if (P.zone === "zone") {
-      if (a === "left" || a === "right") { P.zStep = a === "left" ? -1 : 1; P.zoneV = (P.zoneV + P.zStep + k.zones.length) % k.zones.length; return true; }
+      if (a === "left" || a === "right") { P.zStep = a === "left" ? -1 : 1; P.zv[P.cat] = (P.zv[P.cat] + P.zStep + k.zones.length) % k.zones.length; return true; }
       if (a === "down") { P.zone = "grid"; P.cell = Math.max(P.cell, 0); return true; }
       if (a === "up" || a === "a") return true;
       return false;
@@ -651,14 +636,14 @@
     const c = e.target.closest("[data-czk-cat]");
     if (c) { setCat(+c.dataset.czkCat); return true; }
     const zs = e.target.closest("[data-czk-zstep]");
-    if (zs) { const k = K(); P.zone = "zone"; P.zStep = +zs.dataset.czkZstep; P.zoneV = (P.zoneV + P.zStep + k.zones.length) % k.zones.length; return true; }
+    if (zs) { const k = K(); P.zone = "zone"; P.zStep = +zs.dataset.czkZstep; P.zv[P.cat] = (P.zv[P.cat] + P.zStep + k.zones.length) % k.zones.length; return true; }
     if (e.target.closest("[data-czk-zone]")) { P.zone = "zone"; return true; }
     const g = e.target.closest("[data-czk-cell]");
     if (g) { e.preventDefault(); P.cell = +g.dataset.czkCell; P.hov = P.cell; P.zone = "grid"; tabHandle("a", ctx); return true; }
     return !!e.target.closest(".cz--tab");
   }
   const TAT_ZOOM = ["chest", "chest", "armL", "armR"];   // Chest, Back (front view: chest), Arm left, Arm right
-  const tabZoom = () => K().zones ? TAT_ZOOM[P.zoneV] : "full";
+  const tabZoom = () => K().id === "tattoos" ? TAT_ZOOM[P.zv[P.cat]] : K().zoom || "full";   // Tattoos by area, Hairstyle = hair, Facial Hair = head
   function tabAfter(view, ctx) {
     const sec = view.querySelector(".cz--tab"), z = tabZoom();
     if (sec && sec.dataset.zoom !== z) { void sec.offsetWidth; sec.dataset.zoom = z; }
@@ -687,7 +672,7 @@
     openCharacter, close: () => open && closeCharacter(false), isOpen: () => open, pad: (k, a) => open && charPad(k, a), handle: a => open && charHandle(a),
     state: () => ({ page: st.page, line: st.line, col: st.col, v: { ...st.v } }),
     tab: { html: tabHtml, hints: tabHints, handle: tabHandle, click: tabClick, after: tabAfter, wake: tabWake,
-      state: () => ({ cat: KIT[P.cat].id, zone: P.zone, cell: P.cell, eq: P.eq.slice(), zoneV: P.zoneV }),
+      state: () => ({ cat: KIT[P.cat].id, zone: P.zone, cell: P.cell, eq: P.eq.slice(), zoneV: P.zv[P.cat] }),
       set: o => { if (o?.cat != null) setCat(typeof o.cat === "number" ? o.cat : KIT.findIndex(k => k.id === o.cat)); } }
   };
 })();

@@ -13,9 +13,9 @@ Each Decisive / Special / Signature / Perk node of `styles.<styleId>.nodes` carr
 |---|---|
 | `id` | node id (slot key); `family` (decisive tiers) and `name` also resolve |
 | `frameType` | `decisive` \| `special` \| `signature` \| `perk` = the frame |
-| `icon` | art path (svg / png / webp). None = mock figure (moves) or mock perk figure |
-| `icons` | perk only, optional: `[lv1, lv2, lv3]` art per level (`mtx/assets/img/perk/<id>-lvN.webp`) |
-Build sources: PN_DECISIVE (family art), GRANTED, PN_SPECIAL_ART, PERK_ART (pn_trip, pn_cc, pn_flaw); other perks get `loadout/pf2-icon-N.svg` by perk order (tree order, same on every screen).
+| `icon` | path of the skill's own 256 PNG, `mtx/assets/img/skills/<Style>/<Type>/<id>.png`. None = missing-art placeholder |
+| `icons` | perk only: `[lv1, lv2, lv3]` = `<Type>/<perk id>-lv1.png`, `-lv2.png`, `-lv3.png` |
+Build sources: PN_DECISIVE (family art), GRANTED and PN_SPECIAL_ART map nodes to icon ids. Without a map, a node uses `<Type>/<node id>.png` when that file exists. Perks use `<perk id>-lv1..3.png`. Nodes with no file get no icon and show the placeholder.
 
 ### Props
 `slot({ styleId, id | node, frameType (fallback when the id is not in the data), tier 1-3, artTier, state filled | empty | locked, size, equip, equipLabel, cls, style, attrs, selected })`.
@@ -26,26 +26,40 @@ Build sources: PN_DECISIVE (family art), GRANTED, PN_SPECIAL_ART, PERK_ART (pn_t
 |---|---|---|---|---|---|
 | decisive | mv (Base + Ring + shade + Mask Clip art) | - | #FF4060 | #FF4060 | 1329:151736-151754 |
 | special | mv | - | #C3FD0B | #C7F029 | 1343:109245 |
-| signature | mv | - | #9AA0AB | #4DA3FF | Move Slot swatch 1174:121405 (no Signature 144 icon frame in Figma yet) |
+| signature | mv | - | #9AA0AB | #4DA3FF | Move Slot swatch 1174:121405; 144 icon frames: group 1380:143606 "Signature Move Icons - Phranakhon" (2026-12-16, two fighters) |
+| attribute | mv, drawn at scale .8 | - | #3FD28B | #3FD28B | Skill Tree Attribute green (`.tnode--stat` glow). Added 2026-12-15; no Attribute frame in Figma yet. Art drawn full-frame (144 space) under the open-top Mask Clip like other moves (user 2026-12-15, Figma reference 1329:151635); each icon size and place comes from the Figma Attribute Slot (SVG source = 144 viewBox). Focus ring k x .8. Has the Mask group shade like other moves (user 2026-12-15; `shade: false` / `#sf-mv-flat` stays available but unused). Figma reference slots: group 1355:114475 (Base, Ring, Shade, Mask Clip > Mask group > Clip Shape + Icon). Used by owned Attribute nodes in Skill Tree and the Node Detail panel (node-detail.js SF_KINDS) (stat -> attribute in MV_TYPE). Icons: `<Style>/Attribute/<node id>.png`. Phranakhon has 9 (from Figma group 1355:114370, SVG sources in `mtx/assets/svg/skill/phranakhon/attribute/<node id>.svg`, square-fitted); Punch, Kick and Elbow Power have none yet (placeholder). Prompts: docs/ATTRIBUTE-ICON-PROMPTS.md |
 | perk | perk (Base 128 + tier frame + icon 116 at 6,6) | tier 1 Bronze / 2 Silver / 3 Gold (`perk-t1..3.svg`), empty `perk-t0` + plus, locked = Lv 2 frame at .4 | gradients per tier | - | Perk Icons 1333:108989, Perk Frame 1007:83007 |
 
 ### Sizes per screen (one size for every type)
 Skill Tree 92 (focus ring 92 x k), Node Detail 200, Loadout hub 135.4 (188 in the .72 cluster), Loadout grid 78.7, Equip 150, Customize preset 72 / grid 104 / panel 150 (legacy overlay, now opened as Loadout), Lobby Player Detail 52, Match Detail 32.
 Focus ring: `focus(type, tier)` -> `--fm` mask + `--fk` (moves mv-base.svg 1.0582, perk perk-base.svg 1.0582, perk Lv 3 1.1313).
 
-### Sprite sheets (2026-12-15): `mtx/assets/img/skills/<Style>/<Type>/sheet.png + sheet.json`
-| Folder | Grid | Cells |
-|---|---|---|
-| `Phranakhon/DecisiveMove/` | 2 x 2 (512 x 512) | bata-loob-pak, naka-bid-hang, salab-fan-pla, pak-look-toi |
-| `Phranakhon/Special/` | 3 x 3 (768 x 768, 7 used) | flying-knee-l, spin-elbow-r, superman-punch, tornado-kick, question-mark-kick-r, spin-punch-r, axe-kick-r (last 3: no tree node yet) |
-| `Phranakhon/Signature/` | empty | no Signature art yet: sheet.json only (`image: null`), slots show the mock figure |
-| `Phranakhon/Perk/` | 3 x 3 (768 x 768) | row = perk (pn_trip, pn_cc, pn_flaw), column = Lv 1 / 2 / 3; cell id `<perk>-lv<N>` |
-- Cell 256 x 256, no padding, transparent, ART ONLY: the frame comes from frameType (skill-frame.js), so one cell serves every state and size. Moves: the 144 icon space of the white art scaled to 256. Perk: the 116 perk-icon box scaled to 256 (art from `mtx/assets/img/perk/<id>-lvN.webp`, the PSD export with the green frame hidden).
-- `sheet.json`: `{ style, folder, type, frameType, image: "sheet.png" | null, cell: 256, cols, rows, width, height, cells: [{ id, name, col, row, x, y, w: 256, h: 256, src, perk?, level? }] }`.
-- Skill record: `icon: { sheet: "mtx/assets/img/skills/Phranakhon/DecisiveMove/sheet.png?v=sp1", cell: "naka-bid-hang" }` (perk `icons[0..2]` the same per level). `MTX_SKILLS.sheets[sheet]` = the sheet.json lookup `{ cell, cols, rows, width, height, cells: { id: [col, row] } }`, inlined by build-v6 so slots render without a fetch. A plain path still works (mock icons).
-- Render: moves = nested `<svg viewBox="x y 256 256"><image href=sheet/></svg>` under the Mask Clip; perk = `background` of the 116 art box (position col / (cols - 1), size cols x 100 %).
-- Build: `node tools/skilltree/build-sprites.mjs` (headless Chrome / Edge screenshot of a grid page, no npm) then `node tools/skilltree/build-v6.mjs`.
-- New style: add `STYLES.<styleId> = { folder, types: { DecisiveMove, Special, Signature, Perk: { frameType, cells: [{ id, name, src }] } } }` in build-sprites.mjs, map its nodes to cell ids in build-v6.mjs (as PN_DECISIVE / PN_SPECIAL_ART / PERK_ART), run both scripts, bump `?v=sp`.
+### Skill icons: one PNG per skill (2026-12-15)
+
+The prototype loads one file per skill. There are no sprite sheets any more.
+
+| Folder (`mtx/assets/img/skills/`) | Files |
+|---|---|
+| `Phranakhon/DecisiveMove/` | `bata-loob-pak.png`, `naka-bid-hang.png`, `salab-fan-pla.png`, `pak-look-toi.png` |
+| `Phranakhon/Special/` | `flying-knee-l.png`, `spin-elbow-r.png`, `superman-punch.png`, `tornado-kick.png`, plus `question-mark-kick-r.png`, `spin-punch-r.png`, `axe-kick-r.png` (no tree node yet) |
+| `Phranakhon/Signature/` | `knee-leg-catch.png`, `amped-straight-punch.png`, `amped-body-kick.png`, plus `elbow-leg-catch.png` (no tree node yet) |
+| `Phranakhon/Perk/` | `pn_trip-lv1.png` to `-lv3.png`, `pn_cc-lv1..3`, `pn_flaw-lv1..3` |
+
+- Each file is 256 x 256, 1:1, transparent, art only. The frame comes from frameType (skill-frame.js), so one file serves every state and size.
+  - Moves: the 144 icon space of the white art scaled to 256.
+  - Perk: the 116 perk-icon box scaled to 256 (art from `mtx/assets/img/perk/<id>-lvN.webp`).
+- Folder names are case sensitive: always `Phranakhon` with a capital P.
+- Skill record: `icon: "mtx/assets/img/skills/Phranakhon/Special/superman-punch.png?v=ic1"`. Perks also carry `icons: [lv1, lv2, lv3]`.
+- Render: moves = one `<image href>` (144 x 144) under the Mask Clip. Perk = one `<img>` in the 116 art box.
+- Build: `node tools/skilltree/build-sprites.mjs` renders the PNGs from the art sources with headless Chrome or Edge (no npm). Then run `node tools/skilltree/build-v6.mjs`, which points the records at the files, and bump `?v=ic` in build-v6 (ICON_V) and the `skills-data.js` `?v=`.
+  - `--sheets` also writes grid sheets (`sheet.png` + `sheet.json`) for export only. The prototype does not read them, and a normal run deletes them.
+
+**Add a new skill icon:**
+1. Put a 256 PNG named `<id>.png` in the type folder (`DecisiveMove`, `Special`, `Signature` or `Perk`). Either add its art source to `STYLES` in build-sprites.mjs, or drop the PNG in by hand.
+2. In build-v6.mjs, map the node to that id (PN_DECISIVE, PN_SPECIAL_ART). If the file is named after the node id itself, for example `Signature/pn14_sgm1.png`, no mapping is needed.
+3. Run build-v6 and bump `?v=`.
+
+**New style:** add `STYLES.<styleId> = { folder, types: { ... } }` in build-sprites.mjs, then follow the same steps.
 
 The sections below are the earlier per-type specs (kept for geometry history).
 
@@ -140,3 +154,47 @@ Don't add frames by hand: new screens call the component. If the board changes, 
 
 Note: every move now shows the board mock figure; the per-move icons (move-hex, move-tile, standby PNG, Match Detail style decisive art) are no longer drawn. A real icon can be passed with `icon: src` once per-move art exists.
 Old assets kept for those and for rollback: `loadout/pf2-*`, `loadout/*-slot-*`, `loadout/*-tile-*`, `loadout/perk-frame-*`.
+
+## Missing art (placeholder)
+
+When a slot's art can't be resolved, the art slot shows `mtx/assets/img/skills/_placeholder/missing-image.png` (the user's file, 256, white on transparent) inside the normal frame of its frameType and tier. The board mock figure and the pf2 mock perk icon are no longer used as fallbacks.
+
+Triggers:
+- no `icon` / `icons` in the record. build-v6 writes an icon only when the PNG file exists,, so a missing file gives no icon (11 Phranakhon perks today).
+- the icon is not a path;
+- the file fails to load (`onerror` on the img / image swaps in the placeholder).
+
+Behaviour:
+- Moves: the placeholder sits at 24,24 96x96 in the 144 space, not under the Mask Clip. Perks: it uses the 116 art box.
+- `icon: false` still means no art at all, and empty slots still show the plus.
+- The slot gets `data-skill="<id>"` and `data-missing-art="<id>"`. A slot with no record (mock data) uses `no-id`. `console.warn("[skill-frame] missing art: <id> (<frameType>)")` logs once per id.
+- List them with `MTX_SKILL_FRAME.missing()` → `[{id, type}]`.
+
+## PNG layers (for engine / frontend)
+
+Every file is 256 x 256 with a transparent background. `tools/skilltree/build-sprites.mjs` writes all of them in one run: the icon files and the frame layers. The frame layers are rendered from `skill-frame.js` and `skill-frame.css` themselves, so they match the prototype.
+
+**Icons, one file per icon** (the files the prototype loads):
+- `mtx/assets/img/skills/Phranakhon/DecisiveMove/<id>.png` (4)
+- `.../Special/<id>.png` (7)
+- `.../Perk/<perk>-lv1.png`, `-lv2.png`, `-lv3.png` (9)
+- `.../Signature/<id>.png` (4). Source: Figma Prototype 387:41901 white Vector layers, fill set to #FFF, fitted into the 144 space: height up to 92, width up to 132, centred on x 72, feet on y 128 (the Decisive / Special set: about 98-134 wide, feet on y 123-128). SVG sources: `mtx/assets/svg/skill/phranakhon/signature/`.
+
+Moves are white art only. Perks are the coloured perk art from `mtx/assets/img/perk/*.webp`.
+
+**Frame layers** live in `mtx/assets/img/skills/_frame/`. Stack them bottom to top.
+
+| frameType | Layer order, bottom to top | Masked | Icon box in the 256 |
+|---|---|---|---|
+| decisive, special, signature (`<type>/`) | `base.png` (Base Shape, black) > `ring.png` (FRAMES ring colour) > `shade.png` (Clip Shape gradient, transparent to black, y 45.5 to 80.5 of 144; already masked by the Union) > icon PNG | The icon is masked by `art-mask.png`, white = keep. The mask is open above the frame, so the art can rise out of the top. | The full 256 at 0,0. Scale: 144 slot space to 256, x 1.7778. |
+| perk (`perk/`) | `frame-empty.png` (t0), or `frame-lv1.png` (Bronze), `-lv2` (Silver) or `-lv3` (Gold), each with its Base included > icon PNG | None | 192 x 192 at 32,32 (the 116 perk art box). |
+
+Perk scale: the Gold frame reaches past the 144 box, so the perk layers use x 1.6552 per slot unit (192 / 116). That is .931 of the move scale, 6.9% smaller.
+- In the 256 canvas, the slot box is 238.3 at 8.83 and the Base 128 is 211.9 at 22.1.
+- Gold spans y 0.9 to 255.8.
+
+**Check:** `_frame/stack-preview.png` shows the PNG stack in the top row and the live slot in the bottom row. Columns: Decisive, Special, Signature (Knee Leg Catch), Perk Lv 1, Lv 2, Lv 3.
+
+Pixel diff, top row against bottom row:
+- Moves: no more than 11 px over 8/255.
+- Perk Lv 3: 43 px at the antialiased edge from the sub-pixel offset.

@@ -1,7 +1,7 @@
 // Skill data v6: all 5 tactical styles in one file, shared by the Skill Tree and the Tactical Loadout.
-// In:  tools/skilltree/source/SkillTree_PhraNakorn.csv   (sheet export "[MTX] - Player Stats - SkillTree_PhraNakorn", 2026-11-18)
+// In:  tools/skilltree/source/SkillTree_PhraNakorn-2026-12-15.csv (sheet "[MTX] - Player Stats - SkillTree_PhraNakorn", 15 Dec; own spots PN_POS)
 //      tools/skilltree/source/wiki-1[1-4]-Skill-Tree-*.md  (wiki 08-data-tables, refreshed from the wiki repo when found)
-//      tools/skilltree/layout-v4.json                       (spots + links of the tree; same graph for every style)
+//      tools/skilltree/layout-v4.json                       (spots + links of the 4 skeleton styles)
 // Out: mtx/data/skills.json            (the data)
 //      mtx/js/data/skills-data.js      (same data as window.MTX_SKILLS, loaded sync by index.html)
 // Run: node tools/skilltree/build-v6.mjs  (from mtx-controller-flow/)
@@ -46,8 +46,11 @@ function parseMd(md) {
   const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(s => s.trim().replace(/<br>/g, " "));
   return md.split("\n").filter(l => l.startsWith("|") && !/^\|\s*-/.test(l)).slice(1).map(cells);
 }
+// Phra Nakorn sheet (user 2026-12-15 "Skill Tree ใช้ข้อมูลใหม่ มันมีการอัปเดต"): Downloads "[MTX] - Player Stats - SkillTree_PhraNakorn (1).csv".
+// The older 2026-11-18 export stays as SkillTree_PhraNakorn.csv for reference.
+const PN_CSV = "SkillTree_PhraNakorn-2026-12-15.csv";
 function readStyle(st) {
-  if (st.source === "csv") return parseCsv(fs.readFileSync(src("SkillTree_PhraNakorn.csv"), "utf8"));
+  if (st.source === "csv") return parseCsv(fs.readFileSync(src(PN_CSV), "utf8"));
   const f = `wiki-${st.source}.md`;
   try { fs.writeFileSync(src(f), fs.readFileSync(WIKI + st.source + ".md", "utf8")); } catch { console.log(`${st.source}: wiki repo not found, using snapshot`); }
   return parseMd(fs.readFileSync(src(f), "utf8"));
@@ -56,11 +59,11 @@ const KIND = { "DSM": "decisive", "Mini-Perk": "attribute", "Perk": "perk", "Sig
 const num = s => (s === "-" || s === "" || isNaN(+s) ? 0 : +s);
 function entriesOf(rows) {
   const out = []; let lastCode = "", after = 0;
-  for (const [code, th = "", en = "", type = "", usage = "", tag = "", level = "", descTh = "", cd = "", desc = ""] of rows) {
-    if (!type && /^[23]$/.test(level)) { out.at(-1).levels.push({ lv: +level, descTh, desc }); continue; }
+  for (const [code, th = "", en = "", type = "", usage = "", tag = "", level = "", descTh = "", cd = "", desc = "", next = ""] of rows) {
+    if (!type && /^[23]$/.test(level)) { out.at(-1).levels.push({ lv: +level, descTh, desc, next }); continue; }
     if (code) { lastCode = code; after = 0; } else after++;
     out.push({ ref: code || `${lastCode}+${after}`, code, kind: KIND[type], wikiType: type, usage, tag: tag.toLowerCase(),
-      en, th, cooldown: num(cd), levels: [{ lv: level === "Default" ? 0 : +level || 1, descTh, desc }] });
+      en, th, cooldown: num(cd), levels: [{ lv: level === "Default" ? 0 : +level || 1, descTh, desc, next }] });
   }
   return out;
 }
@@ -105,47 +108,112 @@ const FLAVOR = {
   "Knee Power": "Knees deal more damage, more again in the clinch.",
   "Punch Power": "Punches deal more damage.",
   "Kick Power": "Kicks deal more damage.",
-  "Elbow Power": "Elbows deal more damage and cut more often."
-};
-// Figma skill icon exports use the same 144×144 frame, centered artwork and Decisive mask.
-const PN_MOVE_ART = "mtx/assets/svg/skill/phranakhon/";
-// Keep the existing family IDs so saved unlocks and loadouts retain their references.
-const PN_DECISIVE = {
-  A: { id: "monyanlak", art: "naka-bid-hang.svg", desc: "Raise a knee while catching the incoming kick.", part: "Knee 40% / Punch 30% / Kick 30%" },
-  B: { id: "salabfanpla", art: "salab-fan-pla.svg", desc: "\"Fish-tooth zigzag\": slip off the line on the diagonal and answer from the blind side.", part: "Punch 50% / Elbow 30% / Kick 20%" },
-  C: { id: "jorakhefadhang", art: "pak-look-toi.svg", desc: "A body-level kick across a raised guard.", part: "Kick 70% / Elbow 30%" }
+  "Elbow Power": "Elbows deal more damage and cut more often.",
+  "Combo Timer Duration": "The combo timer runs longer, so chains stay open between hits."
 };
 const DECISIVE_DMG = [100, 100, 125, 150];
-const PN_SIGNATURE = [
-  { name: "Te Tad", desc: "Signature move of the Phra Nakorn style: a slicing round kick that cuts across the guard.", damage: 16, target: "Body", stamina: 18, input: ["lt", "y"] },
-  { name: "Teep Trong", desc: "Signature move of the Phra Nakorn style: a straight push kick that keeps the rush away.", damage: 14, target: "Body", stamina: 15, input: ["lt", "b"] },
-  { name: "Sok Tad", desc: "Signature move of the Phra Nakorn style: a horizontal elbow that breaks a high guard.", damage: 18, target: "Head", stamina: 20, input: ["lt", "a"] }
-];
-const PN_SPECIAL = [
-  { name: "Jumping Knee", desc: "A leaping knee that closes the distance in one beat.", damage: 24, target: "Head", stamina: 28 },
-  { name: "Spinning Elbow", desc: "A spinning back elbow that turns the exchange around in one beat.", damage: 22, target: "Head", stamina: 25 },
-  { name: "Superman Punch", desc: "A jumping cross thrown off a faked kick.", damage: 20, target: "Head", stamina: 22 },
-  { name: "Flying Kick", desc: "A flying round kick that ends the exchange.", damage: 26, target: "Body", stamina: 30 }
-];
-// Special Move icons (user handoff 2026-12-15, Figma 1341:109050): node id -> art, matched by move identity.
-// Not bound yet (no node in this tree): question-mark-kick-r, spin-punch-r, axe-kick-r.
-const PN_SPECIAL_ART = { pn28_spe1: "flying-knee-l.svg", pn35_spe2: "spin-elbow-r.svg", pn53_spe3: "superman-punch.svg", pn64_spe4: "tornado-kick.svg" };
+// ---- Phra Nakorn from the 2026-12-15 sheet: ids, art and layout by the sheet's real names ----
+// Node ids: a skill that was already in the tree keeps its id (matched by name; Signature / Special by move art identity),
+// new skills get new ids. Saved unlocks and loadouts are reset once for this style (rev below; skill-state.js / screen-loadout.js).
+const PN_REV = "csv-2026-12-15";
+const PN_ID = {
+  // Mini-Perk (Attribute)
+  "Block Strength": "pn2_block", "Max Stamina": "pn3_maxsta", "Critical Damage": "pn4_crit", "Stamina Regeneration": "pn5_staregen",
+  "Damage Reduction": "pn13_maxstaeff", "Combo Timer Duration": "pn_combotimer", "Hop Stamina Efficiency": "pn17_hopsta",
+  "Critical Rate": "pn18_combopow", "Knee Power": "pn27_knee", "Punch Power": "pn30_punch", "Kick Power": "pn31_kick", "Elbow Power": "pn45_elbow",
+  // Perk
+  "Finesse Counter": "pn_fin", "Restorative Breath": "pn_rest", "Triple Rhythm Press": "pn_trip", "Fluid Evasion": "pn_fluid",
+  "Tiger Trap": "pn_tiger", "Relentless Assault": "pn_rel", "Counter-Catch Pivot": "pn_cc", "Lingering Elbow": "pn_lingering",
+  "Vital Strike": "pn_vital", "Three-Step Pacing": "pn_three", "Indrajit Phlaeng Sorn": "pn_indrajit", "Knee Storm": "pn_kneestorm",
+  "Never Back Down": "pn_neverback", "Steadfast Focus": "pn_stead", "Alternating Breaker": "pn_alt", "Warcry": "pn_war",
+  "Flawless Execution": "pn_flaw", "Against All Odds": "pn_odds",
+  // DSM (family tiers keep their ids)
+  "Naka Bid Hang Tier 1": "pn6_dsmA1", "Naka Bid Hang Tier 2": "pn20_dsmA2", "Naka Bid Hang Tier 3": "pn49_dsmA3",
+  "Salab Fan Pla Tier 1": "pn15_dsmB1", "Salab Fan Pla Tier 2": "pn39_dsmB2", "Salab Fan Pla Tier 3": "pn57_dsmB3",
+  "Pak Look Toi Tier 1": "pn29_dsmC1", "Pak Look Toi Tier 2": "pn43_dsmC2", "Pak Look Toi Tier 3": "pn71_dsmC3",
+  // Signature (pn44_sgm3 = Amped Body Kick, now by the sheet name, no longer a position guess)
+  "Knee Leg Catch": "pn14_sgm1", "Amped Straight Punch": "pn19_sgm2", "Amped Body Kick": "pn44_sgm3", "Elbow Leg Catch": "pn_sgm_elbowcatch",
+  // Special
+  "Flying Knee L": "pn28_spe1", "Spin Elbow R": "pn35_spe2", "Superman Punch": "pn53_spe3", "Tornado Kick": "pn64_spe4",
+  "Question Mark Kick R": "pn_spe_qmk", "Spin Punch R": "pn_spe_spinpunch", "Axe Kick R": "pn_spe_axe"
+};
+// DSM families by sheet name (Bata Loob Pak = the granted DSM under the core, row 0)
+const PN_DECISIVE = {
+  "Naka Bid Hang": { id: "monyanlak", art: "naka-bid-hang.svg", desc: "Raise a knee while catching the incoming kick.", part: "Knee 40% / Punch 30% / Kick 30%" },
+  "Salab Fan Pla": { id: "salabfanpla", art: "salab-fan-pla.svg", desc: "\"Fish-tooth zigzag\": slip off the line on the diagonal and answer from the blind side.", part: "Punch 50% / Elbow 30% / Kick 20%" },
+  "Pak Look Toi": { id: "jorakhefadhang", art: "pak-look-toi.svg", desc: "A body-level kick across a raised guard.", part: "Kick 70% / Elbow 30%" }
+};
+// Signature / Special: art file = the move name (build-sprites.mjs cells); desc and stats are placeholders (not in the sheet)
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const PN_MOVE = {
+  "Knee Leg Catch": { desc: "Catch the kick and drive a knee into the trapped leg.", damage: 16, target: "Body", stamina: 18 },
+  "Amped Straight Punch": { desc: "A charged straight punch down the centre.", damage: 14, target: "Head", stamina: 15 },
+  "Elbow Leg Catch": { desc: "Catch the kick and answer with an elbow.", damage: 17, target: "Head", stamina: 18 },
+  "Amped Body Kick": { desc: "A charged round kick to the body.", damage: 18, target: "Body", stamina: 20 },
+  "Spin Elbow R": { desc: "A spinning back elbow that turns the exchange around in one beat.", damage: 22, target: "Head", stamina: 25 },
+  "Question Mark Kick R": { desc: "A kick that starts low and snaps over the guard.", damage: 22, target: "Head", stamina: 24 },
+  "Spin Punch R": { desc: "A spinning back fist thrown off the turn.", damage: 20, target: "Head", stamina: 22 },
+  "Superman Punch": { desc: "A jumping cross thrown off a faked kick.", damage: 20, target: "Head", stamina: 22 },
+  "Flying Knee L": { desc: "A leaping knee that closes the distance in one beat.", damage: 24, target: "Head", stamina: 28 },
+  "Tornado Kick": { desc: "A flying spin kick that ends the exchange.", damage: 26, target: "Body", stamina: 30 },
+  "Axe Kick R": { desc: "A high kick that drops the heel through the guard.", damage: 24, target: "Head", stamina: 26 }
+};
+// Tree spots by sheet code (Pack E rows; x before the star-outline row factor). Chapters 1-2 keep the v4 spots;
+// 3 has four branches, 4 three chunks / five perks, 5 five perks over three ends (5-2-2 / 5-3-1 is shared).
+// Rows 4-5 are spaced wider (225 / 250) so the star's narrow lower rows still keep >= 180 px between node centres.
+const PN_POS = {
+  "0": [0, 0],
+  "1-1": [-200, 140], "1-2": [200, 140], "1-1-1": [-125, 280], "1-1-2": [-375, 280], "1-2-1": [125, 280], "1-2-2": [375, 280],
+  "1-1-2+1": [-375, 400], "1-2-2+1": [375, 400], "1-1-2+2": [-375, 520], "1-2-2+2": [375, 520],
+  "2-1": [-200, 680], "2-2": [200, 680], "2-1-1": [-125, 820], "2-1-2": [-375, 820], "2-2-1": [125, 820], "2-2-2": [375, 820],
+  "2-1-2+1": [-375, 940], "2-2-2+1": [375, 940], "2-1-2+2": [-375, 1060], "2-2-2+2": [375, 1060],
+  "3-1": [-200, 1220], "3-2": [200, 1220], "3-1-1": [-375, 1360], "3-1-2": [-125, 1360], "3-2-1": [125, 1360], "3-2-2": [375, 1360],
+  "3-1-1+1": [-375, 1480], "3-1-2+1": [-125, 1480], "3-2-1+1": [125, 1480], "3-2-2+1": [375, 1480],
+  "4-1": [-337, 1640], "4-2": [0, 1640], "4-3": [337, 1640],
+  "4-1-1": [-450, 1780], "4-1-2": [-225, 1780], "4-2-1": [0, 1780], "4-3-1": [225, 1780], "4-3-2": [450, 1780],
+  "4-1-1+1": [-450, 1900], "4-1-2+1": [-225, 1900], "4-2-1+1": [0, 1900], "4-3-1+1": [225, 1900],
+  "5-1-1": [-500, 2080], "5-1-2": [-250, 2080], "5-2-1": [0, 2080], "5-2-2 / 5-3-1": [250, 2080], "5-3-2": [500, 2080],
+  "5-1": [-375, 2240], "5-2": [125, 2240], "5-3": [375, 2240]
+};
+// Spots from the Skill-tree_v3 editor file (user 2026-12-15: positions set in the editor should show in the prototype).
+// skill-tree-v3/PhraNakorn.skilltree-v3.json, matched by name; a perk (3 tier nodes there) sits on its Tier 2 spot.
+// Editor x is used as is (no star row factor). No file or no match = PN_POS.
+const PN_EDITOR = (() => {
+  try {
+    const j = JSON.parse(fs.readFileSync(new URL("skill-tree-v3/PhraNakorn.skilltree-v3.json", here), "utf8"));
+    return new Map(j.nodes.map(n => [n.label.toLowerCase(), [n.x, n.y]]));
+  } catch { return null; }
+})();
+const pnEditorSpot = e => PN_EDITOR && (PN_EDITOR.get(e.en.toLowerCase()) || PN_EDITOR.get((e.en + " Tier 2").toLowerCase()));
+// Sheet "Next Node": "→ X" = unlock link (the level row it sits on = parent level needed), "↔ X" = linked perk pair,
+// drawn as one link between the two perks like the v4 tree (Finesse Counter / Restorative Breath). "T1-3" / "Tier n" = levels.
+function pnGraph(entries) {
+  const byName = new Map(entries.map(e => [e.en, e]));
+  const find = t => { t = t.trim(); return byName.get(t) || byName.get(t.replace(/\s+T[123]$/, "")); };
+  const links = [], pairs = new Map(), unclear = [];
+  for (const e of entries) for (const l of e.levels) for (const line of (l.next || "").split("\n")) {
+    const m = /^\s*(→|↔)\s*(.+?)\s*$/.exec(line);
+    if (!m) { if (line.trim() && !/^—/.test(line.trim())) unclear.push(`${e.en}: ${line.trim()}`); continue; }
+    const to = find(m[2]);
+    if (!to) { unclear.push(`${e.en}: ${line.trim()}`); continue; }
+    if (to === e) continue;   // T2 / T3 of the same perk
+    // Perk Lv 1 is enough to pass on (user 2026-12-15), even when the sheet puts the link on the Lv 3 row
+    if (m[1] === "→") links.push({ from: e, to, needLv: 1 });
+    else { const k = [e.ref, to.ref].sort().join("|"); if (!pairs.has(k)) pairs.set(k, { from: e, to, needLv: 1, pair: true }); }
+  }
+  return { links: [...links, ...pairs.values()], unclear };
+}
 // Skill Slot frame types (skill-frame.js FRAMES) and perk art per level (Figma Perk Icons - Phranakhon 1333:108989)
-const SLOT_TYPES = ["decisive", "special", "signature", "perk"];
-const PERK_ART_DIR = "mtx/assets/img/perk/", PERK_ART = ["pn_trip", "pn_cc", "pn_flaw"];
-// Sprite sheets (build-sprites.mjs): mtx/assets/img/skills/<Folder>/<Type>/sheet.json; the folder comes from its STYLES map
-import { STYLES as SPRITE_STYLES } from "./build-sprites.mjs";
-const SHEETS = {};
-function sheetCell(styleId, type, id) {
+const SLOT_TYPES = ["decisive", "special", "signature", "attribute", "perk"];
+// Skill icons = one 256 PNG per skill (build-sprites.mjs): mtx/assets/img/skills/<Folder>/<Type>/<id>.png, Type = DecisiveMove |
+// Special | Signature | Perk (perk: <id>-lv1..3.png). The folder comes from its STYLES map. No file = no icon = missing-art placeholder.
+import { STYLES as SPRITE_STYLES, TYPE_FOLDER } from "./build-sprites.mjs";
+const ICON_V = "?v=ic9";
+function iconFile(styleId, type, id) {
   const sp = SPRITE_STYLES[styleId];
-  if (!sp) return;
-  const dir = `mtx/assets/img/skills/${sp.folder}/${type}/`, file = new URL("../../" + dir + "sheet.json", import.meta.url);
-  if (!fs.existsSync(file)) return;
-  const j = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (!j.image || !j.cells.some(c => c.id === id)) return;
-  const sheet = dir + j.image + "?v=sp1";
-  SHEETS[sheet] ||= { cell: j.cell, cols: j.cols, rows: j.rows, width: j.width, height: j.height, cells: Object.fromEntries(j.cells.map(c => [c.id, [c.col, c.row]])) };
-  return { sheet, cell: id };
+  if (!sp || !id) return;
+  const p = `mtx/assets/img/skills/${sp.folder}/${type}/${id}.png`;
+  return fs.existsSync(new URL("../../" + p, import.meta.url)) ? p + ICON_V : undefined;
 }
 const SIG_KEYS = [["lt", "y"], ["lt", "b"], ["lt", "a"], ["lt", "x"]];
 // granted DSM (user 2026-11-17): free with the style, under the core, never bought or upgraded (was injected by screen-skilltree.js)
@@ -196,15 +264,23 @@ for (const st of STYLES) {
   const idFor = (lid, ref) => pn ? SLOTS[lid][0] : `${st.prefix}_${cleanCode(ref).replace(/[-/,]/g, "_").replace(/\+/g, "p")}`;
   const nodes = [], idOf = {}, used = new Set();
   let sig = 0, spe = 0;
-  for (const L of layout.nodes) {
-    const [, ref] = SLOTS[L.id], id = idFor(L.id, ref);
+  // spots: Phra Nakorn = one per sheet row (PN_POS / PN_ID); skeleton styles = the v4 graph (SLOTS)
+  const spots = pn
+    ? entries.map(e => {
+      const ed = pnEditorSpot(e), p = ed || PN_POS[e.ref], id = e.ref === "0" ? "pn1_root" : PN_ID[e.en];
+      if (!p || !id) throw new Error(`phranakhon: no ${p ? "id" : "spot"} for ${e.ref} ${e.en}`);
+      return { id, lid: id, ref: e.ref, x: p[0], y: p[1], fixedX: !!ed, icon: "mtx/assets/svg/skill/thai_root.svg" };
+    })
+    : layout.nodes.map(L => ({ ...L, lid: L.id, ref: SLOTS[L.id][1], id: idFor(L.id, SLOTS[L.id][1]) }));
+  for (const L of spots) {
+    const { ref, id } = L;
     const e = byRef.get(ref) || (ref === "0" ? { ref: "0", code: "0", kind: "core", wikiType: "", usage: "", tag: "attack", en: "", th: "", levels: [{ desc: "" }] } : null);
     if (!e) throw new Error(`${st.id}: no row ${ref}`);
-    used.add(ref); idOf[L.id] = id;
+    used.add(ref); idOf[L.lid] = id;
     const kind = ref === "0" ? "core" : e.kind;
     if (!kind) throw new Error(`${st.id}: unknown type at ${ref}`);
     const n = { id, ref, code: e.code, chapter: +(ref.match(/^\d/) || [0])[0], kind, type: TYPE[kind], wikiType: e.wikiType,
-      usage: e.usage, tag: e.tag || "attack", base: kind === "core", x: Math.round(L.x * rowFactor(w, L.y)), y: L.y,
+      usage: e.usage, tag: e.tag || "attack", base: kind === "core", x: L.fixedX ? L.x : Math.round(L.x * rowFactor(w, L.y)), y: L.y,
       ...(pn && kind === "decisive" ? {} : { icon: L.icon }) };
     const ph = (name, extra = {}) => Object.assign(n, { name, th: "", desc: "Not defined in the wiki yet.", placeholder: true }, extra);
     if (kind === "core") {
@@ -226,19 +302,22 @@ for (const st of STYLES) {
       });
       if (!filled) { n.placeholder = true; n.desc = okName(e.th) && e.en ? e.en : "Not defined in the wiki yet."; }
     } else if (kind === "decisive") {
-      const [fam, tier] = DSM_SPOT[ref] || [];
-      if (!fam) throw new Error(`${st.id}: DSM at unknown spot ${ref}`);
       if (pn) {
-        const [, famEn] = /^(.*?) Tier \d$/.exec(e.en), [, famTh] = /^(.*?) Tier \d$/.exec(e.th), D = PN_DECISIVE[fam];
+        const [, famEn, t] = /^(.*?) Tier (\d)$/.exec(e.en), [, famTh] = /^(.*?) ขั้น \d$/.exec(e.th) || [, e.th], D = PN_DECISIVE[famEn], tier = +t;
+        if (!D) throw new Error(`phranakhon: unknown DSM family ${e.en}`);
         Object.assign(n, { name: famEn, th: famTh, family: D.id, tier, desc: D.desc, stats: { baseDamage: DECISIVE_DMG[tier], damagePart: D.part, placeholder: true } });
       } else {
+        const [fam, tier] = DSM_SPOT[ref] || [];
+        if (!fam) throw new Error(`${st.id}: DSM at unknown spot ${ref}`);
         Object.assign(n, { name: `DSM ${fam}`, th: "", family: `${st.prefix}_dsm${fam.toLowerCase()}`, tier, desc: "Not defined in the wiki yet.", placeholder: true,
           stats: { baseDamage: DECISIVE_DMG[tier], damagePart: "TBD", placeholder: true } });
       }
     } else {
       const k = kind === "signature" ? sig++ : spe++;
-      const M = pn ? (kind === "signature" ? PN_SIGNATURE : PN_SPECIAL)[k] : null;
-      if (M) { const { name, desc, ...stats } = M; Object.assign(n, { name, th: "", desc, stats: { ...stats, placeholder: true } }); }
+      const M = pn ? PN_MOVE[e.en] : null;
+      if (pn && !M) throw new Error(`phranakhon: no move entry for ${e.en}`);
+      if (M) { const { desc, ...stats } = M; Object.assign(n, { name: e.en, th: e.th, desc, art: slug(e.en),
+        stats: { ...stats, ...(kind === "signature" ? { input: SIG_KEYS[k % 4] } : {}), placeholder: true } }); }
       else ph(`${KIND_EN[kind]} ${cleanCode(ref)}`, { stats: { damage: 20, target: "Body", stamina: 20, ...(kind === "signature" ? { input: SIG_KEYS[k % 4] } : {}), placeholder: true } });
     }
     nodes.push(n);
@@ -254,41 +333,47 @@ for (const st of STYLES) {
     name: G ? grantedSource.en.replace(/ Tier 1$/, "") : "Granted DSM", th: G ? grantedSource.th.replace(/ ขั้น 1$/, "") : "",
     desc: G?.desc || "Granted with the style. Not defined in the wiki yet.", ...(G ? {} : { placeholder: true }),
     stats: { baseDamage: 90, damagePart: G?.part || "TBD", placeholder: true } });
-  const edges = layout.edges.map(e => ({ id: `${st.prefix}${e.id.slice(2)}`, from: idOf[e.from], to: idOf[e.to], needLv: e.needLv || 1 }));
+  let edges;
+  if (pn) {
+    const g = pnGraph(entries);
+    if (g.unclear.length) console.log("phranakhon: next-node text not matched:", g.unclear);
+    const nid = e => e.ref === "0" ? "pn1_root" : PN_ID[e.en];
+    edges = g.links.map((l, i) => ({ id: `pe${i + 1}`, from: nid(l.from), to: nid(l.to), needLv: l.needLv, ...(l.pair ? { pair: true } : {}) }));
+  } else edges = layout.edges.map(e => ({ id: `${st.prefix}${e.id.slice(2)}`, from: idOf[e.from], to: idOf[e.to], needLv: e.needLv || 1 }));
   const families = {};
   for (const n of nodes.filter(n => n.kind === "decisive" && !n.granted)) {
     const f = families[n.family] ||= { id: n.family, name: n.name, th: n.th, tiers: [] };
     f.tiers[n.tier - 1] = n.id;
   }
   const { source, shape, ...meta } = st;
-  out.styles[st.id] = { ...meta, shape, source: pn ? "sheet SkillTree_PhraNakorn (csv 2026-11-18)" : "wiki " + source, status: pn ? "filled" : "skeleton", nodes, edges, families };
+  out.styles[st.id] = { ...meta, shape, source: pn ? `sheet ${PN_CSV}` : "wiki " + source, ...(pn ? { rev: PN_REV } : {}), status: pn ? "filled" : "skeleton", nodes, edges, families };
   // Skill Slot data (components/skill-frame.js slot, docs/SKILL-FRAME-STANDARD.md): every skill node carries
   // frameType (= the frame: decisive | special | signature | perk) and icon (art path; none = the board mock figure);
   // perks with art per level carry icons [lv1, lv2, lv3]. Every screen reads these, none hardcodes a path.
   const famArt = Object.fromEntries(Object.values(PN_DECISIVE).map(({ id, art }) => [id, art]));
-  let perkN = 0;
+  // attribute art PNGs are named by node id (build-sprites.mjs Attribute cells); a renamed Mini-Perk (new id) has none
   for (const n of nodes) {
     if (!SLOT_TYPES.includes(n.kind)) continue;
     n.frameType = n.kind;
     delete n.icon;
     let art;
     if (pn && n.kind === "decisive") art = n.granted ? G?.art : famArt[n.family];
-    if (pn && n.kind === "special" && PN_SPECIAL_ART[n.id]) art = "special/" + PN_SPECIAL_ART[n.id];
-    // icon = a cell of the style's sprite sheet (tools/skilltree/build-sprites.mjs): { sheet, cell }; plain path = mock
-    const cellOf = (type, id) => sheetCell(st.id, type, id);
-    if (art) n.icon = cellOf(n.kind === "decisive" ? "DecisiveMove" : "Special", art.replace(/^special\//, "").replace(/\.svg$/, "")) || PN_MOVE_ART + art + "?v=art1";
+    if (pn && (n.kind === "special" || n.kind === "signature") && n.art) art = n.art;
+    delete n.art;
+    // icon = the skill's own PNG: <Type>/<art id>.png from the maps above, else <Type>/<node id>.png (drop-in by node id)
+    const type = TYPE_FOLDER[n.kind], file = id => iconFile(st.id, type, id);
     if (n.kind === "perk") {
-      perkN++;
-      if (PERK_ART.includes(n.id)) n.icons = [1, 2, 3].map(lv => cellOf("Perk", `${n.id}-lv${lv}`) || `${PERK_ART_DIR}${n.id}-lv${lv}.webp`);
-      n.icon = n.icons ? n.icons[0] : `mtx/assets/svg/loadout/pf2-icon-${(perkN - 1) % 15 + 1}.svg`;   // mock: masked figure by perk order
+      const lv = [1, 2, 3].map(l => file(`${n.id}-lv${l}`));
+      if (lv[0]) { n.icons = lv.map(p => p || lv[0]); n.icon = n.icons[0]; }
+    } else {
+      const ic = (art && file(art.replace(/\.svg$/, ""))) || file(n.id);
+      if (ic) n.icon = ic;
     }
   }
   const c = k => nodes.filter(n => n.kind === k).length;
   console.log(`${st.id}: ${nodes.length} nodes (attr ${c("attribute")}, perk ${c("perk")}, dsm ${c("decisive")}, sgm ${c("signature")}, spe ${c("special")}), ${edges.length} edges, x ${Math.min(...nodes.map(n => n.x))}..${Math.max(...nodes.map(n => n.x))}`);
 }
 
-// cell lookup of every sprite sheet used above (copy of its sheet.json), so skill-frame.js places a cell without a fetch
-out.sheets = SHEETS;
 const json = JSON.stringify(out);
 fs.writeFileSync(new URL("../../mtx/data/skills.json", here), JSON.stringify(out, null, 1));
 fs.writeFileSync(new URL("../../mtx/js/data/skills-data.js", here),

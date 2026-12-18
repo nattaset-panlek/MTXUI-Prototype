@@ -36,7 +36,7 @@
   // perk = Perk Frame at Base 88 (Lv 1 Bronze, Lv 2 Silver, Lv 3 Gold), moves = Move Slot at 84
   const LO = "mtx/assets/svg/loadout/", SF = window.MTX_SKILL_FRAME;
   const SLOT = 92;   // Skill Slot box (skill-frame.js) for every perk / move face; was perk Base 88 / move 84
-  const MV_TYPE = { dsm: "decisive", spe: "special", sgm: "signature" };
+  const MV_TYPE = { dsm: "decisive", spe: "special", sgm: "signature", stat: "attribute" };   // node type -> Skill Slot frameType (owned nodes)
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   let skillTotal = 10;
@@ -313,6 +313,7 @@
       TREE.nodes.some(n => owned.has(n.id) && !n.base && n.y > GATES[i] && (GATES[i + 1] === undefined || n.y < GATES[i + 1]))));
     const pts = api.bind("skillPts");
     if (pts) pts.textContent = skillPts;
+    flowInLinks();
     const f = api.getFocused?.();
     if (f && f.classList.contains("tnode")) renderNodeInfo(f.dataset.id);
   }
@@ -422,6 +423,7 @@
     const { id } = viewTarget(), n = TN.get(id);
     if (!canLevelUp(id)) {
       api.rumble(120, 0.2);
+      denyFlash(id);
       api.toast("Locked unlock a connected skill first");
       return false;
     }
@@ -432,7 +434,9 @@
       return false;
     }
 
-    return hold.start(api.bind("sdPrimary"), { ctx: id, source });
+    const ok = hold.start(api.bind("sdPrimary"), { ctx: id, source });
+    if (ok) flowHold(id);   // Old A+: the link line fills with the hold
+    return ok;
   }
 
   function cancelUnlockHold(notify = false) {
@@ -466,10 +470,47 @@
 
   // every unlock / level up: a light ring spreads from the node through the tier ornament (masked to its lines; user 2026-11-17)
   const vfxOff = k => api?.screens?.skilltree?.classList.contains("no-vfx-" + k);   // Dev > Skill tree VFX toggles
+  //#region Old A+ look (Dev > Skill tree look, user 2026-12-15): links flow in instead of popping on
+  // On unlock the new node's lit links draw from the parent to the node; while the unlock is held, a .flow copy fills with
+  // the hold (CTA --hold-k) and fades if the hold is let go. Only with .tree-look-oldplus on #s-skilltree.
+  const flowLook = () => !!api?.screens?.skilltree?.classList.contains("tree-look-oldplus");
+  const pathLen = d => { const v = (d.match(/-?[\d.]+/g) || []).map(Number); let L = 0; for (let i = 2; i + 1 < v.length; i += 2) L += Math.hypot(v[i] - v[i - 2], v[i + 1] - v[i - 1]); return Math.round(L * 10) / 10; };
+  const inLinks = (sel, id) => api.$$(`#s-skilltree .tree__links ${sel}[data-to="${id}"]`).filter(p => linkMet(p.dataset.from, id));
+  const flowIn = new Set();   // nodes just unlocked: their lit links draw in at the next updateTree
+  let flowHeld = null, flowRaf = 0;
+  function flowHold(id) {
+    cancelAnimationFrame(flowRaf);
+    if (!flowLook() || lvOf(id) > 0) return;   // only the first unlock of a node has a new link
+    const cta = api.bind("sdPrimary"), paths = inLinks(".flow", id);
+    flowHeld = id;
+    const tick = () => {
+      if (!hold?.active || hold.ctx !== id) {
+        paths.forEach(p => { p.classList.remove("is-flowing"); p.style.strokeDashoffset = p.dataset.len + "px"; });
+        flowHeld = null;
+        return;
+      }
+      const k = parseFloat(cta?.style.getPropertyValue("--hold-k")) || 0;
+      paths.forEach(p => { p.classList.add("is-flowing"); p.style.strokeDashoffset = (+p.dataset.len * (1 - k)).toFixed(1) + "px"; });
+      flowRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  function flowInLinks() {
+    if (!flowIn.size) return;
+    if (flowLook()) flowIn.forEach(id => inLinks(".lit.is-on", id).forEach(p => {
+      const L = pathLen(p.getAttribute("d"));
+      p.animate?.([{ strokeDasharray: L + "px", strokeDashoffset: L + "px" }, { strokeDasharray: L + "px", strokeDashoffset: "0px" }],
+        { duration: Math.min(900, 280 + L * 1.4), easing: "cubic-bezier(.3, .6, .3, 1)" });
+    }));
+    flowIn.clear();
+  }
+  //#endregion
+
   function yantraRipple(id) {
     requestAnimationFrame(() => nodeForge(id));
+    if (flowLook() && flowHeld !== id) flowIn.add(id);   // Old A+: a held unlock already filled the line
     window.MTX_SILK?.surge(id, k => owned.has(k));   // New look: light runs down the ribbon into the new node
-    if (api?.screens?.skilltree?.classList.contains("tree-look-new")) return;   // the ornament is hidden in the New look
+    if (/\btree-look-(new|mix)\b/.test(api?.screens?.skilltree?.className || "")) return;   // the ornament is hidden in New and Old + Astral
     if (vfxOff("ripple") || vfxOff("ornament")) return;   // after updateTree, so the burst copies the new (owned) face
     const orn = api.$("#s-skilltree .tree__yantra"), n = TN.get(id);
     if (!orn || !n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -551,11 +592,13 @@
     }
     if (want > lv + 1) {
       api.rumble(120, 0.2);
+      denyFlash(id);
       api.toast(`Locked unlock Lv ${want - 1} first`);
       return;
     }
     if (!canLevelUp(id)) {
       api.rumble(120, 0.2);
+      denyFlash(id);
       api.toast("Locked unlock a connected skill first");
       return;
     }
@@ -638,7 +681,10 @@
     };
 
     api.bind("treeLinks").innerHTML = TREE.edges.map(e => { const d = octi(TN.get(e.from), TN.get(e.to)); return `<path class="base" d="${d}"/>`; }).join("") +
-      TREE.edges.map(e => `<path class="lit" d="${octi(TN.get(e.from), TN.get(e.to))}" data-from="${e.from}" data-to="${e.to}"/>`).join("");
+      TREE.edges.map(e => `<path class="lit" d="${octi(TN.get(e.from), TN.get(e.to))}" data-from="${e.from}" data-to="${e.to}"/>`).join("") +
+      // Old A+ look: .flow = the line filling along the unlock hold (hidden in the other looks, screens.css .tree-look-oldplus)
+      TREE.edges.map(e => { const d = octi(TN.get(e.from), TN.get(e.to)), L = pathLen(d);
+        return `<path class="flow" d="${d}" data-from="${e.from}" data-to="${e.to}" data-len="${L}" style="stroke-dasharray:${L}px;stroke-dashoffset:${L}px"/>`; }).join("");
 
     const hubs = [0, ...GATES.slice(1)].map((g, i) => DY(i === 0 ? 0 : (TREE.nodes.filter(n => n.y > g).sort((p, q) => p.y - q.y)[0] || { y: g }).y));
     api.bind("treeFrames").innerHTML = hubs.map(cy => [240, 360, 480].map(r => `<path d="M0 ${cy - r}L${r * 1.15} ${cy}L0 ${cy + r}L${-r * 1.15} ${cy}Z"/>`).join("")).join("") +
@@ -654,7 +700,10 @@
     }
     api.bind("treeGates").innerHTML = GATES.map((y, i) => `<div class="tree__gate${FLIP ? " tree__gate--up" : ""}" style="top:${DY(y)}px"><span>ขั้น ${THAI_NUM[i] || i + 1}</span></div>`).join("");
     // New look ribbons follow the same links; root sits at its emblem (ROOT_DY)
-    window.MTX_SILK?.setGraph(TREE.nodes.map(n => ({ id: n.id, x: n.x, y: DY(n.y) + (n.type === "root" ? ROOT_DY : 0) })), TREE.edges);
+    // pts = the Old link line (octi path points): Old + Astral runs the ribbons along it (MTX_SILK.setPath "line")
+    const octiPts = d => (d.match(/-?[\d.]+/g) || []).map(Number).reduce((o, v, i, a) => (i % 2 ? o : [...o, { x: v, y: a[i + 1] }]), []);
+    window.MTX_SILK?.setGraph(TREE.nodes.map(n => ({ id: n.id, x: n.x, y: DY(n.y) + (n.type === "root" ? ROOT_DY : 0) })),
+      TREE.edges.map(e => ({ from: e.from, to: e.to, pts: octiPts(octi(TN.get(e.from), TN.get(e.to))) })));
     const rail = api.bind("treeRail");
     if (rail) rail.innerHTML = GATES.map((y, i) => `<i style="top:${DY(y) / (maxY + 60) * 620 - 6}px"></i>`).join("") + "<b></b>";
   }
@@ -989,6 +1038,7 @@
         if (lvOf(id) >= maxLv(n)) { removeLevel(id); return; }
         if (!canLevelUp(id)) {
           api.rumble(120, 0.2);
+          denyFlash(id);
           return;
         }
         if (skillPts < costOf(n, lvOf(id) + 1)) { api.rumble(120, 0.2); denyFlash(id); api.toast("No skill points left remove a skill"); return; }

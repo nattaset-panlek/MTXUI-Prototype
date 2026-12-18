@@ -145,12 +145,17 @@
   let saved = JSON.parse(JSON.stringify(DEFAULT_PRESETS));     // last saved loadouts; leaving with a difference asks first
   // saved loadouts + equipped perk levels survive a reload (like the Skill Tree unlocks, MTX_SKILLSTATE); dev: MTX_LOADOUT.reset()
   const LKEY = "mtx.loadout.v1";
+  const REV = {};   // skills data rev per style the saved presets were made with
   // 3 loadout presets per style (user 2026-12-11): saved / presets[sid] = the active one; banks[sid] = { act, list } holds all 3
   let banks = {};
   const PRESETS_N = 3;
   let preOpen = false, preFocus = 0;   // preset dropdown state (Y opens & locks focus until A select / B back)
-  try { const o = JSON.parse(localStorage.getItem(LKEY) || "null"); if (o?.saved) { saved = o.saved; presets = JSON.parse(JSON.stringify(o.saved)); Object.assign(EQ_LV, o.eqLv || {}); banks = o.banks || {}; } } catch { /* no storage */ }
-  const persist = () => { Object.keys(saved).forEach(sid => { const b = bank(sid); b.list[b.act] = JSON.parse(JSON.stringify(saved[sid])); }); try { localStorage.setItem(LKEY, JSON.stringify({ saved, eqLv: EQ_LV, banks })); } catch { /* private mode */ } };
+  try { const o = JSON.parse(localStorage.getItem(LKEY) || "null"); if (o?.saved) { saved = o.saved; presets = JSON.parse(JSON.stringify(o.saved)); Object.assign(EQ_LV, o.eqLv || {}); banks = o.banks || {}; Object.assign(REV, o.rev || {}); } } catch { /* no storage */ }
+  const persist = () => { Object.keys(saved).forEach(sid => { const b = bank(sid); b.list[b.act] = JSON.parse(JSON.stringify(saved[sid])); }); try { localStorage.setItem(LKEY, JSON.stringify({ saved, eqLv: EQ_LV, banks, rev: REV })); } catch { /* private mode */ } };
+  // a rebuilt style tree (skills rev changed, e.g. the 2026-12-15 Phra Nakorn sheet) clears that style's presets: slots hold list indexes
+  let migrated = false;
+  Object.entries(window.MTX_SKILLS?.styles || {}).forEach(([sid, st]) => { if (st.rev && REV[sid] !== st.rev) { delete saved[sid]; delete presets[sid]; delete banks[sid]; delete EQ_LV[sid]; REV[sid] = st.rev; migrated = true; } });
+  if (migrated) persist();
   function bank(sid) { const b = banks[sid] || (banks[sid] = { act: 0, list: [] }); for (let i = 0; i < PRESETS_N; i++) if (b.list[i] === undefined) b.list[i] = i === b.act && saved[sid] ? JSON.parse(JSON.stringify(saved[sid])) : null; return b; }
   let page = 2;                // 0 Profile, 1 Inventory, 2 Loadout
   let styleIdx = 0;

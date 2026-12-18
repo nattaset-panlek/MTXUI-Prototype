@@ -60,6 +60,13 @@
   function render(el, m) {
     if (!el) return;
     const q = k => el.querySelector(`[data-nd="${k}"]`);
+    // Perk level switch (Q / E between Lv tabs of the same perk) = B Scale punch (transitions/perk-level-switch, user pick 2026-12-15)
+    punchStop(el);
+    const prevNode = el.dataset.ndNode, prevLv = +el.dataset.ndLv || 0;
+    const lvSwitch = m.kind === "perk" && m.node != null && prevNode === String(m.node?.id ?? m.node) && prevLv && m.lv && prevLv !== m.lv;
+    const ghosts = lvSwitch ? punchGhosts(el, q) : null;
+    el.dataset.ndNode = m.node != null ? String(m.node?.id ?? m.node) : "";
+    el.dataset.ndLv = m.lv || "";
     const col = COLOR[m.kind] || "#e5e5e5";
     el.dataset.kind = m.kind;
     el.style.setProperty("--tc", col);
@@ -102,6 +109,72 @@
     cta.querySelector(".tl-info__label").textContent = m.cta?.label || "";
     q("hints").innerHTML = (m.hints || []).map(([b, t]) => `<span class="hint-inline">${glyph(b)}<span>${esc(t)}</span></span>`).join("");
     relabel(el);
+    if (ghosts) punchPlay(el, q, ghosts);
+  }
+
+  // ---- B Scale punch: slot dips to .92, frame + art swap at the bottom (110 ms), settles via 1.06 (300 ms total);
+  // text pops in at the swap, numbers count up from the old level. Interruptible: every render() first stops the last one.
+  // prefers-reduced-motion: 150 ms cross-fade of slot and text only. Animates the existing Skill Slot (.nd__sf), no fork.
+  const PUNCH = new WeakMap();   // el -> { anims, timers }
+  const EASE_IO = "cubic-bezier(.65,0,.35,1)", EASE_OUT = "cubic-bezier(.16,1,.3,1)", EASE_IN = "cubic-bezier(.7,0,.84,0)";
+  const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function punchStop(el) {
+    const st = PUNCH.get(el);
+    if (st) { st.anims.forEach(a => { try { a.cancel(); } catch (e) {} }); st.timers.forEach(clearTimeout); }
+    PUNCH.set(el, { anims: [], timers: [] });
+    el.querySelectorAll(".nd-punch-ghost").forEach(g => g.remove());
+  }
+  function punchGhosts(el, q) {
+    const sf = q("sf"), stack = q("stack");
+    if (!sf || sf.hidden || !stack) return null;
+    const gs = sf.cloneNode(true), gt = stack.cloneNode(true);
+    [gs, gt].forEach(g => { g.removeAttribute("data-nd"); g.classList.add("nd-punch-ghost"); g.setAttribute("aria-hidden", "true"); });
+    gt.style.cssText = `position:absolute;left:${stack.offsetLeft}px;top:${stack.offsetTop}px;width:${stack.offsetWidth}px;pointer-events:none`;
+    sf.after(gs);
+    stack.after(gt);
+    return { gs, gt, nums: [...stack.querySelectorAll(".nd-num")].map(n => n.textContent) };
+  }
+  function punchPlay(el, q, { gs, gt, nums }) {
+    const st = PUNCH.get(el), sf = q("sf"), stack = q("stack");
+    const play = (node, frames, o) => { const a = node.animate(frames, o); st.anims.push(a); return a; };
+    const done = ms => st.timers.push(setTimeout(() => { gs.remove(); gt.remove(); }, ms));
+    if (reducedMotion()) {
+      play(gs, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" });
+      play(gt, [{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: "forwards" });
+      play(sf, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
+      play(stack, [{ opacity: 0 }, { opacity: 1 }], { duration: 150 });
+      done(170);
+      return;
+    }
+    const scale = [{ transform: "scale(1)" }, { transform: "scale(.92)", offset: .37 }, { transform: "scale(1.06)", offset: .7 }, { transform: "scale(1)" }];
+    play(sf, scale, { duration: 300, easing: EASE_IO });
+    play(gs, scale, { duration: 300, easing: EASE_IO });
+    // swap at the bottom of the dip: old slot shown until 110 ms, new one from then on
+    play(gs, [{ opacity: 1 }, { opacity: 1, offset: .99 }, { opacity: 0 }], { duration: 110, fill: "forwards" });
+    play(sf, [{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], { duration: 110 });
+    play(gt, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: EASE_IN, fill: "forwards" });
+    play(stack, [{ opacity: 0, transform: "scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 190, delay: 110, easing: EASE_OUT, fill: "backwards" });
+    countUp(st, nums, stack, 190, 110);
+    done(320);
+  }
+  // numbers of the new level count up from the old level's number at the same place (green .nd-num)
+  function countUp(st, oldTexts, stack, ms, delay) {
+    stack.querySelectorAll(".nd-num").forEach((n, i) => {
+      const parse = t => { const m = /^([+-]?)(\d+(?:\.\d+)?)(%?)$/.exec(t || ""); return m && { sign: m[1], v: +m[2], dec: (m[2].split(".")[1] || "").length, pct: m[3] }; };
+      const a = parse(oldTexts[i]), b = parse(n.textContent);
+      if (!a || !b || a.v === b.v) return;
+      const fmt = v => b.sign + v.toFixed(b.dec) + b.pct, end = n.textContent;
+      n.textContent = fmt(a.v);
+      const t0 = performance.now() + delay;
+      const step = now => {
+        if (!n.isConnected) return;
+        const k = Math.min(1, Math.max(0, (now - t0) / ms));
+        n.textContent = k >= 1 ? end : fmt(a.v + (b.v - a.v) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);   // stops by itself once the next render replaces the text (n detached)
+      };
+      requestAnimationFrame(step);
+      st.timers.push(setTimeout(() => { if (n.isConnected) n.textContent = end; }, delay + ms + 40));   // lands even if frames pause
+    });
   }
 
   // glyphs made before the device was known (CTA, VIDEO badge) read "A" / "Y": set every label for the current device
@@ -183,7 +256,7 @@
   //   opts = { lv: perk level tab shown (default: equipped, else owned, else 1), cta, hints, videoOn }
   // Content per kind = the Skill Tree card (Figma Node Detail · Pack I 833:93841). Screens add their own CTA / hints.
   const KIND_LABEL = { core: "Style core", attribute: "Attribute", perk: "Perk", decisive: "Decisive Move", signature: "Signature Move", special: "Special Move" };
-  const SF_KINDS = ["perk", "special", "decisive", "signature"];
+  const SF_KINDS = ["perk", "special", "decisive", "signature", "attribute"];   // attribute: Skill Slot Attribute frame + icon (2026-12-15)
   // thread #31: abnormal statuses in their own colour (PLACEHOLDER palette until the game sets one); thread #32: trigger
   // conditions ("successful block", "Perfect Hop" ...) highlighted yellow. Applied to BUFF and FLAW text.
   const STATUS = [["guard-break", /Guard Break/g], ["stagger", /Stagger(?:s|ed)?(?![a-z])/g], ["stun", /Stun(?:s|ned)?(?![a-z])/g], ["vulnerable", /Vulnerable/g],

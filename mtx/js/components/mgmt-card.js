@@ -23,6 +23,8 @@
   // role / sponsor focus -> track (Track Badge E / S / R). Money has no track in Figma: placeholder "$" badge, green chip.
   const TRACK = { "Match Analyst": "e", "Fight Tactician": "s", "Media Expert": "r", "Business Planner": "m", EXP: "e", SXP: "s", RXP: "r", Money: "m" };
   const TIER_NAME = ["", "Normal", "Standard", "Rare", "Epic", "Legendary"];
+  // 2026-12-18: replaced by MTX_Manager_Cards (comic cards, full width, only the label band cut: crop 1915 x 2340 at 0,0 -> 670 x 818 WebP q65,
+  //   shown vertical fit in the 383 x 544 card), ?v=v6.
   // Manager portraits (2026-12-14): MTX_Managers_v4_GameStyle PNGs (1856 x 2304, cover-cropped) -> mtx/assets/img/managers/MGR_001.webp
   // (672 x 840 = 2x the 336 x 406 photo box). Id MGR_1 -> MGR_001.webp. A missing file falls back to the placeholder (onerror).
   // PHOTO_CROP: [face x %, face y %, zoom] zoomed crop for portraits where the person is small -> object-view-box: inset(...).
@@ -37,7 +39,7 @@
     const p = v => `${(v * 100).toFixed(2)}%`;
     return `object-view-box:inset(${p(t)} ${p(1 - l - s)} ${p(1 - t - s)} ${p(l)})`;
   }
-  const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp?v=v4` : ""; };   // ?v: art set version (v4 GameStyle 2026-12-14)
+  const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp?v=v6` : ""; };   // ?v: art set version (v4 GameStyle 2026-12-14)
   const LOGOS = {
     SPN_2: SVG + "sponsor-beefybuff.svg",
     SPN_3: SVG + "sponsor-kronix.svg",
@@ -103,6 +105,8 @@
   // Money / Business Planner has no Figma track: placeholder "$" badge (green) until a design exists
   const TRACK_LETTER = { e: "E", s: "S", r: "R", m: "$" };
   // Figma Track Badge 1047:83490: track icon (same SVGs as the tag), letter layer hidden (user 2026-12-03)
+  // Sponsor cards (user 2026-12-17, Figma 1411:149470): no Track Badge; the track icon sits as a 10 % watermark low left, front and back
+  const wm = t => `<img class="mc-wm" src="${IMG}sponsor-wm/${t}.webp" alt="" aria-hidden="true" decoding="async">`;
   const badge = t => `<span class="mc-badge mc-badge--${t}" aria-hidden="true"><img class="mc-badge__icon" src="${SVG}track-icon-${t}.svg" alt=""></span>`;
   // Tier Tag 1047:83517 (vectors exported 2026-12-01): band (light) + corner (dark); Side=Back = the same paths mirrored
   const tierTag = (tier, back) => `<svg class="mc-tier${back ? " mc-tier--back" : ""}" viewBox="0 0 383 61" preserveAspectRatio="none" aria-hidden="true">
@@ -139,8 +143,9 @@
             <p class="mc-desc">${esc(c.desc)}</p>
             ${status}
             ${chip}
-            ${badge(c.track)}
+            ${c.kind === "spon" ? "" : badge(c.track)}
             ${tierTag(c.tier, false)}
+            ${c.kind === "spon" ? wm(c.track) : ""}
           </div>`;
   }
 
@@ -173,6 +178,7 @@
     }
     return `
           <div class="sim-card__face sim-card__face--back mc mc--back mc--${c.kind}${rows > 10 ? " mc--dense" : ""}" data-tier="${c.tier}" data-track="${c.track}">
+            ${c.kind === "spon" ? wm(c.track) : ""}
             <div class="mc-back">${body}</div>
             ${tierTag(c.tier, true)}
           </div>`;

@@ -8104,11 +8104,12 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 
 /* DSM / SPE: normal node face until unlocked, then the Tactical Loadout slot art (Decisive red, Special lime) */
 .tnode>span.tnode__move { display: none; width: 92px; height: 92px }
-.tnode--dsm.is-owned>span.node, .tnode--spe.is-owned>span.node, .tnode--sgm.is-owned>span.node { display: none }
-.tnode--dsm.is-owned>span.tnode__move, .tnode--spe.is-owned>span.tnode__move, .tnode--sgm.is-owned>span.tnode__move { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--mvc) 55%, transparent)) }
+.tnode--dsm.is-owned>span.node, .tnode--spe.is-owned>span.node, .tnode--sgm.is-owned>span.node, .tnode--stat.is-owned>span.node { display: none }
+.tnode--dsm.is-owned>span.tnode__move, .tnode--spe.is-owned>span.tnode__move, .tnode--sgm.is-owned>span.tnode__move, .tnode--stat.is-owned>span.tnode__move { display: block; filter: drop-shadow(0 0 1px rgb(255 255 255 / .5)) drop-shadow(0 0 4px color-mix(in srgb, var(--mvc) 55%, transparent)) }
 .tnode--dsm { --mvc: #ff4060 }
 .tnode--spe { --mvc: #c7f029 }
 .tnode--sgm { --mvc: #4da3ff }
+.tnode--stat { --mvc: #3fd28b }   /* Attribute: Skill Slot frameType attribute (user 2026-12-15) */
 .tnode.is-focused>span.tnode__move, body.input-mouse .tnode:hover>span.tnode__move { transform: translate(-50%, -50%) scale(1.18); filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 14px var(--style-color, #ed153f)) }
 
 /* ---- Tree focus = Selected Prismatic outline in the node's own shape (no glow, no scale) ----
@@ -8126,7 +8127,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 /* owned perk / DSM / SPE: the frame or slot art outline */
 .tnode--perk.is-owned>span.tnode__focus { --fs: var(--fm); width: calc(92px * var(--fk, 1.0582)); height: calc(92px * var(--fk, 1.0582)) }   /* outline + k from MTX_SKILL_FRAME.focus (Lv 3 wider) */
 /* move focus ring: outline + size from the Skill Slot component (MTX_SKILL_FRAME.focus, skill-frame.css), slot 92 */
-.tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus { --fs: var(--fm); width: calc(92px * var(--fk, 1.0582)); height: calc(92px * var(--fk, 1.0582)) }
+.tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus, .tnode--stat.is-owned>span.tnode__focus { --fs: var(--fm); width: calc(92px * var(--fk, 1.0582)); height: calc(92px * var(--fk, 1.0582)) }
 /* no glow / scale on focus any more */
 .tnode.is-focused .tnode__lock, body.input-mouse .tnode:hover .tnode__lock { transform: translate(-50%, -50%) scale(1.18); filter: none }
 .tnode.is-focused .tnode__lock::before, body.input-mouse .tnode:hover .tnode__lock::before { box-shadow: inset 0 0 0 4px #141414, inset 0 0 0 6px #3b3b3b, 0 0 0 3px #050505 }
@@ -8149,7 +8150,7 @@ body[data-device="kb"] .vk__hints--kb { display: flex }
 .tnode>span.tnode__focus { display: block; opacity: 0; --fz: 1; --fr: 0deg; transform: translate(-50%, -50%) rotate(var(--fr)) scale(calc(var(--fz) * .9)); transition: opacity .14s ease-out, transform .14s ease-out }
 .tnode.is-focused>span.tnode__focus, body.input-mouse .tnode:hover>span.tnode__focus { opacity: 1; transform: translate(-50%, -50%) rotate(var(--fr)) scale(var(--fz)) }
 .tnode.is-ready>span.tnode__focus, .tnode.is-owned>span.tnode__focus { --fz: 1.22 }
-.tnode--perk.is-owned>span.tnode__focus, .tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus { --fz: 1.18 }
+.tnode--perk.is-owned>span.tnode__focus, .tnode--dsm.is-owned>span.tnode__focus, .tnode--spe.is-owned>span.tnode__focus, .tnode--sgm.is-owned>span.tnode__focus, .tnode--stat.is-owned>span.tnode__focus { --fz: 1.18 }
 .tnode:not(.is-ready):not(.is-owned)>span.tnode__focus { --fz: 1.18; --fr: 45deg }
 .tnode--root>span.tnode__focus, .tnode--root.is-focused>span.tnode__focus, body.input-mouse .tnode--root:hover>span.tnode__focus { display: block; --fz: 1; --fr: 45deg }
 
@@ -9284,6 +9285,32 @@ body.input-mouse .rh-hand .evc:hover::after { opacity: 1; scale: 1 }
 /* ---- Collection, Random Event tab (user 2026-12-03): group card = Figma "Event Card" 1109:108200 (430 x 601) with only
    the picture, group name (#f6f1eb Demi 20/22 at 24,318) and description (#9a9ea8 Demi 18/22 at 24,349), shown at 268 wide.
    A opens #colGroup = the Random Event hand layout (Figma 1109:108285, .rh-modal rules above) ---- */
+/* Collection, Random Event tab: Pack card (user 2026-12-17, Figma 1397:141574 "Pack cards B - Stacked deck"). One pack per
+   Event Name. Replaced by the cover below (Figma 1407:145426). */
+.col-slot--pk { width: 268px; height: 375px }
+/* Pack cover (user 2026-12-17, Figma 1407:145426): only the art, the Event Name and the collected count */
+.evp { position: absolute; left: 0; top: 0; width: 430px; height: 601px; display: block; transform: scale(.6233); transform-origin: 0 0;
+  font-family: var(--font-ui); color: #fff7e1; text-decoration: none }
+.evp__face { position: absolute; inset: 0; overflow: hidden; background: url(../assets/img/event-card-face.webp) 0 0/430px 601px no-repeat;
+  box-shadow: inset 0 0 0 3px #0d0d0d, inset 0 0 3px 3px rgb(0 0 0 / .9) }
+/* Figma "Rectangle 11848": 2 px rim-gradient line at 20 % (15,13 400x574, centre stroke) */
+.evp__face::after { content: ""; position: absolute; left: 14px; top: 12px; width: 402px; height: 576px; box-sizing: border-box; padding: 2px; opacity: .2; pointer-events: none;
+  background: linear-gradient(129deg, #7d848f, #e6e9ed 20%, #666d78 40%, #d2d6dc 60%, #555c67 80%, #b4b9c1);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude }
+/* Art 390 x 569 at 20,18; mask: clear at 17 px, solid at 100 px, 72 % at 371 px, clear at 498 px (Figma gradient stops) */
+.evp__art { position: absolute; left: 20px; top: 18px; width: 390px; height: 569px; overflow: hidden;
+  -webkit-mask: linear-gradient(transparent 16.8px, #000 99.6px, rgb(0 0 0 / .725) 371px, transparent 498px); mask: linear-gradient(transparent 16.8px, #000 99.6px, rgb(0 0 0 / .725) 371px, transparent 498px) }
+.evp__art img { width: 100%; height: 100%; object-fit: cover; display: block }
+.evp__wm { position: absolute; left: 345.1px; top: 416px; width: 148.6px; height: 173.4px; transform-origin: 0 0; transform: rotate(31.3deg);
+  background: rgb(255 255 255 / .5); mix-blend-mode: overlay; pointer-events: none;
+  -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
+/* count: box 48,23 349 x 37, right aligned (right edge 397) */
+.evp__count { position: absolute; left: 48px; top: 23px; width: 349px; height: 37px; display: flex; align-items: center; justify-content: flex-end;
+  font: 700 36px/45px var(--font-ui); white-space: nowrap }
+/* Event Name: box 44,436 349 x 137, left, bottom aligned, up to 3 lines */
+.evp__name { position: absolute; left: 44px; bottom: 28px; width: 349px; max-height: 135px; font: 700 36px/45px var(--font-ui); text-transform: uppercase;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3 }
+.evp.is-focused .evp__face, .evp:focus-visible .evp__face { box-shadow: inset 0 0 0 3px #f6f1eb, inset 0 0 3px 3px rgb(0 0 0 / .9) }
 .col-slot--grp { width: 268px; height: 375px }
 .col-slot--grp .evc { position: absolute; left: 0; top: 0; transform: scale(.6233); transform-origin: 0 0 }
 .evc--group .evc__title { display: block; font: 600 20px/22px var(--font-ui); color: #f6f1eb; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
@@ -9381,11 +9408,11 @@ body.input-mouse .rh-hand .evc:hover::after { opacity: 1; scale: 1 }
 .evc--flip.evc--locked .evc__lock { inset: 0 }
 .evc__lock-icon { position: relative; width: 120px; height: 120px; background: #c9ccd3; opacity: .85;
   -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
-.evc__lock-icon--an { --evc-type-icon: url(../assets/svg/event-type/an.svg) }   /* Negative */
-.evc__lock-icon--ap { --evc-type-icon: url(../assets/svg/event-type/ap.svg) }   /* Positive */
-.evc__lock-icon--to { --evc-type-icon: url(../assets/svg/event-type/to.svg) }   /* Trade Off */
-.evc__lock-icon--ar { --evc-type-icon: url(../assets/svg/event-type/ar.svg) }   /* Appear Random */
-.evc__lock-icon--ms { --evc-type-icon: url(../assets/svg/event-type/ms.svg) }   /* Special */
+.evc__lock-icon--an { --evc-type-icon: url(../assets/svg/event-type/an.svg?v=2) }   /* Negative */
+.evc__lock-icon--ap { --evc-type-icon: url(../assets/svg/event-type/ap.svg?v=2) }   /* Positive */
+.evc__lock-icon--to { --evc-type-icon: url(../assets/svg/event-type/to.svg?v=2) }   /* Trade Off */
+.evc__lock-icon--ar { --evc-type-icon: url(../assets/svg/event-type/ar.svg?v=2) }   /* Appear Random */
+.evc__lock-icon--ms { --evc-type-icon: url(../assets/svg/event-type/ms.svg?v=2) }   /* Special */
 /* type symbol in the chip on every card (user 2026-12-04): same icons as the locked card, ink colour of the chip text */
 .evc__chip { gap: 5px }
 /* styled cards (b / silver / flip): type symbol before the title, Figma "Title row" 1171:115517 (icon 22, gap 6, #f6f1eb) */
@@ -9770,3 +9797,104 @@ body.hide-locked .reward-tile.is-locked {
 }
 .lb-standing__stats { display: flex; justify-content: space-between; inset-inline: 46px; top: 358px }
 .lb-standing__stats b { font-size: 33px; line-height: 1 }
+
+/* Skill tree look "Old + Astral" (trial 2026-12-15, user: old lines 50 % + a faint Astral overlay 50 %): Old link lines at 50 %,
+   ribbons canvas at 50 % on top of the VFX panel opacity, yantra ornament + ripple hidden. */
+/* v2 (user 2026-12-15): not opacity, half the line width; ribbons run along the lines (MTX_SILK.setPath "line") at 50 % */
+#s-skilltree.tree-look-mix .tree__silk:not([hidden]) { display: block; opacity: .5 }
+#s-skilltree.tree-look-mix .tree__links .base { stroke-width: 5.5 }
+#s-skilltree.tree-look-mix .tree__links .lit { stroke-width: 2 }
+#s-skilltree.tree-look-mix .tree__yantra, #s-skilltree.tree-look-mix .tree__ripple { display: none }
+
+/* Skill tree look "Old A+" (Dev > Skill tree look, user 2026-12-15): Old + links that flow in. .flow = one copy of each link,
+   shown only here, filled along the unlock hold by screen-skilltree.js flowHold (stroke-dashoffset); the lit line draws in on unlock (WAAPI). */
+#s-skilltree .tree__links .flow { display: none }
+#s-skilltree.tree-look-oldplus .tree__links .flow { display: inline; fill: none; stroke: var(--style-color); stroke-width: 4; stroke-linejoin: miter;
+  opacity: 0; transition: opacity .25s; filter: drop-shadow(0 0 6px var(--style-color)) }
+#s-skilltree.tree-look-oldplus .tree__links .flow.is-flowing { opacity: 1; transition: none }
+#s-skilltree.tree-look-oldplus.no-glow .tree__links .flow { filter: none }
+
+/* Rewards = stand-alone screen of Ultimate Fight > Style Hub > Card Reward (user 2026-12-16): its page title where the Store tab bar was */
+#s-rewards > .screen__safe > .rewards__title { display: block; margin-top: 0; left: 70px; top: 70px }
+
+
+/* Attributes: sub-stat Detail Tip (user 2026-12-17, Figma "Attribute Detail Tip" 1395:127616): 679 wide, left of the focused row.
+   #0e1016 panel, 3 px inside stroke #3d3d3d at 20 %, panel scratch texture at 10 % (screen), name Bold 32 #00fd86, text Demi 17/25 */
+#s-attributes .attr-tip {
+  position: absolute; z-index: 6; box-sizing: border-box; width: 679px; min-height: 136px; padding: 15px 21px 22px; overflow: hidden;
+  background: #0e1016; box-shadow: inset 0 0 0 3px rgb(61 61 61 / .2);
+  pointer-events: none; opacity: 0; transform: translateX(6px); transition: opacity .12s ease, transform .12s ease
+}
+#s-attributes .attr-tip::before { content: ""; position: absolute; left: 0; top: 0; width: 815px; height: 652px; z-index: 0;
+  background: var(--tex-scratch) 0 0 / 815px 652px; opacity: .1; mix-blend-mode: screen }
+#s-attributes .attr-tip > * { position: relative; z-index: 1 }
+#s-attributes .attr-tip.is-open { opacity: 1; transform: none }
+#s-attributes .attr-tip__title { margin: 0; height: 34px; display: flex; align-items: center; font: 700 32px/1 var(--font-ui); letter-spacing: .4px;
+  color: #00fd86; text-transform: uppercase; white-space: nowrap }
+#s-attributes .attr-tip__text { margin: 3px 0 0; max-width: 636px; font: 600 17px/25px var(--font-ui); color: #f6f1eb }
+
+/* Collection background = Management background (user 2026-12-17): same layers as #s-management > .screen__bg; the old gym photo + scrim hidden */
+#s-collection > .screen__bg { background:
+  linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .7)),
+  linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)),
+  url(../assets/img/management-bg-texture.png) 0 0/1920px 1080px no-repeat,
+  linear-gradient(rgb(28 78 190 / .1), rgb(28 78 190 / .1)),
+  url(../assets/img/management-bg.jpg) 50% 50%/2074px 1166px no-repeat,
+  #05070b;
+  background-blend-mode: normal, normal, normal, color, normal, normal;
+  filter: saturate(1.6) }
+#s-collection > .screen__bg > * { display: none !important }
+
+/* Random Event card front, new design (user 2026-12-17, Figma 1371:142883 "Mockup - Random Event - Front - Negative"):
+   art in a 390 x 500 box at 20,18 (image 390 x 569 cover, top part shown), fading out from 50 % to 88 %; title Industry Bold 36
+   uppercase at y 400 with no type icon and no divider; body Demi 18/25 at y 443, 3 lines; summary as before. Back face unchanged (1164:113016). */
+.evc--flip .evc__face:not(.evc__face--back) .evc__img { left: 20px; top: 18px; width: 390px; height: 500px; border-radius: 0; overflow: hidden;
+  -webkit-mask: linear-gradient(#000 0 50%, transparent 87.6%); mask: linear-gradient(#000 0 50%, transparent 87.6%) }
+.evc--flip .evc__face:not(.evc__face--back) .evc__img img { width: 390px; height: 569px; object-fit: cover; object-position: 50% 50% }
+.evc--flip .evc__face:not(.evc__face--back) .evc__text { left: 28px; top: 400px; width: 374px }
+/* 184 of 279 names are wider than 374 px at 36 px (all fit in 2 lines): the title wraps and grows upward over the faded art,
+   so the body keeps its y 443 */
+.evc--flip .evc__face:not(.evc__face--back) .evc__titlerow { position: relative; display: block; height: 22px; padding: 0; border: 0; overflow: visible }
+.evc--flip .evc__face:not(.evc__face--back) .evc__title { position: absolute; left: 0; bottom: -6px; width: 374px; font: 700 36px/34px var(--font-ui); color: #fff7e1;
+  text-transform: uppercase; white-space: normal; overflow: hidden; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2 }
+.evc--flip .evc__face:not(.evc__face--back) .evc__titlerow + .evc__quote { margin-top: 21px; font: 600 18px/25px var(--font-ui); color: #a6acb7; -webkit-line-clamp: 3 }
+.evc--flip .evc__face:not(.evc__face--back) .evc__title.evc__title--fit { font-size: 30px; line-height: 30px; bottom: -4px }   /* names that need 3 lines at 36 px */
+/* Type watermark (Figma "Union" 1403:145071 front, 1403:145073 back, user 2026-12-17): the card's type icon, 149 x 173 at 345,416,
+   rotated 31.3 deg, white 50 % in overlay, cut off by the card edge, on both faces */
+.evc--flip .evc__face { overflow: hidden }
+.evc--flip .evc__face > .evc__wm { left: 345.1px; top: 416px; width: 148.6px; height: 173.4px; transform-origin: 0 0; transform: rotate(31.3deg);
+  background: rgb(255 255 255 / .5); mix-blend-mode: overlay; pointer-events: none;
+  -webkit-mask: var(--evc-type-icon) center/contain no-repeat; mask: var(--evc-type-icon) center/contain no-repeat }
+/* Card faces from the live Figma layers (user 2026-12-17: Metal rim, Rim texture, Track Background and Sheen are hidden in
+   1403:145005 / 1403:144907). Face = "Card face" gradient #131922 > #090c11 with "Texture" screened at 10 % baked in
+   (event-card-face.webp, from the Texture image fill), 3 px #0d0d0d inside stroke + inner shadow r3. Rectangle 11848 stays (::before). */
+.evc--flip .evc__face.evc--silver { background: url(../assets/img/event-card-face.webp) 0 0/430px 601px no-repeat;
+  box-shadow: inset 0 0 0 3px #0d0d0d, inset 0 0 3px 3px rgb(0 0 0 / .9) }
+.evc--flip .evc__face:not(.evc__face--back) .evc__title { text-shadow: 0 2px 6px #000 }   /* Title row drop shadow 0,2 r6 */
+/* Pack view title = Event Name (user 2026-12-17): up to 1751 px at 60 px ("Offer From a Stranger at the Weigh-In"), so it gets the full
+   row, 70 px in from each side, instead of the hand page 910 px that cut long names */
+#colGroup .ev-modal__title { width: 1780px; overflow: visible }
+/* pack with no card collected yet: art disabled, black and white at 35 % (user 2026-12-17) */
+.evp.is-zero .evp__art img { filter: grayscale(1); opacity: .35 }
+
+/* Sponsor card track watermark (user 2026-12-17, Figma "Sponsor Card - Track Icon mock" 1411:149470): the track icon replaces the Track Badge.
+   Figma vector rot -18.5 (= CSS rotate(18.5deg) around its top left), opacity 10 %, stroke 5. The webp is the icon at 2x with its stroke,
+   so it is shifted back by the stroke overhang inside the rotated box. Front box below; on the back it sits 30 px left and 12 px up. */
+.mc-wm { position: absolute; left: var(--wx); top: var(--wy); width: var(--ww); height: var(--wh); transform-origin: 0 0;
+  transform: rotate(18.5deg) translate(var(--wox), var(--woy)); opacity: .1; pointer-events: none }
+.mc--back .mc-wm { left: calc(var(--wx) - 30px); top: calc(var(--wy) - 12px) }
+.mc--spon[data-track="e"] { --wx: 33.3px; --wy: 315px; --ww: 227px; --wh: 213px; --wox: -2.15px; --woy: -1.90px }
+.mc--spon[data-track="s"] { --wx: 38px; --wy: 301.2px; --ww: 227px; --wh: 241.5px; --wox: -2.15px; --woy: -1.55px }
+.mc--spon[data-track="r"] { --wx: 32.5px; --wy: 317.3px; --ww: 226px; --wh: 207.5px; --wox: -1.65px; --woy: -1.60px }
+.mc--spon[data-track="m"] { --wx: 33.7px; --wy: 313.9px; --ww: 227.5px; --wh: 215.5px; --wox: -2.40px; --woy: -2.00px }
+
+/* Card Front v2 (user 2026-12-18, Figma "Card Front" 1411:148413): no divider, no Track Badge, name Bold 32/30 (bottom line at y 433),
+   description Book 15/20 two lines at y 470; Manager photo 425 x 569 at -20,-25 with the fade solid at y 294, clear at y 513 */
+.mc--front .mc-divider, .mc--front .mc-badge { display: none }
+.mc--front .mc-name { left: 21px; top: auto; bottom: 81px; width: 341px; font: 700 32px/30px var(--font-ui);
+  text-shadow: 0 0 15px #000; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3 }
+.mc--front .mc-desc, .mc--spon.mc--front .mc-desc { left: 31px; top: 470px; width: 321px; -webkit-line-clamp: 2 }
+/* vertical fit (user 2026-12-18): photo box = card 383 x 544, picture height = card height, centred, no zoom-in crop */
+.mc--front .mc-photo { left: 0; top: 0; width: 383px; height: 544px; object-fit: cover; object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(#000 294px, transparent 513px);
+  mask-image: linear-gradient(#000 294px, transparent 513px) }

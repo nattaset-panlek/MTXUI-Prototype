@@ -216,6 +216,7 @@
 
   function enter() {
     pending = {};
+    tipOpen = false; hoverRow = null; showTip(null);
     renderAttr();
   }
 
@@ -593,7 +594,49 @@
     renderAttr();
   }
 
+  // Detail tip (user 2026-12-17, Figma "Attribute Detail Tip" 1395:127616 in 1395:127298): a 679 px panel LEFT of the focused row,
+  // right edge 11 px before the row, top 2 px above it. Name (green) + 1-2 lines on what the sub-stat does (text: data/attr-tips.js).
+  // Controller / keyboard: Y opens it on the focused row, it follows the focus, Y again or B closes it. Mouse: hovering a row shows it.
+  let tipOpen = false, hoverRow = null;
+  function tipEl() {
+    let el = api.$("#s-attributes .attr-tip");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "attr-tip";
+      el.setAttribute("role", "tooltip");
+      el.dataset.figma = "1395:127616 Attribute Detail Tip";
+      api.$("#s-attributes .screen__safe").appendChild(el);
+    }
+    return el;
+  }
+  function showTip(row) {
+    const el = tipEl();
+    if (!row || !row.classList.contains("attr-row")) { el.classList.remove("is-open"); return; }
+    const name = row.querySelector(".attr-row__name").textContent;
+    const tip = (window.MTX_ATTR_TIPS || {})[name] || ["No details yet.", ""];
+    el.innerHTML = `<p class="attr-tip__title">${name}</p><p class="attr-tip__text">${tip[0]}${tip[1] ? "<br>" + tip[1] : ""}</p>`;
+    const safe = el.parentElement.getBoundingClientRect(), rr = row.getBoundingClientRect(), k = 1920 / safe.width;
+    el.style.left = ((rr.left - safe.left) * k - 11 - 679) + "px";
+    el.style.top = ((rr.top - safe.top) * k - 2) + "px";
+    el.classList.add("is-open");
+  }
+  const syncTip = () => showTip(tipOpen ? api.getFocused() : hoverRow);
+  function bindHover() {
+    const rows = api.$("#s-attributes .attr__rows");
+    if (!rows || rows.dataset.tipHover) return;
+    rows.dataset.tipHover = "1";
+    rows.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      const row = e.target.closest(".attr-row");
+      if (row && row !== hoverRow) { hoverRow = row; if (!tipOpen) showTip(row); }
+    });
+    rows.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; hoverRow = null; if (!tipOpen) showTip(null); });
+  }
+  function closeTip() { if (!tipOpen) return false; tipOpen = false; syncTip(); return true; }
+
   window.MTX_SCREENS.attributes = {
+    focus(el) { bindHover(); if (tipOpen) showTip(el); },
+    onBack() { return closeTip(); },
     bindApi,
     init,
     enter,
@@ -608,7 +651,13 @@
       prevTab() { step(-1); },
       nextTab() { step(1); },
       upgradeAttr(el) { adjust(+el.dataset.id.slice(1), 1); },   // mouse click on a row = +1
-      confirmAttr() { if (pendingTotal()) commit(); }
+      confirmAttr() { if (pendingTotal()) commit(); },
+      statTip() {
+        if (tipOpen) { closeTip(); return; }
+        const row = api.getFocused();
+        if (!row || !row.classList.contains("attr-row")) return;
+        hoverRow = null; tipOpen = true; showTip(row);
+      }
     }
   };
 })();

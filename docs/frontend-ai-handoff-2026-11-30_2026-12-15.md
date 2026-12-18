@@ -191,7 +191,7 @@ and `mtx/js/data/skills-data.js` hold the same data):
 |---|---|
 | `id` | node id, e.g. `pn6_dsmA1`, `pn28_spe1`, `pn_trip`; `family` + `tier` (Decisive) and `name` also resolve |
 | `frameType` | `decisive` / `special` / `signature` / `perk` (= `kind`; set only on these four kinds) |
-| `icon` | art path, e.g. `mtx/assets/svg/skill/phranakhon/special/tornado-kick.svg?v=art1`. Empty = board mock figure (moves; all Signature nodes today). Perks without art get `mtx/assets/svg/loadout/pf2-icon-N.svg` by perk order |
+| `icon` | path of the skill's 256 PNG, e.g. `mtx/assets/img/skills/Phranakhon/Special/tornado-kick.png?v=ic1`. Empty = missing-art placeholder (perks without art today) |
 | `icons` | perk only, optional: `[lv1, lv2, lv3]` paths, today only `pn_trip`, `pn_cc`, `pn_flaw` (`mtx/assets/img/perk/<id>-lvN.webp`); `icon` = `icons[0]` |
 
 Phranakhon has 31 slot records (10 decisive incl. the granted `pn_dsm_granted`, 4 special, 3 signature, 14 perk); the other 4 styles have 32 each, all on mock art.
@@ -210,25 +210,28 @@ Phranakhon has 31 slot records (10 decisive incl. the granted `pn_dsm_granted`, 
 - Art: Decisive and Special art is white only, art only, 144 viewBox (checked: every `fill` in `mtx/assets/svg/skill/phranakhon/**` is `#fff`). The code draws base, ring and shade; do not bake a frame into an art file.
 - Focus ring: sized for the 144 box. Use `focus(type, tier)`, which returns `--fm` (mask) and `--fk` (ring box factor) from `skill-frame.css :root`: all `mv` types use `mv-base.svg` k 1.0582; perk `perk-base.svg` k 1.0582, perk Lv 3 1.1313. Used by the Skill tree `.tnode__focus` and Equip `.eqo__ring`.
 - Old API gone: `perkArt`, `SPEC`, `styles.<id>.skillIcons`, options `perkId`, `artLv`, `moveFrame`. `skillIcon(styleId, node)` still exists but now reads the record's `icon`.
-- Build: `build-v6.mjs` sets `frameType` and `icon` from `PN_DECISIVE` (family art), `GRANTED`, `PN_SPECIAL_ART`, `PERK_ART`. Change art there and rebuild; do not edit `skills.json` by hand.
+- Build: `build-v6.mjs` sets `frameType` and `icon` from `PN_DECISIVE` (family art by name), `GRANTED`, the move name (Special / Signature art = name slug), perk / attribute PNGs by node id. Change art there and rebuild; do not edit `skills.json` by hand.
 
-### 3.2 Skill icon sprite sheets (15 Dec late, uncommitted)
+### 3.2 Skill icons: one PNG per skill (15 Dec late, uncommitted)
 
-Skill icons ship as one sprite sheet per style and type. Load icons from these paths; do not reference single icon files.
+Each skill icon is its own file. There are no sprite sheets: do not combine icons into one image.
 
-| Folder | Grid | Cells |
-|---|---|---|
-| `mtx/assets/img/skills/Phranakhon/DecisiveMove/` | 2 x 2 (512 x 512) | 4 Decisive moves |
-| `mtx/assets/img/skills/Phranakhon/Special/` | 3 x 3 (768 x 768) | 7 Special moves (4 on tree nodes, 3 art only), 2 empty cells |
-| `mtx/assets/img/skills/Phranakhon/Perk/` | 3 x 3 (768 x 768) | 3 perks x Lv 1-3 (`pn_trip`, `pn_cc`, `pn_flaw`) |
-| `mtx/assets/img/skills/Phranakhon/Signature/` | none | no art yet: `sheet.json` with `image: null`; slots show the mock figure |
+| Folder | Files |
+|---|---|
+| `mtx/assets/img/skills/Phranakhon/DecisiveMove/` | 4 Decisive moves, `<id>.png` |
+| `mtx/assets/img/skills/Phranakhon/Special/` | 7 Special moves, all on tree nodes, `<id>.png` |
+| `mtx/assets/img/skills/Phranakhon/Perk/` | 3 perks x Lv 1-3: `<perk id>-lv1.png`, `-lv2.png`, `-lv3.png` (`pn_trip`, `pn_cc`, `pn_flaw`) |
+| `mtx/assets/img/skills/Phranakhon/Signature/` | 4 Signature moves, all on tree nodes, `<id>.png` |
 
-- Each folder: `sheet.png` + `sheet.json`. Cells are 1:1, 256 x 256, art only (white). The frame is drawn by `skill-frame.js` from `frameType`, never baked into the sheet.
-- `sheet.json`: `{ style, folder, type, frameType, image, cell: 256, cols, rows, width, height, cells: [{ id, name, col, row, x, y, w, h, src, perk?, level? }] }`. Perk cell ids are `<perkId>-lv<n>`.
-- Skill record: `icon: { sheet: "mtx/assets/img/skills/Phranakhon/<Type>/sheet.png?v=…", cell: "<id>" }`; perks use `icons[0..2]`, one per level. `build-v6.mjs` inlines the lookup into `MTX_SKILLS.sheets`, so slots render without a fetch.
+- Each file is 1:1, 256 x 256, transparent, art only. Moves are white art; perks are colour.
+- The frame is drawn by `skill-frame.js` from `frameType` and is never baked into the icon. For engine use, the frame layers are PNGs in `mtx/assets/img/skills/_frame/`; see `docs/SKILL-FRAME-STANDARD.md`, "PNG layers".
+- Skill record: `icon: "mtx/assets/img/skills/Phranakhon/<Type>/<id>.png?v=…"`. Perks also have `icons[0..2]`, one per level.
+- Missing art: when the record has no icon, or the file fails to load, the slot shows `mtx/assets/img/skills/_placeholder/missing-image.png` inside its normal frame.
+  - The slot gets `data-missing-art="<id>"` and the console logs a warning once per id.
+  - `MTX_SKILL_FRAME.missing()` lists the ids.
 - Folder names are case sensitive: always `Phranakhon` with a capital P. Production hosts are case sensitive even though Windows is not.
 - Rebuild: `node tools/skilltree/build-sprites.mjs`, then `node tools/skilltree/build-v6.mjs`, then bump `?v=`.
-- New style: add `STYLES.<styleId>` in `build-sprites.mjs` (folder + types + cells), map its nodes to cell ids in `build-v6.mjs`, and run both scripts. Full spec: `docs/SKILL-FRAME-STANDARD.md`, section "Sprite sheets".
+- New skill icon: drop `<id>.png` in the type folder and map the node to that id in `build-v6.mjs`. A file named after the node id needs no mapping. Then run build-v6. Full spec: `docs/SKILL-FRAME-STANDARD.md`, section "Skill icons".
 
 ---
 
@@ -547,7 +550,7 @@ records up by id and compare by id; they never copy or hand-edit the data. Files
 |---|---|---|---|---|
 | Managers / sponsors | `mtx/js/data/mgmt-cards.js` (generated) | `MTX_MGMT_DATA` | `MGR_1`-`MGR_112`, `SPN_1`-`SPN_16` | `tools/build-mgmt-cards.mjs` |
 | Random events | `mtx/js/data/random-events.js` (generated) | `MTX_RANDOM_EVENTS` | `EVN_1`-`EVN_280` | `tools/build_random_events.mjs` |
-| Skills | `mtx/js/data/skills-data.js` (generated, same data as `mtx/data/skills.json`, checked equal) | `MTX_SKILLS` | node ids like `pn4_crit`, `pn_trip`, `pn28_spe1`; families like `monyanlak` | `tools/skilltree/build-v6.mjs` from `tools/skilltree/source/*.csv` |
+| Skills | `mtx/js/data/skills-data.js` (generated, same data as `mtx/data/skills.json`, checked equal) | `MTX_SKILLS` | node ids like `pn4_crit`, `pn_trip`, `pn28_spe1`; families like `monyanlak` | `tools/skilltree/build-v6.mjs` from `tools/skilltree/source/SkillTree_PhraNakorn-2026-12-15.csv` (Phra Nakorn) + wiki tables (other 4 styles) |
 | Quests | `mtx/js/data/quests-phranakorn.js` (generated) | `MTX_QUEST_DATA.phranakorn` | `QST_PNK_001`... | from mtxworkingstation `25-Phranakorn-Quest.md` |
 | Items | `mtx/js/data/items.js` | `MTX_ITEMS` | `r0_3`, `glove_black`, `ticket_customize`, `rw_south_2_1`... (142 records) | hand-kept |
 | Hints | `mtx/js/data/hints.js` | `MTX_HINTS` | `screen.state` like `loadout.grid` | hand-kept |
@@ -571,7 +574,16 @@ Card key for a contract: `"SPN_13|3|0"` = id, tier, level index.
 Effect = `{ kind, label, value, unit, text, days, good }`. Types: Manager Special Event, All Positive, All Negative, Trade Off, Appear Random.
 Generator: `MTX_RANDOM_EVENT_GEN.generateDailyEvent(state, rng)` returns `{ kind, hand: [ids], daysSinceLastFanMeeting, rolls }`; `buildPools(events, ctx)` filters by Gym Level and conditions. Defaults (placeholder): hand 4, weights AP 30 / AN 20 / TO 35 / AR 15. Raul = MGR_7.
 
-**Skills** (`MTX_SKILLS`, built 2026-12-15): `{ version 6, built, layout, styleOrder: [phranakhon, south, isan, north, west], styles: { id: { id, name, th, color, dark, prefix, shape, source, status, nodes, edges, families } } }`.
+**Skills** (`MTX_SKILLS`, built 2026-12-15): `{ version 6, built, layout, styleOrder: [phranakhon, south, isan, north, west], styles: { id: { id, name, th, color, dark, prefix, shape, source, status, rev, nodes, edges, families } } }`.
+Phra Nakorn is rebuilt from the 15 Dec sheet (Downloads "[MTX] - Player Stats - SkillTree_PhraNakorn (1).csv", copied to
+`tools/skilltree/source/SkillTree_PhraNakorn-2026-12-15.csv`; the 18 Nov export stays as `SkillTree_PhraNakorn.csv`). 52 nodes: core, granted DSM
+Bata Loob Pak, 12 Attribute (Mini-Perk), 18 Perk, 9 DSM (Naka Bid Hang, Salab Fan Pla, Pak Look Toi, Tier 1-3), 4 Signature, 7 Special; 72 links.
+Names TH / EN, types, perk Lv 1-3 text (EN in-game), cooldowns and links all come from the sheet. "→ X" in Next Node = an unlock link, and the
+level row it sits on is the parent level needed (`needLv`); "↔ X" = a linked perk pair, one link with `pair: true` (5 pairs).
+Spots: `PN_POS` by sheet code (chapters 1-2 keep the v4 spots; 3 has four branches; 4 has three chunks and five perks; 5 has five perks over three ends).
+The other 4 styles keep the v4 graph (`layout-v4.json`). Ids: a skill already in the tree keeps its id (by name; Signature / Special by move art),
+new ones get new ids (`PN_ID` in build-v6). `rev` (`csv-2026-12-15`) resets that style once: Skill Tree unlocks (`skill-state.js`) and Loadout
+presets (`screen-loadout.js`, slots hold list indexes) are cleared when the saved rev differs.
 Node = `{ id, ref, code, chapter, kind core | attribute | perk | special | decisive | signature, type, tag, x, y, icon, name, desc, bonus, ... }`.
 Slot nodes (decisive, special, signature, perk) also carry `frameType` and `icon`, perks with art also `icons [lv1, lv2, lv3]`; see section 3.1.
 `families`: `{ <familyId>: { id, name, th, tiers: [nodeId x 3] } }`. The old `skillIcons` map is gone; read art through `MTX_SKILL_FRAME.slot` or `skillIcon(styleId, node)`.
@@ -866,7 +878,8 @@ Other textures not in tokens: CTA scratch `assets/img/cta-scratch.webp` (screen 
 | Sticker rotation step | 15 degrees now (`ROT_STEP` in `screen-profile-content.js`); 15 vs 5 pending. |
 | Gold gradient Overall number | Whether it becomes an exception of the design checker. |
 | Interview layouts, Social Media card layouts, Last fight A / B / C | Figma options from the 12-08 handoff, not picked. |
-| Special Moves: 7 vs 4 | The repo CSV `tools/skilltree/source/SkillTree_PhraNakorn.csv` (71 lines) has 4 Special Move rows, so the tree has 4 Special nodes. A newer sheet outside the repo, `C:\Users\Pc\Downloads\New\[MTX] - Player Stats - SkillTree_PhraNakorn.csv` (116 lines), has 7. All 7 icons exist; 3 have no node (question-mark-kick-r, spin-punch-r, axe-kick-r). Waiting for the user: rebuild the tree from the new CSV, or keep 4. Do not rebuild without asking. |
+
+Resolved 15 Dec: "Special Moves: 7 vs 4". The user chose the new sheet; the tree is rebuilt from it with all 7 Special and 4 Signature moves (section 6).
 
 ### 12.2 Placeholders
 | Item | Where |
@@ -874,9 +887,11 @@ Other textures not in tokens: CTA scratch `assets/img/cta-scratch.webp` (screen 
 | Ankle icon | `mtx/assets/img/customize/sub-ankle.svg`; real icon prompt in `docs/feedback-2026-12-11.md`. Ankle items have no art (`noArt`). |
 | Shorts, Prajied, Mongkol, Ankle items | No art: empty rarity slots with "Art for this item is not in the file yet." |
 | Preset avatars 1 and 2 | Share one image |
-| Perk art | Only `pn_trip`, `pn_cc`, `pn_flaw` have art (Lv 1-3 each); the other 11 Phranakhon perks and every perk of the other 4 styles use the mock `pf2-icon-N.svg` |
-| Move art outside Phranakhon | Chaiya, Korat, Tha Sao, Lopburi slots have no art: moves show the board mock figure |
-| Signature art | No Signature icon frame in Figma yet; Signature nodes have no `icon` (mock figure) and the ring colour `#9AA0AB` comes from the Move Slot swatch |
+| Perk art | Only `pn_trip` Triple Rhythm Press, `pn_cc` Counter-Catch Pivot, `pn_flaw` Flawless Execution have art (Lv 1-3 each); the other 15 Phra Nakorn perks and every perk of the other 4 styles show the missing-art placeholder |
+| Attribute art | 9 of 12 Phra Nakorn Attributes have art (Figma group 1355:114475); Combo Timer Duration, Punch Power, Kick Power, Elbow Power have none. The old Combo Stamina Efficiency icon (`pn16_combosta.png`) is no longer on a node |
+| Move texts and stats | Signature / Special descriptions, damage, target, stamina and DSM damage parts are placeholders (`PN_MOVE`, `PN_DECISIVE` in build-v6); the sheet has only names |
+| Move art outside Phranakhon | Chaiya, Korat, Tha Sao, Lopburi slots have no art: they show the missing-art placeholder |
+| Signature art | All 4 on nodes by sheet name: pn14_sgm1 Knee Leg Catch, pn19_sgm2 Amped Straight Punch, pn_sgm_elbowcatch Elbow Leg Catch, pn44_sgm3 Amped Body Kick. No Signature 144 icon frame in Figma yet: the ring colour `#9AA0AB` comes from the Move Slot swatch |
 | Inventory owned counts | Mock |
 | Random event weights and hand size | Spec gives no numbers; placeholders in `random-event-gen.js` `DEFAULTS` |
 | Quests for styles other than Phranakorn | Reuse Phranakorn data |

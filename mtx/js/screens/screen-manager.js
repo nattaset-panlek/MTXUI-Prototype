@@ -30,8 +30,8 @@
   let sponsorSignedDate = null;
 
   // Collection: every manager / sponsor the player has ever hired or signed stays unlocked here
-  let collection = { mgr: [], spon: [], evt: [], scn: [] };   // evt = event cards picked, scn = scenarios met
-  const COL_TABS = [["mgr", "Personal"], ["spon", "Sponsor"], ["evt", "Random Event"]];
+  let collection = { mgr: [], spon: [], evt: [], evv: [], scn: [] };   // evt = event cards picked, evv = their variants picked (Collection packs), scn = scenarios met
+  const COL_TABS = [["mgr", "Manager"], ["spon", "Sponsor"], ["evt", "Random Event"]];
   let colTab = "mgr";
 
   let simHold = null;   // MTX_UI.createHold for "Hold Simulate day", made in init
@@ -81,6 +81,10 @@
     if (grpBox) window.MTX_POINTER?.hoverPick(grpBox, "#colGroupHand .evc", c => { const i = grpCards().indexOf(c); if (grp && i >= 0 && i !== grp.index) groupFocus(i); }, { when: () => !!grp });
     simHold = window.MTX_UI.createHold({
       ms: HOLD_DURATION,
+      // one steady speed start to end (user 2026-12-16): no ease-out, and the conic ring moves evenly along the wide
+      // rectangle (by angle it crawled on the long edges and raced round the ends = felt like 2 steps)
+      linear: true,
+      ring: "after",
       flash: "is-unlocked-flash",
       onDone: () => finishSimulateHold()
     });
@@ -97,6 +101,7 @@
     renderCalendar();
     renderCards();
   }
+
   //#endregion
 
   //#region [Public Methods]
@@ -106,11 +111,11 @@
 
   // popup input (app.js routes buttons here while a popup is open)
   // (the Collection's Compare / card-set overlays take the same route: A flips their cards, B / Y close them)
-  // (the Random Event group view: left / right = its cards, A does nothing, B closes)
+  // (the Random Event pack view: left / right = its cards, A or Y flips the focused card, B closes; user 2026-12-17)
   const handleNav = dir => { if (overlay === "group") groupNav(dir); else if (!overlay) events.handleNav(dir); };
-  const handleConfirm = () => (overlay === "group" ? true : overlay ? flipOverlay() : events.handleConfirm());
+  const handleConfirm = () => (overlay === "group" ? (flipGroupCard(), true) : overlay ? flipOverlay() : events.handleConfirm());
   const handleCancel = () => (overlay ? closeOverlay() : events.handleCancel());
-  const handleAux = btn => (overlay ? btn === "y" && overlay !== "group" && closeOverlay() : events.handleAux(btn));
+  const handleAux = btn => (overlay ? (btn === "y" ? (overlay === "group" ? (flipGroupCard(), true) : closeOverlay()) : false) : events.handleAux(btn));
   const isSelectHoldReady = () => !overlay && events.isSelectHoldReady();
   const startSelectHold = source => events.startSelectHold(source);
   const cancelSelectHold = () => events.cancelSelectHold();
@@ -164,7 +169,7 @@
     api.store.set("sponsorDaysLeft", "18");
     api.store.set("managerHiredDate", "");
     api.store.set("sponsorSignedDate", "");
-    collection = { mgr: [], spon: [], evt: [], scn: [] };
+    collection = { mgr: [], spon: [], evt: [], evv: [], scn: [] };
     api.store.set("mtx_collection", JSON.stringify(collection));
     renderFitness();
     renderCalendar();
@@ -187,7 +192,7 @@
     currentSponsor = sponFromKey(api.store.get("mtx_sponsor", ""));
     managerHiredDate = parseDate(api.store.get("managerHiredDate", ""), simDate);
     sponsorSignedDate = parseDate(api.store.get("sponsorSignedDate", ""), simDate);
-    try { collection = Object.assign({ mgr: [], spon: [], evt: [], scn: [] }, JSON.parse(api.store.get("mtx_collection", "{}"))); } catch (e) { collection = { mgr: [], spon: [], evt: [], scn: [] }; }
+    try { collection = Object.assign({ mgr: [], spon: [], evt: [], evv: [], scn: [] }, JSON.parse(api.store.get("mtx_collection", "{}"))); } catch (e) { collection = { mgr: [], spon: [], evt: [], evv: [], scn: [] }; }
     // ids from the old 3-card set (mgr_justin, spon_beefy...) are not in the sheet data any more
     collection.mgr = collection.mgr.filter(id => MG().manager(id));
     collection.spon = collection.spon.filter(id => MG().sponsorIds().includes(id));
@@ -444,7 +449,7 @@
     if (!m || !card.closest("#collectionGroups")) return;
     const [, kind, i] = m;
     if (kind === "evt" && card.classList.contains("evc--flip")) { card.classList.toggle("is-flipped"); api.rumble(50, 0.2); return; }   // flip style: A (bar "A Flip", as on Personal / Sponsor cards) or Y turns the card over
-    if (kind === "evt") { api.toast("Compare works on Personal and Sponsor cards"); return; }
+    if (kind === "evt") return;   // Random Event tab has no Y (user 2026-12-17)
     if (card.classList.contains("col-card--locked")) { api.toast(card.dataset.toast || "Locked"); return; }
     const sel = colList(kind)[+i];
     const cur = kind === "mgr" ? currentManager : currentSponsor;
@@ -458,7 +463,7 @@
           <span class="col-compare__tag ${cls}">${tag}</span>
           <div class="sim-card col-compare__card col-ov-card" aria-label="${MG().esc(c.name)}, ${MG().esc(c.role)}">${cardFaces(kind, c)}</div>
         </div>`;
-    api.$("#colCompareSub").textContent = `${kind === "mgr" ? "Personal manager" : "Sponsor"} | ${cur.name} vs ${sel.name}`;
+    api.$("#colCompareSub").textContent = `${kind === "mgr" ? "Manager" : "Sponsor"} | ${cur.name} vs ${sel.name}`;
     api.$("#colCompareBody").innerHTML =
       face(cur, "Active", "col-compare__tag--cur") +
       compareTable(kind, cur, sel) +
@@ -483,15 +488,15 @@
   const lockedEventCard = (e, i) => window.MTX_EVENT_CARD.locked(e, `data-i="${i}"`);
   function openGroup(el) {
     const card = el?.dataset?.group ? el : api.getFocused?.();
-    const s = eventGroups().find(x => x.id === card?.dataset?.group);
+    const s = eventPacks().find(x => x.id === card?.dataset?.group);
     const box = api.$("#colGroup");
     if (!s || !box) return;
     const EC = window.MTX_EVENT_CARD, cards = s.cards, met = metCards(s);
-    api.$("#colGroupTitle").textContent = s.name;
+    api.$("#colGroupTitle").textContent = s.name;   // title = Event Name, always (user 2026-12-17; was "???" for a pack with no card collected)
     const hand = api.$("#colGroupHand");
     hand.dataset.count = cards.length;
     hand.toggleAttribute("data-many", cards.length > 4);   // more than fits: the row scrolls with the focus
-    hand.innerHTML = cards.map((e, i) => met.includes(e) ? EC.html(e, null, `data-i="${i}"`) : lockedEventCard(e, i)).join("");
+    hand.innerHTML = cards.map((c, i) => met.includes(c) ? EC.html(c.ev, c.v, `data-i="${i}"`) : lockedEventCard(c.ev, i)).join("");
     bindGroup(box);
     box.querySelectorAll(".rh-art img").forEach(i => { i.classList.remove("is-on"); i.removeAttribute("src"); });
     box.hidden = false;
@@ -500,7 +505,7 @@
     groupFocus(0);
     if (cmpAnimated()) { box.classList.remove("is-entering"); void box.offsetWidth; box.classList.add("is-entering"); clearTimeout(cmpTimer); cmpTimer = setTimeout(() => box.classList.remove("is-entering"), CMP_IN_MS); }
     api.rumble(60, 0.25);
-    api.log(`Random Event group: ${s.name}, ${met.length} of ${cards.length} cards met`, "action");
+    api.log(`Random Event pack: ${s.name}, ${met.length} of ${cards.length} cards collected`, "action");
   }
   function groupFocus(i) {
     const list = grpCards();
@@ -511,7 +516,7 @@
     const hand = api.$("#colGroupHand"), el = list[grp.index];
     if (hand?.hasAttribute("data-many") && !window.MTX_POINTER?.isHoverPick?.()) hand.scrollTo({ left: el.offsetLeft - (hand.clientWidth - el.offsetWidth) / 2, behavior: cmpAnimated() ? "smooth" : "auto" });
     const sub = api.$("#colGroupSub");
-    if (sub) sub.textContent = `${grp.desc} | Card ${grp.index + 1} of ${grp.n}`;
+    if (sub) sub.textContent = `${grp.desc} | Card ${grp.index + 1} / ${grp.n}`;
     // the focused card's picture behind the hand (same as the Random Event page, sim-events.js setHandArt)
     const imgs = api.$$("#colGroup .rh-art img"), url = list[grp.index].querySelector(".evc__img img")?.getAttribute("src");
     const on = imgs.find(x => x.classList.contains("is-on"));
@@ -520,6 +525,13 @@
     next.src = url;
     next.classList.add("is-on");
     on?.classList.remove("is-on");
+  }
+  // flip the focused card in the pack view (a card not collected yet has no back)
+  function flipGroupCard(card) {
+    const c = card || grpCards()[grp?.index];
+    if (!c || c.classList.contains("evc--locked")) return;
+    c.classList.toggle("is-flipped");
+    api.rumble(50, 0.2);
   }
   function groupNav(dir) {
     const d = { left: -1, right: 1 }[dir];
@@ -545,6 +557,7 @@
       const h = e.target.closest(".hint[data-hint-key]");
       if (h?.dataset.hintKey === "b") closeOverlay();
       else if (h?.dataset.hintKey === "dl+dr") groupNav(e.offsetX < 30 ? "left" : "right");
+      else if (!h && e.target.closest("#colGroupHand .evc")) flipGroupCard(e.target.closest(".evc"));   // a click on a card flips it
       else if (!h && !e.target.closest(".evc")) closeOverlay();   // a click outside the cards goes back
     });
   }
@@ -583,49 +596,58 @@
   }
   //#endregion
 
-  // Random Event tab (user 2026-12-04): every card of mtx/js/data/random-events.js (built from card-prototype/data/
-  // random-events.json), grouped by its "type" field, the only grouping in the data. Group card = Figma "Event Card" 1109:108200
-  // with only picture, type name and a description made from the data (cards collected, gym levels). A card counts as collected
-  // once it was picked on a Simulate day (collection.evt, host.seenEvent); the rest show locked "???" in the group view.
-  function eventGroups() {
-    const T = window.MTX_EVENT_CARD?.TYPE || {}, all = window.MTX_RANDOM_EVENTS || [];
-    const order = ["All Positive", "All Negative", "Trade Off", "Appear Random", "Manager Special Event"];
-    const types = [...order.filter(t => all.some(e => e.type === t)), ...new Set(all.map(e => e.type).filter(t => !order.includes(t)))];
-    return types.map(t => ({ id: (T[t]?.pool || t).toLowerCase(), name: t, cards: all.filter(e => e.type === t) }));
+  // Random Event tab = Pack cards (user 2026-12-17, Figma option B "Stacked deck" in group 1397:143622): one pack per Event
+  // Name of mtx/js/data/random-events.js; inside a pack = every variant of that event (1, 3 or 4 cards). Every pack opens,
+  // a 1-card pack too. A variant counts as collected once it was picked on a Simulate day (collection.evv, host.seenEvent);
+  // events picked before variants were tracked (collection.evt only) count their first variant.
+  let packCache = null;
+  function eventPacks() {
+    const all = window.MTX_RANDOM_EVENTS || [];
+    if (packCache?.src === all) return packCache.list;
+    const list = [];
+    all.forEach(ev => {
+      let p = list.find(x => x.name === ev.name);
+      if (!p) list.push(p = { id: "pk-" + ev.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), name: ev.name, ev, cards: [] });
+      (ev.variants?.length ? ev.variants : [null]).forEach((v, k) => p.cards.push({ ev, v, k }));
+    });
+    packCache = { src: all, list };
+    return list;
   }
-  const metCards = s => s.cards.filter(e => collection.evt.includes(e.id));
-  function groupDesc(s) {
-    const lv = s.cards.map(e => e.gymLevel).filter(n => Number.isFinite(n));
+  const cardMet = c => (c.v && collection.evv.includes(c.v.id))
+    || (c.k === 0 && collection.evt.includes(c.ev.id) && !c.ev.variants?.some(v => collection.evv.includes(v.id)));
+  const metCards = p => p.cards.filter(cardMet);
+  function groupDesc(p) {
+    const lv = [...new Set(p.cards.map(c => c.ev.gymLevel).filter(n => Number.isFinite(n)))];
     const lo = Math.min(...lv), hi = Math.max(...lv);
     const gym = lv.length ? (lo === hi ? `Gym level ${lo}` : `Gym level ${lo} to ${hi}`) : "";
-    return [`${metCards(s).length} of ${s.cards.length} cards collected`, gym].filter(Boolean).join(" | ");
+    return [`${metCards(p).length} / ${p.cards.length} cards collected`, gym].filter(Boolean).join(" | ");
   }
 
-  // Random Event tab, ungrouped (user 2026-12-04): every card of the JSON in data order, in the chosen card style;
-  // collected cards (picked on a Simulate day) show in full, the rest locked. The focused card shows its Expanded state.
-  function eventCollectionCard(e, i) {
-    const EC = window.MTX_EVENT_CARD, attrs = `data-nav data-id="evt${i}" data-ev="${e.id}"`;
-    const card = collection.evt.includes(e.id) ? EC.html(e, null, attrs + ' data-fn="compareCard"') : EC.locked(e, attrs + ` data-toast="Locked - pick this card on a Simulate day"`);
-    return `<div class="col-slot col-slot--grp">${card.replace('focus-ring"', 'focus-ring focus-ring--out"')}</div>`;
-  }
-
-  function groupCollectionCard(s, i) {
-    const esc = MG().esc, pic = window.MTX_EVENT_CARD.art(s.cards[0]);
-    return `<div class="col-slot col-slot--grp">
-        <a class="evc evc--group focus-ring focus-ring--out" data-nav data-id="evt${i}" data-group="${s.id}" data-fn="openGroup"
-          aria-label="${esc(s.name)}, ${esc(groupDesc(s))}">
-          <div class="evc__img"><img src="${pic}" alt=""></div>
-          <div class="evc__text"><b class="evc__title">${esc(s.name)}</b><p class="evc__quote">${esc(groupDesc(s))}</p></div>
+  // Pack card = cover (user 2026-12-17, Figma 1407:145426): card face, the event's art (390 x 569, faded at the top and bottom),
+  // collected count top right as "1/3", Event Name bottom left (Bold 36/45, up to 3 lines), type watermark. Nothing else.
+  // 430 x 601 like the event card, scaled in .col-slot--pk.
+  function packCollectionCard(p, i) {
+    const esc = MG().esc, EC = window.MTX_EVENT_CARD, t = EC.TYPE[p.ev.type] || EC.TYPE["Trade Off"];
+    const n = p.cards.length, got = metCards(p).length;
+    return `<div class="col-slot col-slot--pk">
+        <a class="evp focus-ring focus-ring--out${got ? "" : " is-zero"}" data-nav data-id="evt${i}" data-group="${p.id}" data-fn="openGroup"
+          data-focus-hints='{"a":"Open"}' aria-label="${esc(p.name)} pack, ${esc(t.chip)}, ${got} of ${n} cards collected">
+          <span class="evp__face">
+            <span class="evp__art"><img src="${EC.art(p.ev, p.cards[0]?.v)}" alt="" loading="lazy"></span>
+            <i class="evp__wm evc__lock-icon--${t.pool}" aria-hidden="true"></i>
+            <span class="evp__count">${got}/${n}</span>
+            <b class="evp__name">${esc(p.name)}</b>
+          </span>
         </a></div>`;
   }
 
-  // Collection: Q / E tabs Personal / Sponsor / Random Event, one grid at a time
+  // Collection: Q / E tabs Manager / Sponsor / Random Event, one grid at a time
   function renderCollection() {
     const host = api.$("#collectionGroups");
     if (!host) return;
-    const lists = { mgr: colList("mgr"), spon: colList("spon"), evt: window.MTX_RANDOM_EVENTS || [] };
+    const lists = { mgr: colList("mgr"), spon: colList("spon"), evt: eventPacks() };
     const list = lists[colTab];
-    host.innerHTML = list.map((c, i) => colTab === "evt" ? eventCollectionCard(c, i) : collectionCard(colTab, c, i)).join("");
+    host.innerHTML = list.map((c, i) => colTab === "evt" ? packCollectionCard(c, i) : collectionCard(colTab, c, i)).join("");
     host.scrollTop = 0;
     api.$$("#s-collection [data-col-tab]").forEach(t => {
       const on = t.dataset.colTab === colTab;
@@ -635,8 +657,12 @@
     });
     const count = api.$("#colCount");
     if (count) count.innerHTML = colTab === "evt"
-      ? `<b>${(window.MTX_RANDOM_EVENTS || []).filter(e => collection.evt.includes(e.id)).length}</b> / ${(window.MTX_RANDOM_EVENTS || []).length} cards collected`
+      ? `<b>${list.filter(p => metCards(p).length === p.cards.length).length}</b> / ${list.length} packs complete`
       : `<b>${collection[colTab].length}</b> / ${list.length} unlocked`;
+    // hint bar: the Random Event tab has no Y Compare (user 2026-12-17)
+    const bar = api.$("#colHints");
+    const set = colTab === "evt" ? "collection.evt" : "collection";
+    if (bar && bar.dataset.hints !== set) { bar.dataset.hints = set; window.MTX_UI.renderHintBars(bar.parentNode); window.MTX_UI.syncFocusHints?.(api.getFocused?.()); }
     const scr = api.$("#s-collection");
     if (scr) scr.dataset.first = `${colTab}0`;
     // scrollbar inside the grid's right edge, synced on scroll (screen just shown: lay out first)
@@ -868,8 +894,9 @@
         renderCards();
         return { spon, previous };
       },
-      seenEvent(id) {
+      seenEvent(id, variantId) {
         unlockCard("evt", id);
+        if (variantId) unlockCard("evv", variantId);
         renderCollectionCard();
       },
       seenScenario(id) {

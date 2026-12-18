@@ -733,4 +733,12 @@ body.input-mouse #silkPanel .silk-p__x:hover { color: #fff }
 body[data-platform="console"] [data-platform-only="pc"],
 body[data-platform="pc"] [data-platform-only="console"]{display:none !important}
 /* PC preset hide list (data/platform.js PC_HIDE, docs/pc-hintbar-hide.md): hints marked data-pc-hide are hidden on PC with keyboard / mouse only; a controller (body[data-device] xbox / ps) shows them all (user 2026-12-04) */
-body[data-platform="pc"]:not([data-device="xbox"]):not([data-device="ps"]) .hint[data-pc-hide]{display:none !important}
+body[data-platform="pc"][data-device="kb"] .hint[data-pc-hide]{display:none !important}
+
+/* Dev > Input > Unknown pad (components/pad-learn.js) */
+#padLearn{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid #383838;border-radius:4px}
+#padLearn .pl__id{font:11px/1.35 ui-monospace,monospace;color:#9a9a9a;word-break:break-all}
+#padLearn .pl__id i{color:#6f6f6f}
+#padLearn .pl__step b{color:#f4dd2f}
+#padLearn .pl__btns{display:flex;gap:6px}
+#padLearn .pl__live{font:11px/1.4 ui-monospace,monospace;color:#bdbdbd;white-space:pre-wrap;min-height:30px}

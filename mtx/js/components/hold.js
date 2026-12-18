@@ -7,6 +7,8 @@
        ms: 1000,                       // hold length
        vars: ["--hold-p"],             // CSS custom properties set to 0% .. 100% on the held element
        steps: 0,                       // > 0: rumble ticks while holding (skill unlock uses 4)
+       linear: false,                  // true: one steady speed start to end (no ease-out)
+       ring: null,                     // "after": the fill is a conic ring on the element's ::after (any rounded rect); move it at even speed
        flash: "is-unlocked-flash",     // class flashed on the element when the hold completes (null = none)
        startRumble: [40, 0.2],         // rumble when the hold starts (null = none)
        onDone(ctx, state) {},          // the hold completed
@@ -28,19 +30,44 @@
   // middle of the long edges (0 / 50 / 100 %) and races round the ends, which felt like a stop half way.
   // ringAngle() turns "fraction of the ring length" into the conic angle (%) for that pill, so the ring moves evenly.
   const ringCache = new WeakMap();
-  function ringTable(el) {
-    const W = el.offsetWidth + 12, H = el.offsetHeight + 10;   // ring box = pill + inset -5px -6px
-    const key = W + "x" + H, hit = ringCache.get(el);
+  // box: the ring's own box. Default (CTA pill) = pill + inset -5px -6px, ends fully round. "after" = measured from the
+  // element's ::after (any rounded rectangle, e.g. the square-cornered Simulate day ring).
+  function ringBox(el, box) {
+    if (box !== "after") return { W: el.offsetWidth + 12, H: el.offsetHeight + 10, R: null };
+    const cs = getComputedStyle(el, "::after"), l = parseFloat(cs.left) || 0, t = parseFloat(cs.top) || 0;
+    const W = el.offsetWidth - 2 * l, H = el.offsetHeight - 2 * t;
+    return { W, H, R: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, W / 2, H / 2) };
+  }
+  function ringTable(el, box) {
+    const { W, H, R } = ringBox(el, box);
+    const key = W + "x" + H + "r" + R, hit = ringCache.get(el);
     if (hit && hit.key === key) return hit;
-    const r = H / 2, c = Math.max(0, W / 2 - r), N = 360, pts = [];
-    for (let i = 0; i <= N; i++) {
-      const a = i / N * Math.PI * 2, dx = Math.sin(a), dy = -Math.cos(a);
-      let t = Math.abs(dy) > 1e-6 ? r / Math.abs(dy) : Infinity;   // hits a straight edge?
-      if (!(Math.abs(t * dx) <= c)) {                              // no: hits an end cap (circle at x = ±c)
-        const cx = Math.sign(dx) * c, b = dx * cx;                // |t d - C| = r, larger root
-        t = b + Math.sqrt(Math.max(0, b * b - (cx * cx - r * r)));
+    const N = 360, pts = [];
+    if (R === null) {
+      const r = H / 2, c = Math.max(0, W / 2 - r);
+      for (let i = 0; i <= N; i++) {
+        const a = i / N * Math.PI * 2, dx = Math.sin(a), dy = -Math.cos(a);
+        let t = Math.abs(dy) > 1e-6 ? r / Math.abs(dy) : Infinity;   // hits a straight edge?
+        if (!(Math.abs(t * dx) <= c)) {                              // no: hits an end cap (circle at x = ±c)
+          const cx = Math.sign(dx) * c, b = dx * cx;                // |t d - C| = r, larger root
+          t = b + Math.sqrt(Math.max(0, b * b - (cx * cx - r * r)));
+        }
+        pts.push([t * dx, t * dy]);
       }
-      pts.push([t * dx, t * dy]);
+    } else {
+      const hw = W / 2, hh = H / 2, ex = hw - R, ey = hh - R;
+      for (let i = 0; i <= N; i++) {
+        const a = i / N * Math.PI * 2, dx = Math.sin(a), dy = -Math.cos(a);
+        let t = Math.abs(dy) > 1e-6 ? hh / Math.abs(dy) : Infinity;    // top / bottom edge
+        if (!(Math.abs(t * dx) <= ex + 1e-9)) {
+          t = Math.abs(dx) > 1e-6 ? hw / Math.abs(dx) : Infinity;      // left / right edge
+          if (!(Math.abs(t * dy) <= ey + 1e-9)) {                     // a rounded corner
+            const cx = Math.sign(dx) * ex, cy = Math.sign(dy) * ey, b = dx * cx + dy * cy;
+            t = b + Math.sqrt(Math.max(0, b * b - (cx * cx + cy * cy - R * R)));
+          }
+        }
+        pts.push([t * dx, t * dy]);
+      }
     }
     const len = [0];
     for (let i = 1; i <= N; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -48,9 +75,9 @@
     ringCache.set(el, tab);
     return tab;
   }
-  function ringAngle(el, f) {
+  function ringAngle(el, f, box) {
     if (f <= 0 || f >= 1) return f * 100;
-    const { len, total, N } = ringTable(el), target = f * total;
+    const { len, total, N } = ringTable(el, box), target = f * total;
     let lo = 0, hi = N;
     while (hi - lo > 1) { const m = (lo + hi) >> 1; if (len[m] < target) lo = m; else hi = m; }
     const k = (target - len[lo]) / ((len[hi] - len[lo]) || 1);
@@ -87,9 +114,9 @@
         if (o.startRumble) rumble(...o.startRumble);
         const tick = now => {
           if (s !== st) return;
-          const p = Math.min(1, (now - st.start) / o.ms), e = EASE(p);
-          // CTA pill: even speed along the ring; anything else (bars, round rings): the eased value as is
-          const v = st.el?.classList?.contains("btn-cta") ? ringAngle(st.el, e) : e * 100;
+          const p = Math.min(1, (now - st.start) / o.ms), e = o.linear ? p : EASE(p);
+          // CTA pill (or opts.ring = "after"): even speed along the ring; anything else (bars, round rings): the value as is
+          const v = o.ring ? ringAngle(st.el, e, o.ring) : st.el?.classList?.contains("btn-cta") ? ringAngle(st.el, e) : e * 100;
           setVars(st.el, v.toFixed(2) + "%");
           st.el?.style?.setProperty("--hold-k", e.toFixed(3));
           if (o.steps) {
