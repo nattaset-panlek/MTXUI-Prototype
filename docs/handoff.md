@@ -30,7 +30,7 @@ Rebuild: ffmpeg -i MGR_n.png -vf "crop=1915:2340:0:0,scale=-2:818:flags=lanczos"
 
 Checked on 8765: 112 cards, photo box 0,0 383 x 544, picture 670 x 818, cover, 50% 0.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-18: Card Front v2 layout + Compare hint without Y Close (not committed)
 
@@ -46,7 +46,7 @@ Files: `mtx/css/screens.css` (block "Card Front v2" at the end), `mtx/js/data/hi
 
 Checked on 8765: name 21,433 341 wide, description 31,470, divider and badge hidden; Compare bar = Back, Flip.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-18: Manager portraits replaced by the MTX_Manager_Cards set (112 of 112, not committed)
 
@@ -60,7 +60,7 @@ Rebuild: ffmpeg -i MGR_n.png -vf "crop=1640:2330:137:0,scale=576:818:flags=lancz
 
 Checked on 8765: Collection > Manager shows 112 cards with the new art at 576 x 818.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-18: Random Event card art replaced by the MTX_Event_Cards set (168 of 347, not committed)
 
@@ -76,7 +76,7 @@ Rebuild: ffmpeg -i EVN_x.png -vf "crop=1720:2114:100:98,scale=600:-2:flags=lancz
 
 Checked on 8765: EVN_1 / 100 / 269 load at 600 x 738; Collection > Random Event covers show the new art without the label; empty packs still grey.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: 4 Attribute sub-stats renamed to the stat table names (not committed)
 
@@ -94,7 +94,7 @@ Files: `mtx/js/attr-data.js`, `mtx/js/data/attr-tips.js`, `index.html` (attr-dat
 
 Checked on 8765: all 5 tabs show the table names, every row has a tip, every name fits its column.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Attribute Detail Tip text from the stat table (not committed)
 
@@ -111,7 +111,7 @@ Files: `mtx/js/data/attr-tips.js` (rewritten, 23 table entries + 3 aliases + 1 k
 
 Checked on 8765: all 23 sub-stats on the screen have a tip; Knee Power shows "Damage dealt by knees."
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Attribute Detail Tip moved left of the row, Y + mouse hover (not committed)
 
@@ -131,7 +131,7 @@ Files:
 
 Checked on 8765: Y opens Knee Power at 415,456 679 x 136, Y closes; hover on Punch Power shows its tip 2 px above the row; leaving hides it.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Sponsor cards, track icon watermark replaces the Track Badge (not committed)
 
@@ -150,7 +150,7 @@ Files:
 
 Checked on 8765 (Collection, Sponsor tab): 16 sponsor cards, 0 Track Badges, watermark on 16 fronts and 16 backs, all 4 tracks; box 33.3,315 rotate 18.5 opacity .1.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Figma mock, Sponsor cards with the track icon watermark
 
@@ -220,7 +220,7 @@ Files:
 
 Open: http://localhost:8765/track-badge-mock.html
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Collection tabs Manager / Sponsor / Random Event, no Y on Random Event (not committed)
 
@@ -236,7 +236,7 @@ Files:
 
 Checked on 8765: tabs read Manager / Sponsor / Random Event; Random Event bar = Back, Open; Manager bar = Back, Flip, Compare.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Toast transition replaced, old wipe removed (not committed)
 
@@ -256,7 +256,7 @@ Files:
 
 Checked on 8765: mini in at 0.3 s, out from 1.3 s, gone by 1.5 s; card slides in with the switch on; no wipe element left.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Mini toast wipe transition + Management flip intro removed (not committed; the wipe was replaced later the same day, see above)
 
@@ -273,7 +273,7 @@ Files:
 
 Checked on 8765: mini toast wipes in, is shown at 1.6 s, gone by 2.8 s; Management opens with all 3 cards on the front.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Collection pack card = cover (not committed)
 
@@ -295,7 +295,7 @@ Files:
 
 Checked on 8765: 279 pack covers; art, count and name boxes measure the same as the Figma frame.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Random Event cards use their own art + flip inside a pack (not committed)
 
@@ -319,7 +319,7 @@ Files:
 
 Checked on 8765: all 347 art links load; Solo Concert Event pack opens, Y flips the card, a click flips it back, the card shows EVN_3.webp.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Random Event card front, new design + new type icons (not committed)
 
@@ -348,7 +348,7 @@ Art for the team (outside the repo, not in the prototype yet):
 
 Checked on 8765: art box, title, body and summary positions match the Figma frame; 2-line titles and the 30 px fit work; the 5 icons render on the locked card; the watermark sits at the bottom right of both faces.
 
-Status: not committed.
+Status: pushed, Nattaset a8c6624, mtxworkingstation bd1924c (2026-12-18).
 
 ## 2026-12-17: Random Event card redesign handoff for Codex (not committed)
 
