@@ -23,7 +23,7 @@ The user picked ID only. Files in exports/random-event-cards/webp/ are named EVN
 
 Files: exports/random-event-cards/ (webp names, index.json, README.md).
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Random Event art, the last 179 cards from MTX_Event_Cards (all 347 new now)
 
@@ -38,7 +38,7 @@ Files: mtx/assets/img/events/random-event/art/ (179 files), mtx/js/components/ev
 
 Check: EVN_274, EVN_22, EVN_101 and EVN_247-1 load at 600 x 738. The EVN_274 "Take Over a Failing Promotion" card shows the new art.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Sponsor card end of Match Result, smooth out (no hard cut)
 
@@ -55,7 +55,7 @@ Files: mtx/js/components/match-result.js (exit step), mtx/css/match-result.css (
 
 Check (sampled every 40 to 80 ms): card opacity 1 to 0 over .6 s, dim 1 to 0 by 1.0 s, page 1 to .03 by 1.07 s, then removed. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Random Event card pack for the front-end dev (exports/random-event-cards)
 
@@ -65,7 +65,7 @@ Checked: every PNG in MTX_Event_Cards (168) is already in the prototype art fold
 
 Files: exports/random-event-cards/ (webp/, index.json, README.md). The images are copies of mtx/assets/img/events/random-event/art/.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Sponsor card at the end of Match Result, blurred background and focus ring
 
@@ -75,7 +75,7 @@ Files: mtx/js/components/match-result.js (ring element), mtx/css/match-result.cs
 
 Check: blur is on, the ring shows at full opacity with the flow animation and a 4 px gap each side on screen, and a screenshot was taken during the count. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Offer page, A Choose (Hold) moves from under the card to the hint bar
 
@@ -85,7 +85,7 @@ Files: mtx/js/data/hints.js (offer, offer.card), index.html (hints -of1). Backup
 
 Check: the hint sets render, bar "Esc Decline, Space Choose (Hold), X Reroll (Hold) 1/1", card "Y Flip".
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Sponsor card description = the sponsor's quote from the sheet
 
@@ -96,7 +96,7 @@ Not changed: names. The sheet now says Twins Special (SPN_5, prototype Primehook
 Files: card-prototype/data/sponsors.json (quote), mtx/js/data/mgmt-cards.js (rebuilt), index.html (mgmt-cards -q1). Backup: .work/backup/sponsor-quote-2026-12-22/.
 Rebuild: node tools/build-mgmt-cards.mjs
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Sponsor card at the end of Match Result is a transition with no input, no Y Sponsor
 
@@ -110,7 +110,7 @@ Files: mtx/js/components/match-result.js, mtx/css/match-result.css (.is-spo hide
 
 Check (save restored after): no Sponsor hint on any page. A / Esc / Y during the card do nothing. It closes by itself about 7.4 s after it opens. End state: Active front with the line.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Sponsor card benefit, shown at the end of Match Result, Active after 1 Simulate Day
 
@@ -130,7 +130,7 @@ Checks (save backed up before and restored after):
 - A fight completes the challenges: the stage is ready and the benefits are off. Simulate Day: Active.
 - Not done with 1 day left: Simulate Day withdraws the offer, as before.
 
-Status: not committed.
+Status: pushed, Nattaset 1f52873 + mtxworkingstation a545bca (2026-12-22).
 
 ## 2026-12-22: Loadout grid choosing, other slots dim as a whole (overflowing art too)
 
