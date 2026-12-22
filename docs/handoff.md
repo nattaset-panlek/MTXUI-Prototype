@@ -25,7 +25,7 @@ Files: mtx/css/match-result.css (.mres.is-spon .mres__title / .mres__cta), index
 
 Check: on the sponsor page, header and CTA are display none, and the hints read "Esc Back Space Continue" at the end. Screenshot taken, save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 1c1598a + mtxworkingstation eb45dc8 (2026-12-22).
 
 ## 2026-12-22: Sponsor Benefit line reads "Effect starts tomorrow"
 
@@ -35,7 +35,7 @@ Files: mtx/js/components/match-result.js, index.html (-pg2).
 
 Check: Sponsor Benefit page, all complete: "CHALLENGES COMPLETE / ACTIVE, EFFECT STARTS TOMORROW". Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 1c1598a + mtxworkingstation eb45dc8 (2026-12-22).
 
 ## 2026-12-22: Sponsor Benefit is its own Match Result page, always the last one
 
@@ -52,7 +52,7 @@ Check (save restored after):
 - normal + progress: prog > quest > spon.
 - no progress: prog > quest, no sponsor page.
 
-Status: not committed.
+Status: pushed, Nattaset 1c1598a + mtxworkingstation eb45dc8 (2026-12-22).
 
 ## 2026-12-22: Random Event pack, file names = event id
 
