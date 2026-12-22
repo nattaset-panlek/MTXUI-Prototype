@@ -34,9 +34,9 @@
   const sum = (t, n = PROG[t].rows.length, i) => PROG[t].rows.slice(0, n).reduce((a, r) => a + r[i], 0);
   // Dev > Match Result: which pages play (Rank off by default)
   const DEV = { rank: ["mresRank", false], prog: ["mresProg", true], quest: ["mresQuest", true] };
-  // scenario: value before the fight per stat. "levelup": E and R pass 5,200 and level up, S stays below it
-  const SCEN = { normal: { e: 3200, s: 3000, r: 3100 }, levelup: { e: 4300, s: 3900, r: 4500 } };
-  const STEP = 3200;   // next level range after a level up: 5,200 to 8,400
+  // E / S / R level bars (user 2026-12-22): XP needed per level from LegacyCoreLevel.csv (player-data.js, MTX_PLAYER.need). Each level
+  // starts at 0 and fills to that level's XP Required; a level up starts the next bar at 0 again (only the max label shows, no 0).
+  const NEED = (t, lv) => { const x = window.MTX_PLAYER_DATA?.[t] || []; return x[Math.max(0, Math.min(x.length - 1, lv - 1))] || 1000; };
   const scenario = () => { try { return localStorage.getItem("mtx.mresScen") || "normal"; } catch (e) { return "normal"; } };
   const pageOn = pg => { try { const v = localStorage.getItem("mtx." + DEV[pg][0]); return v === null ? DEV[pg][1] : v === "true"; } catch (e) { return DEV[pg][1]; } };
   // Quests page (Figma 1468:140039 Match Result Quests): every quest of the Style Level being worked on (user 2026-12-22).
@@ -93,10 +93,14 @@
     if (!pages.length) { onDone?.(); return; }
     const P = window.MTX_PLAYER;
     const lvl = {};
-    for (const t of TR) { lvl[t] = P ? P.get()[t].level : 1; P?.addXp(t, Math.max(0, sum(t, undefined, 4))); }   // the bonus XP goes to the player
+    const xp0 = {};
+    for (const t of TR) { lvl[t] = P ? P.get()[t].level : 1; xp0[t] = P ? P.get()[t].xp : 0; P?.addXp(t, Math.max(0, sum(t, undefined, 4))); }   // the bonus XP goes to the player
     if (pages.includes("rank") && P) P.set({ rp: (P.get().rp || 0) + RP_TOTAL });
-    const from = SCEN[scen] || SCEN.normal;
-    const base = {}; for (const t of TR) base[t] = { lo: PROG[t].lo, hi: PROG[t].hi, from: from[t], lvl: lvl[t] };
+    // XP inside the level before the fight: the player's XP; "levelup" puts E and R close enough to pass the level, S stays below it;
+    // other scenarios never level up here (the start is kept below need - this match's XP)
+    const base = {}; for (const t of TR) { const need = NEED(t, lvl[t]), gain = Math.max(0, sum(t, undefined, 4));
+      const from = scen === "levelup" ? (t === "s" ? Math.max(0, Math.min(Math.round(need * .6), need - gain - 400)) : Math.max(0, need - Math.round(gain * .6))) : Math.max(0, Math.min(xp0[t], need - gain - 100));
+      base[t] = { lo: 0, hi: need, from, lvl: lvl[t] }; }
     S = { onDone, base, pages, scen, played: new Set(), page: pages[0], done: false, sp: spData(), spo: null };
     if (S.sp?.moved) pages.push("spon");   // Sponsor Benefit: its own page, always the last one (user 2026-12-22)
     root = document.createElement("section");
@@ -179,9 +183,9 @@
     const slots = TR.map(t => { const d = PROG[t], B = S.base[t], k = k01(t, B.from, B), lv = lvHtml(B.lvl);
       return `<div class="mres-sl" data-t="${t}" style="--c:${d.c};--f:${k};--g:${k};left:${LAYOUT[0][t][0]}px;width:${LAYOUT[0][t][1]}px">
         <span class="mres-sl__box"><b data-t="${t}">${t.toUpperCase()}</b></span><span class="mres-sl__lv">Level<span>${lv}</span><i class="mres-sl__up" aria-hidden="true">${ARROW.repeat(2)}</i></span>
-        <span class="mres-sl__lo">${fmt(B.lo)}</span><span class="mres-sl__hi">${fmt(B.hi)}</span>
+        <span class="mres-sl__hi">${fmt(B.hi - B.lo)}</span>
         <span class="mres-sl__bar"><i class="mres-sl__g"></i><i class="mres-sl__f"></i></span>
-        <span class="mres-sl__tag"><b>${fmt(B.from)}</b><i></i></span></div>`; }).join("");
+        <span class="mres-sl__tag"><b>${fmt(B.from - B.lo)}</b><i></i></span></div>`; }).join("");
     const rows = TR.map(t => PROG[t].rows.map(([src, name, p, time, xp]) => `<div class="mres-pr" data-t="${t}" style="--c:${PROG[t].c}">
         <i class="mres-pr__grad"></i><span class="mres-pr__chip is-${src.toLowerCase()}">${src}</span><span class="mres-pr__name">${name}</span>
         <span class="mres-pr__fx${p == null ? " is-none" : p < 0 ? " is-neg" : ""}">${p == null ? "-" : `${PROG[t].k} Gain ${pct(p)}`}</span><span class="mres-pr__time">${time}</span>
@@ -207,7 +211,7 @@
     const v = S.base[t].from + Math.max(0, sum(t, n, 4)), el = prSlot(t);
     if (!el._r && v >= S.base[t].hi) prLevelUp(t, ms === 0);   // passes 5,200: level up now, new bar right away (no hold at the cap)
     el.style.setProperty("--g", k01(t, Math.max(rng(t).lo, v)));   // after a level up, debuffs stop at the new start (no level down)
-    tween(el.querySelector(".mres-sl__tag b"), v, ms, x => fmt(Math.round(x)));   // whole numbers only while it counts
+    tween(el.querySelector(".mres-sl__tag b"), v, ms, x => fmt(Math.max(0, Math.round(x - rng(t).lo))));   // XP inside the current level: back to 0 after a level up   // whole numbers only while it counts
     const box = prEl(`.mres-tot[data-t="${t}"]`);
     // Total = Aftermatch (match XP) + Bonus (the buff rows: their % on the match XP and the XP that gives)
     const rows = PROG[t].rows.slice(0, n ?? PROG[t].rows.length), add = (f, i) => rows.filter(f).reduce((a, r) => a + r[i], 0);
@@ -220,9 +224,8 @@
   // level up: next range (5,200 to 8,400), level + 1, the bar jumps back to the start (no animation for that jump),
   // the up arrows show next to the level on the final view only (CSS: data-ph 3)
   function prLevelUp(t, inst) {
-    const el = prSlot(t), B = S.base[t], r = el._r = { lo: B.hi, hi: B.hi + STEP, lvl: B.lvl + 1 };
-    el.querySelector(".mres-sl__lo").textContent = fmt(r.lo);
-    el.querySelector(".mres-sl__hi").textContent = fmt(r.hi);
+    const el = prSlot(t), B = S.base[t], r = el._r = { lo: B.hi, hi: B.hi + NEED(t, B.lvl + 1), lvl: B.lvl + 1 };
+    el.querySelector(".mres-sl__hi").textContent = fmt(r.hi - r.lo);
     el.querySelector(".mres-sl__lv > span").innerHTML = lvHtml(r.lvl);
     el.classList.add("is-up", "is-reset");
     el.style.setProperty("--g", 0); el.style.setProperty("--f", 0);

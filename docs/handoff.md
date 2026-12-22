@@ -17,6 +17,30 @@ Repos:
 
 ---
 
+## 2026-12-22: E / S / R level XP from LegacyCoreLevel.csv, Fighter Progression bar per level from 0
+
+What changed:
+- mtx/js/player-data.js rebuilt from "[MTX] - Ultimate Fight Status - LegacyCoreLevel.csv" (Downloads/New), with tools/build_player_data.py. XP Required per level, E / S / R (350 / 350 / 351 levels).
+  - Differences from the old copy: E from level 11 (e.g. 2,700 -> 6,700), S from level 11 (340 levels), R level 1 = 1,000 (was 1,001).
+  - Everything that reads MTX_PLAYER (need, addXp, level ups) uses the new curve.
+- Match Result, Fighter Progression (match-result.js):
+  - Each E / S / R bar shows the XP inside the current level, from 0 to that level's XP Required.
+  - The min label (the 0) is gone; only the max shows on the right.
+  - On a level up the bar starts at 0 again and the max becomes the next level's XP Required. Extra XP carries over, e.g. E 29,597 + 1,839 at level 31 (needs 30,700) = level 32 at 736 of 31,900.
+  - Level and XP come from the player save.
+  - normal: starts from the player's XP, and never levels up on this page.
+  - levelup: E and R start close enough to pass the level; S starts at 60% and stays below it.
+  - The old fixed 2,000 - 5,200 range and the +3,200 step are gone.
+
+Files: mtx/js/player-data.js, mtx/js/components/match-result.js, index.html (player-data.js lc22, match-result.js -lc1b). Backup: .work/backup/esr-level-2026-12-22/ (old player-data.js, match-result.js/.css, and the CSV as csv/18_LegacyCoreLevel.csv).
+
+Check (save restored after):
+- New data matches the CSV for all 3 tracks.
+- normal: E level 31 at 843 of 30,700, S level 37 at 25,762 of 43,300, R level 22 at 4,215 of 11,648. No min label.
+- levelup: E -> level 32 at 736 of 31,900. R -> level 23 at 341 of 13,167. S stays level 37 at 26,858 of 43,300. Tags do not overlap the max labels.
+
+Status: not committed.
+
 ## 2026-12-22: Style Level Up page, gold key word in each card label
 
 What changed: the key word of each unlock card label is gold, as in Figma 1473:111360 Before (labels 1473:111904, 111917, 111930, 111943). The gold words are Attribute, Mastery, Quest and Reward. They use the existing gold gradient #f2df57 > #f3ad3b > #f2df57 (rule `.mres-sv__card p b`). While a card is locked the word is grey like the rest of the label. It turns gold when the card unlocks.
