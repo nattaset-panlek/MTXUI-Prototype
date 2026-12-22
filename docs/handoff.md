@@ -17,6 +17,33 @@ Repos:
 
 ---
 
+## 2026-12-22: Skill tree, equipped tag removed (flag and Option G edge label)
+
+What changed:
+- Skill tree: equipped perks and moves no longer show the Equipment Chip flag under the face or the Option G edge label ("LV 01" / "E"). The tier display stays as it was (perk face tier ring by level). The yellow diamond rule is unchanged; it does not show on owned perk / move faces.
+- Dev tools > Skill tree: the "Equipped tag" select (Flag / Edge label / None) is removed. The old saved value does nothing now.
+- Loadout keeps its equipped flags (the rule is scoped to #s-skilltree).
+
+Files: `mtx/css/skill-frame.css` (#s-skilltree hides .sf__flag / .sf__elab, body.tag-* rules removed), `index.html` (select removed, skill-frame.css -notag2). The app.js handler stays but does nothing without the select. Backup: `.work/backup/skill-equip-tag-2026-12-22/`.
+
+Check: 5 equipped nodes on the tree, 0 flags or labels visible. A flag in #s-tactical still displays (block).
+
+Status: not committed.
+
+## 2026-12-22: Rewards, mouse hover selects
+
+What changed:
+- Rewards: hovering a reward tile with the mouse selects it, and the detail panel shows that item, as in the Store. Hovering the Buy button focuses it.
+- Keys / pad move on from the hovered tile. A still cursor never takes the focus back.
+- Locked tiles under Dev "Skip locked" are not selected by hover.
+- How: data-pointer="hover" on #s-rewards (the shared pointer-input component). No JS change.
+
+Files: `index.html` (#s-rewards). Backup: `.work/backup/rewards-hover-2026-12-22/`.
+
+Check: focus r1_0, then hover on tile r0_1 selects r0_1, then Right moves to r0_2.
+
+Status: not committed.
+
 ## 2026-12-22: Lobby waiting ping chip, bars and ms only
 
 What changed: the ping chip top right no longer shows the "Ping" label or the Good / Fair / Poor word. It shows only the 3 bars and the value, e.g. "32 ms". Bar colours are unchanged.
