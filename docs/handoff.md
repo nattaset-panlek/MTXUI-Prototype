@@ -25,7 +25,7 @@ Files: mtx/js/components/match-result.js (UNLOCK labels wrap the key word in `<b
 
 Check: locked, the 4 words are grey #6b6b75. Unlocked, they show the gold gradient. The Mastery label still wraps to 2 lines (84 px). No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, art change uses the Quests noise dissolve
 
@@ -38,7 +38,7 @@ Files: mtx/js/components/match-result.js (new slArtSwap, slDissolveFilter, slDis
 
 Check: at phase 1 both arts carry their dissolve filter. After the dissolve the old art is hidden, the new art is shown and the filters are cleared. A mid-dissolve capture shows the art appearing patch by patch. No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, background art fixed to option B
 
@@ -48,7 +48,7 @@ Files: mtx/js/components/match-result.js (slArt and data-art removed), mtx/css/m
 
 Check: the art box measures 840,0 at 1080x1080, opacity 0.8, shine baked. No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, 4 options for the background art size
 
@@ -65,7 +65,7 @@ Files: mtx/js/components/match-result.js (slArt, data-art, Dev select), mtx/css/
 
 Check: each option measures at its box. Screenshots of A, B and C were looked at. No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, Quest panel art with shine (replaces the yaksha art and the 5 % entry below)
 
@@ -81,7 +81,7 @@ Files: mtx/js/components/match-result.js (slHtml, slStart, slEnd, new slBake), m
 
 Check: allclear scenario up to slvl. The art box measures 1042,-120 at 1189x1571. Art 02 goes to opacity 0 and art 03 to 1, both with their shine running. Cards, label and track are at the Figma positions. No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, background art at 5 %
 
@@ -91,7 +91,7 @@ Files: mtx/css/match-result.css (.mres-sv__yaksha), index.html (match-result.css
 
 Check: after a reload the page loads match-result.css ?v=65-slu2, and the computed opacity is 0.5. The art is barely visible in the preview. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Match Result Style Level Up page, 4 fixed unlock cards, yaksha art and shine
 
@@ -115,7 +115,7 @@ Figma: 1473:111360 Style Level Up - Before, 1473:111553 Style Level Up - Cards L
 
 Check: MTX_MATCH_RESULT.play({scenario:"allclear"}) up to the slvl page. The label, cards, lock icon, card 02 text and track sit at the Figma positions, measured in the 1920 frame. Locked and unlocked states were both looked at. No console errors. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Sponsor page, Y Flip clickable again, still no hover
 
@@ -125,7 +125,7 @@ Files: mtx/css/match-result.css (.mres-sp__keys), index.html (match-result.css -
 
 Check: a real mouse click on Y Flip sends Y and flips the card; a real Y key press flips it too. On hover the ring is display none and the keycap stays clear. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Sponsor page, header top left, Y Flip without hover
 
@@ -137,7 +137,7 @@ Files: mtx/css/match-result.css (.mres.is-spon .mres__title, .mres-sp__keys), in
 
 Check: sponsor title at the same screen spot as the Quests title. Mouse over Y Flip: ring opacity 0, not hit. Y still flips. Screenshot taken, save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Sponsor page, hint bar hover and click fixed
 
@@ -147,7 +147,7 @@ Files: mtx/css/match-result.css (.mres-sp.is-page), index.html (match-result.css
 
 Check: elementFromPoint on Back, Continue and Y Flip hits each hint. Hover on Back shows the ring (::after opacity 1) and the filled keycap. Save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Sponsor page, Y Flip under the card, header "Sponsor", line "Effect starts tomorrow"
 
@@ -160,7 +160,7 @@ Files: mtx/js/components/match-result.js, mtx/css/match-result.css (.mres-sp__ke
 
 Check: Y and a mouse click on the hint both flip the card; the key is hidden during the sequence. Header "SPONSOR" shown, CTA hidden. Card, key and line do not overlap. Screenshot taken, save restored.
 
-Status: not committed.
+Status: pushed, Nattaset 7633eec + mtxworkingstation b6abcf4 (2026-12-22).
 
 ## 2026-12-22: Sponsor Benefit page, no header and no CTA button
 
