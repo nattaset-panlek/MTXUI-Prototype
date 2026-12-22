@@ -50,6 +50,6 @@
 .sf__elab > svg { width: 6em; height: 1.4em; overflow: visible }
 .sf__elab > svg > text { font: inherit; letter-spacing: inherit; text-anchor: middle; dominant-baseline: central }
 .sf__elab.is-gold > i { visibility: hidden }
-/* Equipped tag removed (user 2026-12-22): skill tree: no flag, no edge label (Option G); the Dev pick is gone. The perk tier face stays. */
-#s-skilltree :is(.sf, .sf__pk) > :is(.sf__flag, .sf__elab) { display: none !important }   /* Skill tree only; the Loadout keeps its flags */
+/* Equipped tag removed (user 2026-12-22): no flag, no edge label (Option G) on any skill slot or node; the Dev pick is gone. The perk tier face stays. */
+:is(.sf, .sf__pk) > :is(.sf__flag, .sf__elab) { display: none !important }   /* everywhere: Skill tree nodes and Loadout slots / grid (user 2026-12-22) */
 .sf__pk > .sf__elab > :is(i, svg) { font-size: calc(var(--sf) * .0724) }   /* 11 of the 135 slot on the Base (.8889 of the box) */

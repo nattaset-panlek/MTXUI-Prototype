@@ -654,11 +654,11 @@
       ${detail}</section>`;
   }
   function tabHints(ctx) {
-    if (pickOpen()) { const set = "loadout.customize.color"; return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${[["b", "Back"], ["a", "Select"], ["menu", "Options"]].map(([k, v]) => window.MTX_UI.hintItem(k, v, { set })).join("")}</nav>`; }
+    if (pickOpen()) { const set = "loadout.customize.color"; return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${[["b", "Back"], ["menu", "Options"]].map(([k, v]) => window.MTX_UI.hintItem(k, v, { set })).join("")}</nav>`; }
     const set = K().emote ? "loadout.customize.emote" : "loadout.customize", it = K().items[P.cell];
     const zoneA = K().colors && P.zone === "zone" && !ctx.mouse;
     let h = !K().emote ? null : P.place >= 0 ? [["b", "Cancel"], ["a", "Place"], ["dall", "Pick slot"], ["menu", "Options"], ["view", "Friends"]]
-      : [["b", "Close"], ["a", { label: "Select", off: P.zone !== "grid" || !it }], ["x", { label: "Remove", off: P.wheel.indexOf(P.cell) < 0 }], ["y", { label: "Preview", off: !it }], ["menu", "Options"], ["view", "Friends"]];
+      : [["b", "Close"], ["x", { label: "Remove", off: P.wheel.indexOf(P.cell) < 0 }], ["y", { label: "Preview", off: !it }], ["menu", "Options"], ["view", "Friends"]];
     h = h || [["b", "Close"], zoneA ? ["a", "Color"] : ["a", { label: "Equip", off: P.zone !== "grid" || !it }], ["x", "Reset"], ["menu", "Options"], ["view", "Friends"], ["rs", "Rotate"]];
     if (ctx.device !== "kb") h = h.filter(([k]) => k !== "view");
     return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${h.map(([k, v]) => window.MTX_UI.hintItem(k, v, { set })).join("")}</nav>`;

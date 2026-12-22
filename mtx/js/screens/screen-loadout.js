@@ -271,13 +271,13 @@
     const tabKeys = "lt+rt";
     let h;
     if (page === 2 && preOpen) {
-      h = [["b", "Back"], ["a", "Select"], ["dall", "Move"]];
+      h = [["b", "Back"], ["dall", "Move"]];   // no A Select on the bar (user 2026-12-22)
     }
     else if (page < 2) h = page === 0
-      ? [["b", "Close"], ["a", { label: "Select", off: true }], ["y", "History"], ["x", { label: "Edit", off: true }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]]
-      : [["b", "Close"], ["a", { label: "Select", off: true }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]];
+      ? [["b", "Close"], ["y", "History"], ["x", { label: "Edit", off: true }], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]]
+      : [["b", "Close"], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]];
     else if (mode === "grid") {   // browsing: A Details, B Back; card open: A Equip, B Close, RS level (perk), Y video (moves)
-      if (!info) h = [["b", "Back"], ["a", { label: "Details", off: cell < 0 || cell >= itemCount(T().id) }], ["dall", "Move"], ["zl+zr", "Style"]];
+      if (!info) h = [["b", "Back"], ["a", { label: "Details", off: cell < 0 || cell >= itemCount(T().id) }], ["dall", "Move"]];
       else h = [["b", "Close"], ["a", { label: equipLabel(), off: !owned(T().id, cell) }]];
       if (!info) {}   // browsing: no card keys
       else if (T().id === "perk") h.push(["lt+rt", "Level"]);   // Q / E (RS still works)
@@ -288,12 +288,12 @@
       // Style is gone from the bar: the style keys sit at both ends of the slice row (1174:122828 / 1174:122831)
       const locked = isLocked(style());
       h = [["b", "Close"]];
-      if (!locked) h.push(["a", "Select"], ["dall", "Move"], ["y", "Preset"], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }]);
-      h.push(["zl+zr", "Style"], [tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]);
+      if (!locked) h.push(["dall", "Move"], ["y", "Preset"], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }]);
+      h.push([tabKeys, "Tab"], ["menu", "Options"], ["view", "Friends"]);
     }
     else {                                                                                               // 741:61711 + every key it uses
       const locked = isLocked(style()), filled = preset()[T().id][slot] != null;
-      h = [["b", "Back"], ["a", { label: "Select", off: locked }], ["dall", "Move"], ["y", "Preset"], ["zl+zr", "Style"]];
+      h = [["b", "Back"], ["dall", "Move"], ["y", "Preset"]];
       if (device() === "kb") h.push(["n1-4", "Slot"]);
       h.push(["x", { label: "Remove", off: locked || !filled }], ["rs", { label: "Save", off: !dirty(), attrs: "data-tl-save" }], ["menu", "Options"], ["view", "Friends"]);
     }
@@ -382,14 +382,23 @@
 
   // Special / Decisive D-pad cluster (563 x 640 art box, drawn at .72 on the hub). The centre hint is
   // MTX / D-pad Keys 740:131190 (num-pad 88 px at 158,158 of the .72 box), placed by hubHtml().
+  // slot focus ring inside the cluster (user 2026-12-22): above the D-pad lines and the other slots, under the slot's own art (it overflows on purpose)
+  const inClusterRing = ti => page === 2 && !preOpen && mode !== "group" && slot >= 0 && ti === type && TYPES[ti]?.id !== "perk";
+  function clusterRingHtml(ti) {
+    const d = DPAD[slot], s = SLOT_GEO[TYPES[ti].id].ring + 4, h = s / 2, L = s / .72;   // hub px -> cluster px (.72)
+    return `<svg class="tl-dring tl-dring--cl" data-k="s${type}-${slot}" style="left:${d.x + 94 - L / 2}px;top:${d.y + 94 - L / 2}px;width:${L}px;height:${L}px" viewBox="0 0 ${s} ${s}">
+      <path d="M${h} 2L${s - 2} ${h}L${h} ${s - 2}L2 ${h}Z" fill="none" stroke="url(#tlPrism)" stroke-width="4"/></svg>`;
+  }
   function clusterHtml(tid, loadout, x, y, scale) {
+    const ti = TYPES.findIndex(t => t.id === tid), ringed = inClusterRing(ti);
     const slots = DPAD.map((d, si) => {
       const v = loadout[si];
-      return `<div class="tl-slot" data-tl-type="${TYPES.findIndex(t => t.id === tid)}" data-tl-slot="${si}" style="left:${d.x}px;top:${d.y}px">
+      const dim = mode === "grid" && ti === type && si !== slot;   // whole slot darkened (art that overflows too), like the perk is-dim (user 2026-12-22)
+      return `<div class="tl-slot${ringed && si === slot ? " is-ringed" : ""}${dim ? " is-dim" : ""}" data-tl-type="${ti}" data-tl-slot="${si}" style="left:${d.x}px;top:${d.y}px">
         ${mvArt(tid, v, 188, { cls: "tl-slot__art", attrs: `role="img" aria-label="${v == null ? "Empty" : esc(MOVES[tid][v])}"` })}</div>`;
     }).join("");
-    return `<div class="tl-cl" style="left:${x}px;top:${y}px;transform:scale(${scale})">
-      <img class="tl-cl__dpad" src="${LO}${ART[tid]}-dpad.svg" alt="">${slots}</div>`;
+    return `<div class="tl-cl" data-tl-cl="${ti}" style="left:${x}px;top:${y}px;transform:scale(${scale})">
+      <img class="tl-cl__dpad" src="${LO}${ART[tid]}-dpad.svg" alt="">${slots}${ringed ? clusterRingHtml(ti) : ""}</div>`;
   }
 
   // level 1: group focus ring (741:67733 / 741:68070 / 741:68407: 5 px stroke, white 4 % fill, 4 px inset).
@@ -403,6 +412,7 @@
         <path d="M${gh} 4L${gs - 4} ${gh}L${gh} ${gs - 4}L4 ${gh}Z" fill="#fff" fill-opacity=".04" stroke="url(#tlPrism)" stroke-width="5"/></svg>`;
     }
     if (slot < 0) return "";   // opened by mouse: no slot picked yet
+    if (inClusterRing(type)) return "";   // D-pad / signature slots: the ring is drawn inside the cluster (clusterRingHtml)
     const g = SLOT_GEO[T().id], [cx, cy] = g.c[slot], s = g.ring + 4, h = s / 2;
     return `<svg class="tl-dring" data-k="s${type}-${slot}" style="left:${cx - h}px;top:${cy - h}px" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
       <path d="M${h} 2L${s - 2} ${h}L${h} ${s - 2}L2 ${h}Z" fill="none" stroke="url(#tlPrism)" stroke-width="4"/></svg>`;
@@ -413,7 +423,7 @@
   function dimHtml() {
     if (mode !== "grid") return "";   // only while a slot was picked (A) and the grid is choosing for it
     return TYPES.map((t, ti) => SLOT_GEO[t.id].c.map(([cx, cy], si) => {
-      if (ti !== type || si === slot || t.id === "perk") return "";   // perk: brightness on the slot itself (tl-pc.is-dim), the figure sticks out of the Base   // other groups are faded to 30 % instead (741:62919)
+      if (ti !== type || si === slot || t.id === "perk" || ti === type) return "";   // D-pad / signature: .tl-slot.is-dim now (the diamond missed the overflowing art)   // perk: brightness on the slot itself (tl-pc.is-dim), the figure sticks out of the Base   // other groups are faded to 30 % instead (741:62919)
       const d = DIM_SIZE[t.id];
       return `<i class="tl-sdim${t.id === "perk" ? " is-perk" : ""}" style="left:${cx - d / 2}px;top:${cy - d / 2}px;width:${d}px;height:${d}px"></i>`;
     }).join("")).join("");
@@ -607,7 +617,7 @@
   function ringSnapshot() {
     return [...root.querySelectorAll("[data-tl-view] [data-k]")].map(el => {
       const cell = el.classList.contains("tl-focus--cell") ? el.parentElement : null;
-      return { k: el.dataset.k, el: el.cloneNode(true), left: cell ? cell.offsetLeft - 5 : null, top: cell ? cell.offsetTop - 5 : null };
+      return { k: el.dataset.k, el: el.cloneNode(true), left: cell ? cell.offsetLeft - 5 : null, top: cell ? cell.offsetTop - 5 : null, cl: el.closest(".tl-cl")?.dataset.tlCl ?? null };
     });
   }
   let quietRings = false;   // dev set(): jump without the ring animation (captures)
@@ -618,7 +628,7 @@
     now.forEach(el => { if (!old.some(o => o.k === el.dataset.k)) el.classList.add("is-in"); });
     old.forEach(o => {
       if (keys.has(o.k)) return;
-      const isCell = o.left != null, host = root.querySelector(isCell ? "[data-tl-view] .tl-grid" : "[data-tl-view] .tl-hub__body");
+      const isCell = o.left != null, host = root.querySelector(isCell ? "[data-tl-view] .tl-grid" : o.cl != null ? `[data-tl-view] .tl-cl[data-tl-cl="${o.cl}"]` : "[data-tl-view] .tl-hub__body");
       if (!host) return;
       const g = o.el; g.classList.remove("is-in"); g.classList.add("is-out"); g.removeAttribute("data-k");
       if (isCell) Object.assign(g.style, { left: o.left + "px", top: o.top + "px", right: "auto", bottom: "auto", width: GCELL + 10 + "px", height: GCELL + 10 + "px" });

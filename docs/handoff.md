@@ -17,6 +17,59 @@ Repos:
 
 ---
 
+## 2026-12-22: Loadout grid choosing, other slots dim as a whole (overflowing art too)
+
+Problem: while choosing in the grid, the other slots of the group got a 70 % black diamond overlay (.tl-sdim, 135 px). The fighter art that overflows the slot on purpose stuck out of the diamond and stayed bright.
+
+What changed: Special / Decisive / Signature slots that are not being filled get .tl-slot.is-dim, so the whole art has filter brightness(.3). That is the same darkness as 70 % black, the same way the Perk slots already did it. The diamond overlay is no longer drawn. Perk and the 30 % fade of the other groups are not changed.
+
+Files: `mtx/js/screens/screen-loadout.js` (clusterHtml is-dim, dimHtml skips these slots), `mtx/css/loadout.css` (.tl-slot.is-dim > .tl-slot__art), `index.html` (-dim1). Backup: `.work/backup/slot-dim-2026-12-22/`.
+
+Check: grid mode on slot 3: slots 0 to 2 are dim (brightness .3), no .tl-sdim, and the overflowing art is dark too.
+
+Status: not committed.
+
+## 2026-12-22: Loadout / Customize hint bar, no Space Select, no Z / C Style
+
+What changed:
+- Loadout tab: the A / Space "Select" hint is gone in every state (preset list, group, slot), and so is the disabled Select on the Profile / Inventory fallback bar. Z / C "Style" is gone from the bar in group, slot and grid. The style keys stay on the slice row, as glyphs on the page. Both keys still work.
+- Customize tab: "Select" is gone in the colour picker and the emote wheel.
+- Kept: Space "Details" in the Loadout grid, and Space "Equip" / "Color" / "Place" in Customize. These name a real action, not Select.
+- hints.js catalogue updated: loadout.group, loadout.slots, loadout.customize.color.
+
+Bars now (keyboard): group ESC Close, Y Preset, R Save. Slot ESC Back, Y Preset, 1-4 Slot, X Remove, R Save. Grid ESC Back, Space Details. Customize ESC Close, Space Equip, X Reset, R Rotate.
+
+Files: `mtx/js/screens/screen-loadout.js`, `mtx/js/screens/screen-customize-redesign.js`, `mtx/js/data/hints.js`, `index.html` (-nsel1). Backup: `.work/backup/select-hint-2026-12-22/`.
+
+Status: not committed.
+
+## 2026-12-22: Equipped flag removed from the Loadout too
+
+User correction: the equipped tag (flag) must be gone everywhere, not only on the Skill tree. The 6f4a3fa change kept it on the Loadout.
+
+What changed: the hide rule for .sf__flag / .sf__elab is now global, not scoped to #s-skilltree. Loadout slots and the Loadout grid (every group, every mode) show no flag and no edge label. The tier display is unchanged.
+
+Files: `mtx/css/skill-frame.css`, `index.html` (skill-frame.css -notag3). Backup: `.work/backup/skill-equip-tag-2026-12-22/skill-frame.pre-global.css`.
+
+Check: Loadout slot mode and grid mode for all 4 groups: flags in the DOM 0 to 4, visible 0.
+
+Status: not committed.
+
+## 2026-12-22: Loadout, slot focus ring above the decoration, under the slot art
+
+Problem: on the Loadout page (Special / Decisive / Signature D-pad groups), the slot focus ring sat behind the group lines and the next slots (`.tl-dring` was z-index -1 at hub level). The cluster is a scaled layer of its own, so a hub-level z-index could not place it between the lines and the slot.
+
+What changed:
+- The slot ring for D-pad / Signature groups is now drawn inside its cluster. Order: D-pad lines and the other slots, then the ring, then the focused slot. So the ring shows in full over the lines and the next slots, and the slot art that overflows on purpose still sits on top of it.
+- Ring size and place are the same as before (139 + 4 px in hub px, centred on the slot). The ring in / out animation (.14 s) runs inside the cluster.
+- Perk and the group ring are not changed.
+
+Files: `mtx/js/screens/screen-loadout.js` (clusterRingHtml, inClusterRing, ringHtml skips those slots, ring snapshot remembers its cluster), `mtx/css/loadout.css` (.tl-dring--cl z 1, .tl-slot.is-ringed z 2), `index.html` (-rz1). Backup: `.work/backup/loadout-ring-2026-12-22/`.
+
+Check: ring centred on the slot (0 / 0 offset), ring z 1 in the cluster, focused slot z 2. On Left, the new ring fades in and the old one fades out in the cluster, with 1 ring left.
+
+Status: not committed.
+
 ## 2026-12-22: Skill tree, equipped tag removed (flag and Option G edge label)
 
 What changed:
