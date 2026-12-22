@@ -59,7 +59,7 @@
     QPANEL = { done: QUESTS.filter(q => q.a >= q.n).length, need: QUESTS.length };   // Style Level Panel, before this fight (every quest of the level)
     QUESTS = QUESTS.filter(q => q.trk || (q.g > 0 && q.a < q.n));
   };
-  const PAGE = { rank: "Ranked Result", prog: "Fighter Progression", quest: "Quests", slvl: "Style Level Unlocked", spon: "Sponsor Benefit" };
+  const PAGE = { rank: "Ranked Result", prog: "Fighter Progression", quest: "Quests", slvl: "Style Level Up", spon: "Sponsor" };
   const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
   const G = b => window.MTX_UI?.glyph ? window.MTX_UI.glyph(b) : `<span class="glyph" data-btn="${b}"></span>`;
   const cta = (label, primary) => `<span class="btn-cta btn-cta--key${primary ? "" : " btn-cta--secondary"} mres__cta"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${G("a")}<span class="btn-cta__label">${label}</span></span>`;
@@ -433,7 +433,7 @@
     const d = S.sp, M = window.MTX_MGMT; if (!d || !M || S.spo) return;
     S.spo = { seq, timers: [] };
     (root.querySelector(".mres__hints") || root.lastElementChild).insertAdjacentHTML("beforebegin", `<div class="mres-sp${seq ? "" : " is-static"}"><i class="mres-sp__dim"></i><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i></div>
-      <p class="mres-sp__done">Challenges complete <b>Active, effect starts tomorrow</b></p></div>`);
+      <p class="mres-sp__done">Challenges complete <b>Effect starts tomorrow</b></p></div>`);
     spoRows().forEach((el, k) => { const r = d.rows[k], b = el.querySelector("b"); if (!r || !b) return;
       b.innerHTML = `<em>${fmt(r.from)}</em>/${fmt(r.target)}`; b.querySelector("em")._v = r.from; el.classList.toggle("is-done", r.from >= r.target); });
     setCta(seq ? "Skip" : S.done ? "Next" : "Skip", !seq && S.done);
@@ -505,8 +505,9 @@
   // Day" comes in. A skips to the end; then A Continue leaves Match Result, Esc / B goes back. A revisit shows the end state.
   function spoPageHtml() {
     const d = S.sp, M = window.MTX_MGMT; if (!d || !M) return "";
-    return `<div class="mres-sp is-page"><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i></div>
-      <p class="mres-sp__done">Challenges complete <b>Active, effect starts tomorrow</b></p></div>`;
+    return `<div class="mres-sp is-page"><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i>
+      <span class="mgmt-keys mres-sp__keys" data-hint-set="management.flip">${window.MTX_UI?.hintItems?.("management.flip") || ""}</span></div>
+      <p class="mres-sp__done">Challenges complete <b>Effect starts tomorrow</b></p></div>`;
   }
   function spoFill() {
     spoRows().forEach((el, k) => { const r = S.sp.rows[k], b = el.querySelector("b"); if (!r || !b) return;
@@ -522,7 +523,7 @@
     moved.forEach((k, n) => later(2400 + n * 520, () => spoRow(k)));
     let end = 2400 + moved.length * 520 + 500;
     if (d.all) { later(end, () => spoFlipBack()); end += 1300; }
-    later(end, () => { d.done = true; pageDone(); });
+    later(end, () => { d.done = true; sp.classList.add("is-ready"); pageDone(); });
   }
   function spoPageEnd() {
     if (S?.page !== "spon") return; clearTimers();
@@ -531,7 +532,7 @@
     sp.classList.add("is-in", "is-rise", "is-inst");
     S.sp.rows.forEach((r, k) => spoRow(k, true));
     if (S.sp.all) spoFlipBack(true); else card.classList.add("is-flipped");
-    S.sp.done = true; pageDone();
+    sp.classList.add("is-ready"); S.sp.done = true; pageDone();
   }
   // Fighter Progression start: the bars play at once; the sponsor sequence moved to the end of Match Result (user 2026-12-22)
   function prStart() { S.prStarted = true; later(600, () => prPhase(0)); }
@@ -542,42 +543,110 @@
   // Unlocked: 5 cards with the venue brush art (style colour, 20 %) and the Texture / Scratch at 20 % lighten, no check (user 2026-12-22). Sequence: art 03 dissolves in over art 02 (noise steps),
   // node 03 becomes current (02 done, the red fill runs on to 03). Cards: in locked first, unlock one by one after the level up.
   const SLOT = '<svg class="mres-sv__slot" viewBox="0 0 135 135" aria-hidden="true"><path class="o" d="M90.9476 24.8881L67.2437 1.70703L43.5395 24.8881C39.7785 28.5645 37.6481 33.2253 37.1405 38.0246C32.2335 38.5168 27.465 40.601 23.7041 44.2775L0 67.4585L23.7041 90.6396C27.465 94.316 32.2335 96.4003 37.1405 96.8925C37.6481 101.692 39.7785 106.353 43.5395 110.029L67.2437 133.21L90.9476 110.029C94.7086 106.353 96.8391 101.692 97.3466 96.8925C102.254 96.4003 107.022 94.316 110.783 90.6396L134.487 67.4585L110.783 44.2775C107.022 40.601 102.254 38.5168 97.3466 38.0246C96.8391 33.2253 94.7086 28.5645 90.9476 24.8881Z"/><path class="i" d="M104.333 47.7623C101.264 44.6935 97.1958 42.7553 92.8888 42.3093C92.7273 40.7248 92.3582 39.1713 91.812 37.687C90.866 35.1411 89.3817 32.8031 87.4435 30.8649L87.2513 30.6726L67.2466 10.668L47.0496 30.8649C45.5115 32.403 44.2655 34.1797 43.3426 36.1256C42.4196 38.0638 41.8273 40.1558 41.6043 42.3093C37.2973 42.7553 33.2287 44.6858 30.1599 47.7623L9.9707 67.9593L30.1676 88.1485C33.0826 91.0634 36.7665 92.9093 40.8275 93.5015L41.5582 93.5938H41.612C41.8197 95.6473 42.3735 97.6316 43.2119 99.4929C44.15 101.546 45.4423 103.431 47.0573 105.046L51.9259 109.914L67.2543 125.243L81.1445 111.353L87.4435 105.054C90.5123 101.985 92.4505 97.9238 92.8965 93.6091C97.2035 93.1631 101.272 91.2249 104.341 88.1562L124.53 67.967L104.341 47.7777L104.333 47.7623ZM100.98 84.7952C98.6418 87.1332 95.6807 88.5406 92.4043 88.8792L88.5741 89.2714L88.1742 93.1016C87.8357 96.378 86.4206 99.3468 84.0902 101.677L82.4596 103.308L67.2466 118.521L56.7713 108.045L50.4106 101.685C48.0725 99.3468 46.6651 96.3857 46.3268 93.1093L46.0344 90.2866L45.9267 89.2714L42.1197 88.8792L41.489 88.8023C38.451 88.3561 35.6975 86.9717 33.5209 84.7952L16.6774 67.9593L33.5209 51.1156C35.8515 48.7775 38.8201 47.3701 42.0967 47.0317L45.9267 46.6394L46.3191 42.8091C46.6574 39.5327 48.0725 36.5639 50.4029 34.2336L67.239 17.39L84.0825 34.2336C86.4206 36.5716 87.828 39.5327 88.1665 42.8091L88.5587 46.6471L88.6894 46.6625L92.3889 47.0471C95.6653 47.3855 98.6341 48.8006 100.965 51.131L117.8 67.967L100.965 84.8029L100.98 84.7952Z"/></svg>';
-  const UNLOCK = [["+15", "Attribute cap", "Every attribute can now be raised up to 80."],
-    ["03", "Mastery chunk", "New Perks, DSM and Signature Moves to unlock with S points."],
-    ["04", "Quest tier", "New quests open. Complete them to reach Style Level 04."],
-    ["5", "Style rewards", "Style Level 03 cosmetics are ready to claim."],
-    ["New", "R Shop items", "Items that need Style Level 03 can now be bought."]];
+  // 4 fixed items: every Style Level Up shows the same list (Figma 1473:111360 Before / 1473:111553 Cards Locked, user 2026-12-22);
+  // the key word of each label is gold (<b>, Figma 1473:111360 labels, user 2026-12-22)
+  const UNLOCK = [["<b>Attribute</b> Limit Increased", "All attributes now have higher upgrade limits."],
+    ["Next <b>Mastery</b> Tier Unlocked", "New Perks, Decisive Moves, Special Moves, and Signature Moves are available to unlock."],
+    ["Next <b>Quest</b> Tier Unlocked", "Complete quests from the new tier to continue your style progression."],
+    ["New <b>Reward</b> Shop Items", "New items are now available for purchase in the Reward Shop."]];
   const slHtml = () => {
     const f = QTIER - 1, pad = n => String(n).padStart(2, "0");
-    const art = n => new URL(`mtx/assets/img/quests/style-level-art-${pad(n)}.webp`, document.baseURI).href;
     const nodes = [1, 2, 3, 4, 5].map(n => `<span class="mres-sv__node" data-n="${n}" data-st="${n < f ? "done" : n === f ? "cur" : "lock"}" style="--x:${354 + (n - 1) * 300}px">${SLOT}<b>${pad(n)}</b></span>`).join("");
-    const cards = UNLOCK.map(([v, k, t], i) => `<div class="mres-sv__card" style="--i:${i}"><i class="mres-sv__tex"></i><i class="mres-sv__venue"></i><p><b>${v}</b> ${k}</p><small>${t}</small><i class="mres-sv__shade"></i><img class="mres-sv__lock" src="mtx/assets/svg/card-lock.svg" alt=""></div>`).join("");
-    return `<div class="mres-sv" data-ph="0" style="--art-a:url(${art(f)});--art-b:url(${art(f + 1)});--f:${f}">
-      <i class="mres-sv__art"></i><i class="mres-sv__art is-b is-n1"></i><i class="mres-sv__art is-b is-n2"></i><i class="mres-sv__art is-b is-n3"></i><i class="mres-sv__art is-b is-all"></i><i class="mres-sv__bgtex"></i><i class="mres-sv__scrim"></i>
+    const cards = UNLOCK.map(([k, t], i) => `<div class="mres-sv__card" style="--i:${i}"><i class="mres-sv__tex"></i><i class="mres-sv__venue"></i><p>${k}</p><small>${t}</small><i class="mres-sv__shade"></i><img class="mres-sv__lock" src="mtx/assets/svg/card-lock.svg" alt=""></div>`).join("");
+    // bg (user 2026-12-22): the Quests Style Level Panel art (style-level-art-NN, style colour 55 %) with its light shine (3 drifting
+    // noise patches, as .mres-qp .qs-panel__art), 1080 square flush right at 80 %, over the scrim (user 2026-12-22 picked option B); level f art, then f + 1 dissolves in (noise, as the Quests page tabs)
+    const art = n => new URL(`mtx/assets/img/quests/style-level-art-${pad(Math.min(5, n))}.webp`, document.baseURI).href;
+    const qa = (n, cls) => `<div class="mres-sv__qa${cls}" style="--qs-art:url(${art(n)})"><i class="qs-art__base"></i><i class="qs-art__n"></i><i class="qs-art__n"></i><i class="qs-art__n"></i></div>`;
+    // layout: Figma 1473:111360 Before / 1473:111553 Cards Locked
+    return `<div class="mres-sv" data-ph="0" style="--f:${f}">
+      <i class="mres-sv__bgtex"></i><i class="mres-sv__scrim"></i>${qa(f, "")}${qa(f + 1, " is-b")}
       <p class="mres-sv__name">Phra nakorn</p>
       <div class="mres-sv__track"><i class="mres-sv__line"></i><i class="mres-sv__fill"></i>${nodes}</div>
+      <p class="mres-sv__label"><span class="is-lk">Unlocks at Style Level ${pad(f + 1)}</span></p>
       <div class="mres-sv__cards">${cards}</div></div>`;
   };
   function slPhase(ph, inst) {
     const sv = root?.querySelector(".mres-sv"); if (!sv) return;
     sv.classList.toggle("is-inst", !!inst);
     sv.dataset.ph = ph;
+    if (ph >= 1) slArtSwap(sv, inst);
     if (ph >= 2) { const f = QTIER - 1; sv.style.setProperty("--f", f + 1);
       sv.querySelectorAll(".mres-sv__node").forEach(el => { const n = +el.dataset.n; el.dataset.st = n <= f ? "done" : n === f + 1 ? "cur" : "lock"; });
       if (!inst && ph === 2) window.MTX_UI?.rumble?.(90, .4); }
   }
   function slStart() {
-    const t = noiseTiles(), sv = root.querySelector(".mres-sv");
-    sv.querySelectorAll(".is-b:not(.is-all)").forEach((el, i) => el.style.setProperty("--nz", `url(${t[i]})`));
+    const sv = root.querySelector(".mres-sv");
+    slBake(sv);
     // Figma 1469:140942 Cards Locked: the cards come in locked first (grey text, lock, no venue art), 80 ms apart
     later(350, () => sv.classList.add("is-cards"));
-    later(1500, () => slPhase(1));           // art 03 dissolves in: 3 noise steps, then the whole art (900 ms)
+    later(1500, () => slPhase(1));           // the art changes level with the Quests page noise dissolve
     later(2300, () => slPhase(2));           // level node 03 current, the red fill runs on
     later(3000, () => slPhase(3));           // cards unlock one by one, 220 ms apart: lock shakes, black overlay fades, lock pops off, venue art + colours come in
     UNLOCK.forEach((u, i) => later(3300 + i * 220, () => window.MTX_UI?.rumble?.(40, .25)));
     later(3000 + UNLOCK.length * 220 + 900, () => { slPhase(4); pageDone(); });
   }
-  function slEnd() { if (S?.page !== "slvl") return; clearTimers(); root.querySelector(".mres-sv")?.classList.add("is-cards"); slPhase(4, true); pageDone(); }
+  function slEnd() { if (S?.page !== "slvl") return; clearTimers(); const sv = root.querySelector(".mres-sv"); slBake(sv); sv?.classList.add("is-cards"); slPhase(4, true); pageDone(); }
+  // level up art change = the Quests page tab dissolve (screen-quests.js dissolve, user 2026-12-22): the old art dissolves
+  // away through noise (520 ms), the new one dissolves in (900 ms, 120 ms later) with a light edge on the dissolve front
+  function slArtSwap(sv, inst) {
+    const [a, b] = sv.querySelectorAll(".mres-sv__qa"); if (!a || !b || sv._swapped === "done") return;
+    if (inst || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      [a, b].forEach(el => { cancelAnimationFrame(el._dis); el.style.filter = ""; }); a.classList.add("is-gone"); sv._swapped = "done"; return; }
+    if (sv._swapped) return;
+    sv._swapped = "run";
+    slDissolve(a, "out", 520, () => a.classList.add("is-gone"));
+    slDissolve(b, "in", 900, () => { if (sv._swapped === "run") sv._swapped = "done"; }, 120);
+  }
+  function slDissolveFilter(dir) {
+    const id = `mresSvDissolve-${dir}`; let f = document.getElementById(id);
+    if (f) return f;
+    let svg = document.getElementById("mresSvDissolveDefs");
+    if (!svg) { svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.id = "mresSvDissolveDefs";
+      svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.style.cssText = "position:absolute;width:0;height:0"; document.body.appendChild(svg); }
+    // same filter as screen-quests.js dissolveFilter: coarse + fine noise, thresholded by t, a stricter threshold paints the front band
+    svg.insertAdjacentHTML("beforeend",
+      `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">` +
+      `<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="${dir === "in" ? 7 : 23}" result="n1"/>` +
+      `<feColorMatrix in="n1" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="c1"/>` +
+      `<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="${dir === "in" ? 3 : 41}" result="n2"/>` +
+      `<feColorMatrix in="n2" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="c2"/>` +
+      `<feComposite in="c1" in2="c2" operator="arithmetic" k1="0" k2="0.78" k3="0.42" k4="-0.1" result="mix"/>` +
+      `<feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>` +
+      `<feComponentTransfer in="na" result="a"><feFuncA class="qs-fa" type="linear" slope="22" intercept="-22"/></feComponentTransfer>` +
+      `<feComponentTransfer in="na" result="a2"><feFuncA class="qs-fb" type="linear" slope="22" intercept="-22"/></feComponentTransfer>` +
+      `<feComposite in="a" in2="a2" operator="out" result="edge"/>` +
+      `<feComposite in="SourceGraphic" in2="a2" operator="in" result="src"/>` +
+      `<feFlood class="qs-fc" flood-color="#ffffff" result="gold"/>` +
+      `<feComposite in="gold" in2="edge" operator="in" result="goldEdge"/>` +
+      `<feComposite in="goldEdge" in2="SourceAlpha" operator="in" result="goldLines"/>` +
+      `<feMerge><feMergeNode in="src"/><feMergeNode in="goldLines"/></feMerge></filter>`);
+    return document.getElementById(id);
+  }
+  function slDissolve(el, dir, ms, done, delay = 0) {
+    const f = slDissolveFilter(dir), fa = f.querySelector(".qs-fa"), fb = f.querySelector(".qs-fb");
+    const K = 22, W = 0.09;
+    cancelAnimationFrame(el._dis);
+    // front colour = the shine light (style colour 55 % + white), as on the Quests page
+    const probe = document.createElement("i"); probe.style.color = "color-mix(in srgb, var(--sub) 55%, #fff)"; el.appendChild(probe);
+    f.querySelector(".qs-fc").setAttribute("flood-color", getComputedStyle(probe).color); probe.remove();
+    const set = T => { fa.setAttribute("intercept", (-K * T).toFixed(3)); fb.setAttribute("intercept", (-K * (T + W)).toFixed(3)); };
+    if (dir === "in") set(0.98);
+    el.style.filter = `url(#${f.id})`;
+    const t0 = performance.now() + delay;
+    const step = now => {
+      const k = Math.min(1, Math.max(0, (now - t0) / ms));
+      const e = dir === "in" ? 1 - Math.pow(1 - k, 2) : k * k;
+      set(0.98 - (dir === "in" ? e : 1 - e) * 1.06);
+      if (k < 1) { el._dis = requestAnimationFrame(step); return; }
+      el.style.filter = ""; done?.();
+    };
+    el._dis = requestAnimationFrame(step);
+  }
+  // shine: the same 3 noise tiles as the Quests panel (noiseTiles), set once per art
+  function slBake(sv) {
+    if (!sv) return; const t = noiseTiles();
+    sv.querySelectorAll(".mres-sv__qa").forEach(q => { q.querySelectorAll(".qs-art__n").forEach((el, i) => el.style.setProperty("--qs-noise", `url(${t[i]})`)); q.classList.add("is-baked"); });
+  }
   //#endregion
 
   function setCta(label, primary, hint) {
@@ -594,7 +663,8 @@
   function input(a) {
     if (!S || S.page === "swap" || S.page === "out") return;   // page transition running
     const i = S.pages.indexOf(S.page);
-    if (S.spo) return spoInput(a);   // sponsor card overlay open: Y flips, Esc / B closes, A skips the sequence
+    if (S.spo) return spoInput(a);
+    if (S.page === "spon" && a === "y") { if (S.done) { $(".mres-sp__card")?.classList.toggle("is-flipped"); window.MTX_UI?.rumble?.(30, .12); } return; }   // sponsor card overlay open: Y flips, Esc / B closes, A skips the sequence
     if (S.page === "prog" && (a === "up" || a === "down")) return prScroll(a === "up" ? -1 : 1);
     if (S.page === "quest" && (a === "up" || a === "down")) return qScroll(a === "up" ? -1 : 1);
     if (a === "a") {

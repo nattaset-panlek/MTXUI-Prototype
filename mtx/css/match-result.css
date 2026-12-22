@@ -245,27 +245,35 @@
 @media (prefers-reduced-motion: reduce) { .mres-qp .qs-panel__art > .qs-art__n { animation: none } }
 
 /* ===== Style Level Up page (Figma 1469:140581 Style Level Up - Before), "Quest all clear" scenario, user 2026-12-22 ===== */
-.mres.is-slvl .mres__bg { background: #0d0e10 }
+.mres.is-slvl .mres__bg { background: #151515 }
 .mres-sv { position: absolute; inset: 0 }
-.mres-sv__art { position: absolute; left: 0; top: -420px; width: 1920px; height: 1920px; background: var(--art-a) center / cover no-repeat }   /* no blur (user 2026-12-22) */
-.mres-sv__art.is-b { background-image: var(--art-b); opacity: 0 }
-.mres-sv__art.is-n1, .mres-sv__art.is-n2, .mres-sv__art.is-n3 { -webkit-mask: var(--nz) 0 0 / 640px 640px repeat; mask: var(--nz) 0 0 / 640px 640px repeat }
-.mres-sv__art.is-n2 { -webkit-mask-position: 213px 107px; mask-position: 213px 107px }
-.mres-sv__art.is-n3 { -webkit-mask-position: 427px 320px; mask-position: 427px 320px }
-/* dissolve: three noise steps of art 03, then all of it */
-.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n1 { opacity: 1; transition: opacity .12s }
-.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n2 { opacity: 1; transition: opacity .12s .18s }
-.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n3 { opacity: 1; transition: opacity .12s .36s }
-.mres-sv:not([data-ph="0"]) .mres-sv__art.is-all { opacity: 1; transition: opacity .35s .4s }
-/* the level art is transparent line art: art 02 must leave, and the noise layers of art 03 leave when the whole art is in, or they stack (bug fix 2026-12-22) */
-.mres-sv:not([data-ph="0"]) .mres-sv__art:not(.is-b) { opacity: 0; transition: opacity .7s .15s }
-.mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n1, .mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n2, .mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n3 { opacity: 0; transition: opacity .3s }
-/* bg texture (Figma 1469:140601): Texture / Scratch 20 %, lighten, 2833x3286 at -893,-821 */
+/* bg art = the Quests Style Level Panel art + its light shine (rules as .mres-qp .qs-panel__art; keyframes qs-noise-a/b/c in screens.css),
+   in the box of Figma Vector 1473:111980 (1189x1571 at 1042,-120); the square art covers it (user 2026-12-22) */
+.mres-sv { --sub: var(--style-color, #e6003f) }
+.mres-sv__qa { position: absolute; left: 840px; top: 0; width: 1080px; height: 1080px; opacity: .8; pointer-events: none }   /* 1080 square flush right, over the 60 % scrim (user 2026-12-22 picked B) */
+.mres-sv__qa > i { position: absolute; inset: 0; -webkit-mask: var(--qs-art) center / cover no-repeat; mask: var(--qs-art) center / cover no-repeat }
+.mres-sv__qa > .qs-art__base { background: var(--sub); opacity: .55 }
+.mres-sv__qa > .qs-art__n { background: color-mix(in srgb, var(--sub) 55%, #fff);
+  -webkit-mask-image: var(--qs-noise), var(--qs-art); mask-image: var(--qs-noise), var(--qs-art);
+  -webkit-mask-size: 690px 690px, cover; mask-size: 690px 690px, cover;
+  -webkit-mask-position: 0 0, center; mask-position: 0 0, center;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: mres-sv-nz-a 24s linear infinite }
+.mres-sv__qa > .qs-art__n:nth-child(3) { animation-name: mres-sv-nz-b; animation-duration: 33s; opacity: .8 }
+.mres-sv__qa > .qs-art__n:nth-child(4) { animation-name: mres-sv-nz-c; animation-duration: 42s; opacity: .6 }
+.mres-sv__qa:not(.is-baked) .qs-art__n { display: none }
+@keyframes mres-sv-nz-a { from { -webkit-mask-position: 0 0, center; mask-position: 0 0, center } to { -webkit-mask-position: 690px -690px, center; mask-position: 690px -690px, center } }
+@keyframes mres-sv-nz-b { from { -webkit-mask-position: 0 0, center; mask-position: 0 0, center } to { -webkit-mask-position: -690px -690px, center; mask-position: -690px -690px, center } }
+@keyframes mres-sv-nz-c { from { -webkit-mask-position: 0 0, center; mask-position: 0 0, center } to { -webkit-mask-position: 0 -1380px, center; mask-position: 0 -1380px, center } }
+@media (prefers-reduced-motion: reduce) { .mres-sv__qa > .qs-art__n { animation: none } }
+/* level up: the art changes with the Quests page noise dissolve (slDissolve, filter set by JS), not a fade */
+.mres-sv[data-ph="0"] .mres-sv__qa.is-b, .mres-sv__qa.is-gone { visibility: hidden }
 .mres-sv__bgtex { position: absolute; inset: 0; background: var(--tex-scratch) -893px -821px / 2833px 3286px no-repeat; opacity: .2; mix-blend-mode: lighten; pointer-events: none }
 .mres-sv__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .6) }
 .mres-sv__name { position: absolute; left: 0; right: 0; top: 140px; margin: 0; text-align: center; font: 400 128px/116px var(--font-display); text-transform: uppercase; color: #ed153f }
 /* level track: line at y 416.5, nodes 300 apart from x 354; current node 135 (x1.35) with the red glow */
-.mres-sv__track { position: absolute; left: 0; top: 416.5px; width: 1920px; height: 0 }
+.mres-sv__track { position: absolute; left: 0; top: 465.5px; width: 1920px; height: 0 }
 .mres-sv__line { position: absolute; left: -9px; top: -1.5px; width: 1933px; height: 3px; background: #282b35 }
 .mres-sv__fill { position: absolute; left: 354px; top: -1.5px; height: 3px; width: calc((var(--f) - 1) * 300px); background: #ed153f; transition: width .6s cubic-bezier(.2,.8,.2,1) }
 .mres-sv__node { position: absolute; left: var(--x); top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; transition: transform .45s cubic-bezier(.3,1.5,.5,1), filter .45s }
@@ -276,17 +284,17 @@
 .mres-sv__node[data-st="done"] .i, .mres-sv__node[data-st="cur"] .i { fill: #ed153f }
 .mres-sv__node[data-st="cur"] { transform: scale(1.35); filter: drop-shadow(0 0 17px rgb(237 21 63 / .75)) }
 .mres-sv__node[data-st="cur"] b { color: #ed153f }
-/* Unlocked cards: 340x180, 16 apart, Texture / Scratch 20 % lighten, gold check and value */
-.mres-sv__label { position: absolute; left: 78px; top: 577px; margin: 0; font: 700 22px/33px var(--font-ui); letter-spacing: 2.2px; text-transform: uppercase; color: #acacbb }
-.mres-sv__cards { position: absolute; left: 78px; top: 613px; display: flex; gap: 16px }
-.mres-sv__card { position: relative; width: 340px; height: 180px; box-sizing: border-box; padding: 23px 20px 0; overflow: hidden; background: rgb(19 20 22 / .85); box-shadow: inset 0 0 0 1px #4d4d54 }
+/* Unlocked cards (Figma 1473:111360 / 1473:111553): 425x238 at 74,683, 24 apart, Texture / Scratch 20 % lighten, no value */
+.mres-sv__label { position: absolute; left: 74px; top: 647px; margin: 0; font: 700 22px/33px var(--font-ui); letter-spacing: 2.2px; text-transform: uppercase; color: #acacbb }
+.mres-sv__cards { position: absolute; left: 74px; top: 683px; display: flex; gap: 24px }
+.mres-sv__card { position: relative; width: 425px; height: 238px; box-sizing: border-box; padding: 20px 20px 0 17px; overflow: hidden; background: rgb(19 20 22 / .85); box-shadow: inset 0 0 0 1px #4d4d54 }
 .mres-sv__tex { position: absolute; inset: 0; background: var(--tex-scratch) center / cover; opacity: .15; mix-blend-mode: lighten; pointer-events: none }
 /* venue art (masked): Figma 1469:140912 exported at card size, its 20 % baked into the alpha; tinted with the style colour */
 .mres-sv__venue { position: absolute; inset: 0; background: #ed153f; pointer-events: none;
-  -webkit-mask: url(../assets/img/quests/unlock-card-brush.png?v=2) 0 0 / 340px 180px no-repeat; mask: url(../assets/img/quests/unlock-card-brush.png?v=2) 0 0 / 340px 180px no-repeat }
-.mres-sv__card p { position: relative; margin: 0; font: 700 28px/42px var(--font-ui); text-transform: uppercase; color: #fff; white-space: nowrap }
+  -webkit-mask: url(../assets/img/quests/unlock-card-brush-425.png) 0 0 / 425px 156px no-repeat; mask: url(../assets/img/quests/unlock-card-brush-425.png) 0 0 / 425px 156px no-repeat }   /* Figma 1473:111897, 20 % baked in */
+.mres-sv__card p { position: relative; max-width: 390px; margin: 0; font: 700 28px/42px var(--font-ui); text-transform: uppercase; color: #fff }   /* "Next Mastery Tier Unlocked" wraps to 2 lines as in Figma */
 .mres-sv__card p b { background: linear-gradient(90deg, #f2df57, #f3ad3b 50%, #f2df57); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
-.mres-sv__card small { position: relative; display: block; width: 300px; margin-top: 5px; font: 400 18px/27px var(--font-ui); color: #acacbb }
+.mres-sv__card small { position: relative; display: block; width: 300px; margin: 7px 0 0 3px; font: 400 18px/27px var(--font-ui); color: #acacbb }
 /* cards come in locked (Figma 1469:140942 Style Level Up - Cards Locked), then unlock one by one at phase 3 */
 .mres-sv__label, .mres-sv__card { opacity: 0; transform: translateY(24px) }
 .mres-sv.is-cards .mres-sv__label, .mres-sv.is-cards .mres-sv__card { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .4s cubic-bezier(.2,.8,.2,1) }
@@ -294,7 +302,7 @@
 .mres-sv__label span { transition: opacity .25s }
 .mres-sv__label .is-ul { position: absolute; left: 0; opacity: 0 }
 .mres-sv__shade { position: absolute; inset: 0; background: rgb(0 0 0 / .6); transition: opacity .3s; pointer-events: none }
-.mres-sv__lock { position: absolute; left: 148px; top: 68px; width: 44px; height: 44px; transition: opacity .25s, transform .35s cubic-bezier(.5,-.6,.7,1) }
+.mres-sv__lock { position: absolute; left: 190.5px; top: 97px; width: 44px; height: 44px; transition: opacity .25s, transform .35s cubic-bezier(.5,-.6,.7,1) }
 .mres-sv__card .mres-sv__venue { opacity: 0; transition: opacity .5s }
 .mres-sv__card p, .mres-sv__card p b { color: #6b6b75; -webkit-text-fill-color: #6b6b75 }
 .mres-sv__card p { color: #8a8a94; -webkit-text-fill-color: #8a8a94 }
@@ -309,7 +317,7 @@
 .mres-sv[data-ph="3"] .mres-sv__lock { animation: mres-sv-lock .3s calc(var(--d) + .15s) cubic-bezier(.4,0,.2,1) both }
 @keyframes mres-sv-lock { 0% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-8px) scale(.92) } }   /* clean fade up, no wobble (user 2026-12-22) */
 /* red ring burst and light sweep, from the card centre */
-.mres-sv__card::before { content: ""; position: absolute; left: 170px; top: 90px; width: 44px; height: 44px; margin: -22px; border-radius: 50%; box-shadow: 0 0 0 3px #ed153f; opacity: 0; pointer-events: none }
+.mres-sv__card::before { content: ""; position: absolute; left: 212.5px; top: 119px; width: 44px; height: 44px; margin: -22px; border-radius: 50%; box-shadow: 0 0 0 3px #ed153f; opacity: 0; pointer-events: none }
 .mres-sv__card::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .18), transparent); opacity: 0; pointer-events: none }
 /* ring burst removed: too cartoon (user 2026-12-22) */
 .mres-sv[data-ph="3"] .mres-sv__card::after { animation: mres-sv-sweep .45s calc(var(--d) + .3s) cubic-bezier(.4,0,.2,1) both }
@@ -325,7 +333,7 @@
 .mres-sv.is-inst *, .mres-sv.is-inst { transition: none !important }
 .mres.is-entering .mres-sv__name { animation: mres-in .5s .1s cubic-bezier(.2,.8,.2,1) both }
 .mres.is-entering .mres-sv__track { animation: mres-in .5s .18s cubic-bezier(.2,.8,.2,1) both }
-.mres.is-slvl .mres__cta { display: none }   /* the hint bar carries Next / Continue */
+.mres.is-slvl .mres__cta { display: none }
 
 /* ===== Sponsor card overlay on Fighter Progression (Figma 1470:141414 front / 1470:141440 back), user 2026-12-22 =====
    Y opens it (Y flips, Esc closes); it plays the rise / flip / count sequence by itself when this match moves a challenge */
@@ -381,8 +389,18 @@
 #stage > .mres.is-closing:not(#dialog) { transition: opacity .38s ease-in-out, filter .18s ease-out }
 /* Sponsor Benefit page (user 2026-12-22): same card + ring, page background, no dim / blur (it is a page now, not an overlay) */
 .mres.is-spon .mres__bg { background: url(../assets/img/mres-prog-bg.jpg) 0 0 / 1920px 1080px no-repeat, #101318 }
-.mres-sp.is-page { z-index: 1 }
+.mres-sp.is-page { z-index: 1; pointer-events: none }   /* full-screen layer: let the mouse through to the hint bar / top bar (hover + click); only Y Flip takes it */
 .mres-sp.is-page .mres-sp__host { top: 250px }
-.mres-sp.is-page .mres-sp__done { top: 830px }
+
 /* Sponsor Benefit page: no header, no CTA button; the hint bar keeps Back / Skip / Continue (user 2026-12-22) */
-.mres.is-spon .mres__title, .mres.is-spon .mres__cta { display: none }
+.mres.is-spon .mres__cta { display: none }
+/* Sponsor Benefit: "Y Flip" under the card once the sequence is over, same hint instance as the Offer page / Management (.mgmt-keys); hover + click work there (user 2026-12-22) */
+.mres-sp__keys { top: calc(100% + 30px) }
+.mres-sp.is-ready .mres-sp__keys { display: flex; pointer-events: auto; animation: mres-in .35s cubic-bezier(.2,.8,.2,1) both }
+.mres-sp.is-page .mres-sp__done { top: 900px }
+/* Sponsor page: header top left like Fighter Progression / Quests; Y Flip under the card is display only, no hover (hover only on the hint bar Back / Continue; Y still flips) (user 2026-12-22) */
+.mres.is-spon .mres__title { left: 112px; right: auto; top: 96px; font-size: 60px; line-height: 43px; letter-spacing: 0; text-align: left }
+.mres-sp.is-ready .mres-sp__keys { pointer-events: auto }
+.mres-sp__keys .hint { cursor: pointer }
+html body .mres-sp__keys .hint::after { display: none !important }   /* no hover ring */
+html body[data-platform] .mres-sp__keys .hint:hover .glyph[data-btn] { background: transparent !important; color: #fff !important }   /* no hover fill */

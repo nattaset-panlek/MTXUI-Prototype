@@ -17,6 +17,151 @@ Repos:
 
 ---
 
+## 2026-12-22: Style Level Up page, gold key word in each card label
+
+What changed: the key word of each unlock card label is gold, as in Figma 1473:111360 Before (labels 1473:111904, 111917, 111930, 111943). The gold words are Attribute, Mastery, Quest and Reward. They use the existing gold gradient #f2df57 > #f3ad3b > #f2df57 (rule `.mres-sv__card p b`). While a card is locked the word is grey like the rest of the label. It turns gold when the card unlocks.
+
+Files: mtx/js/components/match-result.js (UNLOCK labels wrap the key word in `<b>`), index.html (match-result.js ?v=65-slu8). No CSS change.
+
+Check: locked, the 4 words are grey #6b6b75. Unlocked, they show the gold gradient. The Mastery label still wraps to 2 lines (84 px). No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page, art change uses the Quests noise dissolve
+
+What changed: the art change at level up (level 02 art to 03) no longer uses an opacity fade. It uses the same noise dissolve as the Quests page tab change (screen-quests.js dissolve).
+- The old art dissolves away through noise in 520 ms.
+- The new art dissolves in 120 ms later, over 900 ms, with a light edge on the dissolve front in the shine colour (style colour 55 % + white).
+- A skip, or reduced motion, jumps straight to the new art.
+
+Files: mtx/js/components/match-result.js (new slArtSwap, slDissolveFilter, slDissolve; slPhase calls slArtSwap from phase 1; the filter ids are mresSvDissolve-in and mresSvDissolve-out), mtx/css/match-result.css (opacity fade rules replaced by visibility rules for .mres-sv__qa.is-b and .is-gone), index.html (match-result css and js ?v=65-slu7). Backup: .work/backup/slvl-2026-12-22/v4/.
+
+Check: at phase 1 both arts carry their dissolve filter. After the dissolve the old art is hidden, the new art is shown and the filters are cleared. A mid-dissolve capture shows the art appearing patch by patch. No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page, background art fixed to option B
+
+What changed: the user picked option B. The art is now a 1080 square flush right, full height (840,0), at 80 %, over the 60 % scrim. Options A, C and Figma box are removed, and so is the Dev select "Style Level Up art" with its localStorage key mtx.mresSlvlArt. The shine and the level 02 to 03 fade are unchanged.
+
+Files: mtx/js/components/match-result.js (slArt and data-art removed), mtx/css/match-result.css (.mres-sv__qa fixed box; option rules removed), index.html (select removed; css and js ?v=65-slu6).
+
+Check: the art box measures 840,0 at 1080x1080, opacity 0.8, shine baked. No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page, 4 options for the background art size
+
+What changed: the user said the art was too faint and too big, so there are now 4 art options to pick from.
+- Dev > Match Result > "Style Level Up art" (localStorage mtx.mresSlvlArt). The default is A.
+  - A: a 900 square at the right, middle (960,90), full strength.
+  - B: a 1080 square flush right, full height (840,0), at 80 %.
+  - C: a 720 square at the top right, behind the title and track (1140,30), full strength.
+  - Figma box: the old 1189x1571 at 1042,-120, at 40 %. This looks as it did before.
+- The art now sits over the 60 % scrim, so it is brighter. The cards and text stay on top.
+- The shine and the level 02 to 03 fade are unchanged.
+
+Files: mtx/js/components/match-result.js (slArt, data-art, Dev select), mtx/css/match-result.css (.mres-sv__qa uses --qa-x/y/w/h/o, one rule per option), index.html (select #mresSlvlArt; css and js ?v=65-slu5). Backup: .work/backup/slvl-2026-12-22/v3/.
+
+Check: each option measures at its box. Screenshots of A, B and C were looked at. No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page, Quest panel art with shine (replaces the yaksha art and the 5 % entry below)
+
+What changed: the art behind the Match Result Style Level Up page is the Quests Style Level Panel art again (style-level-art-NN), not the yaksha line art.
+- Colour: the style colour at 55 %.
+- Shine: the same drifting light as the Quests panel, 3 noise layers at 24, 33 and 42 s.
+- Size: it fills the box of Figma Vector 1473:111980, 1189x1571 at 1042,-120. The square art covers that box.
+- Level up: the current level's art (02) fades over to the next level's art (03) at phase 1.
+- Removed: the Attributes style_light shine, the 5 % yaksha art and its SVG asset.
+- Layout: unchanged. It matches the Cards frames 1473:111360 Before and 1473:111553 Cards Locked. The user picked these over the List frames.
+
+Files: mtx/js/components/match-result.js (slHtml, slStart, slEnd, new slBake), mtx/css/match-result.css (.mres-sv__qa and its keyframes mres-sv-nz-a/b/c; .mres-sv__yaksha and .mres-sv__shine removed), index.html (match-result css and js ?v=65-slu4). Removed: mtx/assets/img/quests/style-level-yaksha.svg. Backup: .work/backup/slvl-2026-12-22/v2/.
+
+Check: allclear scenario up to slvl. The art box measures 1042,-120 at 1189x1571. Art 02 goes to opacity 0 and art 03 to 1, both with their shine running. Cards, label and track are at the Figma positions. No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page, background art at 5 %
+
+What changed: the yaksha line art behind the Match Result Style Level Up page is fainter, 5 % instead of 10 %. The CSS sets opacity .5 on top of the 10 % already baked into the SVG.
+
+Files: mtx/css/match-result.css (.mres-sv__yaksha), index.html (match-result.css ?v=65-slu2). Backup: .work/backup/slvl-2026-12-22/ holds the files from before the Style Level Up work.
+
+Check: after a reload the page loads match-result.css ?v=65-slu2, and the computed opacity is 0.5. The art is barely visible in the preview. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Match Result Style Level Up page, 4 fixed unlock cards, yaksha art and shine
+
+What changed: the Match Result page after Quests (key `slvl`, "Quest all clear" scenario) now matches the Figma frames "Style Level Up - Before" and "Style Level Up - Cards Locked".
+- Title: "Style Level Up" (was "Style Level Unlocked").
+- Cards: every level up shows the same 4 cards, 425x238 at 74,683, 24 apart, with no value or number. The cards and their text:
+  - Attribute Limit Increased: "All attributes now have higher upgrade limits."
+  - Next Mastery Tier Unlocked: "New Perks, Decisive Moves, Special Moves, and Signature Moves are available to unlock." The title wraps to 2 lines.
+  - Next Quest Tier Unlocked: "Complete quests from the new tier to continue your style progression."
+  - New Reward Shop Items: "New items are now available for purchase in the Reward Shop."
+- The old 5 cards are gone: +15 Attribute cap, 03 Mastery chunk, 04 Quest tier, 5 Style rewards and New R Shop items.
+- Locked state, before the unlock: grey text, a dark overlay, the lock icon centred on the card, and "Unlocks at Style Level 03" above the cards. The label fades out when the cards unlock.
+- New venue brush art for the bigger card.
+- Level track: moved down to y 465.5.
+- Background: #151515 with the yaksha line art at 10 % on the right, the scratch texture and the 60 % scrim. On top of those is the Attributes style_light shine: style colour from the top left at 35 %, the same as `#s-attributes .attr__style-light`. The style level art and its noise dissolve are removed. The user wrote "shire" in the request; this reads it as "shine", the Attributes style light.
+- The unlock sequence and its timing are unchanged.
+
+Files: mtx/js/components/match-result.js (PAGE.slvl, UNLOCK, slHtml, slStart), mtx/css/match-result.css (.mres-sv*), new mtx/assets/img/quests/style-level-yaksha.svg (Figma Vector 1473:111890) and unlock-card-brush-425.png (Figma 1473:111897), index.html (match-result.css and .js ?v=65-slu1). Backup: .work/backup/slvl-2026-12-22/.
+
+Figma: 1473:111360 Style Level Up - Before, 1473:111553 Style Level Up - Cards Locked (page Prototype 387:41901).
+
+Check: MTX_MATCH_RESULT.play({scenario:"allclear"}) up to the slvl page. The label, cards, lock icon, card 02 text and track sit at the Figma positions, measured in the 1920 frame. Locked and unlocked states were both looked at. No console errors. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor page, Y Flip clickable again, still no hover
+
+What changed: the previous entry made the Y Flip key under the sponsor card ignore the mouse, so a mouse click no longer flipped the card. It takes clicks again, like the Offer page, and still has no hover style: no ring, no keycap fill. The Y key works as before, once the card sequence is over.
+
+Files: mtx/css/match-result.css (.mres-sp__keys), index.html (match-result.css -yf6). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-yclick.css.
+
+Check: a real mouse click on Y Flip sends Y and flips the card; a real Y key press flips it too. On hover the ring is display none and the keycap stays clear. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor page, header top left, Y Flip without hover
+
+What changed on the Match Result sponsor page:
+- Header "Sponsor" moved to the top left, the same spot and size as Fighter Progression / Quests (left 112, top 96, 60 px). It was centred.
+- The Y Flip key under the card is display only: no hover ring, no mouse click, default cursor. The Y key still flips the card. Hover stays only on the hint bar Back / Continue.
+
+Files: mtx/css/match-result.css (.mres.is-spon .mres__title, .mres-sp__keys), index.html (match-result.css -yf5). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-tl.css.
+
+Check: sponsor title at the same screen spot as the Quests title. Mouse over Y Flip: ring opacity 0, not hit. Y still flips. Screenshot taken, save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor page, hint bar hover and click fixed
+
+What changed: on the Match Result sponsor page the full-screen sponsor layer (.mres-sp) sat above the hint bar, so the mouse could not reach Esc Back / Space Continue: no hover ring, no click. The layer now lets the mouse through (pointer-events none); only the Y Flip key under the card takes the mouse.
+
+Files: mtx/css/match-result.css (.mres-sp.is-page), index.html (match-result.css -yf4). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-hover.css.
+
+Check: elementFromPoint on Back, Continue and Y Flip hits each hint. Hover on Back shows the ring (::after opacity 1) and the filled keycap. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor page, Y Flip under the card, header "Sponsor", line "Effect starts tomorrow"
+
+What changed on the Match Result sponsor page (page key spon):
+- "Y Flip" key hint under the card, the same hint instance as the Offer page and Management (.mgmt-keys, set management.flip). It shows once the card sequence is over. Hover works, and a mouse click on it flips the card like pressing Y. Y does nothing while the sequence plays.
+- Header is back, now reading "Sponsor" (was "Sponsor Benefit", then hidden). The CTA button stays hidden; the hint bar keeps Esc Back / Space Skip, then Continue.
+- Line under the card: "Challenges complete / Effect starts tomorrow" ("Active," removed). It sits at a fixed spot below the Y Flip key.
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css (.mres-sp__keys, .mres-sp.is-ready), index.html (-yf3). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-yflip.js and .css.
+
+Check: Y and a mouse click on the hint both flip the card; the key is hidden during the sequence. Header "SPONSOR" shown, CTA hidden. Card, key and line do not overlap. Screenshot taken, save restored.
+
+Status: not committed.
+
 ## 2026-12-22: Sponsor Benefit page, no header and no CTA button
 
 What changed: the Sponsor Benefit page hides its header ("Sponsor Benefit") and the CTA button. The hint bar stays: Esc Back, Space Skip, then Space Continue. Other Match Result pages are not changed.
@@ -1351,6 +1496,8 @@ What changed:
 - New FilmCraft project for a "Break Block" hit overlay built from the layers of C:\Personal\Assets\Break Block.psd (corner red glow x2, glass crack, light streak), with the same timing as the Stagger hit (hit at 0.8 s, 160 frames, blur + fade exit). Same base as the hit family: mock video, screen grade, VFX, UI.
 - Also a static "Break Block PSD Check" sequence that stacks the PSD layers as in Photoshop (mean diff 1.2/255 against the flattened PSD).
 - The PSD was read from a copy only; it was not changed.
+- Update 45 (clean + zip): export/ holds only the v12 set, README, Layer 12 overlay and the 20-piece ID maps. Moved (not deleted) to transitions/vfx-break-block/export-archive/: old-v2 to old-v5, test/, and the old 11-piece and fitted ID maps (old-id-maps/). README updated. Zip: transitions/vfx-break-block/vfx-break-block_export_v12.zip (all files of export/).
+- Update 44 (export v12): export/ now holds the v12 set from filmcraft/vfx-break-block_export-src-v12.fcproj and _export-alpha-v12.fcproj (copies of v12-preshake; alpha = Mock Video, Screen Grade, UI off): alpha png 160, ProRes 4444, flipbook 432x1080 (content ends x 430, was 416), sheet 16x10 216x540 (3456x5400), additive png/mp4 full and 432, preview mp4. All 160 frames, 1920x1080 or 432x1080 checked with ffprobe. The v5 set moved to export/old-v5/ with its README. README header rewritten for v12.
 - Update 43 (new file, no video): filmcraft/vfx-break-block_v12-preshake.fcproj = v11 plus a split-second shake before the break. Hit flash is f48-49 (Screen Grade exposure), break step 1 is f52, so the shake runs f48-51 (4 frames, 0.07 s), Hold keys on the position of Crack Shard 01-11: +3,-2 / -4,+3 / +5,-3 / -6,+4 px, then 0,0 at f52 (stops dead). The glass was not visible before f52, so ID 16 (the corner hairline, part of step 1) now shows from f48 (clip 2262 opacity and ID 16 mask opacity moved 52 -> 48). Mock video and UI untouched. Measured crack offset per frame matches the keys exactly. Check strip export/test/vfx-break-block_v12-preshake_frames_47-54.png.
 - Update 42 (new file, no video): filmcraft/vfx-break-block_v11-ring-flow.fcproj = v10 with the 5 ring steps 2 frames apart instead of 8 so the break flows: f52, 54, 56, 58, 60 (same IDs per step). Check strip export/test/vfx-break-block_v11-ring-flow_frames_51-60.png.
 - Update 41 (new file, no video): filmcraft/vfx-break-block_v10-ring-steps.fcproj = v9 with 5 break steps from the inner ring out, 8 frames apart. Step 1 f52: ID 02 04 10 16 20; step 2 f60: 01 03 05 07 11 15 17 (both from the user); steps 3 to 5 by distance from the corner: f68 13 14 18, f76 08 12 19, f84 06 09. Timing per ID uses mask opacity keys (0 Hold, 100 at its step) on each ID mask; clip opacity now 100 from f52. Check strip export/test/vfx-break-block_v10-ring-steps_frames_51-84.png.
