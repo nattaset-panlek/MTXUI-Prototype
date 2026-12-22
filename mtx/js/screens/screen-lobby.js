@@ -2,10 +2,10 @@
    Views: menu (Lobby Card + lobby list) · waiting (Waiting for Players) · timer (Time remaining) · result (Statistics)
    Modals: create · edit · find (lobby number) · pin (private lobby) · msg (message: incorrect PIN / not found / full)
      menu:    ↑ ↓ lobby · A join match · Y create lobby · RB find lobby · LB refresh · B back
-     waiting: A / D (LS ← →) focus Red corner · Spectators · Blue corner · W / S (LS ↑ ↓) spectator slot (Spectators only)
+     waiting: A / D (LS ← →) focus Red corner · Spectators · Blue corner · W / S (LS ↑ ↓) slot (slots are for the 3 lobby players only; watchers are a count, user 2026-12-21)
               A player actions (context menu, more for the host; an empty corner / spectator slot offers Switch) · A ready / unready on your card · Y style preset (pick one of your presets)
-              Hold A start match (host, both ready)
-              RB edit lobby (host) · F friends (invite from its player menu) · B leave lobby
+              Hold Y (controller) / Enter (PC) start match (host, both ready), user 2026-12-21
+              RB edit lobby (host) · F friends (invite from its player menu, off at 3 / 3) · A on an empty corner / open slot moves you there · B leave lobby
      player menu: ↑ ↓ action · A confirm (Kick / Make host are held) · B close
      number entry: 0-9 (keyboard) or ↑ ↓ change digit · ← → move · A confirm · B cancel
    Decisions are held (MTX_UI.createHold): Create lobby, Save, Ready / Unready, Start Match, Leave Lobby (B).
@@ -14,27 +14,27 @@
 (() => {
   //#region [Data]
   const IMG = "mtx/assets/img/";
-  const ME = { name: "SX.BOYD", title: "The Mighty" };
-  const OPP = { name: "2ZAX MTX", plate: "ZAX MTX", title: "The Killers" };   // plate: the name as drawn on the nameplate (Figma)
+  const ME = { name: "SX.MTX", title: "Lumpinee Rookie", tag: "SXMTX#1111", flag: "th" };   // Figma Waiting room Both ready 1454:181142 (user 2026-12-21)
+  const OPP = { name: "2ZAX MTX", plate: "ZAX MTX", title: "The Killers", tag: "SXMTX#1111", flag: "th" };   // plate: the name as drawn on the nameplate (Figma)
   const MAPS = ["MTX Arena", "Ruamchok Arena", "Rajadamnern", "Lumpinee"];
   const MAP_IMG = { "MTX Arena": "map-mtx-arena.webp" };   // maps not listed here show the "image pending" placeholder
   const LOBBIES = [
-    { no: "0001", name: "MTX Arena", type: "public", pl: [1, 3], sp: [0, 4], ping: 32, st: "Open" },
-    { no: "1209", name: "Ruamchok Arena", type: "private", pin: "0067", pl: [2, 3], sp: [1, 4], ping: 67, st: "Open" },
-    { no: "6767", name: "Rajadamnern Clash", type: "public", pl: [1, 3], sp: [2, 4], ping: 130, st: "Open" },
-    { no: "2546", name: "Golden Monkol", type: "private", pin: "1111", pl: [3, 3], sp: [4, 4], ping: 48, st: "Full", note: "Full 3 / 3 players" },
-    { no: "0412", name: "Friday Night Fights", type: "public", pl: [3, 3], sp: [1, 4], ping: 55, st: "In match", note: "In progress Round 2" },
-    { no: "7781", name: "Elbow Club", type: "private", pin: "2468", pl: [2, 3], sp: [0, 4], ping: 67, st: "Open" },
-    { no: "3388", name: "Siam Fight Club", type: "private", pin: "3388", pl: [2, 3], sp: [1, 4], ping: 74, st: "Open" },
-    { no: "9021", name: "Lumpinee Night", type: "public", pl: [2, 3], sp: [0, 4], ping: 121, st: "Open" },
-    { no: "1450", name: "Chiang Mai Clinch", type: "public", pl: [1, 3], sp: [1, 4], ping: 88, st: "Open" },
-    { no: "5120", name: "Phuket Beach Bouts", type: "private", pin: "5120", pl: [1, 3], sp: [0, 4], ping: 96, st: "Open" },
-    { no: "3071", name: "Iron Shin Gym", type: "public", pl: [2, 3], sp: [3, 4], ping: 41, st: "Open" },
-    { no: "8264", name: "Sunday Sparring", type: "public", pl: [3, 3], sp: [2, 4], ping: 59, st: "In match", note: "In progress Round 4" },
-    { no: "6190", name: "Tiger Muay Thai", type: "private", pin: "6190", pl: [1, 3], sp: [2, 4], ping: 112, st: "Open" },
-    { no: "4733", name: "Knee Strike Kings", type: "public", pl: [3, 3], sp: [4, 4], ping: 70, st: "Full", note: "Full 3 / 3 players" },
-    { no: "2905", name: "Isan Fight Night", type: "public", pl: [2, 3], sp: [1, 4], ping: 135, st: "Open" },
-    { no: "7316", name: "Rookie Corner", type: "public", pl: [1, 3], sp: [0, 4], ping: 37, st: "Open" },
+    { no: "0001", name: "MTX Arena", type: "public", pl: [1, 3], sp: 0, ping: 32, st: "Open" },
+    { no: "1209", name: "Ruamchok Arena", type: "private", pin: "0067", pl: [2, 3], sp: 0, ping: 67, st: "Open" },
+    { no: "6767", name: "Rajadamnern Clash", type: "public", pl: [1, 3], sp: 0, ping: 130, st: "Open" },
+    { no: "2546", name: "Golden Monkol", type: "private", pin: "1111", pl: [3, 3], sp: 0, ping: 48, st: "Full", note: "Full 3 / 3 players" },
+    { no: "0412", name: "Friday Night Fights", type: "public", pl: [3, 3], sp: 14, ping: 55, st: "In match", note: "In progress Round 2" },
+    { no: "7781", name: "Elbow Club", type: "private", pin: "2468", pl: [2, 3], sp: null, ping: 67, st: "Open" },
+    { no: "3388", name: "Siam Fight Club", type: "private", pin: "3388", pl: [2, 3], sp: 0, ping: 74, st: "Open" },
+    { no: "9021", name: "Lumpinee Night", type: "public", pl: [2, 3], sp: 0, ping: 121, st: "Open" },
+    { no: "1450", name: "Chiang Mai Clinch", type: "public", pl: [1, 3], sp: 0, ping: 88, st: "Open" },
+    { no: "5120", name: "Phuket Beach Bouts", type: "private", pin: "5120", pl: [1, 3], sp: null, ping: 96, st: "Open" },
+    { no: "3071", name: "Iron Shin Gym", type: "public", pl: [2, 3], sp: 0, ping: 41, st: "Open" },
+    { no: "8264", name: "Sunday Sparring", type: "public", pl: [3, 3], sp: 31, ping: 59, st: "In match", note: "In progress Round 4" },
+    { no: "6190", name: "Tiger Muay Thai", type: "private", pin: "6190", pl: [1, 3], sp: 0, ping: 112, st: "Open" },
+    { no: "4733", name: "Knee Strike Kings", type: "public", pl: [3, 3], sp: 0, ping: 70, st: "Full", note: "Full 3 / 3 players" },
+    { no: "2905", name: "Isan Fight Night", type: "public", pl: [2, 3], sp: 0, ping: 135, st: "Open" },
+    { no: "7316", name: "Rookie Corner", type: "public", pl: [1, 3], sp: 0, ping: 37, st: "Open" },
   ];
   const ACTIONS = [["join", "Join\nMatch", "Enter the selected lobby"], ["spectate", "Spectate", "Watch the selected lobby"],
     ["create", "Create\nLobby", "Host a lobby for you and your friends"], ["find", "Find\nLobby", "Join with a 4-digit lobby number"]];
@@ -58,17 +58,22 @@
 
   //#region [State / helpers]
   let root = null, open = false;
+  let lastKey = "";   // the last keyboard key, to tell Enter from Space (both map to "a")
   const S = { view: "menu", sel: 0, act: 0, modal: null, room: null, timer: 5, tick: null, pinShown: false, zone: 0, spec: 0, menu: null, round: 0, scroll: 0, follow: false };
   const api = () => window.MTX?.api;
   const toast = m => api()?.toast?.(m);
   const rumble = (d, s) => api()?.rumble?.(d, s);
+  // Start match key: Y on a pad, Enter on keyboard (data-kb keeps Enter when the device switches)
+  const kbDev = () => (window.MTX?.api?.getDevice?.() || document.body?.dataset.device) === "kb";
+  // Start: hold Y on a pad, hold Enter on PC keyboard (user 2026-12-21, later turn: "กด Enter จาก PC ไม่ใช่ Y")
+  const startGlyph = () => `<span class="glyph" data-btn="y" data-kb="Enter" aria-hidden="true">${kbDev() ? "Enter" : window.MTX_UI?.keyLabel?.("y") || "Y"}</span>`;
   const G = b => window.MTX_UI?.glyph ? window.MTX_UI.glyph(b) : `<span class="glyph" data-btn="${b}"></span>`;
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ico = (k, cls = "cl-ico") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
   const pingQ = ms => (ms <= 60 ? [3, "Good"] : ms <= 120 ? [2, "Fair"] : [1, "Poor"]);
   const ping = (ms, word = true) => { const [n, w] = pingQ(ms); return `<span class="cl-ping cl-ping--${n}"><i class="cl-bars">${[1, 2, 3].map(b => `<b class="${b <= n ? "on" : ""}"></b>`).join("")}</i>${Math.min(ms, 999)} ms${word ? ` <small>${w}</small>` : ""}</span>`; };
   const type = t => `<span class="cl-type">${ico(t)}${t === "public" ? "Public" : "Private"}</span>`;
-  const cta = (b, label, sec, showKey) => `<span class="btn-cta${sec ? " btn-cta--secondary" : ""}${showKey ? " btn-cta--key" : ""}" data-cl-btn="${b}"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${showKey ? G(b) : ""}<span class="btn-cta__label">${esc(label)}</span></span>`;
+  const cta = (b, label, sec, showKey, glyph) => `<span class="btn-cta${sec ? " btn-cta--secondary" : ""}${showKey ? " btn-cta--key" : ""}" data-cl-btn="${b}"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${showKey ? (glyph || G(b)) : ""}<span class="btn-cta__label">${esc(label)}</span></span>`;
   // Tab / F work on every lobby view (app.js), so every hint bar lists them
   const hints = (data, launcher = true, set) => window.MTX_UI.hintBar(data, { cls: "cl-hints", launcher, set, itemAttrs: b => `data-cl-hint="${b}"`, after: '<i class="cl-hold" aria-hidden="true"></i>' });
   const card = (title, sub, { focused, locked, id } = {}) => `<a class="mode-card tex focus-ring focus-ring--out${focused ? " is-focused" : ""}${locked ? " is-locked" : ""}"${id ? ` data-cl-card="${id}"` : ""}>
@@ -85,7 +90,7 @@
     return `<section class="cl-card" aria-label="${esc(l.name)}"><img class="cl-card__img" src="${IMG}map-mtx-arena.webp" alt=""><i class="cl-card__fade"></i>
       <span class="cl-chip">${ico(l.type)}${l.type === "public" ? "Public" : "Private"}</span>
       <p class="cl-card__no">Lobby #${l.no}</p><h2 class="cl-card__name">${esc(l.name)}</h2><i class="cl-card__rule"></i>
-      <p class="cl-card__stats"><span>${ico("players")}${l.pl[0]} / ${l.pl[1]}</span><span>${ico("eye")}${l.sp[0]} / ${l.sp[1]}</span>${ping(l.ping, false)}</p>
+      <p class="cl-card__stats"><span>${ico("players")}${l.pl[0]} / ${l.pl[1]}</span><span>${ico("eye")}${l.sp == null ? "Off" : l.sp}</span>${ping(l.ping, false)}</p>
       <p class="cl-card__status"><small>Status</small>${esc(l.st)}</p></section>`;
   }
   function menuHtml() {
@@ -93,30 +98,36 @@
     return `<h1 class="page-title tex-text cl-title">Custom Lobby</h1>
       ${lobbyCard(L)}
       <section class="cl-list" aria-label="Lobbies"><div class="cl-head"><span class="c-no">Lobby</span><span class="c-name">Name</span><span class="c-type">Type</span><span class="c-pl">Players</span><span class="c-ping">Ping</span></div>
-        <div class="cl-rows">${LOBBIES.map((l, i) => `<div class="cl-row${i === S.sel ? " is-selected" : ""}${l.note ? " is-dim" : ""}" data-cl-row="${i}" role="option" aria-selected="${i === S.sel}">
+        <div class="cl-rows">${LOBBIES.map((l, i) => `<div class="cl-row focus-ring${i === S.sel ? " is-selected is-focused" : ""}${l.note ? " is-dim" : ""}" data-cl-row="${i}" role="option" aria-selected="${i === S.sel}">
           <span class="c-no">${l.no}</span><span class="c-name">${esc(l.name)}${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><span class="c-type">${type(l.type)}</span>
-          <span class="c-pl">${ico("players")}${l.pl[0]} / ${l.pl[1]}</span><span class="c-ping">${ping(l.ping)}</span></div>`).join("")}</div>
+          <span class="c-pl">${ico("players")}${l.pl[0]} / ${l.pl[1]}</span><span class="c-ping">${ping(l.ping, false)}</span></div>`).join("")}</div>
         <i class="cl-scroll"><em></em></i></section>
       ${social()}
-      ${hints("lobby.browse")}`;
+      ${hints(L.st === "In match" && spectOn() && L.sp != null ? [["b", "Back"], ["a", "Join as spectator"], ["y", "Create"], ["lb", "Refresh"], ["rb", "Find"]] : "lobby.browse", true, "lobby.browse")}`;   // In match: A joins as a spectator (user 2026-12-21)
   }
   //#endregion
 
   //#region [Waiting for Players]
   function corner(side, f, local, ready) {
     const right = side === "Blue", foc = S.zone === (right ? 2 : 0) ? " is-focused" : "", z = ` data-cl-zone="${right ? 2 : 0}"`;
-    if (!f) return `<section class="cl-corner cl-corner--${side.toLowerCase()}${foc}"${z}><i class="cl-corner__shade"></i><i class="cl-corner__focus" aria-hidden="true"></i><p class="cl-corner__side">${side} corner</p>
-      <h2 class="cl-corner__name is-empty">Waiting</h2><p class="cl-corner__title">Invite a friend or share lobby ${S.room.no}</p></section>`;
+    if (!f) return `<section class="cl-corner cl-corner--${side.toLowerCase()}${foc}"${z}><i class="cl-corner__shade"></i>
+      <div class="cl-card2"><p class="cl-card2__side">${side} corner</p><div class="cl-card2__box focus-ring${foc}"><h2 class="cl-card2__name is-empty">Waiting</h2><p class="cl-card2__aka is-empty"><span>Invite a friend or share lobby ${S.room.no}</span></p></div></div></section>`;   // empty slot: same card as Figma 1454:181218 (user 2026-12-21)
     const dot = local ? `<span class="cl-ring${ready ? " is-ready" : ""}" data-cl-ring>${ready ? ico("check", "cl-ring__check") : G("a")}<i class="cl-hold" aria-hidden="true"></i></span>`
       : `<span class="cl-ring cl-ring--big${ready ? " is-ready" : ""}">${ready ? ico("check", "cl-ring__check") : ""}</span>`;
     const label = `<b class="${ready && !local ? "is-ready" : ""}">${ready ? "Ready" : local ? "Ready up" : "Not ready"}</b>`;
     const ring = right ? label + dot : dot + label;   // the ring sits on the outer edge (Figma)
     return `<section class="cl-corner cl-corner--${side.toLowerCase()}${foc}"${z}><img class="cl-corner__fighter" src="${IMG}char-lobby.webp" alt=""><i class="cl-corner__shade"></i><i class="cl-corner__focus" aria-hidden="true"></i>
-      <p class="cl-corner__side">${side} corner</p><h2 class="cl-corner__name">${esc(f.name)}</h2><p class="cl-corner__title">${esc(f.title)}</p>
+      <div class="cl-card2"><p class="cl-card2__side">${side} corner</p>
+        <div class="cl-card2__box focus-ring${foc}"><h2 class="cl-card2__name">${esc(f.name)}</h2><p class="cl-card2__aka">${f.flag ? `<img src="mtx/assets/svg/flag-${f.flag}.svg" alt="">` : ""}<span>${esc(f.title)}</span></p>${f.tag ? `<small class="cl-card2__tag">${esc(f.tag)}</small>` : ""}</div></div>
       <div class="cl-ready${local ? " cl-ready--local" : ""}${right ? " is-right" : ""}">${ring}</div></section>`;
   }
   //#region [Player menu] one row per action that applies right now (no locked rows); the host gets the lobby actions
-  const SPEC_MAX = 4, SPEC_Y = 500, SPEC_ROW = 62;   // first spectator row top, row pitch (1920 x 1080 stage)
+  const SPEC_MAX = 3, SPEC_Y = 500, SPEC_ROW = 62;   // panel slots, first slot top, row pitch (1920 x 1080 stage)
+  // user 2026-12-21: the panel slots are only for the 3 lobby players moving between a corner and the panel.
+  // Watchers (R.watch, no cap, Spectators On only) never take a slot: they are the count in the panel head; they join from a full lobby and leave with B.
+  const specLen = () => SPEC_MAX;
+  const specOff = () => 0;
+  const FIGHTER2 = { name: "IRON KRU", title: "Shin Breaker", tag: "IRONKRU#4410", flag: "th" };   // the second fighter you see when you watch a full lobby
   const oppName = () => S.room.oppName || OPP.name;
   const presets = () => window.MTX_SCREENS?.customize?.getPresets?.() || [];
   const myPreset = () => presets().find(p => p.id === S.room.preset && p.set) || presets().find(p => p.set) || null;
@@ -134,24 +145,31 @@
   const freeCorner = () => (S.room.side === "blue" ? "red" : "blue");   // where a player joining with no opponent lands
   function playerActions(t) {
     const R = S.room, host = R.host === "me", warn = true, hold = true;
-    const specRoom = R.spect === "Allowed" && R.specs.length < SPEC_MAX;
+    const specRoom = R.specs.length < SPEC_MAX;   // a panel slot is free
     const invite = { id: "invite", k: "invite", label: "Invite friends" };
     if (t.kind === "me") return [{ id: "profile", k: "profile", label: "View profile" }, ...(R.side !== "spec" ? [{ id: "style", k: "style", label: "Edit style preset" }] : [])];
-    if (t.kind === "empty") return [{ id: "switch", k: "move", label: `Switch to ${t.corner} corner` }, ...(host ? [invite] : [])];
-    if (t.kind === "slot") return R.spect === "Allowed" ? [...(R.side !== "spec" && specRoom ? [{ id: "switch", k: "move", label: "Switch to spectators" }] : []), invite] : [];
+    // empty corner / open slot: no menu, A (or a click) moves you there at once (canMove); no Invite here any more, invite from the Friends page (user 2026-12-21)
+    if (t.kind === "empty" || t.kind === "slot") return [];
     const social = [{ id: "profile", k: "profile", label: "View profile" }, { id: "add", k: "add", label: "Add friend" }];
     const report = { id: "report", k: "report", label: "Report player", warn };
+    // host on another player (corner or slot): only Make host or Kick; players move themselves, the host never moves them (user 2026-12-21)
+    const hostActs = [{ id: "host", k: "crown", label: "Make host", hold }, { id: "kick", k: "kick", label: "Kick from lobby", warn, hold }];
     if (t.kind === "opp") return [...social,
-      ...(host ? [{ id: "host", k: "crown", label: "Make host", hold }, ...(specRoom ? [{ id: "toSpec", k: "move", label: "Move to spectators" }] : []),
-        { id: "kick", k: "kick", label: "Kick from lobby", warn, hold }] : []), report];
+      ...(host ? hostActs : []), report];
     return [...social,   // spectator
-      ...(host ? [...(!R.opp ? [{ id: "toFighter", k: "move", label: `Move to ${freeCorner()} corner` }] : []), { id: "kick", k: "kick", label: "Kick from lobby", warn, hold }] : []), report];
+      ...(host ? hostActs : []), report];
   }
+  // an empty corner, or an open slot while you are not in the panel: you can move there
+  const canMove = t => S.room.side !== "watch" && (t.kind === "empty" || (t.kind === "slot" && S.room.side !== "spec"));
+  // lobby players in the room (corners + panel slots), for the head and the Friends invite limit
+  const lobbyCount = R => R.specs.length + (R.side === "red" || R.side === "blue" ? 1 : 0) + (R.opp ? 1 : 0) + (R.side === "watch" ? 1 : 0);
   function runAction(t, a) {
     const R = S.room; rumble(50, .25);
     const done = msg => { S.menu = null; render(); toast(msg); };
     switch (a.id) {
-      case "profile": return done(`${t.name} profile`);
+      case "profile":   // your own card: the real Profile (Tactical Loadout page 0); the lobby steps aside and comes back on close (user 2026-12-21)
+        if (t.kind === "me" && window.MTX_LOADOUT?.open) { S.menu = null; close(); window.MTX_LOADOUT.open({ page: 0, onClose: () => show() }); return; }
+        return done(`${t.name} profile`);   // other players: no player profile screen in the prototype yet
       case "style": return done("Edit style preset not in this prototype");
       case "add": return done(`Friend request sent to ${t.name}`);
       case "report": return done(`${t.name} reported thanks`);
@@ -166,7 +184,7 @@
         R.side = t.corner; S.spec = 0; return done(`You switched to the ${t.corner} corner`);
       case "kick":
         if (t.kind === "opp") { R.opp = false; R.ready.opp = false; R.oppName = null; }
-        else { R.specs.splice(t.i, 1); S.spec = Math.min(S.spec, SPEC_MAX - 1); }
+        else { R.specs.splice(t.i, 1); S.spec = Math.min(S.spec, R.specs.length); }
         return done(`${t.name} was kicked from the lobby`);
     }
   }
@@ -175,8 +193,8 @@
     const t = target(), acts = playerActions(t), H = acts.length * 58 + 18;
     // beside the focused corner name / spectator row, pointer towards it
     const pos = S.zone === 0 ? { x: 330, y: 610, side: "" } : S.zone === 2 ? { x: 1190, y: 610, side: " fz-menu--left" }
-      : { x: 1320, y: Math.min(SPEC_Y + S.spec * SPEC_ROW - 14, 1000 - H), side: "" };
-    const ptr = S.zone === 1 ? SPEC_Y + S.spec * SPEC_ROW + 26 - pos.y - 10 : 40;
+      : { x: 1320, y: Math.min(SPEC_Y + (S.spec - specOff(S.room)) * SPEC_ROW - 14, 1000 - H), side: "" };
+    const ptr = S.zone === 1 ? SPEC_Y + (S.spec - specOff(S.room)) * SPEC_ROW + 26 - pos.y - 10 : 40;
     return `<div class="fz-menu cl-pmenu${pos.side}" style="left:${pos.x}px;top:${pos.y}px;--ptr:${ptr}px" role="menu" aria-label="${esc(t.name || "Open slot")}">${acts.map((a, k) =>
       `<div class="fz-act focus-ring${k === S.menu.act ? " is-focused" : ""}${a.warn ? " fz-act--warn" : ""}" data-cl-act="${k}" role="menuitem">${ico(a.k, "fz-ico")}<span>${esc(a.label)}</span>${a.hold ? `<small>Hold</small>` : ""}<i class="cl-hold" aria-hidden="true"></i></div>`).join("")}</div>`;
   }
@@ -186,27 +204,30 @@
     const R = S.room, both = R.ready.me && R.ready.opp && R.opp, iAmHost = R.host === "me", m = !!S.modal;
     // ready = locked in: the only key left is Unready (nothing else can be pressed until you unready)
     // The available hints follow the focused player or seat.
-    const set = R.ready.me && !S.menu ? "lobby.room.ready" : S.menu ? "lobby.room.menu" : R.side === "spec" ? "lobby.room.spec" : iAmHost ? "lobby.room.host" : "lobby.room";
-    const t = target(), onMe = t.kind === "me" && R.side !== "spec";
-    const actionHint = onMe ? (presets().some(p => p.set) ? [["y", "Preset"]] : [])
-      : playerActions(t).length ? [["a", "Actions"]] : [];
+    const set = R.ready.me && !S.menu ? "lobby.room.ready" : S.menu ? "lobby.room.menu" : R.side === "spec" || R.side === "watch" ? "lobby.room.spec" : iAmHost ? "lobby.room.host" : "lobby.room";
+    const t = target();
+    // keys (user 2026-12-21): A follows the focus: on your own card A = Ready up (shown on the card, not in the bar), on anyone or any slot else
+    // A = Actions (player menu); no X; Y is only the host Start CTA; no Y Preset
+    const onMe = t.kind === "me" && R.side !== "spec";
+    const actionHint = canMove(t) ? [["a", "Move here"]] : !onMe && playerActions(t).length ? [["a", "Actions"]] : [];
     const keys = S.menu ? window.MTX_UI.hintSet(set)
-      : R.ready.me ? (iAmHost && both ? [["b", "Unready"]] : [["a", "Unready"]])   // host + both ready: A is the Start CTA
+      : R.ready.me ? [["a", "Unready"]]   // host + both ready: Y is the Start CTA
       : [["b", "Leave"], ...actionHint, ...(iAmHost ? [["rb", "Edit"]] : [])];
-    const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title };
-    const seat = (label, c) => R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
+    const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title, tag: OPP.tag, flag: OPP.flag };
+    const seat = (label, c) => R.side === "watch" ? corner(label, R.oppSide === c ? opp : FIGHTER2, false, true)
+      : R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
     return `<h1 class="page-title tex-text cl-title">Lobby</h1>
       ${seat("Red", "red") + seat("Blue", "blue")}
       <section class="cl-info"><div class="cl-info__map"><img src="${IMG}map-mtx-arena.webp" alt=""><i></i><b>${esc(R.map)}</b></div>
         <div class="cl-info__id"><p class="cl-info__name">${esc(R.name)}</p><small>Lobby number</small><b>${R.no}</b><p>${ico(R.type)}${R.type === "public" ? "Public" : "Private"}</p>
           <p class="cl-info__host">${ico("crown")}${esc(R.host === "me" ? ME.name : OPP.name)}</p>
           ${R.type === "private" ? `<span class="cl-pin" data-cl-pin>PIN ${S.pinShown ? R.pin : "••••"}${ico(S.pinShown ? "eye" : "eyeoff")}</span>` : ""}</div></section>
-      <section class="cl-spec${S.zone === 1 ? " is-focused" : ""}" data-cl-zone="1"><p class="cl-spec__head"><span>Spectators</span><span>${R.specs.length} / ${R.spect === "Allowed" ? SPEC_MAX : 0}</span></p>
-        ${Array.from({ length: SPEC_MAX }, (_, i) => { const n = R.specs[i], f = S.zone === 1 && S.spec === i ? " is-focused" : "";
-          return n ? `<p class="cl-spec__row focus-ring focus-ring--thin${f}" data-cl-spec="${i}"><img src="${IMG}avatar.webp" alt="">${esc(n)}</p>` : `<p class="cl-spec__row is-open focus-ring focus-ring--thin${f}" data-cl-spec="${i}">Open slot</p>`; }).join("")}</section>
+      <section class="cl-spec${S.zone === 1 ? " is-focused" : ""}" data-cl-zone="1"><p class="cl-spec__head"><span>Lobby players</span><span>${lobbyCount(R)} / 3</span></p>
+        ${Array.from({ length: Math.min(SPEC_MAX, specLen(R)) }, (_, k) => { const i = specOff(R) + k, n = R.specs[i], f = S.zone === 1 && S.spec === i ? " is-focused" : "";
+          return n ? `<p class="cl-spec__row focus-ring${f}" data-cl-spec="${i}"><img src="${IMG}avatar.webp" alt="">${esc(n)}</p>` : `<p class="cl-spec__row is-open focus-ring focus-ring--thin${f}" data-cl-spec="${i}">Open slot</p>`; }).join("")}</section>
       ${playerMenuHtml()}
       ${social()}
-      ${iAmHost && both && !S.menu && S.view === "waiting" ? `<div class="cl-start">${cta("a", "Start", false, true)}</div>` : ""}
+      ${iAmHost && both && !S.menu && S.view === "waiting" ? `<div class="cl-start">${cta("y", "Start", false, true, startGlyph())}</div>` : ""}
       ${hints(!S.menu && R.type === "private" ? [...keys, ["lb", S.pinShown ? "Hide PIN" : "Show PIN"]] : keys, true, set)}`;
   }
   //#endregion
@@ -243,39 +264,39 @@
   //#region [Modals]
   function rowHtml(r, i, focus) {
     const on = i === focus, link = r.kind === "link";
-    return `<div class="st-row st-row--opt focus-ring${on ? " is-focused" : ""}" data-cl-mrow="${i}"><span class="st-row__label">${esc(r.label)}</span>
-      ${link ? "" : `<i class="st-arrow st-arrow--l"></i>`}<b class="st-row__val">${esc(r.secret && !S.pinShown ? "••••" : r.field && r.value().length > 9 ? r.value().slice(0, 9).trimEnd() + "..." : r.value())}</b><i class="st-arrow st-arrow--r"></i>${r.secret ? `<span class="cl-md__eye" data-cl-pin>${ico(S.pinShown ? "eye" : "eyeoff")}</span>` : ""}</div>`;
+    return `<div class="st-row st-row--opt focus-ring${on ? " is-focused" : ""}${r.locked ? " is-locked" : ""}" data-cl-mrow="${i}"><span class="st-row__label">${esc(r.label)}</span>
+      ${link || r.locked ? "" : `<i class="st-arrow st-arrow--l"></i>`}<b class="st-row__val">${esc(r.secret && !S.pinShown ? "••••" : r.field && r.value().length > 9 ? r.value().slice(0, 9).trimEnd() + "..." : r.value())}</b>${r.locked ? "" : `<i class="st-arrow st-arrow--r"></i>`}${r.secret ? `<span class="cl-md__eye" data-cl-pin>${ico(S.pinShown ? "eye" : "eyeoff")}</span>` : ""}</div>`;
   }
   function settingsModal(md) {
-    const rows = md.rows(), f = Math.min(md.focus, rows.length - 1);
+    const rows = md.rows(), f = Math.min(md.focus, rows.length), onCta = f === rows.length;
     return `<div class="cl-md cl-md--form"><div class="cl-md__scrim"></div><section class="cl-md__panel cl-md__panel--map">
       <div class="cl-md__map" data-cl-map="${esc(md.title())}">${MAP_IMG[md.title()] ? `<img src="${IMG}${MAP_IMG[md.title()]}" alt="">` : `<span class="cl-md__mapph">Map image pending</span>`}<i></i><b>${esc(md.title())}</b></div>
       <div class="cl-md__bot">${rows.map((r, i) => rowHtml(r, i, f)).join("")}
         <p class="cl-md__help${md.warn ? " is-warn" : ""}">${esc(md.help())}</p>
-        <div class="cl-md__foot">${cta("b", "Cancel", true)}${cta("a", md.primary)}</div></div></section></div>`;
+        <div class="cl-md__foot modal-cta">${cta("b", "Cancel", true).replace("btn-cta ", `btn-cta${onCta && md.cta === 0 ? " is-focused" : ""} `)}${cta("a", md.primary).replace("class=\"btn-cta\"", `class="btn-cta${onCta && md.cta !== 0 ? " is-focused" : ""}"`)}</div></div></section></div>`;
   }
   function entryModal(md) {
     const d = md.digits;
     return `<div class="cl-md"><div class="cl-md__scrim"></div><section class="cl-md__panel cl-md__panel--map">
       <div class="cl-md__map"><img src="${IMG}map-mtx-arena.webp" alt=""><i></i><b>${esc(md.title)}</b></div>
       <div class="cl-md__bot"><p class="cl-md__prompt">${esc(md.prompt)}</p>
-        <div class="cl-digits">${[0, 1, 2, 3].map(i => `<span class="cl-digit${i === md.pos ? " is-active" : ""}">${d[i] ?? (i === md.pos ? "<i></i>" : "")}</span>`).join("")}</div>
+        <div class="cl-digits">${[0, 1, 2, 3].map(i => `<span class="cl-digit focus-ring${i === md.pos ? " is-active is-focused" : ""}">${d[i] ?? (i === md.pos ? "<i></i>" : "")}</span>`).join("")}</div>
         <p class="cl-md__help${md.err ? " is-warn" : ""}">${esc(md.err || md.help)}</p>
-        <div class="cl-md__foot">${cta("b", "Cancel", true, true)}${cta("a", "Confirm", false, true)}</div></div></section></div>`;
+        <div class="cl-md__foot modal-cta">${cta("b", "Cancel", true, true)}${cta("a", "Confirm", false, true)}</div></div></section></div>`;
   }
   const msgModal = md => `<div class="cl-md"><div class="cl-md__scrim"></div><section class="cl-md__panel cl-md__panel--msg">
       <div class="cl-md__top"><h2>${esc(md.title)}</h2><p>${esc(md.body)}</p></div>
-      <div class="cl-md__bot"><div class="cl-md__foot${md.second ? "" : " is-one"}">${md.second ? cta(md.key2, md.second, true) : ""}${cta("a", md.primary)}</div></div></section></div>`;
+      <div class="cl-md__bot"><div class="cl-md__foot modal-cta${md.second ? "" : " is-one"}">${md.second ? cta(md.key2, md.second, true) : ""}${cta("a", md.primary)}</div></div></section></div>`;
   const presetPicker = md => `<div class="cl-md"><div class="cl-md__scrim"></div><section class="cl-md__panel cl-md__panel--preset">
       <div class="cl-md__bot"><h2 class="cl-pp__title">Style preset</h2><p class="cl-pp__sub">Pick the preset you fight with in this match. Create or edit presets in Character Customization Style preset.</p>
-        <div class="cl-pp__rows">${md.list.map((p, i) => `<div class="cl-pp__row${i === md.focus ? " is-focused" : ""}${p.set ? "" : " is-off"}" data-cl-pp="${i}" style="--st:${p.color}">
+        <div class="cl-pp__rows">${md.list.map((p, i) => `<div class="cl-pp__row focus-ring${i === md.focus ? " is-focused" : ""}${p.set ? "" : " is-off"}" data-cl-pp="${i}" style="--st:${p.color}">
           <img src="mtx/assets/svg/style-${p.id}-sel.svg" alt=""><span class="cl-pp__name"><b>${esc(p.title)}</b><small>${esc(p.region || "")}</small></span>
           <span class="cl-pp__state">${p.set && myPreset()?.id === p.id ? "<em>Selected</em>" : ""}</span></div>`).join("")}</div>
-        <div class="cl-md__foot">${cta("b", "Cancel", true)}${cta("a", "Selected")}</div></div></section></div>`;
+        <div class="cl-md__foot modal-cta">${cta("b", "Cancel", true)}${cta("a", "Selected")}</div></div></section></div>`;
   const modalBody = () => !S.modal ? "" : S.modal.type === "preset" ? presetPicker(S.modal) : S.modal.type === "msg" ? msgModal(S.modal) : (S.modal.type === "find" || S.modal.type === "pin") ? entryModal(S.modal) : settingsModal(S.modal);
-  // CTAs carry no key: the keys of the modal's buttons float as text just under the panel (like the Campaign window)
+  // A CTA that shows its key glyph is not repeated in the key row (user 2026-12-21). CTAs with no key: the keys of the modal's buttons float as text just under the panel (like the Campaign window)
   const modalHtml = () => { const h = modalBody(); if (!h) return h;
-    const keys = window.MTX_UI.hintItems([...h.matchAll(/data-cl-btn="([a-z+]+)"[^>]*>(?:<span class="btn-cta__(?:grad|tex|hold-bar)"><\/span>)*(?:<span class="glyph[^>]*>[^<]*<\/span>)?<span class="btn-cta__label">([^<]*)</g)].map(m => [m[1], m[2]]).concat(S.modal.type === "find" || S.modal.type === "pin" ? [["du+dd", "Digit"]] : S.modal.rows?.()[S.modal.focus]?.field ? [["dr", "Keyboard"], ...(S.modal.rows()[S.modal.focus].secret ? [["y", S.pinShown ? "Hide PIN" : "Show PIN"]] : [])] : []), { itemAttrs: b => `data-cl-hint="${b}"` });   // data/hints.js "lobby.modal" (keys come from the modal's buttons)
+    const keys = window.MTX_UI.hintItems([...h.matchAll(/class="btn-cta([^"]*)" data-cl-btn="([a-z+]+)"[^>]*>(?:<span class="btn-cta__(?:grad|tex|hold-bar)"><\/span>)*(?:<span class="glyph[^>]*>[^<]*<\/span>)?<span class="btn-cta__label">([^<]*)</g)].filter(m => !/btn-cta--key/.test(m[1]) && !(S.modal.rows && m[2] === "a")).map(m => [m[2], m[3]]).concat(S.modal.type === "find" || S.modal.type === "pin" ? [["du+dd", "Digit"]] : S.modal.rows?.()[S.modal.focus]?.field ? [["dr", "Keyboard"], ...(S.modal.rows()[S.modal.focus].secret ? [["y", S.pinShown ? "Hide PIN" : "Show PIN"]] : [])] : []), { itemAttrs: b => `data-cl-hint="${b}"` });   // data/hints.js "lobby.modal" (keys come from the modal's buttons)
     return h.replace('<section class="cl-md__panel', '<div class="cl-md__wrap"><section class="cl-md__panel').replace(/<\/section><\/div>\s*$/, `</section><nav class="cl-md__keys" data-hint-set="lobby.modal">${keys}</nav></div></div>`); };
 
   //#region [Visual keyboard] Text rows of the create / edit form. D / D-pad right opens it; md.vk holds its state.
@@ -289,14 +310,15 @@
     const R = kind === "edit" ? S.room : null;
     const v = R ? { map: R.map, name: R.name, type: R.type, pin: R.pin, spect: R.spect, host: R.host }
       : { map: MAPS[0], name: "MTX Arena", type: "private", pin: "0067", spect: "Allowed", host: "me" };
-    const md = { type: kind, v, focus: 0, primary: kind === "edit" ? "Save" : "Create",
+    if (!spectOn()) v.spect = "Off";
+    const md = { type: kind, v, focus: 0, cta: 1, primary: kind === "edit" ? "Save" : "Create",
       title: () => v.map,
       rows: () => [
         { label: "Map", value: () => v.map, change: d => { v.map = cycle(MAPS, v.map, d); } },
         { label: "Lobby name", kind: "link", field: "name", max: 24, value: () => v.name },
         { label: "Lobby type", value: () => v.type === "public" ? "Public" : "Private", change: () => { v.type = v.type === "public" ? "private" : "public"; } },
         ...(v.type === "private" ? [{ label: "Password PIN", kind: "link", field: "pin", num: true, secret: true, max: 4, value: () => v.pin }] : []),
-        { label: "Spectators", value: () => v.spect, change: () => { v.spect = v.spect === "Allowed" ? "Off" : "Allowed"; } },
+        spectOn() ? { label: "Spectators", value: () => v.spect, change: () => { v.spect = v.spect === "Allowed" ? "Off" : "Allowed"; } } : { label: "Spectators", value: () => "Off", locked: true },
         ...(kind === "edit" && R.opp ? [{ label: "Host", value: () => v.host === "me" ? `${ME.name} (you)` : OPP.name, change: () => { v.host = v.host === "me" ? "opp" : "me"; } }] : []),
       ],
       help: () => kind === "edit" && v.host === "opp" ? `Host moves to ${OPP.name} when you save. You stay in the lobby as a fighter.`
@@ -329,18 +351,34 @@
   //#region [Flow]
   function enterRoom(asHost, lobby) {
     clearTimeout(S.joinT);
-    // side / oppSide = red | blue (side also spec); joined someone's lobby: the host stays in the red corner
-    S.room = asHost ? { ...lobby, no: lobby.no || "5581", host: "me", side: "red", oppSide: "blue", opp: false, ready: { me: false, opp: false }, specs: ["MTX Spectator"] }
-      : { name: lobby.name, map: "MTX Arena", no: lobby.no, type: lobby.type, pin: lobby.pin, spect: "Allowed", host: "opp", guest: true, side: "blue", oppSide: "red", opp: true, ready: { me: false, opp: true }, specs: ["MTX Spectator"] };
+    // side / oppSide = red | blue (side also spec). User 2026-12-21: everyone who enters (host too) lands in the panel and then picks the red or blue corner;
+    // joined someone's lobby: the host is already in the red corner. No watchers before the match starts.
+    S.room = asHost ? { ...lobby, no: lobby.no || "5581", host: "me", side: "spec", oppSide: "blue", opp: false, ready: { me: false, opp: false }, specs: [ME.name], watch: 0 }
+      : { name: lobby.name, map: "MTX Arena", no: lobby.no, type: lobby.type, pin: lobby.pin, spect: spectOn() && lobby.sp != null ? "Allowed" : "Off", host: "opp", guest: true, side: "spec", oppSide: "red", opp: true, ready: { me: false, opp: true },
+        specs: [ME.name], watch: 0 };
     S.view = "waiting"; S.modal = null; S.pinShown = false; S.menu = null; S.spec = 0;
-    S.zone = asHost ? 0 : 2;   // start on your own corner
+    S.zone = 1;   // start on your own slot in the panel
     if (window.MTX_LOBBY) window.MTX_LOBBY.in = true;
-    if (asHost) S.joinT = setTimeout(() => { if (S.view === "waiting" && S.room && !S.room.opp) { S.room.opp = true; S.room.oppSide = freeCorner(); S.room.ready.opp = true; toast(`${OPP.name} joined the lobby`); rumble(60, .3); render(); } }, 2500);
+    // a player joins your lobby: lands in the panel, then takes the free corner and readies (simulated)
+    if (asHost) S.joinT = setTimeout(() => { const R = S.room; if (S.view !== "waiting" || !R || R.opp || R.specs.length >= SPEC_MAX) return;
+      R.specs.push(OPP.name); toast(`${OPP.name} joined the lobby`); rumble(60, .3); render();
+      S.joinT = setTimeout(() => { const R = S.room, i = R ? R.specs.indexOf(OPP.name) : -1; if (S.view !== "waiting" || i < 0 || S.menu) return;
+        R.specs.splice(i, 1); R.opp = true; R.oppSide = freeCorner(); R.ready.opp = true; R.oppName = null; S.spec = Math.min(S.spec, R.specs.length); toast(`${OPP.name} took the ${R.oppSide} corner`); render(); }, 1800); }, 2500);
     render();
+  }
+  // In match lobby, Watch: in as a watcher (no slot): you only add 1 to the watching count; B leaves (the count goes back down)
+  function enterWatch(l) {
+    clearTimeout(S.joinT);
+    S.room = { name: l.name, map: "MTX Arena", no: l.no, type: l.type, pin: l.pin, spect: "Allowed", host: "opp", guest: true, side: "watch", oppSide: "red", opp: true,
+      ready: { me: false, opp: true }, specs: ["MTX Player 3"], watch: (l.sp || 0) + 1 };
+    S.view = "waiting"; S.modal = null; S.pinShown = false; S.menu = null; S.spec = 0; S.zone = 1;
+    if (window.MTX_LOBBY) window.MTX_LOBBY.in = true;
+    toast("You are watching as a spectator"); render();
   }
   function tryJoin(l) {
     // Lobby full / match in progress: one Close button only (A or B closes)
-    if (l.st === "Full") return openModal(msg("Lobby is full", `All ${l.pl[1]} player and ${l.sp[1]} spectator places in ${l.name} are taken. Try another lobby or create your own.`, "Close", null, () => closeModal(), () => closeModal()));
+    if (l.st === "Full") return openModal(msg("Lobby is full", `All ${l.pl[1]} places in ${l.name} are taken. Spectators can watch once the match starts.`, "Close", null, () => closeModal(), () => closeModal()));
+    if (l.st === "In match" && spectOn() && l.sp != null) return openModal(msg("Match in progress", `${l.name} is in a match. Watch it as a spectator?`, "Watch", "Cancel", () => { closeModal(); enterWatch(l); }, () => closeModal()));
     if (l.st !== "Open") return openModal(msg("Match in progress", `${l.name} is in the middle of a match. Pick another lobby.`, "Close", null, () => closeModal(), () => closeModal()));
     if (l.type === "private") return openModal(entry("pin", l));
     enterRoom(false, l);
@@ -377,6 +415,8 @@
   // record / win rate / style for both fighters plus one attribute set per style preset (each style leans its own way),
   // so OVR and the detail stats change with the style. Numbers tween: count up from 0 when the standby view opens,
   // then run from the old to the new value whenever a style change (LT / RT in Player detail) changes them.
+  // Dev › Lobby › "Spectators editable" (store mtx.clSpect): default ON since user 2026-12-21 (Spectators On / Off in Create / Edit); "0" = locked to Off
+  const spectOn = () => { try { return localStorage.getItem("mtx.clSpect") !== "0"; } catch (e) { return true; } };
   const sbRandomOn = () => { try { return localStorage.getItem("mtx.sbRandom") !== "0"; } catch (e) { return true; } };
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   //                 Attacking Defending Striking Agility Endurance
@@ -423,7 +463,7 @@
   const sbFlag = f => `<img src="mtx/assets/svg/flag-${f.flag}.svg" alt="">`;
   function standbyHtml() {
     const R = S.room, B = S.sb, [L, Rt] = sbFighters();
-    const seat = (label, c) => R.side === c ? corner(label, ME, true, B.me) : corner(label, { name: oppName(), title: OPP.title }, false, B.opp);
+    const seat = (label, c) => R.side === c ? corner(label, ME, true, B.me) : corner(label, { name: oppName(), title: OPP.title, tag: OPP.tag, flag: OPP.flag }, false, B.opp);
     const row = (art, y, h, a, k, b, cls = "", num = false) => { const c = sd => num ? ` data-sb-num="${art}-${sd}"` : ""; return `<div class="cl-sb-row${cls}" style="top:${y}px;height:${h}px"><img src="${SB_IMG}${art}.webp" alt=""><span class="l"${c("l")}>${a}</span><span class="k">${k}</span><span class="r"${c("r")}>${b}</span></div>`; };
     return `${seat("Red", "red") + seat("Blue", "blue")}${sbMatch()}
       <div class="cl-sb-band"><img src="${SB_IMG}band.webp" alt=""><b class="cl-sb-name" data-sb-fit>${esc(L.plate)}</b><small class="cl-sb-sub">${esc(L.title)}</small><b class="cl-sb-name is-r" data-sb-fit>${esc(Rt.plate)}</b><small class="cl-sb-sub is-r">${esc(Rt.title)}</small></div>
@@ -488,8 +528,8 @@
     B.final = true; B.t = Math.min(B.t, SB_FINAL); rumble(80, .4);
   }
   // Match Find: a room was found. No lobby: Countdown, Load, Standby with the opponent, Load, Statistics, Load, then back to the screen that started it.
-  function startMatch({ onExit, mode = "casual" } = {}) {
-    S.room = { name: "Match", map: "MTX Arena", no: "", type: "public", pin: "", spect: "Off", host: "opp", guest: true, side: "red", oppSide: "blue", opp: true, oppName: null, ready: { me: false, opp: false }, specs: [], quick: true, onExit, mode };
+  function startMatch({ onExit, mode = "casual", uf = false } = {}) {
+    S.room = { name: "Match", map: "MTX Arena", no: "", type: "public", pin: "", spect: "Off", host: "opp", guest: true, side: "red", oppSide: "blue", opp: true, oppName: null, ready: { me: false, opp: false }, specs: [], quick: true, onExit, mode, uf };
     S.view = "timer"; S.timer = 5; S.modal = null; S.menu = null;
     const begin = () => { show(); startCountdown(); };
     if (window.MTX_MATCH_FOUND) window.MTX_MATCH_FOUND.play(begin); else begin();   // transparent video over the current screen first
@@ -500,10 +540,12 @@
     close();
     cb?.();
   }
+  // Match Countdown (Time remaining 5 s, Figma 398:268656) removed from the flow (user 2026-12-21): Start goes on at once.
+  // timerHtml / the "timer" view stay in the file but are no longer reached from Start.
   function startCountdown() {
-    S.view = "timer"; S.timer = 5; S.modal = null; S.menu = null; render();
-    clearInterval(S.tick);
-    S.tick = setInterval(() => { S.timer--; rumble(30, .15); if (S.timer <= 0) { clearInterval(S.tick); if (S.room.quick && window.MTX_LOADING) { window.MTX_LOADING.show({ duration: SB_LOAD_MS, onDone: startStandby }); return; } return startStandby(); } render(); }, 1000);
+    clearInterval(S.tick); S.modal = null; S.menu = null;
+    if (S.room.quick && window.MTX_LOADING) { window.MTX_LOADING.show({ duration: SB_LOAD_MS, onDone: startStandby }); return; }
+    startStandby();
   }
   function startStandby() {
     S.view = "standby"; S.modal = null; S.menu = null; S.zone = S.room.side === "blue" ? 2 : 0;
@@ -566,12 +608,19 @@
       if (a === "up" || a === "down") { const cur = +(md.digits[md.pos] ?? (a === "up" ? -1 : 10)); md.digits[md.pos] = String((cur + (a === "up" ? 1 : -1) + 10) % 10); md.err = ""; return render(); }
       return;
     }
-    const rows = md.rows();
+    const rows = md.rows(), n = rows.length + 1;   // the last focus stop is the CTA row (Cancel / Create or Save)
     if (a === "back") return closeModal();
-    if (a === "up" || a === "down") { md.focus = (md.focus + (a === "up" ? -1 : 1) + rows.length) % rows.length; rumble(20, .1); return render(); }
+    if (md.focus > rows.length) md.focus = rows.length;
+    if (a === "up" || a === "down") { md.focus = (md.focus + (a === "up" ? -1 : 1) + n) % n; rumble(20, .1); return render(); }
+    if (md.focus === rows.length) {
+      if (a === "left" || a === "right") { const c = a === "left" ? 0 : 1; if (c !== md.cta) { md.cta = c; rumble(20, .1); render(); } return; }
+      if (a !== "a") return;
+      if (md.cta === 0) return closeModal();
+    }
     const r = rows[md.focus];
-    if (a === "y" && r.secret) { S.pinShown = !S.pinShown; rumble(20, .1); return render(); }
-    if (a === "left" || a === "right") { if (r.change) { r.change(a === "left" ? -1 : 1); rumble(20, .1); } else if (r.field && a === "right") vkOpen(md, r); return render(); }
+    if (r && a === "a") { if (r.field) vkOpen(md, r); else if (r.change) { r.change(1); rumble(20, .1); } return render(); }   // A on a row: keyboard / next value
+    if (r && a === "y" && r.secret) { S.pinShown = !S.pinShown; rumble(20, .1); return render(); }
+    if (r && (a === "left" || a === "right")) { if (r.change) { r.change(a === "left" ? -1 : 1); rumble(20, .1); } else if (r.field && a === "right") vkOpen(md, r); return render(); }
     if (a === "a") {
       const v = md.v;
       if (md.type === "create") return holdFor("a", '[data-cl-btn="a"]', "create the lobby", () => enterRoom(true, { name: v.name, map: v.map, type: v.type, pin: v.pin, spect: v.spect }));
@@ -598,8 +647,8 @@
       if (a === "a") {
         const toLobby = S.room.quick ? exitMatch : () => { S.room.ready = { me: false, opp: false }; S.view = "waiting"; S.act = 0; clearTimeout(S.joinT); if (S.room.opp) S.joinT = setTimeout(() => { if (S.view === "waiting" && S.room?.opp) { S.room.ready.opp = true; render(); } }, 1500); render(); };
         const load = () => { if (window.MTX_LOADING) window.MTX_LOADING.show({ duration: SB_LOAD_MS, onDone: toLobby }); else toLobby(); };
-        // quick match: Statistics → Match Result (Rank: RP + Level · Casual: Level) → load screen → back
-        if (S.room.quick && window.MTX_MATCH_RESULT) window.MTX_MATCH_RESULT.play({ mode: S.room.mode, onDone: load }); else load();
+        // Ultimate Fight match only: Statistics → Match Result (pages chosen in Dev > Match Result) → load screen → back
+        if (S.room.quick && S.room.uf && window.MTX_MATCH_RESULT) window.MTX_MATCH_RESULT.play({ onDone: load }); else load();
         return;
       }
       return;
@@ -607,8 +656,9 @@
     if (S.view === "waiting") {
       const R = S.room;
       if (a === "lt" && !S.menu && R.type === "private") { S.pinShown = !S.pinShown; rumble(20, .1); return render(); }   // works while Ready too
-      if ((a === "a" || a === "menu") && !S.menu && R.host === "me" && R.opp && R.ready.me && R.ready.opp) return holdFor(a, '.cl-start [data-cl-btn="a"]', "start the match", startCountdown);
+      if (!S.menu && R.host === "me" && R.opp && R.ready.me && R.ready.opp && (kbDev() ? a === "a" && lastKey === "Enter" : a === "y")) return holdFor(a, '.cl-start [data-cl-btn="y"]', "start the match", startCountdown);   // host, both ready: hold Y (Xbox) / Triangle (PS) / Enter (keyboard, never Space) = Start (user 2026-12-21)
       if (R.ready.me && !S.menu) { if (a === "a" || a === "back") { R.ready.me = false; rumble(40, .2); return render(); } rumble(30, .1); return; }   // ready: locked; A / B = Unready
+      if (S.menu?.hover && (a === "a" || a === "left" || a === "right" || a === "up" || a === "down")) S.menu = null;   // a hover menu is for the mouse; keys act on the spot
       if (S.menu) {   // player menu open: it has the keys
         const t = target(), acts = playerActions(t);
         if (a === "back") { S.menu = null; return render(); }
@@ -620,20 +670,20 @@
       if (a === "left" || a === "right") { const z = Math.max(0, Math.min(2, S.zone + (a === "left" ? -1 : 1))); if (z !== S.zone) { S.zone = z; rumble(20, .1); render(); } return; }
       if (a === "up" || a === "down") {   // W / S only move inside the Spectators list
         if (S.zone !== 1) return;
-        const i = Math.max(0, Math.min(SPEC_MAX - 1, S.spec + (a === "up" ? -1 : 1))); if (i !== S.spec) { S.spec = i; rumble(20, .1); render(); } return;
+        const i = Math.max(0, Math.min(Math.max(0, specLen(R) - 1), S.spec + (a === "up" ? -1 : 1))); if (i !== S.spec) { S.spec = i; rumble(20, .1); render(); } return;
       }
-      if (a === "a" && target().kind === "me" && R.side !== "spec") {   // A on your own card = Ready (was X)
+      if (a === "a" && target().kind === "me" && R.side !== "spec") {   // A on your own card = Ready up (only there)
         R.ready.me = true; rumble(60, .3); render();
         // in someone else's lobby the host starts the match once both are ready (simulated)
         if (R.host !== "me" && R.ready.opp) { toast(`${OPP.name} is starting the match`); setTimeout(() => { if (S.view === "waiting" && R.ready.me) startCountdown(); }, 1500); }
         return;
       }
-      if (a === "a") { const acts = playerActions(target()); if (!acts.length) { rumble(80, .2); return toast("No actions here"); } S.menu = { act: 0 }; rumble(50, .25); return render(); }
+      if (a === "a" && canMove(target())) return runAction(target(), { id: "switch" });   // empty corner / open slot: move there at once
+      if (a === "a") { const acts = playerActions(target());   // A anywhere else = Actions (player menu)
+ if (!acts.length) { rumble(80, .2); return toast("No actions here"); } S.menu = { act: 0 }; rumble(50, .25); return render(); }
       if (a === "back") return openModal(msg("Leave lobby?", R.guest ? "You will leave this lobby and go back to the lobby list." : "You are the host. Leaving closes this lobby for everyone in it.",
         "Leave", "Stay", leaveRoom, () => closeModal()));   // a confirm modal, one press (no hold)
-      if (R.side === "spec" && a === "y") { rumble(30, .1); return toast("Switch to a corner to fight"); }
       if (a === "view") return window.MTX_FRIENDS?.open?.();   // F / Select: Friends over the lobby; Invite is in its player menu
-      if (a === "y") { if (!presets().some(p => p.set)) return toast("No style preset yet create one in Character Customization"); return openModal(presetModal()); }
       if (R.host !== "me") return;
       if (a === "rt") return openModal(lobbyForm("edit"));
       return;
@@ -663,12 +713,13 @@
   function placeList() {
     const box = root.querySelector(".cl-rows"); if (!box) return;
     box.scrollTop = S.scroll;
-    if (S.follow) { const r = box.children[S.sel]; if (r.offsetTop - 3 < box.scrollTop) box.scrollTop = r.offsetTop - 3; else if (r.offsetTop + r.offsetHeight + 3 > box.scrollTop + box.clientHeight) box.scrollTop = r.offsetTop + r.offsetHeight + 3 - box.clientHeight; S.follow = false; }
+    if (S.follow) { const r = box.children[S.sel]; if (r.offsetTop - 8 < box.scrollTop) box.scrollTop = r.offsetTop - 8; else if (r.offsetTop + r.offsetHeight + 8 > box.scrollTop + box.clientHeight) box.scrollTop = r.offsetTop + r.offsetHeight + 8 - box.clientHeight; S.follow = false; }
     box.addEventListener("scroll", syncList); syncList();
   }
   // The markup is rebuilt on every render, so transitions are decided here by comparing with the previous render.
   let tr = { view: null, modal: false, menu: false, focus: "", ready: "" };
   function render() {
+    if (window.MTX_LOBBY && S.room && !S.room.quick) { window.MTX_LOBBY.n = lobbyCount(S.room); window.MTX_LOBBY.max = 3; }
     if (!root || !open) return;
     const viewKey = S.view + (S.view === "standby" && S.sb.detail ? ":detail" : "");
     const focusKey = [S.zone, S.spec, S.act, S.menu?.act].join();
@@ -676,7 +727,7 @@
     const viewChanged = tr.view !== viewKey, oldClass = root.className, oldHtml = viewChanged && tr.view ? root.innerHTML : "";
     const oldModal = !viewChanged && tr.modal && !S.modal ? root.querySelector(".cl-md")?.outerHTML : "";
     if (hold?.active) hold.cancel(false);
-    const body = S.view === "menu" ? menuHtml() : S.view === "waiting" ? waitingHtml() : S.view === "timer" ? (S.room.quick ? timerHtml() : waitingHtml() + timerHtml()) : S.view === "standby" ? (S.sb.detail ? detailHtml() : standbyHtml()) : resultHtml();
+    const body = S.view === "menu" ? menuHtml() : S.view === "waiting" ? waitingHtml() : S.view === "timer" ? (S.room.quick ? "" : waitingHtml()) : S.view === "standby" ? (S.sb.detail ? detailHtml() : standbyHtml()) : resultHtml();
     const anim = [viewChanged ? " cl--enter" : "", !viewChanged && S.modal && !tr.modal ? " cl--md-in" : "", !viewChanged && S.menu && !tr.menu ? " cl--pm-in" : "",
       !viewChanged && (tr.focus !== focusKey || (S.modal && tr.modal)) ? " cl--focus" : "", !viewChanged && tr.ready !== readyKey ? " cl--ready-in" : ""].join("");
     root.className = `cl cl--${S.view}${S.view === "standby" && S.sb.detail ? " cl--detail" : ""}${anim}`;
@@ -708,6 +759,30 @@
     // Standby: Ready is a hold, so it follows the mouse button
     root.addEventListener("pointerdown", e => { if (e.button === 0 && S.view === "standby" && !S.sb?.detail && e.target.closest("[data-cl-ring]")) input("a"); });
     addEventListener("pointerup", () => { if (S.view === "standby") release("a"); });
+    // mouse hover on the Create / Edit modal CTAs moves the focus ring there, like the Dialog (user 2026-12-21)
+    window.MTX_POINTER?.hoverPick?.(root, ".cl-md--form .modal-cta [data-cl-btn]", el => {
+      const md = S.modal; if (!md?.rows || md.vk || hold?.active) return;
+      const f = md.rows().length, c = el.dataset.clBtn === "b" ? 0 : 1;
+      if (md.focus !== f || md.cta !== c) { md.focus = f; md.cta = c; render(); }
+    });
+    // mouse hover moves the focus to what is under the cursor, like the pad would (user 2026-12-21): lobby rows, modal rows,
+    // style presets, on-screen keyboard keys, player menu items, waiting-room corners and spectator slots. Never scrolls the list.
+    window.MTX_POINTER?.hoverPick?.(root, "[data-cl-row], [data-cl-mrow], [data-cl-pp], [data-vk-r], [data-cl-act], [data-cl-spec], [data-cl-zone], [data-cl-ring]", el => {
+      if (hold?.active) return;
+      const md = S.modal, d = el.dataset; let ch = false;
+      const set = (o, k, v) => { if (o[k] !== v) { o[k] = v; ch = true; } };
+      if (md?.vk) { if (d.vkR != null) { set(md.vk, "row", +d.vkR); set(md.vk, "col", +d.vkC); } }
+      else if (md) { if (d.clMrow != null && md.rows) set(md, "focus", +d.clMrow); else if (d.clPp != null && md.type === "preset") set(md, "focus", +d.clPp); }
+      else if (d.clRow != null && S.view === "menu") { set(S, "follow", false); set(S, "sel", +d.clRow); }
+      else if (S.view === "waiting" && S.menu && d.clAct != null) set(S.menu, "act", +d.clAct);
+      else if (S.view === "waiting" && d.clAct == null && !S.menu) {   // hover only moves the focus; the menu opens on a click or A (user 2026-12-21)
+        if (d.clSpec != null) { set(S, "zone", 1); set(S, "spec", +d.clSpec); }
+        else if (el.closest("[data-cl-ring]")) set(S, "zone", S.room.side === "blue" ? 2 : 0);
+        else if (d.clZone != null && +d.clZone !== 1) set(S, "zone", +d.clZone);
+        else if (d.clZone === "1" && S.zone !== 1) set(S, "zone", 1);
+      }
+      if (ch) render();
+    });
     root.addEventListener("click", e => {
       if (S.modal?.vk) {   // mouse: click a key; everything behind the keyboard is covered
         const k = e.target.closest("[data-vk-r]");
@@ -719,15 +794,18 @@
       const rd = e.target.closest("[data-cl-round]"); if (rd && S.view === "result") { S.round = +rd.dataset.clRound; return render(); }
       const p = e.target.closest("[data-cl-pin]"); if (p) { S.pinShown = !S.pinShown; return render(); }
       const mr = e.target.closest("[data-cl-mrow]"); if (mr && S.modal) { const i = +mr.dataset.clMrow, row = S.modal.rows?.()[i]; S.modal.focus = i; if (row?.field) vkOpen(S.modal, row); else if (!e.target.closest(".st-arrow--l")) { render(); return input("right"); } else { render(); return input("left"); } return render(); }
-      const ac = e.target.closest("[data-cl-act]"); if (ac && S.menu) { S.menu.act = +ac.dataset.clAct; render(); return input("a"); }
+      const ac = e.target.closest("[data-cl-act]"); if (ac && S.menu) { S.menu.act = +ac.dataset.clAct; S.menu.hover = false; render(); return input("a"); }
       const pp = e.target.closest("[data-cl-pp]"); if (pp && S.modal?.type === "preset") { S.modal.focus = +pp.dataset.clPp; render(); return input("a"); }
       if (S.view === "waiting" && !S.modal) {
         const sp = e.target.closest("[data-cl-spec]"), zn = e.target.closest("[data-cl-zone]");
-        if (e.target.closest("[data-cl-ring]")) { const R = S.room; if (R.ready.me) return input("back"); S.zone = R.side === "blue" ? 2 : 0; S.menu = null; return input("a"); }   // one click readies / unreadies
-        if (sp) { S.zone = 1; S.spec = +sp.dataset.clSpec; S.menu = null; render(); return input("a"); }
-        if (zn) { S.zone = +zn.dataset.clZone; S.menu = null; render(); return input("a"); }
+        if (e.target.closest("[data-cl-ring]")) return;   // Ready is Space / A only, never a click (user 2026-12-21)
+        if (S.room.ready.me) return;
+        if (sp) { S.zone = 1; S.spec = +sp.dataset.clSpec; } else if (zn) S.zone = +zn.dataset.clZone; else return;
+        if (canMove(target())) { S.menu = null; return runAction(target(), { id: "switch" }); }   // a click on an empty corner / open slot moves you there (user 2026-12-21)
+        S.menu = playerActions(target()).length ? { act: 0 } : null; return render();   // a click on a player opens the menu, never Ready
       }
     });
+    addEventListener("keydown", e => { if (!e.repeat) lastKey = e.key; }, true);   // Start: Enter only, Space (also "a") does not start
     addEventListener("keydown", digitKey, true);
     addEventListener("keydown", vkKey, true);
   }

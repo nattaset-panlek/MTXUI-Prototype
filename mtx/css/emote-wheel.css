@@ -1,0 +1,28 @@
+/* Emote wheel (mtx/js/components/emote-wheel.js). Figma 1450:180773 (Customize, scale 1) and 1450:180512 / 1452:180897 (in-game, scale 1.1835).
+   Box = 480 px x scale (disk 436 + pointer room), centre = disk centre. Colours: MTX yellow #f4dd2f, text #f6f1eb, grey #8a8d99. */
+.emo-wheel { --s: 1; position: relative; width: calc(480px * var(--s)); height: calc(480px * var(--s)); font-family: var(--font-ui, "Industry", sans-serif) }
+.emo-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.emo-hl { transform-box: view-box; transform-origin: 0 0 }
+.emo-hl.is-sweep { transition: transform .18s cubic-bezier(.2, .8, .2, 1) }
+.emo-hl.is-off { display: none }
+.emo-hit { fill: transparent; cursor: pointer; pointer-events: all }
+
+.emo-slot { position: absolute; left: calc(50% + var(--x) * var(--s) * 1px); top: calc(50% + var(--y) * var(--s) * 1px); transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: calc(4px * var(--s)); pointer-events: none; color: #f6f1eb }
+.emo-ic { display: block; width: calc(84px * var(--s)); height: calc(84px * var(--s)); background: currentColor;
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; transition: color .15s }
+.emo-ic.is-none { -webkit-mask: none; mask: none; background: none; box-shadow: inset 0 0 0 calc(2px * var(--s)) rgb(255 255 255 / .12); border-radius: 50% }
+.emo-slot__name { display: flex; align-items: center; gap: calc(8px * var(--s)); font-weight: 600; font-size: calc(14px * var(--s)); line-height: 1.5; letter-spacing: .6px; text-transform: uppercase; white-space: nowrap; transition: color .15s }
+.emo-slot.is-empty .emo-slot__name { font-size: calc(16px * var(--s)); color: #8a8d99 }
+/* the highlighted slot: icon and name yellow (user 2026-12-21) */
+.emo-slot.is-target, .emo-slot.is-target .emo-slot__name { color: #f4dd2f }
+.emo-slot.is-assign .emo-ic { animation: emo-pop .32s cubic-bezier(.2, .8, .2, 1) both }
+@keyframes emo-pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08) } }
+/* PC keycaps (N + 1 2 3 4): .emo-key = keycap, .emo-hk = the 4 around the hub (r64, 26 px), hub key 38 px */
+.emo-key { display: inline-grid; place-items: center; width: calc(28px * var(--s)); height: calc(28px * var(--s)); box-sizing: border-box; border: 1.5px solid #fff; border-radius: 5px;
+  font-weight: 700; font-size: calc(15px * var(--s)); line-height: 1; color: #fff }
+.emo-hk { position: absolute; left: calc(50% + var(--x) * var(--s) * 1px); top: calc(50% + var(--y) * var(--s) * 1px); transform: translate(-50%, -50%);
+  width: calc(26px * var(--s)); height: calc(26px * var(--s)); font-size: calc(14px * var(--s)); pointer-events: none }
+.emo-key.is-hub { width: calc(38px * var(--s)); height: calc(38px * var(--s)); border-width: 2px; border-radius: 7px; font-size: calc(20px * var(--s)) }
+.emo-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; pointer-events: none }
+@media (prefers-reduced-motion: reduce) { .emo-hl.is-sweep { transition: none } .emo-slot.is-assign .emo-ic { animation: none } }

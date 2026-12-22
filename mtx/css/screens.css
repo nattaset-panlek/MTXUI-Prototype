@@ -7637,9 +7637,7 @@ body[data-platform="pc"][data-device="kb"] .social-bar__btn .glyph { display: no
 .cl-digit.is-active { box-shadow: inset 0 0 0 3px #f4dd2f }
 .cl-digit i { position: absolute; left: 42px; bottom: 30px; width: 36px; height: 4px; background: #f4dd2f; animation: cl-blink 1s steps(2) infinite }
 @keyframes cl-blink { 50% { opacity: 0 } }
-.cl-md__foot { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
-.cl-md__foot.is-one { grid-template-columns: 1fr }
-.cl-md__foot .btn-cta { width: auto; min-width: 0; height: 64px; justify-content: center }
+/* .cl-md__foot is also .modal-cta: grid, 64 px CTAs, focus ring and no-pop come from dialog.css (user 2026-12-21) */
 /* message modal (Figma 272:28975): flat cream top, no texture, no panel border */
 .cl-md__panel--msg { box-shadow: none }
 .cl-md__panel--msg .cl-md__top { padding: 52px 64px 44px; background: #f6f1eb; color: #16181f }
@@ -7733,17 +7731,7 @@ body[data-platform="pc"][data-device="kb"] .social-bar__btn .glyph { display: no
 .cl-hints .cl-hold { position: absolute; left: 0; bottom: -10px; height: 3px; width: var(--hold-p, 0%); background: #f4dd2f; opacity: 0; pointer-events: none }
 .cl-hints .hint.is-holding .cl-hold { opacity: 1 }
 
-/* Custom Lobby: Accept Button / 06 Pill Secondary (Figma 225:145907) - at rest a 4 px dark ring (#0f0f0f), no yellow;
-   the Hold Fill (same gradient as the primary) sweeps round it clockwise only while the key is held */
-.cl .btn-cta--secondary { border: 0; padding: 0 30px 0 11px; background: none }
-.cl .btn-cta.btn-cta--secondary { box-shadow: none !important }   /* the global 1px inset line only showed at the corners, under the fill */
-.cl .btn-cta.btn-cta--secondary .btn-cta__grad { display: block; inset: 0; padding: 0; -webkit-mask: none; mask: none; background: #16181f }
-.cl .btn-cta--secondary .btn-cta__tex { display: none }
-.cl .btn-cta--secondary::after { inset: -4px -5px; padding: 0; z-index: -3;
-  background: linear-gradient(90deg, #f3eed0 0%, #e4b996 21%, #766ab2 52%, #5a8dc2 78%, #8bcab2 100%);
-  -webkit-mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0); mask: conic-gradient(#000 var(--hold-p, 0%), transparent 0) }
-.cl .btn-cta--secondary.is-holding .btn-cta__grad { box-shadow: 0 0 0 2px #141415 }
-.cl .btn-cta.btn-cta--secondary.is-holding { outline: none }   /* the outline paints over the Hold Fill */
+/* Custom Lobby secondary CTA: no own look any more, the global .btn-cta--secondary (components.css, same as the Dialog) (user 2026-12-21) */
 
 /* Waiting room focus (A / D: red corner · spectators · blue corner, W / S: spectator slot) + player menu (Friends .fz-menu look) */
 /* focused corner = a yellow side line beside the name + title only, on the outer edge; the two lines shift in to make room */
@@ -7754,7 +7742,7 @@ body[data-platform="pc"][data-device="kb"] .social-bar__btn .glyph { display: no
 .cl-corner--red.is-focused .cl-corner__name, .cl-corner--red.is-focused .cl-corner__title { padding-left: 16px }
 .cl-corner--blue.is-focused .cl-corner__name, .cl-corner--blue.is-focused .cl-corner__title { padding-right: 16px }
 .cl-corner, .cl-spec { cursor: pointer }
-.cl-spec.is-focused { box-shadow: inset 0 0 0 2px #f6df2f }
+/* .cl-spec.is-focused: no yellow panel outline any more (user 2026-12-21); the panel keeps its normal edge, the row focus ring shows focus */
 .cl-spec__row { position: relative; cursor: pointer }
 .cl-spec__row.is-focused { background: #232434 }   /* global focus ring (.focus-ring), no left bar */
 .cl-spec__row.is-open.is-focused { color: #acacbb }
@@ -9821,7 +9809,7 @@ body.hide-locked .reward-tile.is-locked {
 /* Attributes: sub-stat Detail Tip (user 2026-12-17, Figma "Attribute Detail Tip" 1395:127616): 679 wide, left of the focused row.
    #0e1016 panel, 3 px inside stroke #3d3d3d at 20 %, panel scratch texture at 10 % (screen), name Bold 32 #00fd86, text Demi 17/25 */
 #s-attributes .attr-tip {
-  position: absolute; z-index: 6; box-sizing: border-box; width: 679px; min-height: 136px; padding: 15px 21px 22px; overflow: hidden;
+  position: absolute; z-index: 6; box-sizing: border-box; width: max-content; max-width: 679px; padding: 15px 21px 18px; overflow: hidden;   /* box fits the name + text (user 2026-12-18) */
   background: #0e1016; box-shadow: inset 0 0 0 3px rgb(61 61 61 / .2);
   pointer-events: none; opacity: 0; transform: translateX(6px); transition: opacity .12s ease, transform .12s ease
 }
@@ -9898,3 +9886,75 @@ body.hide-locked .reward-tile.is-locked {
 .mc--front .mc-photo { left: 0; top: 0; width: 383px; height: 544px; object-fit: cover; object-position: 50% 0;
   -webkit-mask-image: linear-gradient(#000 294px, transparent 513px);
   mask-image: linear-gradient(#000 294px, transparent 513px) }
+
+/* Attribute Detail Tip v3 (user 2026-12-18, Figma "Attribute Detail Tip" 1395:127616, 325 wide): smaller box, height fits the content.
+   Background group at 90 % (#0e1016 + 2 px inside stroke #3d3d3d at 20 % + scratch texture), drop shadow 0 0 11.3 #000,
+   name Bold 18/24 ls .3 gold gradient (#f2df57 > #f3ad3b 82 % > #f2df57 98 %, as the Overall meter), text Demi 14/20 #acacbb */
+#s-attributes .attr-tip { width: 325px; max-width: none; padding: 10px 16px 13px; background: none; box-shadow: none; overflow: visible;
+  filter: drop-shadow(0 0 5.65px #000) }
+#s-attributes .attr-tip::after { content: ""; position: absolute; inset: 0; z-index: 0; opacity: .8; pointer-events: none;
+  background: #0e1016; box-shadow: inset 0 0 0 2px rgb(61 61 61 / .2) }
+#s-attributes .attr-tip::before { inset: 0; width: auto; height: auto; z-index: 1; opacity: .09; background-size: 339px 423px }
+#s-attributes .attr-tip__title { height: 24px; font: 700 18px/24px var(--font-ui); letter-spacing: .3px;
+  background: linear-gradient(100deg, #f2df57 0%, #f3ad3b 82%, #f2df57 98%); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #f3ad3b }
+#s-attributes .attr-tip__text { margin: 2px 0 0; max-width: none; font: 600 14px/20px var(--font-ui); color: #acacbb }
+#s-attributes .attr-tip > * { z-index: 2 }
+
+/* ---- Lobby corner name card v2 (Figma "Waiting room · Both ready" 1454:181142, user 2026-12-21)
+   group 0,533 in the 520 x 790 corner: side bar 519 x 30 + Name card 505 x 86 at 7,575. Blue = mirror, pinned right. */
+.cl-card2 { position: absolute; left: 0; top: 533px; width: 519px; height: 128px; text-align: left }
+.cl-corner--blue .cl-card2 { left: auto; right: 0 }
+.cl-card2__side { position: relative; margin: 0; height: 30px; box-sizing: border-box; padding: 6px 8px 0; font: 400 18px/18px var(--font-display); letter-spacing: 1.4px; text-transform: uppercase; color: #fff;
+  background: linear-gradient(90deg, #e5313d, rgb(229 49 61 / 0)) }
+.cl-card2__side::before { content: ""; position: absolute; inset: 0; padding: 2px; background: linear-gradient(90deg, #ff5d68, rgb(153 56 63 / 0));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none }
+.cl-corner--blue .cl-card2__side { text-align: right; background: linear-gradient(270deg, #4f6bff, rgb(79 107 255 / 0)) }
+.cl-corner--blue .cl-card2__side::before { background: linear-gradient(270deg, #7d93ff, rgb(47 63 153 / 0)) }
+.cl-card2__box { position: absolute; left: 7px; top: 42px; width: 505px; height: 86px; box-sizing: border-box }
+.cl-corner--blue .cl-card2__box { left: auto; right: 6px }
+/* bg: the Figma bg layer baked (#0b1018 + scratch image 15 %, layer 70 %, 2 px edge), exported 2x from 1454:181368 */
+.cl-card2__box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../assets/img/lobby-namecard-bg.webp) 0 0 / 100% 100% no-repeat }
+.cl-card2__name { position: absolute; left: 18px; top: 5px; width: 404px; margin: 0; font: 400 44px/45px var(--font-display); text-transform: uppercase; color: #fff7e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.cl-card2__aka { position: absolute; left: 18px; top: 51px; margin: 0; display: flex; align-items: center; gap: 11px; height: 25px; font: 600 20px/14px var(--font-ui); text-transform: uppercase; color: #f2df57; white-space: nowrap }
+.cl-card2__aka img { width: 25px; height: 25px; border-radius: 50%; object-fit: cover }
+.cl-card2__tag { position: absolute; right: 13px; top: 55px; font: 600 16px/24px var(--font-ui); color: #acacbb }
+.cl-corner--blue .cl-card2__name { left: auto; right: 18px; text-align: right }
+.cl-corner--blue .cl-card2__aka { left: auto; right: 18px; flex-direction: row-reverse }
+.cl-corner--blue .cl-card2__tag { right: auto; left: 13px }
+/* the old side / name / title lines and the yellow focus bar are replaced by the card (its focus ring) */
+.cl-corner > .cl-corner__focus { display: none }   /* user 2026-12-21: no yellow side bar, the card focus ring shows focus */
+.cl-card2__name.is-empty { color: #6c6c6c }
+.cl-card2__aka.is-empty { color: #acacbb }
+
+/* Custom Lobby focus = the global .focus-ring (base.css), like every other screen (user 2026-12-21):
+   lobby rows, spectator slots (4 px, no thin ring), style preset rows and the active digit lose their own yellow bars / outlines */
+.cl-row.is-selected { box-shadow: inset 0 0 0 1px #4e4e4e }
+.cl-rows { left: 24px; right: 48px; top: 62px; height: 666px; padding: 8px }   /* 8 px room for the ring (focus-w + focus-gap) */
+.cl-pp__row.is-focused { box-shadow: none }
+.cl-pp__row.is-focused::before { content: none }
+.cl-digit.is-active { box-shadow: inset 0 0 0 2px #4e4e4e }
+
+/* Create / Edit lobby: the CTA row is a focus stop like the Dialog; its look is the shared .modal-cta (dialog.css) */
+/* a locked option row (Spectators while Dev › Lobby › Spectators editable is off): no arrows, value dimmed */
+.st-row.is-locked .st-row__val { color: var(--text-dim, #7c808b) }
+/* Custom Lobby mouse (user 2026-12-21): hover moves the focus (screen-lobby.js hoverPick); every clickable part shows a hand,
+   and modal CTAs that show their key (Find lobby, message modals) take the modal focus ring on hover, like a focused Dialog CTA */
+body.input-mouse .cl :is([data-cl-row], [data-cl-mrow], [data-cl-pp], [data-cl-act], [data-cl-spec], [data-cl-zone], [data-cl-ring], [data-cl-round], [data-cl-pin], .st-arrow, .vk__k) { cursor: pointer }
+body.input-mouse .cl .modal-cta .btn-cta--key:hover::before { animation: ring-in .14s ease-out; content: ""; position: absolute; inset: calc((3px + var(--focus-gap)) * -1); border: 3px solid #c9e8dc; pointer-events: none }
+/* Custom Lobby hold feel (user rule 2026-12-21): whatever is being held (Create / Save, Start, Ready ring, held player-menu item)
+   shrinks slowly with the hold (hold.js --hold-k 0..1) and springs back on let go, like the Simulate Day cards; no instant scale */
+.cl :is(.btn-cta, .fz-act, .cl-ring) { --hold-press: .06 }
+.cl :is(.btn-cta, .fz-act, .cl-ring).is-holding { transform: none; scale: calc(1 - var(--hold-k, 0) * var(--hold-press)) }
+/* Spectators off: one muted line in the panel instead of slots (user 2026-12-21) */
+.cl-spec__off { margin: 0; height: 52px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px #2a2d36; font: 700 20px/1 var(--font-ui); text-transform: uppercase; color: #6c6c6c }
+/* Spectators panel head: watchers count on the right, eye icon (user 2026-12-21); slots are for the 3 lobby players only */
+.cl-spec__count { display: inline-flex; align-items: center; gap: 8px; color: #acacbb }
+.cl-spec__count svg { width: 22px; height: 22px }
+/* Lobby players panel: height fits the content, bottom space = top padding 24px (user 2026-12-21) */
+.cl-spec { height: auto }
+.cl-spec > .cl-spec__row:last-child { margin-bottom: 0 }
+/* Lobby: Start CTA 20px under the Lobby players panel (panel ends at y 700), same gap as the info card to the panel (user 2026-12-21) */
+.cl-start { top: 720px }
+/* Friends menu: Invite to lobby disabled while the lobby is full 3 / 3 */
+.fz-act.is-disabled { opacity: .4 }

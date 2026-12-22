@@ -17,6 +17,1121 @@ Repos:
 
 ---
 
+## 2026-12-22: Full review report (after-match flow, input audit, scenario run, work log, player data), report pushed
+
+What changed:
+- Reports were written to `docs/review-2026-12-22/`: 00 overview with task plan, 01 after-match review, 02 work log 2026-12-14 to 22, 03 input consistency audit, 04 scenario run, 05 player data inventory.
+- They were joined into one file, `docs/REPORT-2026-12-22-full-review.md`. Nothing is shortened.
+- Top items: fight result not connected (always a win, random loss after); progression buffs written into code; hold vs tap differs for the same actions; duplicate hint keys; destructive actions without a confirm; wallet / record differ between screens; tournament overview opens the wrong event; 3 missing files (404).
+- The only product change is the Dev Player data editor (see its own entry). The lobby "Hold Space" toast and the mouse-click-on-hold findings are listed in task plan G.
+
+Status: only `docs/REPORT-2026-12-22-full-review.md` is committed, in `178d88b`, pushed to Nattaset main. Everything else stays not committed, as the user asked. mtxworkingstation was not synced.
+
+## 2026-12-22: Scenario run report, a full play-through as a player (not committed)
+
+What changed
+- Docs only, no product code. A play-through from first run (shader, intro, login, character creation, name entry) through every main menu tile, Career / Mastery / Management, Store, Profile, Tournament, Custom Lobby, Options / Settings / Friends, plus Quick Fight and Rank Fight pushed through Standby, Statistics and Match Result.
+- 36 issues (6 High), a coverage table, a hold-vs-tap table (16 cases), keys shown twice, and the locked or unconnected systems with their localStorage keys.
+- Main findings: fight outcome not connected (Quick Fight always a win, Rank rolls the result after the Match Result shows a win, no draw), wallet / record data differ between screens, every tournament opens "MTX Bangkok Open", a tournament ticket can be bought without enough credit, and three 404 assets.
+- The browser's localStorage was backed up, cleared for the first-run test and restored afterwards.
+
+Files: docs/review-2026-12-22/04-scenario-run.md (new).
+
+Status: not committed.
+
+---
+
+## 2026-12-22: Dev panel Player data editor, presets and data inventory (not committed)
+
+What changed
+- The Dev tab "Player" is now "Player data". The cards of player.js stay at the top. New cards come below them:
+  - **Presets**: New player, Mid game, End game all unlocked, Broken numbers test (0, negative, huge, NaN past every clamp), Reset to defaults. Each preset writes every value, then reloads the page.
+  - **Progress of every style, live**: E, S, R, Style level and Skill points for all 5 Tactical styles, through MTX_PLAYER. A typed level starts at 0 XP.
+  - **Unlocks and saved values**: All Tactical styles unlocked and Fans are live. R points, Customize tickets, Match fitness, Simulated days, Sponsor days left, Manager, Sponsor, and All / None for store items owned, rewards claimed and collection cards are saved keys, so "Reload to apply" shows up after an edit.
+  - **Read only**: Attribute points earned, Rank, Quests, Skill tree nodes, Match history W L D and KO rate, Leaderboard stats, Tournament, Character slots, each with where it comes from.
+- Inventory of every progress and unlock value (key, file:line, readers, persists, safe), with findings: docs/review-2026-12-22/05-player-data-inventory.md. Findings include: a 0 value is lost for fans and Store R points, `mtx.player` is not clamped on load, and win / loss has three sources that do not match.
+
+Files: mtx/js/dev-player-data.js (new), index.html (tab label, script `dev-player-data.js?v=pd1`), docs/review-2026-12-22/05-player-data-inventory.md (new).
+Backups: .work/backup/player-data-2026-12-22/index.pre-pd1.html, handoff.pre-pd1.md.
+Rebuild: none.
+Checks: `node --check mtx/js/dev-player-data.js` passed. Not tested in the browser yet (the coordinator tests it).
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card moves into Fighter Progression (Y), flip back before Active (not committed)
+
+What changed
+- The separate Sponsor Challenges page is gone. The sponsor card is now an overlay on Fighter Progression.
+- Y on Fighter Progression opens the player's Manager sponsor card in every case. Y flips it, and Esc / B (or A) closes it. The hint bar shows "Y Sponsor", then "Y Flip" and "Esc Close" while the card is open.
+- When this match moves a sponsor challenge (done or not), the card opens by itself before the E / S / R bars play. This happens only the first time the page plays:
+  1. The card rises in and flips once to the back.
+  2. The challenges that moved count up. A done row gets struck.
+  3. If every challenge is done, the card flips back to the front. Only when that flip is over does the card turn Active and the "Challenges complete / Benefits active" line come in (before, the Active front showed at once).
+  4. The overlay closes by itself and the bars play.
+  A skips the sequence to its end.
+- Dev > Match Result: the "Sponsor Challenges page" checkbox is gone. The select is now "Sponsor card, Y on Fighter Progression", with a new option "Sample, no progress" (no auto sequence, Y only).
+- Checked in the preview:
+  - no progress: no auto overlay; Y opens, Y flips, Esc closes
+  - all complete: auto sequence, flip back, then Active, then it closes and the bars play
+  - The hints change as expected.
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=64-spo). Backups: .work/backup/mres-prog-2026-12-21/match-result.pre-spo.js and .css.
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor Challenges page: no floating text or glow, auto Next (not committed)
+
+What changed
+- Removed from the Sponsor Challenges page:
+  - the +N floating text
+  - the glow behind the card
+  - the light sweep
+  - the gold ring burst
+  - the row light-up and number pop
+- Kept: the card rise and bounce, the one flip, the number count, the strike line on a done row, the flip back to Active, and the "Challenges complete" line.
+- No Next any more: the page goes on to Fighter Progression by itself, 1.2 s after it ends (0.6 s after a skip). Checked: progress sample 6.3 s, all complete sample 7.5 s.
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=63-spon).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Match Result Sponsor Challenges page, before Fighter Progression (not committed)
+
+What changed
+- New page "spon" in Match Result. It comes before Fighter Progression (ESR), because the sponsor benefits count in the ESR XP.
+- When it shows:
+  - The player has a sponsor in Manager whose challenges are still running (sponsorStage "deadline").
+  - This match moves at least one challenge. Done or not, the page looks the same.
+- It shows once per Match Result. Back never returns to it.
+- Sequence, using the existing sponsor card (MTX_MGMT, Figma 1470:141414 front / 1470:141440 back):
+  1. The card rises from below with a tilt and a bounce, over a soft glow.
+  2. It flips once to the back. The card swells during the flip and a light sweep crosses it.
+  3. Each challenge that moved counts up one after another. The row lights up, a green +N floats off, and a done row gets a strike line and a rumble.
+  4. If every challenge is done, the card flips back to its front as Active, a gold ring bursts, the glow turns gold, and "Challenges complete / Benefits active" shows under the card.
+- A skips to the end state. Then A goes on to Fighter Progression.
+- Sample match gains per challenge: Win +1, Streak +1, Fanbase +140, Damage +96, Any Part Strike +24, Head / Body / Leg Strike +9 / +8 / +7. The store is not written.
+- Dev > Match Result:
+  - New checkbox "Sponsor Challenges page" (mtx.mresSpon).
+  - New select "Sponsor challenges" (mtx.mresSponScen) with three options:
+    - Player's sponsor in Manager
+    - Sample, progress (Figma values on SPN_1 Tier 1)
+    - Sample, all complete
+
+Files
+- mtx/js/components/match-result.js (spon page)
+- mtx/css/match-result.css (.mres-sp rules)
+- index.html (dev controls; match-result.js v=62-spon, css v=60-spon)
+- Backups: .work/backup/mres-prog-2026-12-21/match-result.pre-spon.js and .css
+
+Figma: read only, nothing changed.
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Typo fix "Aftermath" to "Aftermatch" (not committed)
+
+What changed
+- Fighter Progression, buff table: the match row reads "Aftermatch EXP Gain", "Aftermatch SXP Gain" and "Aftermatch RXP Gain" (it read "Aftermath EXP" and so on).
+- The middle cell of the Total box reads "Aftermatch".
+- Comments in the code were fixed the same way.
+- Figma: the buff table 1466:109502 has no "Aftermath" text, so nothing changed there.
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css (comment only), index.html (match-result.js v=59-amatch).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Unlocked page: no bg blur, new title (not committed)
+
+What changed
+- The page title reads "Style Level Unlocked" (it read "Style Unlock").
+- The background level art has no blur filter now.
+- Figma:
+  - The blur effect is removed from "bg art 02" in Before (1469:140582) and in Cards Locked (1469:140944).
+  - The title text is now "STYLE LEVEL UNLOCKED" in Before (1469:140910) and in Cards Locked (1469:140993).
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=58-slvl).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Style Unlock page: "Unlocked" label removed (not committed)
+
+What changed
+- The label above the unlock cards is gone from the prototype. It read "Unlocks at Style Level 03" and then "Unlocked".
+- Figma: the text "unlocked label" 1469:140768 was deleted from Before 1469:140581. Backup: .work/backup/2026-12-21-17-51-26-delete_multiple_nodes.
+- The label in Cards Locked (1469:141065, "Unlocks at Style Level 03") was not touched.
+
+Files: mtx/js/components/match-result.js, index.html (v=57-slvl).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page title now "Style Unlock" (not committed)
+
+What changed
+- The page title on the Match Result Style Level Up page reads "Style Unlock".
+- Figma: the title text is now "STYLE UNLOCK" in Before (1469:140910) and in Cards Locked (1469:140993).
+
+Files: mtx/js/components/match-result.js, index.html (v=56-slvl).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up background art overlap fix (not committed)
+
+What changed
+- Bug: the level art is transparent line art. After the dissolve, art 02 stayed visible under art 03. The three noise layers of art 03 also stacked on the full art.
+- Fix: art 02 fades out while art 03 dissolves in. The noise layers fade out once the full art 03 is in.
+- Checked in the preview: at the end only art 03 shows, and the same after a skip.
+
+Files: mtx/css/match-result.css, index.html (v=55-slvl).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Up page: bg scratch texture, "Phra nakorn" name, card texture 50 % (not committed)
+
+What changed
+- The background gets the Texture / Scratch at 20 %, lighten (Figma bg texture 1469:140601). It sits under the scrim.
+- The style name reads "Phra nakorn", with a space, as in Figma.
+- The card Texture / Scratch is now 15 % (user 2026-12-22; it was 50 % for a short time). It now sits under the venue brush art, as in Figma; before, it covered the brush and the brush looked wrong.
+- Figma: the Texture / Scratch on all 10 cards in Before 1469:140581 and Cards Locked 1469:140942 is now at 15 % opacity.
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=54-slvl).
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-22: Match Result Style Level Up page, "Quest all clear" scenario (not committed)
+
+What changed
+- New Dev > Match Result scenario "Quest all clear, Style Level up" (localStorage mtx.mresScen = allclear). Every tier 3 quest finishes this fight (panel 15/15).
+- After the Quests page ends, the new Style Level Up page comes on by itself after 1.4 s. There is no Next. It does not come again after Back.
+- Style Level Up page, from Figma 1469:140581 (Before) and 1469:140942 (Cards Locked):
+  - Background: level art 02, blur 5.3 px (Figma 10.6) under a 60 % scrim. Style name in red, level track 01-05.
+  - Sequence:
+    1. The 5 cards come in locked: black overlay, lock in the centre, grey text, label "Unlocks at Style Level 03".
+    2. Art 03 dissolves in over art 02 in noise steps.
+    3. Node 03 becomes current and the red fill runs on.
+    4. The cards unlock one by one, 220 ms apart. On each: the lock shakes and pops off, a red ring bursts, a light sweep runs, the overlay fades, the venue brush art and the colours come in, and the label changes to "Unlocked".
+  - A skips to the end. The hint bar says Continue.
+- Cards follow the user's Figma edits: no check icon, text at y 23, venue brush art at 20 % (exported to assets/img/quests/unlock-card-brush.png).
+- New assets: mtx/assets/img/quests/unlock-card-brush.png and mtx/assets/svg/card-lock.svg.
+
+Files
+- mtx/js/components/match-result.js (slvl page, scenario, auto advance)
+- mtx/css/match-result.css (.mres-sv rules)
+- index.html (scenario option; v=50-slvl)
+- Backups: .work/backup/mres-prog-2026-12-21/match-result.pre-slvl.js and .css
+
+Figma
+- New frame "Style Level Up - Cards Locked" 1469:140942 (a clone of Before, placed below it at -7606,38606).
+  - Venue art hidden, grey text, "lock overlay" rectangles (black 60 %), lock icon (from 388:145786, 44 px) in the centre of each card.
+- Before 1469:140581 was not changed.
+
+Rebuild: none. Reload the preview, set Dev > Match Result scenario to "Quest all clear".
+
+Status: not committed.
+
+## 2026-12-22: Match Result Quests page lists every quest of the Style Level (not committed)
+
+What changed:
+- The Quests page now lists every quest of the Style Level being worked on: Phranakhon tier 3, 15 quests from `MTX_QUEST_DATA.phranakorn`. Before, it listed only tracked quests plus untracked quests this fight completed.
+- Sort order, with tracked quests first inside each group:
+  1. Completed this fight
+  2. Progress changed
+  3. Unchanged
+  4. Completed before this fight: at the bottom, with the gold "Completed" overlay from the Quests screen (`.qs-row__done`).
+- Rows in groups 3 and 4 don't animate; they settle at once.
+- The slide-in animation is kept only for untracked quests completed this fight.
+- The Style Level Panel count now comes from the list. It shows 2/15 before the fight and 7/15 after it.
+- Sample values per quest are in the `QSAMPLE` table.
+
+Files: `mtx/js/components/match-result.js` (backup `.work/backup/mres-prog-2026-12-21/match-result.pre-allquests.js`), `index.html` (`?v=44-allq`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Total box as three cells, each with its own unit (not committed)
+
+What changed:
+- The Total box now has three cells split by thin lines. Each cell has a small label on top and its value with its own unit below:
+  - **Total:** +1,839 EXP, the largest value.
+  - **Aftermath:** 1,170 EXP.
+  - **Bonus:** +57%, in green.
+- S and R show SXP and RXP.
+- This replaces the earlier Total / Bonus split.
+- Figma is not updated yet.
+
+Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-tot__c`), `index.html` (`?v=42-tot`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Total box split into Total and Bonus (not committed)
+
+What changed:
+- The Total box is now in two parts, split by a thin divider:
+  - Left: "Total +1,839".
+  - Right: "Bonus +57%" in green, with a small line under it: "on Aftermath 1,170 EXP" (SXP / RXP).
+- This replaces the "Aftermath / Bonus" two-line version from earlier today.
+- Figma is not updated yet.
+
+Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-tot__k / __x / __div / __bon`), `index.html` (`?v=41-tot`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Fighter Progression Total box shows where the XP comes from (not committed)
+
+What changed:
+- The Total box no longer reads "Total +57% +1,839". That looked as if the bar went up by 57 %, when the % is the bonus on the match XP.
+- New layout:
+  - Left: "Total EXP" (SXP / RXP).
+  - Middle, two small lines:
+    - "Aftermath 1,170": the XP from the match.
+    - "Bonus +57% +669": the buff rows' % in green, then the XP that gives.
+  - Right: the total XP, big: "+1,839".
+- All values count up as the rows come in.
+- Figma is not updated yet.
+
+Files: `mtx/js/components/match-result.js` (tots markup, prSet), `mtx/css/match-result.css` (`.mres-tot__k / __why / __x`), `index.html` (`?v=40-tot`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Quests page: "Quests completed" goes up with each quest (not committed)
+
+What changed:
+- The Style Level Panel count ("Quests completed") now goes up by 1 at the moment each quest finished this match completes in the row sequence, and pops each time (6, 7, 8, 9, 10, 11 / 12). Before, it went up once at the end.
+- Skip, and coming back to the page with Esc, give the same final count. A row never counts twice.
+
+Files: `mtx/js/components/match-result.js` (qPanel, qFill, qEnd), `mtx/css/match-result.css` (panel count pop), `index.html` (`match-result.css?v=38-qcnt`, `match-result.js?v=39-qcnt`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Fighter Progression gain fill at 100 % opacity (not committed)
+
+What changed:
+- The white gain fill ("load value", the part a row adds before the colour fill catches up) on the E / S / R bars is now 100 % opacity. It was 30 %.
+- Figma: Rectangle 11862 in the E / S / R progress frames set to opacity 1. Nodes: 1466:139132, 139150, 139168, 139340, 139359, 139377, 139548, 139567, 139585.
+- Prototype: `.mres-sl__g` opacity 1.
+
+Files: `mtx/css/match-result.css`, `index.html` (`match-result.css?v=37-gain`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Match Result Quests page from Figma, with its transition sequence (not committed)
+
+What changed:
+- **The Quests page is rebuilt from Figma** "Match Result Quests" 1468:140039.
+  - It uses the same background and title as Fighter Progression.
+  - Left: the Style Level Panel at 154,196 (style name, level, quests completed, rank-up line). Its line art and running light are the same as on the Quests screen.
+  - Above the list: the header label "Tracked quests 4/4".
+  - Right: the quest list at 867,196, 900x688, showing 6 rows. It scrolls past 6, with a scrollbar at 1804.
+  - The rows use the Quests screen styles: `.qs-row` / `.qs-panel` rules copied from screens.css and scoped to `.mres-qp`.
+- **Which quests show:** every tracked quest (4 at most), done or not, plus untracked quests completed this match.
+  - Completed quests come first: tracked ones, then untracked ones. Tracked quests still running come after them.
+  - A completed quest has no COMPLETED overlay. Its full bar is gold (#f6df2f) and has no end tick.
+  - Only tracked quests show the flag.
+- **Transition sequence:**
+  1. The panel comes in from the left. The header and the rows come in from the right, 60 ms apart.
+  2. The rows run from top to bottom. An untracked completed row first waits as an empty slot, then slides in. Each bar fills from its value before the match (0.6 s) while the count ticks up.
+  3. A quest finished this match: the bar turns gold, the row flashes gold, the count pops and the pad rumbles.
+  4. The list scrolls on its own to keep the running row in view.
+  5. Last, the panel's "Quests completed" count goes up (6 to 11 / 12).
+- **Controls:**
+  - Space skips to the end, then continues. Up / Down scroll the list. Esc goes back to Fighter Progression.
+  - No CTA button on this page: Continue is in the hint bar.
+- The sample data is 7 quests in `QUESTS` in match-result.js. The old Q1-Q4 quest page and its data were removed.
+
+Files: `mtx/js/components/match-result.js` (QUESTS, QPANEL, questHtml, qStart / qRun / qFill / qEnd / qSkip / qScroll / qBar / qBake), `mtx/css/match-result.css` (.mres-qp block), `index.html` (`match-result.css?v=36-qst`, `match-result.js?v=35-qst`).
+Figma: 1468:140039 (layout and animation annotation).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Aftermath row (match XP), Total box (not committed)
+
+What changed:
+- **Aftermath row:** each stat's table now starts with the XP from the match itself.
+  - Source: Match. Name: Aftermath EXP / SXP / RXP. Effect: "-". Time left: "-".
+  - XP (sample fight): E +1,170, S +650, R +600.
+  - The row comes in first, before the buffs.
+- **Total box:** the label "Total bonus" is now "Total".
+  - The XP figure now includes the match XP: E +1,839, S +878, R +852.
+  - The % figure is the sum of the buff percentages only (E +57 %, S +35 %, R +42 %).
+- **Level up scenario:** the starting values were lowered to E 4,300, S 3,900 and R 4,500 to fit the larger totals. E and R still level up; S still ends below 5,200 (4,778).
+
+Files: `mtx/js/components/match-result.js` (AFTER, the Aftermath row, the Total label, SCEN), `mtx/css/match-result.css` (`.mres-pr__fx.is-none`), `index.html` (`?v=32-aft`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Up arrows: final view only, light runs up without moving (not committed)
+
+What changed:
+- The level up arrows now show only on the final view, when all three bars are the same width. They no longer appear at the moment of the level up.
+- No moving copies and no overlap. There are two fixed chevrons at the Figma spots: the lower one at level top + 20.4 and the upper one 24.4 px above it. The light runs upward on a 1.2 s loop: the lower chevron is bright, then the upper one, then both rest at 30 %, the Figma look.
+
+Files: `mtx/js/components/match-result.js` (2 arrows instead of 3), `mtx/css/match-result.css` (`.mres-sl__up`, `mres-up`), `index.html` (`?v=31-arrow`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Level up at once on a new bar, rising up-arrow loop (not committed)
+
+What changed:
+- **No hold at the cap:** when a row pushes a stat past 5,200, the level goes up right away. The bar starts again in the next range, 5,200 to 8,400, and keeps filling with the rows that follow. It no longer waits full until the end of the stat.
+  - After a level up, debuffs stop at the start of the new range. There is no level down.
+  - In the level up scenario, E levels up on its first row (4,900 + 410).
+- **Up arrows replace the LEVEL UP chip.** They come from Figma R progress 1466:139529: Union 1468:140031, plus the 30 % copy 1468:140036 above it.
+  - The asset is `mtx/assets/svg/lvup-arrow.svg`, a double chevron in #fff7e1, 27.2 x 24.2, placed 21 px after the level.
+  - Loop: three copies, 1.5 s, 0.5 s apart. Each rises from below, is full at the Figma spot, 30 % at the upper spot, then fades out, so the Figma frame is what shows mid-loop.
+  - It keeps looping while the page is open. The level number still pops when it goes up.
+
+Files: `mtx/js/components/match-result.js` (prSet levels up the moment the value passes the top, prLevelUp, the arrow markup), `mtx/css/match-result.css` (`.mres-sl__up`, `mres-up`), `mtx/assets/svg/lvup-arrow.svg` (new), `index.html` (`match-result.css?v=30-arrow`, `match-result.js?v=30-arrow`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Fighter Progression level up scenario (not committed)
+
+What changed:
+- **Level up beat:** when a stat's value passes the top of its range (5,200), its colour fill runs full and holds about 0.75 s. Then:
+  - the level number pops up by 1, and a cream LEVEL UP chip appears above it;
+  - the bar jumps back to the start of the next range, 5,200 to 8,400, and fills with what is left (E 4,900 + 669 = 5,569);
+  - the pad rumbles.
+  While the rows come in, the white gain fill stops at full. The next stat opens about 1.2 s later than usual.
+- **New Dev option:** Dev > Match Result > **Progression scenario** (`mtx.mresScen`):
+  - Normal: starts at E 3,200, S 3,000, R 3,100; no level up.
+  - Level up, E and R: starts at E 4,900, S 4,600, R 5,000. E and R level up; S stays below 5,200, so both cases show.
+  - It can also be passed in code: `MTX_MATCH_RESULT.play({ scenario: "levelup" })`.
+- Skip with A, and coming back to the page with Esc, show the level up already done. The page always rebuilds from the value before the fight, so a stat never levels up twice.
+
+Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-sl__up`, `mres-lvpop`, `.is-reset`), `index.html` (Dev select `#mresScen`, `match-result.css?v=29-lvup`, `match-result.js?v=29-lvup`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Match Result title shows its texture (not committed)
+
+What changed: the page title (FIGHTER PROGRESSION, and the other Match Result pages) now shows the scratch texture through the letters, like the Figma title, which has an image fill and a multiply #f6f1eb fill. Before, `.mres .mres__title` set `color: #fff7e1`, and that solid colour covered the `.tex-text` texture. It is now `color: transparent`.
+
+Files: `mtx/css/match-result.css`, `index.html` (`match-result.css?v=28-tex`).
+
+Rebuild: none.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Fighter Progression matched to Figma 1:1, buff order, Space / Esc (not committed)
+
+What changed:
+- **Look from Figma 1466:109377 / 139113 / 139321 / 139529**, values unchanged:
+  - Background: new `mtx/assets/img/mres-prog-bg.jpg`, exported from the Figma background layers (map, left fade, Texture / Scratch 10 %, pattern 50 %, vectors 50 %). The old grunge / tag overlay is off on this page.
+  - E / S / R letters: plain fill. The global Modi Thorson scratch mask is off on them.
+  - Badges: 130 px fill plus a 150 px frame with a 2 px inside stroke.
+  - Buff block: #0d0f14 at 70 % with a 1 px inside stroke, white 12 %, radius 4. Chips have radius 2.
+  - Total boxes: 1 px inside stroke, white 20 %, radius 4.
+  - Scrollbar: the global `.scrollbar` look, which matches the Figma Scrollbar instance.
+  - Value tag is 85 px wide; the rest are row, text and position values from Figma.
+- **Buff order:** in each stat, gains come in first and debuffs after, so the total goes up first and then down. The bar and the totals never go below the value before the fight.
+- **Numbers:** whole numbers only while they count. The level shows a dim leading 0 only for one-digit levels (01); a two-digit level is all one colour.
+- **No tabs, no Q / E.** Space / A = Skip, then Next / Continue. Esc / B = Back, but only to Fighter Progression or later; Rank stays behind. Continue after the last page closes the result, and it cannot be opened again.
+- The scrollbar thumb follows the list on every scroll step (scroll listener).
+
+Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css`, `mtx/js/data/hints.js` (matchResult: b Back, a Skip), `mtx/assets/img/mres-prog-bg.jpg` (new), `index.html` (`match-result.css?v=27-fig`, `match-result.js?v=27-fig`, hints.js `-mr`).
+
+Rebuild: none. The background image is re-exported from Figma (the background layers of 1466:109377) if the art changes.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Match Result, new Fighter Progression page; Ultimate Fight only; pages chosen in Dev (not committed)
+
+What changed:
+- The Level page of the Match Result is replaced by **Fighter Progression** (Figma page Prototype, group 1466:109502: E 1466:139113, S 1466:139321, R 1466:139529, final 1466:109377).
+  - E plays first, then S, then R. The stat that plays gets the wide bar (777.4 px). The other two are small (350.4 px), with even gaps. The slots slide 0.7 s between stats.
+  - That stat's buff rows (Manager / Sponsor / Event) come into the table one at a time, 0.52 s apart. Each row moves the white gain fill and the value tag on the bar, and its Total bonus box counts up (% and XP). Then the colour fill catches up.
+  - Final view: three equal bars (493 px) and all 18 rows grouped E, S, R. Up / Down scrolls the table; the scrollbar sits outside the table and hides when the rows fit.
+  - A skips the current stat; A on the final view goes to the next page.
+  - Sample data: Figma v2 scenario. E +57% +669, S +35% +228, R +42% +252. Bar range 2,000 to 5,200. The bonus XP is added to the player.
+- No Rank / Casual split any more. The pages that play are set in **Dev > Match Result after an Ultimate Fight match**: Rank page (off by default), Fighter Progression page (on), Quests page (on). Stored in localStorage `mtx.mresRank` / `mtx.mresProg` / `mtx.mresQuest`. With all three off, the Match Result is skipped.
+- The Match Result plays only after an Ultimate Fight match: career passes `uf: true` to `MTX_CLOBBY.startMatch`. A Main Quick Fight goes straight to the load screen.
+- The Fighter Progression page uses the Figma title: left at 112 / 96. Tabs and the Skip CTA are hidden there, as in Figma; the hint bar stays.
+
+Files: `mtx/js/components/match-result.js` (Level region replaced by the Fighter Progression region, Dev checkbox binding), `mtx/css/match-result.css` (old `.mres-lv*` rules removed, `.mres-sl` / `.mres-buffs` / `.mres-pr` / `.mres-tot` added), `mtx/js/screens/screen-lobby.js` (`uf` flag, Match Result only when `uf`), `mtx/js/screens/screen-career.js` (`uf: true`), `index.html` (Dev section, `match-result.css?v=25-prog`, `match-result.js?v=25-prog`), `mtx/js/dev-pages.js`, `mtx/js/components/nav-graph.js` (texts). Backup of the old files: `.work/backup/mres-prog-2026-12-21/`.
+
+Rebuild: none. Test: Dev > Pages > Match Result, or play an Ultimate Fight match.
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Lobby Start: hold one key only, Enter on keyboard, never Space (not committed)
+
+- **Start (host, both ready) is a hold on one key:** Y on Xbox, Triangle on PlayStation, Enter on keyboard.
+- **Space no longer starts.** Space and Enter both map to "a"; the lobby now remembers the last key pressed (`lastKey`), and only Enter starts.
+  - Space stays the Ready key: with both ready, Space unreadies you, as before.
+  - A short Enter tap does nothing.
+- Files: `mtx/js/screens/screen-lobby.js` (lastKey, waiting input), `index.html` (`-eo1`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-enteronly.js`.
+- Checked on 8765 with real key events:
+  - Space hold: no start, you unready
+  - Enter tap: stays in waiting
+  - Enter hold: goes to standby
+
+Status: not committed.
+
+## 2026-12-21: Lobby host menu: Make host and Kick only (not committed)
+
+- The host can no longer move other players. "Move to spectators" (corner player) and "Move to … corner" (slot player) are removed. Players move themselves.
+- Host menu on another player (corner or slot): View profile, Add friend, Make host (hold), Kick from lobby (hold), Report player.
+- Files: `mtx/js/screens/screen-lobby.js` (playerActions hostActs), `index.html` (`-ho1`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-hostonly.js`.
+- Checked on 8765 as host: menu on the slot player and on the corner player is the same 5 items, no move.
+
+Status: not committed.
+
+## 2026-12-21: Lobby fix: hover no longer opens the player menu (not committed)
+
+- Bug from the entry below: hovering a player opened their context menu.
+- Now hover only moves the focus. The menu opens on a click or on A / Space on that player.
+- Unchanged:
+  - a click on an empty spot moves you
+  - Space on your own card is Ready
+  - while a menu is open, hover moves between its items
+- Files: `mtx/js/screens/screen-lobby.js` (hoverPick), `index.html` (`-hm2`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-nohovermenu.js`.
+- Checked on 8765: hover slot and hover opponent give no menu; a click on the opponent gives 3 items; A on the opponent gives the menu.
+
+Status: not committed.
+
+## 2026-12-21: Lobby mouse: click moves, hover opens the player menu, Space is Ready (not committed)
+
+- **Click** an empty corner or open slot: you move there at once.
+  - A click on a player opens the menu.
+  - A click never readies you; Ready stays Space / A on your own card.
+- **Hover** a player (you or anyone else, in a corner or a slot): their context menu opens (View profile, Add friend, Report, host actions).
+  - Hovering an empty spot closes it; hovering a menu item focuses it; clicking an item runs it.
+- **Keys with a hover menu open:** Space, A and the arrows close it and act on the spot as before.
+  - Space on your card = Ready.
+  - Space on an empty spot = move.
+- Files: `mtx/js/screens/screen-lobby.js` (hoverPick, click handler, waiting input), `index.html` (`-hm1`).
+- Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-hovermenu.js`.
+- Checked on 8765 (mouse events):
+  - hover opponent: menu View profile, Add friend, Report player
+  - hover empty corner: no menu; click empty corner: moved
+  - hover own slot: View profile
+  - click menu item runs it; Space on own card = Ready
+
+Status: not committed.
+
+## 2026-12-21: Lobby: Start under the panel, move to empty spots at once, invite only from Friends (not committed)
+
+- **Start CTA:** y 805 to y 720, 20px under the Lobby players panel. That is the same gap as from the info card to the panel. The waiting room now reads as 3 blocks: info, players, Start (Start shows once both fighters are ready).
+- **Moving:** A or a click on an empty corner or an open slot moves you there at once, with no context menu. The hint reads "Move here".
+  - A on a spot with a player opens the context menu (View profile, Add friend, Report, and host actions).
+  - An open slot does nothing while you are already in the panel. A watcher can't move.
+- **Invite:** Invite friends is gone from the lobby menus. Invite from the Friends page (F): its player menu shows "Invite to lobby" while you are in a lobby.
+  - The item is disabled (40% and a "Lobby is full" toast) when the room has 3 / 3 lobby players.
+  - The lobby passes its count to `MTX_LOBBY.n` / `max` (3).
+- Files: `mtx/js/screens/screen-lobby.js` (playerActions, canMove, lobbyCount, waiting input, actionHint, render), `mtx/js/screens/screen-friends.js` (invite off), `mtx/css/screens.css` (end block), `index.html` (`-dm1`).
+- Backups: `.work/backup/lobby-namecard-2026-12-21/` `screen-lobby.pre-directmove.js`, `screen-friends.pre-invitefull.js`, `screens.pre-directmove.css`.
+- Checked on 8765:
+  - empty blue corner: A moves you, no menu; open slot: A moves you back to the panel
+  - opponent: menu View profile, Add friend, Report player
+  - Friends menu: Invite to lobby at 2 / 3, disabled at 3 / 3
+  - `.cl-start` top is 720
+
+Status: not committed.
+
+## 2026-12-21: Lobby players panel fits its content (not committed)
+
+- `.cl-spec` height is now auto: 345 to 260 at 620,440. The space under the last slot is 24px, the same as the top padding. The last slot has no bottom margin.
+- The Start CTA was not moved (y 805).
+- Files: `mtx/css/screens.css` (end block), `index.html` (`-lpf1`). Backup: `.work/backup/lobby-namecard-2026-12-21/screens.pre-lpfit.css`.
+- Checked on 8765: top gap 24, bottom gap 24.
+
+Status: not committed.
+
+## 2026-12-21: Lobby: everyone lands in the panel, panel head "Lobby players n / 3", watchers only for In match lobbies (not committed)
+
+- **Entering a room:** create or join, you land in a panel slot first, then pick the red or blue corner (empty corner, A, Switch to … corner).
+  - Host: the room opens with the host in a slot, 1 / 3.
+  - Guest: the host is already in the red corner.
+  - Simulated player joining your lobby: lands in a slot, about 2 s later takes the free corner and readies.
+- **Panel head:** "Lobby players n / 3". n counts the lobby players in corners and slots; it is at least 1. No spectator label or count in the room any more.
+- **Watchers:** shown only in the Custom Lobby list, as the eye stat on In match lobbies (Friday Night Fights 14, Sunday Sparring 31; Open and Full lobbies 0, or Off).
+  - Nobody can watch before a match starts: Full lobby = Close only, "Spectators can watch once the match starts".
+  - In match lobby: the list hint A reads "Join as spectator"; A opens "Match in progress, Watch it as a spectator?" Watch / Cancel. Watch enters with no slot; B leaves.
+- Files: `mtx/js/screens/screen-lobby.js` (LOBBIES sp, menu hint, enterRoom, join timer, tryJoin, panel head), `index.html` (`-lo3-lp1`).
+- Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-landobs.js`.
+- Checked on 8765:
+  - host: 1 / 3 in a slot, then 2 / 3 with 2ZAX MTX in the blue corner
+  - guest: 2 / 3 in a slot; Switch to blue corner moves you
+  - Friday Night Fights: hint "Join as spectator", Watch dialog, inside 3 / 3
+  - Knee Strike Kings (Full): Close only
+
+Status: not committed.
+
+## 2026-12-21: REVERT of the 1-slot Observer panel; slots for the 3 lobby players, watchers as a count (not committed)
+
+- Reverts the two entries below: "Spectators panel becomes Observer" and "Observer panel: same height as the corner name card".
+  - Panel back to the old place and size: 620,440, 680 x 345, head "Spectators".
+  - The Start CTA is back at y 805. Hold Enter on PC stays.
+- **Slots (3):** only for the 3 lobby players moving between a corner and the panel (Switch to spectators / Move to spectators). Rooms start with the slots empty.
+- **Watchers never take a slot.** They are the count on the right of the panel head, with an eye icon: "28 watching", or "Off".
+  - They join from a full 3 / 3 lobby: the Lobby is full dialog asks "Watch as a spectator?" Watch / Cancel. The count goes up by 1.
+  - They leave with B, back to the lobby list.
+  - A watcher can't Ready or Start.
+- Files: `mtx/js/screens/screen-lobby.js`, `mtx/css/screens.css` (end blocks: .cl-spec__watch, the 128-tall panel and Start y 847 removed; .cl-spec__count added), `index.html` (`-sl3`).
+- Backups: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-slots3.js`, `screens.pre-slots3.css`.
+- Checked on 8765:
+  - own room: panel at 620,440 345 tall, head "Spectators 0 watching", 3 slots
+  - Knee Strike Kings 3 / 3: Watch dialog; inside, "28 watching", both fighters in corners, the third player in a slot, no slot for the watcher
+
+Status: not committed.
+
+## 2026-12-21: Lobby Start: hold Enter on PC again, 16px under the Observer panel (not committed)
+
+- Start CTA on a PC keyboard shows and takes **Enter** (hold), not Y. Pads keep hold Y. This undoes the "Y on every device" change from earlier today on keyboard only.
+  - A quick Enter tap does not start; with both ready, Unready on keyboard is B.
+- `.cl-start` moved from y 805 to y 847, 16px under the Observer panel (which ends at y 831). Size unchanged, 680 x 60.
+- Files: `mtx/js/screens/screen-lobby.js` (kbDev, startGlyph, waiting input), `mtx/css/screens.css` (end block), `mtx/js/data/hints.js` (lobby.room.ready note), `index.html` (`-stg1`).
+- Backups: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-startenter.js`, `screens.pre-startgap.css`.
+- Checked on 8765 (keyboard): CTA reads "Enter Start" at 620,847; tap stays in waiting; hold Enter goes to standby.
+
+Status: not committed.
+
+## 2026-12-21: Lobby Observer panel: same height as the corner name card, moved down (not committed)
+
+- `.cl-spec` now sits at y 703, 128 tall, the same top and height as the corner name card (`.cl-card2`). Width and x unchanged (620, 680).
+- Tighter inside: padding 12 / 20, head and Spectators line 8px apart, the seat row is 44 tall.
+- Player menu pointer follows: `SPEC_Y` 767.
+- Files: `mtx/css/screens.css` (block at the end), `mtx/js/screens/screen-lobby.js`, `index.html` (`-obh2`). Backup: `.work/backup/lobby-namecard-2026-12-21/screens.pre-obsh.css`.
+- Checked on 8765: panel 620,703 680 x 128, name card 60,703 519 x 128, the row ends at y 815.
+
+Status: not committed.
+
+## 2026-12-21: Lobby waiting: Spectators panel becomes Observer (1 of 3 players), full lobby asks to watch as a spectator (not committed)
+
+What changed:
+- The room panel is now **Observer**: one live seat, head "Observer n / 1". A room holds 3 players, 2 fighters plus 1 observer.
+- Under the head, a muted line shows the **Spectators** count (no cap), or Off.
+- Seat actions now say "Switch to observer" / "Move to observer"; only offered while the Observer seat is free.
+- **Full lobby (3 / 3):** with spectators On, the Lobby is full dialog asks "Watch as a spectator?" with Watch / Cancel. Watch enters the room with no seat: both corners and the Observer are taken, the Spectators count goes up by 1, no Ready, no Start, B leaves.
+  - With spectators Off the dialog stays Close only.
+
+Files: `mtx/js/screens/screen-lobby.js` (SPEC_MAX 1, FIGHTER2, enterWatch, tryJoin, panel, seat actions, enterRoom watch count), `mtx/css/screens.css` (.cl-spec__watch), `mtx/js/data/hints.js` (lobby.room.spec label), `index.html` (`-obs1`).
+
+Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-observer.js`.
+
+Checked on 8765: own room shows Observer 0 / 1, Spectators 0, slot menu Switch to observer; Knee Strike Kings (3 / 3, 27) opens the Watch dialog, Watch gives Observer 1 / 1, Spectators 28, both fighters shown, no Start.
+
+Status: not committed.
+
+## 2026-12-21: Custom Lobby spectators: On / Off setting, no cap, count on the lobby card (not committed)
+
+What changed:
+- **Setting:** Spectators On / Off can be set in Create and Edit lobby by default. Dev › Lobby › "Lobby spectators editable" now defaults on; unticked (`mtx.clSpect = 0`) still locks it to Off.
+- **No cap when On:** the 4-spectator limit is gone.
+  - The room panel head shows the count only, e.g. "Spectators 12", or "Off".
+  - The list is every spectator plus one Open slot at the end. 4 rows are shown and the list scrolls with the focus (W / S, LS).
+  - The player menu follows the visible row.
+  - "Switch to spectators" is always offered when spectators are On.
+- **When Off:** the panel shows one muted line, "Spectators are off in this lobby".
+- **Custom Lobby page, left lobby card:** the eye stat shows how many are watching, e.g. 12, or Off. It was "n / 4".
+  - Lobby data: `sp` is now a count, or null for Off. Elbow Club and Phuket Beach Bouts are Off; Iron Shin Gym has 12 and Knee Strike Kings 27.
+  - Joining a lobby brings its spectator count into the room.
+- **Full lobby message:** now names player places only.
+
+Files:
+- `mtx/js/screens/screen-lobby.js` (LOBBIES, lobbyCard, specLen / specOff, spectators panel, playerActions, kick, W / S, enterRoom, spectOn)
+- `mtx/js/app.js` (clSpect default)
+- `mtx/css/screens.css` (.cl-spec__off)
+- `index.html` (app.js and screens.css `-spu1`; screen-lobby.js was bumped again by another session's `-ad1`)
+
+Backups: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-specunl.js`, `app.pre-specunl.js`.
+
+Checked on 8765:
+- lobby card shows 0, Off and 12
+- Iron Shin Gym room head shows "Spectators 12"
+- focus scrolls to rows 10, 11 and 12 plus Open slot
+- the Open slot menu offers Switch to spectators and Invite friends
+
+Note: another session edited screen-lobby.js at the same time (`-mk1-fr2-ad1`); both sets of changes are in the file.
+
+Status: not committed.
+
+## 2026-12-21: New Tattoo and Emote icons in the Customize category rail
+- Profile > Customize: the Tattoos and Emote icons in the category rail (the row of 72 px squares) are the new ones from Figma. Emote is now a theatre mask.
+- Figma (page Prototype 387:41901): Tattoo = frame 1460:189139 (shape 1460:189141), Emote = frame 1460:189143 (shape 1460:189145). Only the cream shape is used (exported as SVG); the black square behind it is left out, since the rail paints the icon as a mask (grey, dark on the active yellow tile).
+- Size: each glyph fits a 40 px box centred in the 48 px icon, the same as the other rail icons.
+- Files: mtx/assets/img/customize/sub-tattoos.svg, sub-emote.svg (old copies in .work/backup/2026-12-21-icons/), mtx/js/screens/screen-customize-redesign.js (icon cache key ?v=3), index.html (screen-customize-redesign.js ?v=22-emote7-ic1).
+- Rebuild: export the shape node as SVG, set width/height 48 and a square viewBox 1.2x the long side, centred on the shape.
+- Checked on 8765: Profile > Customize shows both new icons in the rail, Tattoos active state OK.
+- Status: not committed.
+
+## 2026-12-21: Profile opens from the Custom Lobby (Options > Profile)
+- Bug: in the waiting room, Options (Tab / Menu) > Profile opened the Profile under the lobby overlay, so it could not be seen or used.
+- Fix: when the Custom Lobby is open, Options > Profile hides the lobby (the room is kept), opens Profile (Tactical Loadout page 0) on top, and brings the same room back when Profile closes.
+- This is now the keyboard / pad way to your own Profile in the waiting room, since A on your own card is Ready. A mouse click on your card still opens your menu with View profile.
+- Checked on 8765: Tab > Enter (Profile) opens Profile, lobby hidden; Esc returns to the same room (same lobby number).
+- Files: mtx/js/screens/screen-options.js, index.html (screen-options.js ?v= ...-clp1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby waiting room, A follows the focus again, no X
+- A (Space) depends on what is focused: on your own card A = Ready up (only there; the card shows it, the hint bar does not); on the other fighter, the spectator box or a slot A = Actions (player menu), shown as "Space Actions" in the hint bar. X does nothing in the waiting room any more.
+- Mouse: a click on a seat or slot opens its menu (if it has actions); a click never readies you.
+- Because A on your own card is Ready, your own menu (View profile, Edit style preset) is now reachable by mouse click only.
+- Replaces "X Actions" from the entry "waiting room keys: A Ready only, X Actions, Y Start only" (Y Start only and no Y Preset still stand).
+- Files: mtx/js/screens/screen-lobby.js, mtx/js/data/hints.js, index.html (?v= ...-ad1).
+- Checked on 8765: own card A readies, opponent A opens the menu, X does nothing; hint bar: on you "Esc Leave | Q Show PIN | E Edit", on the opponent adds "Space Actions".
+- Status: not committed.
+
+## 2026-12-21: SUMMARY, Custom Lobby prototype changes today (read this first)
+One list of everything changed on the Custom Lobby today. Details are in the entries below, newest first. Nothing is committed.
+- **CTA and modals**
+  - Every lobby button uses the global CTA. The lobby's own Cancel look is gone, so Cancel looks like the Dialog Cancel.
+  - Modal footers use the shared .modal-cta from dialog.css: 64 px CTAs, the Dialog focus ring, no pop.
+  - Modal key rows no longer repeat A / B when the CTA already shows the key.
+- **Create / Edit lobby modal**
+  - Focus walks down the rows to a Cancel / Create (Save) row; left and right pick a CTA, A presses it, Create / Save is held.
+  - B closes the modal at once. Space Create is gone from the key row.
+  - A on a text row opens the keyboard; A on an option row steps to the next value.
+- **Spectators**
+  - Locked to Off: no arrows, rooms start with no spectators.
+  - Dev panel > Lobby video > "Lobby spectators editable" (mtx.clSpect, default off) turns the old behaviour back on.
+- **Focus** uses the global .focus-ring everywhere in the lobby: list rows, digits, spectator rows, preset rows.
+- **Mouse**
+  - Hover moves the focus: list rows (no scroll), modal rows and CTAs, keyboard keys, preset rows, corners, spectator slots, menu items.
+  - Hand cursor on everything clickable.
+  - A click never readies you. A click on a seat or slot opens its menu.
+- **Holds:** a held object (Create / Save, Start, Ready ring, held menu item) shrinks slowly with the hold and springs back on let go.
+- **Lobby list:** ping only; the Good / Fair / Poor word is removed.
+- **Waiting room keys**
+  - A (Space) follows the focus: on your own card Ready up / Unready, on another seat or slot Actions (player menu). No X.
+  - Y is only the host Start, shown only when you are host and both fighters are ready. On PC it is Y, Enter no longer starts (this replaces the earlier "hold Enter (PC)" entry).
+  - Y Preset is removed.
+- **Bug fix:** a short tap on Start no longer starts the match.
+- **View profile:** Options > Profile and View profile on your own card (mouse) open the real Profile over the lobby, and closing it returns to the same room. For other players it is still a toast, because that screen does not exist yet.
+- **Standby (Match starts in):** the Red and Blue corner cards are on the same Y.
+- **Figma:** frames in section 727:82866 were updated in place earlier today from the prototype as it was then. They do not show the changes above yet.
+- **Files:** mtx/js/screens/screen-lobby.js, mtx/css/screens.css, mtx/css/dialog.css, mtx/js/app.js, mtx/js/data/hints.js, index.html (?v= bumps).
+
+## 2026-12-21: Standby (Match starts in), Red and Blue corner cards on the same Y
+- The opponent card in Standby had no flag and no player tag, so its box was shorter and its name sat lower than the other corner. It now gets the same fields as in the waiting room (name, title, flag, tag), so both cards line up: box y 749, height 88, name y 754 on both sides.
+- Files: mtx/js/screens/screen-lobby.js, index.html (?v= ...-sbc1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby, View profile opens your Profile
+- The Custom Lobby is an overlay over the stage (MTX_CLOBBY). Its "View profile" was only a toast. On your own card it now opens the real Profile (Tactical Loadout page 0); the lobby hides while it is open and comes back to the same room when the Profile closes (B).
+- Other players: still a toast, because the prototype has no other-player profile screen yet (Friends "View profile" is a toast too).
+- Checked on 8765: X on your card > View profile opens Profile; Esc returns to the same waiting room (same lobby number).
+- Files: mtx/js/screens/screen-lobby.js, index.html (?v= ...-pf1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby waiting room keys: A Ready only, X Actions, Y Start only
+- A (Space) is only Ready up / Unready in the waiting room, from any focus; spectators have no Ready. A no longer opens the player menu and the hint bar no longer shows A Actions.
+- X opens the player menu (Actions) for the focused seat. Inside the open menu A still confirms the picked item.
+- Y is only the host Start CTA, shown only when you are host and both fighters are ready. Y Preset is removed from this screen (key, hint and the "No style preset" toast). The Start CTA shows Y on every device (no Enter).
+- Mouse: clicking can never ready you. A click on a seat, the spectator box or a slot opens its menu (X); a click on the Ready ring does nothing.
+- Bug fix: a short tap on Start (key or mouse) no longer starts the match; on keyboard Enter was also a Start hold, now removed. Checked: tap Y and a 150 ms click stay in the room, holding Y starts.
+- Hint data (data/hints.js lobby.room*) updated to match.
+- Files: mtx/js/screens/screen-lobby.js, mtx/js/data/hints.js, index.html (?v= screen-lobby ...-clk1, hints ...-clk1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby list, ping only
+- Lobby list rows show only the ping (bars + "32 MS"); the Good / Fair / Poor word is removed. The detail card already showed ping only.
+- Files: mtx/js/screens/screen-lobby.js, index.html (?v= ...-pg1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby held objects shrink with the hold
+- Whatever is held in the Custom Lobby (Create / Save, Start, the Ready ring, a held player-menu item) now scales down slowly with the hold (hold.js --hold-k, --hold-press .06, down to 0.94) and springs back on let go, like the Simulate Day cards. The instant scale(.98) on hold is off there.
+- Checked on 8765: Create scale goes 0.98 > 0.94 during a hold.
+- Files: mtx/css/screens.css (end), index.html (screens.css ?v= ...-hv2).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby mouse hover
+- Mouse hover moves the focus to the item under the cursor, as the pad would (MTX_POINTER.hoverPick, never scrolls the list): lobby list rows, Create / Edit modal rows and CTAs, on-screen keyboard keys, Style preset rows, waiting-room corners and spectator box, spectator slots, player menu items. While a player menu is open, hover only moves inside the menu. Nothing changes while a hold runs.
+- Hand cursor on every clickable lobby part. Modal CTAs that show their key (Find lobby, message modals) show the modal focus ring on hover.
+- Checked on 8765 with mouse move events: list row (no scroll), modal row, Cancel CTA, keyboard key, corners, spectator box, menu item, preset row. The CTA hover ring was not checked by eye.
+- Files: mtx/js/screens/screen-lobby.js, mtx/css/screens.css (end), index.html (?v= ...-hv1).
+- Status: not committed.
+
+## 2026-12-21: Create / Edit lobby modal, mouse hover on Cancel / Create
+- Moving the mouse onto Cancel or Create (Save) moves the focus ring there, like the Dialog (MTX_POINTER.hoverPick). Click Cancel closes; press and hold Create creates the lobby (the global CTA click handler in app.js sends B / A). Hover does nothing while the keyboard is open or a hold runs.
+- Removed an unused lobby click handler for these CTAs (app.js stops the click before it).
+- Checked on 8765 with real mouse moves and a long press.
+- Files: mtx/js/screens/screen-lobby.js, index.html (?v= ...-cta5).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby modal CTA row shares the Dialog rules (.modal-cta)
+- New shared class .modal-cta in dialog.css: the Dialog footer rules (2-column grid, 64 px CTAs, focus ring #c9e8dc, no pop / scale on press) now cover .dlg__foot and .modal-cta. Every Custom Lobby modal footer (Create / Edit, Find, message, Style preset) is .cl-md__foot modal-cta; the lobby copies of those rules in screens.css are removed.
+- Checked: all CTAs in the Custom Lobby were already the global .btn-cta; the focused lobby CTA and the focused Dialog CTA have the same computed height, ring and grid.
+- Other screens with their own CTA-like buttons (Tournament .tr-btn, Manager .simulate-btn, Node detail .nd__cta, Login) are not changed yet; the user wants one screen at a time.
+- Files: mtx/css/dialog.css, mtx/css/screens.css, mtx/js/screens/screen-lobby.js, index.html (?v= dialog ...-mcta1, screens ...-cta3, screen-lobby ...-cta3).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby uses the global CTA
+- The lobby had its own secondary CTA look (.cl .btn-cta--secondary: no outline, no texture, own hold fill, Figma 225:145907). Removed, so Cancel and every other secondary button in the lobby is the global .btn-cta--secondary (components.css), the same as the Dialog and other screens. Checked: lobby Cancel / Create and Dialog Cancel / Confirm now have the same computed styles.
+- Primary CTAs (Create, Save, Start, Continue) already used the global CTA.
+- Files: mtx/css/screens.css (block removed, note left), index.html (screens.css ?v=...-cta2).
+- Status: not committed.
+
+## 2026-12-21: Create / Edit lobby modal CTAs like the Dialog, Spectators locked Off
+- Create lobby and Edit lobby: the CTA row (Cancel / Create or Save) is the last focus stop. Down past the last row moves focus to the CTAs, left / right picks Cancel or Create, A presses it (Create / Save is still held). B closes the modal at once from anywhere. The focused CTA gets the Dialog ring (#c9e8dc, as dialog.css), no key glyphs on the CTAs. A on a row: text rows open the keyboard, option rows step to the next value.
+- Key row under the panel: Space Create / Save removed; Esc Cancel (B) stays, plus Keyboard / Show PIN on text rows.
+- Spectators: locked to Off (no arrows, value dimmed) and rooms start with no spectators. Dev panel > Lobby video > "Lobby spectators editable" (store mtx.clSpect, default off) turns the old behaviour back on.
+- Files: mtx/js/screens/screen-lobby.js, mtx/css/screens.css (end), mtx/js/app.js (clSpect switch), index.html (checkbox + ?v= ...-cta1, app.js ...-cls1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby focus uses the global focus ring
+- Lobby list rows, spectator slots, Style preset rows and the active PIN / lobby number digit now wear the global .focus-ring (4 px gradient, 4 px gap outside, flow animation), like every other screen. Removed: yellow left bar + yellow outer line on the selected lobby row, the thin 2 px ring on spectator slots, the inset outline + style colour bar on the focused preset row, the yellow inset on the active digit. Name cards and player menu rows already used the global ring.
+- Lobby list scroller: padding 8 px (was 3) so the ring is not cut; rows stay in the same place.
+- Not changed: the Player detail ring (art image from Figma, .cl-pd-ring).
+- Files: mtx/js/screens/screen-lobby.js, mtx/css/screens.css (block at the end), index.html (?v=...-mk1-fr2, screens.css ...-nc7-clr1).
+- Status: not committed.
+
+## 2026-12-21: Custom Lobby modals, no repeated A / B keys under the panel
+- Find lobby and PIN entry: the key row under the panel no longer lists B Cancel / A Confirm, because those CTAs already show their key glyph. Only Digit stays. Modals whose CTAs have no glyph (Create, Edit, Style preset) keep their keys in the row.
+- Files: mtx/js/screens/screen-lobby.js (modalHtml: skips buttons with btn-cta--key), index.html (?v=...-mk1).
+- Figma: none. Same day, Figma only: Custom Lobby frames in section 727:82866 updated in place from the prototype (see .claude/handoff.md).
+- Status: not committed.
+
+## 2026-12-21: Match Countdown removed from the prototype flow (not committed)
+
+What changed:
+- The "Time remaining" 5 s countdown (Figma `398:268656` Match · Countdown) is no longer shown:
+  - Custom Lobby: hold Start goes straight to Standby.
+  - Quick match (Match Find): Match Found video, load screen, then Standby, with no countdown in between.
+- `startCountdown()` now goes on at once. The "timer" view draws nothing for a quick match and only the waiting room for a lobby. `timerHtml` stays in the file but is not reached.
+- The Figma frame was not touched.
+
+Files: `mtx/js/screens/screen-lobby.js`, `index.html` (`...-fr1-nc2`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-nocount.js`.
+
+Checked on 8765: lobby Start goes from waiting to standby with no .cl-timer; quick match goes timer (empty) to standby with no .cl-timer drawn.
+
+Status: not committed.
+
+## 2026-12-21: Lobby name card focus ring back (not committed)
+
+What changed: the focus ring on the lobby corner name card (`.cl-card2__box focus-ring is-focused`) is back, on both the fighter card and the empty Waiting card. It had been taken off at 16:35 by an edit that has no work report entry (index tag `-nf1`).
+
+Files: `mtx/js/screens/screen-lobby.js` (2 card boxes), `index.html` (`...-nf1-fr1`). Backup of the file before this: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-ringback.js`.
+
+Checked on 8765: the focused corner's card has the gradient ring at opacity 1.
+
+Status: not committed.
+
+## 2026-12-21: Lobby Start match = hold Y (controller) / hold Enter (PC) (not committed)
+
+What changed:
+- Host with both fighters ready: the Start CTA is now held with **Y** on a controller and **Enter** on keyboard (was hold A / Start).
+  - The CTA glyph shows Y on a pad and Enter on keyboard (`data-kb="Enter"` so it follows a device switch).
+  - Keyboard Y also works. Controller A does nothing in this state (B is Unready, as before).
+- Hint note for `lobby.room.ready` in `data/hints.js` updated.
+
+Files: `mtx/js/screens/screen-lobby.js` (kbDev, startGlyph, cta() glyph arg, waiting input), `mtx/js/data/hints.js`, `index.html` (`-sty1` on both). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-starty.js`.
+
+Checked on 8765 (keyboard): CTA reads Enter Start; hold Y and hold Enter both go to the countdown; a tap of Enter does not start.
+
+Status: not committed.
+
+## 2026-12-21: Lobby Spectators panel: no yellow focus outline (not committed)
+
+What changed: the yellow 2 px inset outline on the focused Spectators panel (`.cl-spec.is-focused`) is removed; the panel keeps its normal grey edge. The focused row keeps its focus ring.
+
+Files: `mtx/css/screens.css` (line ~7757), `index.html` (`screens.css ...-nc6`).
+
+Status: not committed.
+
+## 2026-12-21: Lobby name card bg art from Figma, empty corner uses the card, no yellow side bar (not committed)
+
+What changed:
+- Name card background: the Figma bg layer `1454:181368` (#0b1018 + scratch image at 15 %, layer 70 %, 2 px edge) exported at 2x and used as is: new asset `mtx/assets/img/lobby-namecard-bg.webp` (1010 x 172, 11 KB). Replaces the `--tex-scratch` stand-in.
+- Empty fighter corner (no player yet): same card as Figma `1454:181218`: corner bar + name card with "Waiting" in grey and "Invite a friend or share lobby N".
+- The yellow side focus bar (`.cl-corner__focus`) is hidden in every corner; focus shows as the card focus ring.
+
+Files: `mtx/js/screens/screen-lobby.js` (corner() empty branch), `mtx/css/screens.css` (Lobby corner name card v2 block), `mtx/assets/img/lobby-namecard-bg.webp`, `index.html` (`-nc4`).
+
+Checked on 8765: the card ::before loads lobby-namecard-bg.webp; the empty corner shows the Waiting card; no focus bar is visible.
+
+Status: not committed.
+
+## 2026-12-21: Lobby corner name card from Figma Waiting room Both ready (not committed)
+
+What changed:
+- Each fighter corner in the Custom Lobby waiting room now shows the Figma card (frame `1454:181142`, groups `1454:181570` red and `1454:181726` blue) in place of the old side / name / title lines:
+  - side bar 519 x 30, red #e5313d or blue #4f6bff fading to the centre, 2 px gradient edge, label in the display font
+  - Name card 505 x 86: #0b1018 70 % + scratch texture, name 44 px, flag + aka in yellow, account id
+  - Blue is the mirror, pinned right: bar solid on the right, name, aka and flag right-aligned, account id on the left
+  - Focus: the global focus ring on the name card; the old yellow focus bar is hidden
+- Data: ME is now SX.MTX / Lumpinee Rookie / SXMTX#1111 / th, as in the Figma frame (was SX.BOYD / The Mighty). OPP gets tag SXMTX#1111 and flag th, the same as Figma.
+- The empty corner (Waiting / Invite a friend) is unchanged.
+
+Files: `mtx/js/screens/screen-lobby.js` (ME, OPP, corner(), opp object), `mtx/css/screens.css` (block "Lobby corner name card v2" at the end), `index.html` (`screen-lobby.js ...-nc3`, `screens.css ...-nc2`). Backup: `.work/backup/lobby-namecard-2026-12-21/`.
+
+Checked on 8765: red card at 60,703 and blue at 1341,703 (Figma 60+0 / 1340+1, 170+533); name card 67,745 and 1349,745; both show flag and account id.
+
+Status: not committed.
+
+## 2026-12-21: Options menu gets a Friends item (not committed)
+- What: Options (Start / Tab) lists Friends after Profile. A opens the Friends panel, same as Select / View. Hidden before login, like Profile and Main menu.
+- Files: mtx/js/screens/screen-options.js (ITEMS + select), index.html (screen-options.js v=hb1-pf1-hs2-rs1-fr1).
+- Rebuild: none, reload the page.
+- Status: not committed.
+
+## 2026-12-21: Profile - Customize gets an Emote category with the emote wheel (not committed)
+
+What changed:
+- Profile - Customize has a 9th sub category, Emote (Figma Customize - Emote 1450:180140). The left grid shows the 12 owned emotes: the icon and name for Hello, Muscle Flex, Come at Me and Bow, the name only for the rest. A D-pad chip on a card shows which wheel slot it sits in.
+- The right panel shows the 4-slot emote wheel (Up, Right, Down, Left) with the detail of the focused emote under it. The highlighted slot is yellow: wedge, arcs, pointer, icon and name.
+- Flow (user 2026-12-21, two steps): pick the emote on the left first (A / Space / click). The picked card stays lit and the rest dim. The wheel then lights a slot: the one the emote is in, else the first empty one, else Up.
+  - D-pad / arrows / right stick / RS (keyboard R) move the light. A places the emote there; a click on a quadrant places it in one step. B cancels.
+  - An emote sits in only one slot, so placing it again moves it. In the grid, X takes the focused emote off the wheel.
+  - Y Preview is a hint only (user 2026-12-21): pressing it does nothing in the prototype. The game dev builds the preview (emote on the Customize fighter). Hint browsing = Close, Select, Remove, Preview.
+  - The wheel centre shows the key that opens the wheel in a fight: N on keyboard, R3 on a pad. It follows the live device (CSS on body[data-device]).
+  - Hint set `loadout.customize.emote`: browsing = Close, Select, Remove; placing = Cancel, Place, Pick slot.
+- The wheel is a shared component, `mtx/js/components/emote-wheel.js` + `mtx/css/emote-wheel.css`. The standalone pack (below) runs the same code.
+- The in-game overlay is not in the prototype. It is in a separate pack for the game team: `Figma FlowUX Prototype/mtx-emote-pack/` and `mtx-emote-pack.zip`. The pack has a reference build (Customize, In-game Console, In-game PC), HANDOFF.md, data JSON, 256 px icons and the Figma reference frames.
+  - Console: hold R3, move the right stick, release to play.
+  - PC: hold N, press 1 2 3 4 to light a slot, release N to play.
+  - Release plays on both. The pack shows an emote sample (icon and name pop up for 2 s) in place of the fighter animation.
+
+Files:
+- New: `mtx/js/components/emote-wheel.js`, `mtx/css/emote-wheel.css`, `mtx/assets/img/emote/` (4 icons: svg + 256 png), `mtx/assets/img/customize/sub-emote.svg`.
+- Changed: `mtx/js/screens/screen-customize-redesign.js` (KIT emote entry, grid cards, wheel panel, keys, click, right stick hook), `mtx/css/customize.css` (Emote block at the end), `mtx/js/app.js` (right stick vector hook `MTX_UI.rStickVec`), `index.html` (emote-wheel css and js, customize.css v16, customize script v22-emote7).
+- Backup before the change: `.work/backup/emote-2026-12-21/`.
+
+Figma nodes: section 1450:180139. Customize - Emote 1450:180140 (wheel 1450:180773), In-game Console 1450:180512, In-game PC 1452:180897 (N + 1 2 3 4 keycaps around the hub).
+
+Rebuild: none (plain files).
+
+Status: not committed.
+
+---
+
+## 2026-12-21: Transition Study D Slab glitch, V1 Base picked as today's main work (not committed)
+
+What changed:
+- New transition study `transitions/tr-study-slab-glitch/` (built 2026-12-10 from a reference clip). Beats, 2.57 s: A fades to dark, cream slab opens, gold slab with MTX mark, horizontal slices leave right (top and bottom edges first, middle last, smooth ease-in), B comes up.
+- Colours and texture follow the user's Figma steps: cream #fff7e1, gold #f2df57, scratch texture `footage/bg-texture.jpg` (dark: lighten 20 %, slabs: difference 20 %), gold title outline 5 px inside, cream 50 %, overlay.
+- Six variants compared (`?v=1..6`, files `v2-columns.html` to `v6-wave.html`, videos in `variants/`). The user picked **V1 Base** (`index.html`) to continue; V2 to V6 stay as reference only.
+- Library top bar (`transitions/index.html`) has the Study D link.
+
+Files: `transitions/tr-study-slab-glitch/index.html`, `v2..v6-*.html` (generated from index.html, regenerate if the base changes), `footage/bg-texture.jpg`, `tr-study-slab-glitch.mp4/.gif`, `variants/v1-6.mp4`, `variants/compare-1-6.mp4/.gif`, `transitions/index.html`.
+
+Figma (page Feedback Agent, not Prototype): section 331:29412 row y 6300, frames K0 1260:133592, K1 1262:133612, K2 1260:133594, K3 1260:133595, K4 1260:133599 (user art and colours), K5 1260:133606, K6 1260:133608, K7 1260:133610. Section height changed 6300 to 7800.
+
+Rebuild: none (static page on 8765). Render: seq-kit record script at 60 fps.
+
+Status: not committed.
+
+## 2026-12-18: Attribute Detail Tip back in its fixed place for the mouse, background 80 % (not committed)
+
+What changed:
+- Revert of the mouse-follow entry: mouse hover shows the tip in the same fixed place as Y again (left of the row, right edge 11 px before it, top 2 px above). `screen-attributes.js` restored from `.work/backup/attr-tip-small-proto-2026-12-18/screen-attributes.js`.
+- Tip background (#0e1016 + stroke) opacity 90 % -> 80 %.
+
+Files: `mtx/js/screens/screen-attributes.js`, `mtx/css/screens.css` (.attr-tip::after), `index.html` (`?v=433-tip6`, `-tip6`).
+
+Checked on 8765: hover with the pointer moving keeps the tip at 769,525 (row top 527); background opacity 0.8.
+
+Status: not committed.
+
+## 2026-12-18: Attribute Detail Tip follows the mouse (REVERTED the same day)
+
+What changed:
+- Mouse hover: the tip now follows the cursor, 20 px right and 20 px below it, kept inside the screen (8 px margin).
+- Controller / keyboard Y: unchanged, the tip sits in its fixed place left of the focused row.
+
+Files: `mtx/js/screens/screen-attributes.js` (followMouse + pointermove in bindHover), `index.html` (`?v=433-tip5`). Backup: `.work/backup/attr-tip-small-proto-2026-12-18/screen-attributes.js`.
+
+Checked on 8765: hover moves with the pointer (clamped at the right edge), leave hides it, Y opens at 775,456 left of the row.
+
+Status: not committed.
+
+## 2026-12-18: Attribute Detail Tip v3, smaller, from the user's Figma edit (not committed)
+
+What changed (Figma "Attribute Detail Tip" 1395:127616 as the user left it, 325 x 109 at 769,456):
+- Box 325 wide, height fits the content (name + 1 line = 69, 3 lines = 109), right edge 11 px before the row as before.
+- Background at 90 %: #0e1016, 2 px inside stroke #3d3d3d at 20 %, scratch texture at 10 % (screen), 339 x 423; drop shadow 0 0 11.3 #000.
+- Name Industry Bold 18/24 ls 0.3, gold gradient #f2df57 > #f3ad3b (82 %) > #f2df57 (98 %), at pad 16 left, 10 top.
+- Text Demi 14/20 #acacbb, 2 px under the name; right padding 16 (Figma text box runs to the box edge).
+
+Files: `mtx/css/screens.css` (block "Attribute Detail Tip v3" at the end), `index.html` (`-tip4`). Backup: `.work/backup/attr-tip-small-proto-2026-12-18/`.
+
+Checked on 8765: Knee Power tip 769,456 325 x 69, name 785,466, text 785,492 (same as Figma).
+
+Status: not committed.
+
+## 2026-12-18: Figma, Attribute Detail Tip smaller (Figma only)
+
+What changed in Figma "Attributes - Detail Tip Y 2026-12-17" 1395:127298, group "Attribute Detail Tip" 1395:127616 (edited in place, same node IDs):
+- Box 679 x 136 at 415,456 -> 447 x 96 at 647,456 (right edge kept at 1094, 11 px before the rows). Tip bg 1395:127612, stroke 1411:149477 and mask 1411:149475 resized; texture "after" 1398:143623 unchanged.
+- Title 1395:127617: Bold 32/21.4 ls 0.4 fixed 636 -> Bold 24/24 ls 0.3, hug width; at 663,468 (pad 16 left, 12 top).
+- Text 1395:127618: Demi 17/25 -> Demi 15/20, at 663,498; colour #acacbb (the user's) and copy unchanged.
+- Prototype: applied after the user's own tweaks (see the next entry).
+
+Backup: `.work/backup/attr-tip-figma-small-2026-12-18/before-describe.json` (image export from Figma timed out, so no PNG).
+
+## 2026-12-18: Revert, Mode Card art transition back to the original (bounce + scale)
+
+What changed: the user asked for the old transition. `mtx/css/mode-card-art.css` restored from `.work/backup/mode-card-noscale-2026-12-18/` (version from before today): art hits in with scale 1.06, recoil and 1.02 push-in; blood 1.38 -> 1 -> 1.03 -> 1.02. `index.html` `mode-card-art.css?v=17` (cache bump only).
+
+Status: reverted, no net change in mode-card-art.css since the last push.
+
+## 2026-12-18: Mode Card art transition without bounce (REVERTED the same day)
+
+What changed:
+- mcArtHitA / mcArtHitB: the 9 px recoil is removed. The art slides in 70 px from the right (blur + flash) and stops at 0, no bounce.
+- mcBloodHit (Tournament blood): the 1.03 overshoot is removed, it now goes 1.38 -> 1 and stays.
+- Training bag swing unchanged.
+
+Files: `mtx/css/mode-card-art.css`, `index.html` (`mode-card-art.css?v=16`). Backup of the version before today: `.work/backup/mode-card-noscale-2026-12-18/`.
+
+Checked on 8765: keyframes loaded as 70px -> 0 -> 0 (A and B) and blood 1.38 -> 1 -> 1.
+
+Status: not committed.
+
+## 2026-12-18: Break Block screen VFX in FilmCraft (not committed)
+
+What changed:
+- New FilmCraft project for a "Break Block" hit overlay built from the layers of C:\Personal\Assets\Break Block.psd (corner red glow x2, glass crack, light streak), with the same timing as the Stagger hit (hit at 0.8 s, 160 frames, blur + fade exit). Same base as the hit family: mock video, screen grade, VFX, UI.
+- Also a static "Break Block PSD Check" sequence that stacks the PSD layers as in Photoshop (mean diff 1.2/255 against the flattened PSD).
+- The PSD was read from a copy only; it was not changed.
+- Update 42 (new file, no video): filmcraft/vfx-break-block_v11-ring-flow.fcproj = v10 with the 5 ring steps 2 frames apart instead of 8 so the break flows: f52, 54, 56, 58, 60 (same IDs per step). Check strip export/test/vfx-break-block_v11-ring-flow_frames_51-60.png.
+- Update 41 (new file, no video): filmcraft/vfx-break-block_v10-ring-steps.fcproj = v9 with 5 break steps from the inner ring out, 8 frames apart. Step 1 f52: ID 02 04 10 16 20; step 2 f60: 01 03 05 07 11 15 17 (both from the user); steps 3 to 5 by distance from the corner: f68 13 14 18, f76 08 12 19, f84 06 09. Timing per ID uses mask opacity keys (0 Hold, 100 at its step) on each ID mask; clip opacity now 100 from f52. Check strip export/test/vfx-break-block_v10-ring-steps_frames_51-84.png.
+- Update 40 (new file, no video): filmcraft/vfx-break-block_v9-id-map-20.fcproj = v8 with the 20-piece ID Map as masks. Each Crack Shard NN clip (and the off Shard Fill clips) now holds the masks of its child IDs, named ID 01 to ID 20, mode Add, feather 3, expansion 3. Groups follow the old shards: group A f52 = ID 01 02 03 04 07 08 09 10 11 12 16 20, group B f60 = ID 05 06 13 14 15 17 18 19. Check frames export/test/vfx-break-block_v9-id-map-20_frames_51_52_60.png.
+- Update 39 (image only, no project change, no video): detailed Shard ID Map with 20 pieces. 11 fitted shards split across the radius by size (shard 01 to 11 give 1,2,1,2,3,3,2,1,1,3,1 pieces), borders grown to the Layer 12 crack lines (78% of bright crack pixels within 4 px of a border), traced as paths of 10 to 69 vertices. Files: filmcraft/ref/shard_id_map_20_from_layer12.json, export/vfx-break-block_shard_id_map_20(+_numbered)_1920x1080.png, export/test/vfx-break-block_shard_id_map_20_on_crack_check.png. Waiting for the user to pick which of the 20 IDs go in each group.
+- Update 38: v8 white Shard Fill off (tracks V19-V29 disabled), so only the crack shows, popping per group through the fitted ID Map masks. Preview re-rendered (same path).
+- Update 37 (new file): filmcraft/vfx-break-block_v8-fitted-id-map.fcproj = v7 with the Shard ID Map fitted to the Layer 12 crack (best fit: 82% of bright crack pixels within 7 px of a shard edge, was 40%). Scale 0.385 x 0.37, offset 5,5, canvas-edge vertices kept at 0. Applied to the masks of Crack Shard 01-11 and Shard Fill 01-11, feather 20 -> 8, expansion 6 -> 2 to match the smaller size. Data ref/shard_masks_fitted_to_layer12.json; export/ shard_id_map_fitted(+_numbered). Groups unchanged (A f52, B f60). Preview export/test/vfx-break-block_v8-fitted-id-map_preview_1920x1080_60fps.mp4.
+- Update 36: v7 faint white fill per shard. Old sweep/flash clips 2281-2301 reused (tracks V19-V29 renamed Shard Fill 01-11, on): white shape, Screen, own shard mask only, track matte off, opacity 0 Hold then 1 at the group frame (A f52, B f60), 1@f90, 0@f150 (FilmCraft blends in linear light: 10 looked like about 35% white, 1 looks like about 10%). Backup of v7 before this: TEMP hf/v7_before_fill.fcproj. Preview re-rendered.
+- Update 35: v7 Crack Matte (track matte Video 6, Layer 5 fade reveal) turned off on Crack Shard 01-11, so shards pop in fully: group A f52, group B f60. Preview re-rendered (same path).
+- Update 34: v7 sweeps and flashes off (tracks V19-V29 disabled in vfx-break-block_v7-instant-break.fcproj). Preview export/test/vfx-break-block_v7-instant-break_preview_1920x1080_60fps.mp4.
+- Update 33 (new file): filmcraft/vfx-break-block_v7-instant-break.fcproj = v6 with the shard shake removed (position keys cleared on Crack Shard 01-11, static 960,540). Only the instant 2-group break remains: A f52, B f60. v6 keeps the shake. No preview export (user asked).
+- Update 32 (new file, not the open project): FilmCraft was closed and vfx-break-block.fcproj is still the 18:44 save; latest state = _export-src-v5 = Auto-Save 20:20. New filmcraft/vfx-break-block_v6-shard-groups.fcproj (copy of src-v5): shards appear instantly in 2 groups, Hold 0 then 100. Group A 01 02 03 05 06 09 11 at f52 (shake f52-62); group B 10 08 04 07 at f60 (shake moved to f60-70). Fade out unchanged (100@f90, 0@f150). Preview export/test/vfx-break-block_v6-shard-groups_preview_1920x1080_60fps.mp4.
+- Update 31: separate reference files in export/: glass_crack_overlay (Layer 12 copy), shard_id_map (11 polygons from filmcraft/ref/shard_masks_from_user_ref.json, flat colours), shard_id_map_numbered (01-11 = Crack Shard 01-11). README section added.
+- Update 30: export v5 (white Shard Flash 02/06/10 instead of sweeps) from Save a Copy filmcraft/vfx-break-block_export-src-v5.fcproj; variant _export-alpha-v5 (Mock, Grade, UI off). export/: same set as v4, width trim 416 (content max x 412), sheet 16x10 208x540 = 3328x5400. v4 moved to export/old-v4/. Preview frame 64 matches live.
+- Update 29 (live in FilmCraft, user to save; export v4 predates it): Shard Flash fade back to 16 frames (all after the shake now): 02 f63-79, 06 f64-80, 10 f71-87, peak 10.
+- Update 28 (live in FilmCraft, user to save; export v4 predates it): Shard Flash 02 moved after the shake (shake f52-62): now f63-65 (was f58-60).
+- Update 27 (live in FilmCraft, user to save; export v4 predates it): Shard Flash fade-out now 2 frames (was 16): 02 f58-60, 06 f64-66, 10 f71-73, still 10 peak.
+- Update 26 (live in FilmCraft, user to save; export v4 predates it): flashes re-picked to spread out. Now Shard Flash 02 (V20 clip 2283, top blue, f58-74), 06 (V24 clip 2291, middle yellow, f64-80), 10 (V28 clip 2299, bottom light green, f71-87); each 0 (Hold) -> 10 at start -> 0 over 16 frames, band mask removed. 04 and 05 (2287, 2289) switched off, names back to Shard Sweep 04/05.
+- Update 25 (live in FilmCraft, user to save; export v4 predates it): sweep removed, replaced by a white flash on the whole pane. On the same 3 shards (tracks renamed Shard Flash 04 V22 clip 2287, 05 V23 clip 2289, 10 V28 clip 2299) the Sweep Band mask was deleted; only the shard mask stays. Opacity: 0 (Hold) until the start, jumps to 10 then fades to 0 over 16 frames: shard 05 f56-72, 10 f59-75, 04 f68-84. Read the user's "16" as a 16-frame fade (to confirm).
+- Update 24 (live in FilmCraft, user to save; export v4 predates it): user meant one sweep line per shard ID, on about 3 pieces. Now only Shard Sweep 04 (clip 2287, f68-113), 05 (2289, f56-101) and 10 (2299, f59-104) are on: the 3 largest shards, each with its own single 45-frame band, opacity 10. Merged clip 2281 (12 masks, Update 23) and the other sweeps are switched off, not deleted; V19 renamed back to Shard Sweep 01.
+- Update 23 (live in FilmCraft, user to save; export v4 predates it): one sweep line instead of 11. Clip 2281 on V19 (renamed "Shard Sweep") now holds all 11 shard masks (Add) plus one Sweep Band mask (Intersect, feather 30) keyed f56 -> f101 (45 frames, one pass across every shard at once); opacity 10 to f90, 0 at f150. The other 10 sweep clips (V20-V29) are switched off, not deleted.
+- Update 22 (live in FilmCraft, user to save; export v4 predates it): Shard Sweep 01-11 opacity 10 (was 95), still 10 to f90 then 0 at f150.
+- Update 21 (live in FilmCraft, user to save; export v4 predates it): slower sweep. Each Shard Sweep band now takes 45 frames (was 18) for its single pass, same start (f56 + 3 frames per shard, shuffled order); last pass ends f131. Old end keys removed, so each sweep mask has exactly 2 path keys.
+- Update 20: export v4 (with light sweep) from Save a Copy filmcraft/vfx-break-block_export-src-v4.fcproj; variant _export-alpha-v4 (Mock, Grade, UI V32 off). export/: same set as v3, width trim now 432 (content max x 431), sheet 16x10 216x540 = 3456x5400. v3 moved to export/old-v3/. Checked: preview frame 70 matches live.
+- Update 19 (live in FilmCraft, user to save; export v3 predates it): light sweep per shard using the Shard ID Map (name agreed for the colour shard ref). 11 new tracks V19-V29 "Shard Sweep 01-11": white shape clips 2281, 2283, 2285, 2287, 2289, 2291, 2293, 2295, 2297, 2299, 2301 (f47-160), blend Screen, opacity 95 to f90 then 0 at f150, Track Matte Video 6 (Layer 5 reveal). Mask 0 = shard polygon (feather 10, expansion 4); mask 1 "Sweep Band" = 140 px band at 30 deg, Intersect, feather 30, path keyed to slide from -150 to 750 along the light direction over 18 frames. Each shard starts 3 frames apart from f56 (same shuffled order as before), so glints run f56-104 like each piece catching the light at its own angle. White Fog Glow now V30, Fire V31, UI V32.
+- Update 18: export v3 from Save a Copy (filmcraft/vfx-break-block_export-src-v3.fcproj; variant _export-alpha-v3 with Mock, Grade, UI off; headless export). transitions/vfx-break-block/export/: alpha PNG + ProRes 4444, flipbook 416x1080 (width trim only, content max x 411) + 16x10 sheet 3328x5400, additive PNG + mp4 (1920 and 416 wide), preview mp4; README v3. v2 files moved to export/old-v2/. No fire layer (track empty). Preview frame 55 = live frame exactly.
+- Update 17 (live in FilmCraft, user to save): shard layers with impact shake. 11 new tracks V8-V18 "Crack Shard 01-11", each a new clip of 10_layer12_crack.png (clips 2238, 2241, 2244, 2247, 2250, 2253, 2256, 2259, 2262, 2265, 2268; f47-160) with one shard mask (feather 20, expansion 6), blend Screen, Track Matte Key to Video 6 (Layer 5 Crack Matte, the old reveal) and the old fade (0 at f47, 100 at f63, 100 to f90, 0 at f150). Each shard shakes on its own: Hold position keys every frame f52-62, offset along the shard's outward angle with alternating sign (24, -15, 17, -10, 11, -6, 6, -3, 2 px, scaled 0.7-1.3 per shard) plus small sideways jitter, back to 960,540 at f62. Old single crack clip 2173 (11 staggered masks) switched off, kept on V7. Fog V19, Fire V20, UI V21 now.
+- Update 16 (live in FilmCraft, user to save): mix of shards + old matte. Shard masks 01-11 feather 30, expansion 12. Layer 5 matte clip 2172 moved back to V6 Crack Matte and enabled; shard shape clip 2224 parked on V8 (track off). Track Matte Key on 2173 on again, so the crack shows where a shard is in AND the Layer 5 matte has grown. Clip opacity back to 0 -> 100 over f47-63 (old fade); fade out f90-150 kept.
+- Update 15 (live in FilmCraft, user to save): shard cut from the user's colour reference image. 11 polygons traced from it (1:1 px, canvas origin top-left; saved to filmcraft/ref/shard_masks_from_user_ref.json) added as opacity masks Shard 01-11 on Glass Crack clip 2173 (mode Add, feather 2, expansion 3). Each mask opacity keyed 0 -> 75 in 1 frame then -> 100 over 4 frames; shards start 2 frames apart from f47 (order 5,10,2,7,4,11,6,1,8,3,9), all full by f72. Track Matte Key on 2173 switched off (effect kept), so V6 shard clip 2224 no longer drives the reveal. Clip opacity first key set to 100 (was 0) so masks do the reveal; fade out f90-150 kept.
+- Update 14 (live in FilmCraft, user to save): shard mask. Old Layer 5 matte clip 2172 moved to V4 (empty track) and disabled, not deleted. New V6 "Crack Matte Shard": path shape clip 2224 f47-160, 13-point jagged shard from the top-left corner (980x760), anchor 960,540 at position 0,0 so it scales from the corner: 0 at f47 (EaseOut) -> 120 at f52 -> 100 at f56. Glass Crack 2173 still Track Matte Video 6 (Matte Alpha); its opacity now 0 -> 100 in 3 frames (f47-50) instead of 16. Seen in session: user cleared the fog clip 2220 and fire clip 2216 (tracks V8/V9 now empty and off).
+- Update 13 (live in FilmCraft, user to save; request relayed by MTX UX/UI Design session): PSD now has Layer 12 (crack on black, full canvas) -> exported to filmcraft/elements/10_layer12_crack.png, imported (item 2218) and swapped into Glass Crack clip 2173 (Screen, Layer 5 track matte reveal and fades kept); track renamed Glass Crack Layer 12. Glow nest 2206 already had a Black & White effect (user); a duplicate I added was removed. New track V8 White Fog Glow: shape clip 2220 f36-160 with VR Fractal Noise (Turbulent Smooth, contrast 160, brightness -15, scale 320, complexity 5, evolution 0 -> 720, drift 960,540 -> 1180,660, scale 130), blend Screen, opacity 0 -> 50 f46-52, 50 to f90, 0 by f150, feathered ellipse mask at the top-left corner. Fire Particles now V9, UI V10. Export v2 files predate this.
+- Update 12 (export v2, old v1 export deleted on user request): from Save a Copy filmcraft/vfx-break-block_export-src-v2.fcproj. export/: alpha png + ProRes 4444 (glow+crack), fire additive png (+872 trim), combined additive png/mp4 (+872 trim), flipbook 496x1080 + sheet 16x10 248x540, preview mp4. See export/README.md. Note: alpha glow with Turbulent Displace exports ~11% weaker than the render.
+- Update 11 (live in FilmCraft, user to save): new track V8 "Fire Particles" (between Glass Crack and UI) with user-supplied stock clip, copied to transitions/vfx-hit-family/assets/stock/fire-particles-overlay_1280x720_24fps.mp4 (original: Downloads/New/FIRE PARTICLES OVERLAY _ 4K FREE PARTICLE OVERLAY ANIMATION.mp4). Clip 2216 f47-160, blend Screen, scale 220, rotation 135, position 560,560 so embers fan out of the top-left corner; opacity 0 -> 100 f47-53, hold to f90, 0 by f150. Licence of the stock clip not checked.
+- Update 10 (live in FilmCraft, user to save): glows move. In nested Corner Glow (seq 2205) clips 2169/2170 got Turbulent Displace (Turbulent Smoother, amount 150, size 120, complexity 3, seeds 11/47), evolution 0 -> 900 deg and offset drift over the nest. A fractal-noise luma track matte was tried first and did nothing inside the nest; it was removed (no leftover clip or track). Export files are from before this change.
+- Update 9: additive trimmed in width to 484x1080: export/vfx-break-block_additive_484x1080_png/ + _additive_484x1080_60fps.mp4 (full-size additive kept).
+- Update 8 (export like vfx-stagger-hit-screen): frames renamed hit_###; added additive_png + additive mp4 (on black); README in stagger format (Translucent is MAIN here since glows are Normal).
+- Update 7 (export): transitions/vfx-break-block/export/ (README inside): alpha PNG 160 frames, ProRes 4444, preview mp4, flipbook width-trimmed to 484x1080 + half-size sheet 16x10. Source = Save a Copy of the live app (filmcraft/vfx-break-block_export-src.fcproj). Alpha recomposite mean diff under 1/255.
+- Update 6 (live in FilmCraft, user to save): fade out 1:30 -> 2:30 (f90-150). Glass Crack 2173 and Crack Backing 2171 keys moved; nest clip 2206 (user nested Corner Glow, opacity 75) gets 75 -> 0; inner glows 2169/2170 hold to f150. Not in build-bbk.js.
+- Update 5: fade out slowed to 0.6 s (f120-156), crack and glows fade together.
+- Update 4: reveal sped up to 0.25 s (15 frames).
+- Update 3 (user screen clip 17-14-38): Layer 5 is mask only (Crack Backing off); reveal 0.5 s with crack fade 0 -> 100; pivot moved to the canvas top-left corner 0,0; corner glows brighter, flicker 84-100.
+- Update 2 (PSD v2): the crack is revealed by the new Layer 5 scaling 0 -> 100 about its centre (track matte); glow may flicker, the crack never flickers or moves.
+- Update (same day, user request): no flicker and no movement on the glass layers; they appear with a mask that spreads out from the crack origin over about 0.1 s and leave with a quick 0.1 s fade.
+
+Files: `transitions/vfx-break-block/filmcraft/` (vfx-break-block.fcproj, elements/*.png, build-bbk.js, README.md, ref/). Media for the base is linked from `transitions/vfx-hit-family/filmcraft/assets/`.
+
+Rebuild: see transitions/vfx-break-block/filmcraft/README.md.
+
+Status: not committed. Project file is generated; open it in FilmCraft and save there after any edit.
+
+## 2026-12-18: Mode Card art transition, movement only (REVERTED the same day)
+
+What changed:
+- Mode Card art hit on focus / hover (mcArtHitA / mcArtHitB, all cards with art: Ultimate Fight, Create Lobby, Quick Fight pages, Tournament, Tactical Style, Management, Next Fight, Leaderboard) uses only movement now: slides in 70 px from the right with the short blur + flash, recoils 9 px to the right, settles at 0. The scale 1.06 entry and the slow 1.02 push-in are gone.
+- Tournament blood splatter (mcBloodHit) still scales 1.38 -> 1 -> 1.03, and now ends at 1 to sit on the belt (the belt no longer pushes in).
+- Unchanged: Training bag swing (rotation), card hover / pager effects outside mode-card-art.css.
+
+Files: `mtx/css/mode-card-art.css`, `index.html` (`mode-card-art.css?v=14`). Backup: `.work/backup/mode-card-noscale-2026-12-18/`.
+
+Checked on 8765: keyframes loaded as translateX only (A and B), blood scale ends at 1; Tournament card hover settles with belt and art in place.
+
+Status: not committed.
+
+## 2026-12-18: Attribute Detail Tip box fits its content (not committed)
+
+What changed:
+- The tip box (Figma 1395:127616 style) no longer has a fixed 679 x 136 size: width follows the name and text (max 679, text wraps past that), height follows the content. Name + 1 line of text = 95 px (padding 15 top, 18 bottom).
+- The right edge stays 11 px before the row, top 2 px above it (left is set after the content is in).
+
+Files: `mtx/css/screens.css` (.attr-tip), `mtx/js/screens/screen-attributes.js` (showTip), `index.html` (`?v=433-tip3`, `-tip3`). Backup: `.work/backup/attr-tip-fit-2026-12-18/`.
+
+Checked on 8765: Attack and Defense rows, height 95, widths 236 to 520, gap to the row 11.
+
+Status: not committed.
+
+## 2026-12-18: Revert, Attributes Overall ring back to starting at the top
+
+What changed: the user asked to undo the left-start arc. `index.html` `.attr-overall__arc` d is back to "M167 185.5 A99.5 99.5 0 1 1 166.99 185.5" (start at the top, clockwise), same as before 2026-12-18.
+
+Status: reverted, no net change since the last push.
+
+## 2026-12-18: Attributes Overall ring fills left to right (REVERTED the same day)
+
+What changed:
+- The Overall meter arc (Figma 883:126672) now starts at the left of the ring (9 o'clock) and runs clockwise over the top: 25 % = top, 50 % = right, 100 % = full circle. Before it started at the top.
+- Only the SVG path start changed (`index.html`, `.attr-overall__arc` d="M67.5 285 A99.5 99.5 0 1 1 67.5 285.01"); fill amount (stroke-dashoffset from screen-attributes.js) is unchanged.
+
+Backup: `.work/backup/attr-tip2-2026-12-17/index-pre-ring.html`.
+
+Checked on 8765: arc start 68,285, quarter 167,186 (top), half 267,285 (right); 44 shows from the left over the top.
+
+Status: not committed.
+
 ## 2026-12-18: Manager art vertical fit, no close-up crop (not committed)
 
 What changed:

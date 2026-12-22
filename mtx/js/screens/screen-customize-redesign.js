@@ -120,14 +120,24 @@
     // Ankle (user 2026-12-11): items worn around the foot (ankle wraps, anklets); no art yet
     { id: "ankle", label: "Ankle", items: noArt("Ankle"), eq: 0 },
     // Hairstyle / Facial Hair (moved from Customize Character, user 2026-12-15): same grid, a Color row on top (zones row, label "Color")
-    { id: "hair", label: "Hairstyle", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), zoom: "hair",
+    // Color (user 2026-12-21): the row opens a colour slot grid like Head - Skin 1297:193113 (A / Enter pick, B / Esc back)
+    { id: "hair", label: "Hairstyle", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), colors: HAIR_COLORS, colorDesc: "Hair color. The eyebrows use it too.", zoom: "hair",
       items: Array.from({ length: 8 }, (_, i) => ({ id: `cz_hair_${i}`, name: `Hairstyle ${i + 1}`, rarity: "normal", img: `customize/hair-${i + 1}`, desc: "Hairstyle. The color applies to the hair and the eyebrows." })), eq: 3 },
-    { id: "facial", label: "Facial Hair", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), zoom: "head",
+    { id: "facial", label: "Facial Hair", zoneLabel: "Color", zones: HAIR_COLORS.map(c => c.name), colors: HAIR_COLORS, colorDesc: "Facial hair color.", zoom: "head",
       items: ["None", "Stubble", "Goatee", "Moustache"].map((n, i) => ({ id: `cz_facial_${i}`, name: n, text: n, rarity: "normal", img: "", desc: i ? "Facial hair. Uses the color above." : "No facial hair. The face stays clean." })), eq: 0 },
     // Tattoos: placed by Area (user 2026-12-11, was "Zone"). No locked slots anywhere: only owned items, the rest of the grid is empty slots
     { id: "tattoos", label: "Tattoos", zoneLabel: "Area", zones: ["Chest", "Back", "Arm left", "Arm right"],
-      items: [{ id: "cz_tattoo_skull", name: "Skull", rarity: "normal", img: "customize/tattoo-skull", desc: "Chest area. One tattoo per area." }], eq: 0 }
+      items: [{ id: "cz_tattoo_skull", name: "Skull", rarity: "normal", img: "customize/tattoo-skull", desc: "Chest area. One tattoo per area." }], eq: 0 },
+    // Emote (Figma 1450:180140, user 2026-12-21): grid = owned emotes, right panel = the 4-slot emote wheel (components/emote-wheel.js).
+    // Flow (user 2026-12-21): pick an emote on the left first (A), then the wheel lights a slot to put it in: D-pad / right stick / RS / mouse
+    // picks the slot, A places it, B cancels. In the grid, X takes the focused emote off the wheel.
+    { id: "emote", label: "Emote", emote: true, owned: "12 / 16 owned",
+      items: (window.MTX_EMOTE?.EMOTES || []).map(e => ({ id: e.id, name: e.name, rarity: e.rarity, img: "", icon: e.icon, desc: "Emote. " + e.desc })), eq: -1 }
   ];
+  const EMO_ABS = new URL("mtx/assets/img/emote/", location.href).href;
+  const EMO_DIR = ["up", "right", "down", "left"];
+  // slot chip on a grid card (Figma: PS5 D-pad glyph, 28 px, card +8 +8): the arm of the assigned slot is lit
+  const dpad = d => `<i class="cz-emo-dir" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M11 3h6v8h8v6h-8v8h-6v-8H3v-6h8z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="${{ up: "M11 3h6v8h-6z", right: "M17 11h8v6h-8z", down: "M11 17h6v8h-6z", left: "M3 11h8v6H3z" }[d]}" fill="#fff"/></svg></i>`;
   //#endregion
 
   //#region [Shared builders] (frame px)
@@ -203,7 +213,7 @@
   }
   // sub category rail: LB glyph, 72 px icons from x131 step 84, RB glyph
   function railHtml(subs, active, attr) {
-    const icons = subs.map(([id, label, icon], i) => `<span class="cz-sub${i === active ? " is-active" : ""}" style="left:${131 + i * 84}px" ${attr}="${i}" role="tab" aria-selected="${i === active}" aria-label="${esc(label)}" title="${esc(label)}"><i style="--m:url('${IMG_ABS}${icon}.svg?v=2')"></i></span>`).join("");
+    const icons = subs.map(([id, label, icon], i) => `<span class="cz-sub${i === active ? " is-active" : ""}" style="left:${131 + i * 84}px" ${attr}="${i}" role="tab" aria-selected="${i === active}" aria-label="${esc(label)}" title="${esc(label)}"><i style="--m:url('${IMG_ABS}${icon}.svg?v=3')"></i></span>`).join("");
     return `<nav class="cz-rail" role="tablist"><span class="cz-rail__k" style="left:77px">${glyph("zl")}</span>${icons}<span class="cz-rail__k" style="left:${131 + subs.length * 84}px">${glyph("zr")}</span></nav>`;
   }
   function detailCard(inner) { return `<span class="cz-dcard">${inner}<span class="cz-slot__band"></span><span class="cz-slot__line"></span></span>`; }
@@ -547,14 +557,21 @@
   // Transitions (2026-12-11, house enter = loadout.css tl-enter-g / tl-enter-up): page enter rides .tl-anim-x; the rest is derived
   // from what changed since the last render (P.last), so a render plays each one once and a plain re-render plays nothing.
   // Mouse hover patches classes in place (hoverPatch), it never re-renders, so it cannot cut an enter animation.
-  const P = { cat: 0, zone: "grid", cell: 0, hov: -1, scroll: 0, eq: KIT.map(k => k.eq), zv: KIT.map(() => 0), bound: false, last: null, deny: -1, zStep: 0 };
+  const P = { cat: 0, zone: "grid", cell: 0, hov: -1, scroll: 0, eq: KIT.map(k => k.eq), zv: KIT.map(() => 0), bound: false, last: null, deny: -1, zStep: 0,
+    wheel: [0, 1, 3, -1], slot: -1, rot: 0, rotPrev: 0, assign: -1, place: -1, pick: -1, pickAnim: "" };   // pick = focused slot in the colour picker (-1 = closed)   // place = emote picked, waiting for a slot (-1 = browsing the grid)   // Emote wheel: emote index per slot (Up, Right, Down, Left), highlighted slot, highlight angle
+  // start placing emote i: light the slot it is in, else the first empty slot, else Up
+  function emoPick(i) { P.place = i; const at = P.wheel.indexOf(i), free = P.wheel.indexOf(-1); emoTarget(at >= 0 ? at : free >= 0 ? free : 0); }
+  function emoPlace() { const i = P.place, was = P.wheel.indexOf(i); if (was >= 0) P.wheel[was] = -1; P.wheel[P.slot] = i; P.assign = P.slot; P.place = -1; P.slot = -1; }
+  function emoTarget(s) { P.rotPrev = P.rot; P.rot = window.MTX_EMOTE.turn(P.rot, s); P.slot = s; }
+  const emoIcon = it => it.icon ? `<i class="cz-emo-ic" style="--m:url('${EMO_ABS}emote-${it.icon}.svg')" aria-hidden="true"></i>` : "";
   const K = () => KIT[P.cat];
   const pShown = ctx => ctx.mouse && P.hov >= 0 ? P.hov : P.cell;
   function kitDetail(sh, cls) {
     const it = K().items[sh];
     if (!it) return "";
     const r = window.MTX_ITEMS?.RARITY?.[it.rarity];
-    return `<section class="cz-detail has-card${cls ? " " + cls : ""}">${kitCard(it, "cz-kdcard")}
+    const emo = K().emote, card = emo ? kitCard(it, "cz-kdcard").replace(/<\/a>\s*$/, emoIcon(it) + "</a>") : kitCard(it, "cz-kdcard");
+    return `<section class="cz-detail has-card${emo ? " cz-detail--emote" : ""}${cls ? " " + cls : ""}">${card}
       <span class="cz-dname">${esc(it.name)}</span>${r ? `<span class="cz-chip${it.rarity === "standard" ? " is-dark" : ""}" style="--chip:${r.color}">${esc(r.label)}</span>` : ""}
       <p class="cz-ddesc">${esc((sh === P.eq[P.cat] ? "Equipped. " : "") + it.desc)}</p></section>`;
   }
@@ -572,9 +589,34 @@
     if (!it.img) h = h.replace(/<img class="reward-tile__art[^>]*>/, "");
     return h;
   }
+  // Colour picker (Hairstyle / Facial Hair): slots 137 at x77 + c * 151, y266 + r * 151 (Figma 1297:193113), detail = swatch card
+  const pickOpen = () => P.pick >= 0 && !!K().colors;
+  function pickDetail(cls) {
+    const k = K(), c = k.colors[P.pick]; if (!c) return "";
+    return `<section class="cz-detail has-card${cls ? " " + cls : ""}">${detailCard(`<span class="cz-swatch" style="background:${c.hex}"></span>`)}<span class="cz-dname">${esc(c.name)}</span><span class="cz-dline">Color ${P.pick + 1} of ${k.colors.length}</span><p class="cz-ddesc">${esc(k.colorDesc)}</p></section>`;
+  }
+  function pickHtml(anim) {
+    const k = K(), v = P.zv[P.cat];
+    const slots = k.colors.map((c, i) => `<span class="cz-slot${i === v ? " is-selected" : ""}${i === P.pick ? " is-focused" : ""}" style="left:${77 + (i % 4) * PITCH}px;top:${266 + Math.floor(i / 4) * PITCH}px;--r:${Math.floor(i / 4)}" data-czk-color="${i}" role="option" aria-selected="${i === v}" aria-label="${esc(c.name)}">
+      <span class="cz-swatch" style="background:${c.hex}"></span><span class="cz-slot__band"></span>${partIcon("hair")}<span class="cz-slot__line"></span>${i === v ? CHECK : ""}</span>`).join("");
+    return `<section class="cz cz--tab cz--pick" data-zoom="${P.lastZoom || "full"}"${anim ? ` data-anim="${anim}"` : ""}>
+      <div class="cz-cam"><img class="cz-fighter" src="${IMG}fighter.webp?v=2" alt="Fighter"></div>
+      ${railHtml(KIT.map(c => [c.id, c.label, `sub-${c.id}`]), P.cat, "data-czk-cat")}
+      <span class="cz-label" style="top:240px">${esc(k.label)} color</span><div class="cz-pick" role="listbox">${slots}</div>${pickDetail("")}</section>`;
+  }
+  function pickOpenAt() { P.pick = P.zv[P.cat]; P.pickAnim = "pick"; }
+  function pickClose(ok) { if (ok) P.zv[P.cat] = P.pick; P.pick = -1; P.zone = "zone"; P.pickAnim = ok ? "pick equip" : "pick"; }
+  function pickPatch() {   // mouse hover in the picker: ring + detail swap, no re-render
+    const sec = document.querySelector("#tlOverlay .cz--pick"); if (!sec) return;
+    sec.querySelectorAll("[data-czk-color]").forEach(el => el.classList.toggle("is-focused", +el.dataset.czkColor === P.pick));
+    sec.querySelector(".cz-detail")?.remove(); sec.insertAdjacentHTML("beforeend", pickDetail("is-swap"));
+  }
   function tabHtml(ctx) {
     if (ctx.enter) { P.zone = K().zones ? "zone" : "grid"; P.cell = ctx.mouse ? -1 : 0; P.hov = -1; P.scroll = 0; }
+    if (ctx.enter) P.pick = -1;
     if (!ctx.mouse) P.hov = -1;
+    const pa = P.pickAnim; P.pickAnim = "";
+    if (pickOpen()) return pickHtml(pa);
     const k = K(), subs = KIT.map(c => [c.id, c.label, `sub-${c.id}`]);
     const top = k.zones ? 342 : 266, ring = (P.zone === "grid" || ctx.mouse) ? pShown(ctx) : -1;
     // the grid always fills the panel (user 2026-12-11): every visible row is drawn, cells with no item are empty slots
@@ -583,7 +625,7 @@
     // what changed since the last render (one shot each): category, ring, shown item, equipped item, locked press
     const prev = P.last || {}, same = !ctx.enter && prev.cat === P.cat;
     const ringIn = same && ring >= 0 && prev.ring !== ring, eqNew = same && prev.eq !== eq;
-    const anim = ctx.enter ? "" : prev.cat !== P.cat ? "cat" : eqNew ? "equip" : "";
+    const anim = ctx.enter ? "" : pa ? pa : prev.cat !== P.cat ? "cat" : eqNew ? "equip" : "";
     const dCls = same && prev.shown !== sh ? (k.items[prev.shown] ? "is-swap" : "is-open") : "";
     const deny = P.deny; P.deny = -1;
     const zStep = P.zStep; P.zStep = 0;
@@ -591,11 +633,17 @@
     let cells = "";
     for (let i = 0; i < n; i++) {
       const it = k.items[i], cls = (i === eq ? " is-eq" : "") + (eqNew && i === eq ? " is-equip" : "") + (i === deny ? " is-deny" : "");
-      cells += it ? `<span class="cz-cell${cls}" style="--r:${Math.min(4, Math.floor(i / 4))}" data-czk-cell="${i}">${kitCard(it, i === ring ? "is-focused" + (ringIn ? " cz-ring-in" : "") : "")}${it.text ? `<span class="cz-cell__txt">${esc(it.text)}</span>` : ""}${i === eq ? CHECK : ""}</span>` : `<span class="cz-cell is-empty" style="--r:${Math.min(4, Math.floor(i / 4))}" aria-hidden="true"></span>`;
+      const pickCls = k.emote && P.place >= 0 ? (i === P.place ? " is-pick" : " is-dim") : "";
+      const emoIn = k.emote && it ? emoIcon(it) + `<span class="cz-cell__txt${it.icon ? " is-bottom" : ""}">${esc(it.name)}</span>` + (P.wheel.indexOf(i) >= 0 ? dpad(EMO_DIR[P.wheel.indexOf(i)]) : "") : "";
+      cells += it ? `<span class="cz-cell${cls}${pickCls}" style="--r:${Math.min(4, Math.floor(i / 4))}" data-czk-cell="${i}">${kitCard(it, i === ring ? "is-focused" + (ringIn ? " cz-ring-in" : "") : "")}${it.text ? `<span class="cz-cell__txt">${esc(it.text)}</span>` : ""}${emoIn}${i === eq ? CHECK : ""}</span>` : `<span class="cz-cell is-empty" style="--r:${Math.min(4, Math.floor(i / 4))}" aria-hidden="true"></span>`;
     }
     const zv = zStep ? ` class="cz-optv" style="--d:${zStep}"` : "";
-    const zoneRow = k.zones ? `<div class="cz-row cz-row--opt${P.zone === "zone" ? " is-focused" : ""}" style="top:266px" data-czk-zone role="option" aria-label="${esc(k.zoneLabel)}"><span class="cz-row__label">${esc(k.zoneLabel)}</span><span class="cz-row__opt"><i class="cz-chev cz-chev--l" data-czk-zstep="-1"></i><b${zv}>${esc(k.zones[P.zv[P.cat]])}</b><i class="cz-chev cz-chev--r" data-czk-zstep="1"></i></span></div>` : "";
-    const detail = kitDetail(sh, dCls);
+    const cz = k.colors?.[P.zv[P.cat]];
+    const zoneRow = cz ? `<div class="cz-row cz-row--link${P.zone === "zone" ? " is-focused" : ""}" style="top:266px" data-czk-zone role="option" aria-label="${esc(k.zoneLabel)}"><span class="cz-row__label">${esc(k.zoneLabel)}</span><span class="cz-input has-swatch"><span class="cz-input__swatch" style="background:${cz.hex}"></span><b>${esc(cz.name)}</b><i class="cz-input__go" aria-hidden="true"></i></span></div>`
+      : k.zones ? `<div class="cz-row cz-row--opt${P.zone === "zone" ? " is-focused" : ""}" style="top:266px" data-czk-zone role="option" aria-label="${esc(k.zoneLabel)}"><span class="cz-row__label">${esc(k.zoneLabel)}</span><span class="cz-row__opt"><i class="cz-chev cz-chev--l" data-czk-zstep="-1"></i><b${zv}>${esc(k.zones[P.zv[P.cat]])}</b><i class="cz-chev cz-chev--r" data-czk-zstep="1"></i></span></div>` : "";
+    const emoPanel = k.emote ? `<span class="cz-label cz-owned" style="top:240px">${esc(k.owned)}</span><span class="cz-label cz-emo-lab" style="top:140px">Emote wheel</span>
+      <div class="cz-emo-wheel${P.place >= 0 ? " is-placing" : ""}" data-czk-wheel>${window.MTX_EMOTE.wheelHtml({ slots: P.wheel, target: P.slot, scale: 1, hub: '<kbd class="emo-key is-hub cz-emo-kb">N</kbd>' + window.MTX_UI.glyph("rs", { cls: "cz-emo-pad" }), icons: EMO_ABS, rot: P.rotPrev })}</div>` : "";
+    const detail = emoPanel + kitDetail(sh, dCls);
     // camera (user 2026-12-11): only Tattoos zooms, to the picked zone; render with the last zoom, after() moves it (transition)
     return `<section class="cz cz--tab" data-zoom="${P.lastZoom || "full"}"${anim ? ` data-anim="${anim}"` : ""}>
       <div class="cz-cam"><img class="cz-fighter" src="${IMG}fighter.webp?v=2" alt="Fighter"></div>
@@ -606,18 +654,50 @@
       ${detail}</section>`;
   }
   function tabHints(ctx) {
-    const set = "loadout.customize", it = K().items[P.cell];
-    let h = [["b", "Close"], ["a", { label: "Equip", off: P.zone !== "grid" || !it }], ["x", "Reset"], ["menu", "Options"], ["view", "Friends"], ["rs", "Rotate"]];
+    if (pickOpen()) { const set = "loadout.customize.color"; return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${[["b", "Back"], ["a", "Select"], ["menu", "Options"]].map(([k, v]) => window.MTX_UI.hintItem(k, v, { set })).join("")}</nav>`; }
+    const set = K().emote ? "loadout.customize.emote" : "loadout.customize", it = K().items[P.cell];
+    const zoneA = K().colors && P.zone === "zone" && !ctx.mouse;
+    let h = !K().emote ? null : P.place >= 0 ? [["b", "Cancel"], ["a", "Place"], ["dall", "Pick slot"], ["menu", "Options"], ["view", "Friends"]]
+      : [["b", "Close"], ["a", { label: "Select", off: P.zone !== "grid" || !it }], ["x", { label: "Remove", off: P.wheel.indexOf(P.cell) < 0 }], ["y", { label: "Preview", off: !it }], ["menu", "Options"], ["view", "Friends"]];
+    h = h || [["b", "Close"], zoneA ? ["a", "Color"] : ["a", { label: "Equip", off: P.zone !== "grid" || !it }], ["x", "Reset"], ["menu", "Options"], ["view", "Friends"], ["rs", "Rotate"]];
     if (ctx.device !== "kb") h = h.filter(([k]) => k !== "view");
     return `<nav class="hint-bar tl-hints" data-hint-set="${set}">${h.map(([k, v]) => window.MTX_UI.hintItem(k, v, { set })).join("")}</nav>`;
   }
-  function setCat(i) { P.cat = (i + KIT.length) % KIT.length; P.zone = K().zones ? "zone" : "grid"; P.cell = isMouse() ? -1 : (K().zones ? 0 : 0); P.hov = -1; P.scroll = 0; }
+  function setCat(i) { P.pick = -1; P.place = -1; P.slot = -1; P.cat = (i + KIT.length) % KIT.length; P.zone = K().zones ? "zone" : "grid"; P.cell = isMouse() ? -1 : (K().zones ? 0 : 0); P.hov = -1; P.scroll = 0; }
   function tabHandle(a, ctx) {
     const k = K(), N = k.items.length;
+    if (pickOpen()) {   // colour picker owns the input: arrows move, A picks and goes back, B backs out unchanged
+      const n = k.colors.length, c = P.pick;
+      if (a === "up") { if (c >= 4) P.pick -= 4; return true; }
+      if (a === "down") { if (c + 4 < n) P.pick += 4; return true; }
+      if (a === "left") { if (c % 4 > 0) P.pick--; return true; }
+      if (a === "right") { if (c % 4 < 3 && c + 1 < n) P.pick++; return true; }
+      if (a === "a") { pickClose(true); ctx.rumble?.(40, .2); return true; }
+      if (a === "back") { pickClose(false); ctx.rumble?.(20, .1); return true; }
+      return a !== "menu";   // Options still opens; tabs / sections wait until the picker is closed
+    }
     if (a === "lb" || a === "rb") { setCat(P.cat + (a === "lb" ? -1 : 1)); ctx.rumble?.(30, .15); return true; }
+    if (k.emote && P.place >= 0) {   // placing: the wheel owns the input
+      const m = /^emo:(\d)$/.exec(a), dir = ["up", "right", "down", "left"].indexOf(a);
+      if (m || dir >= 0) { const s2 = m ? +m[1] : dir; if (s2 !== P.slot) { emoTarget(s2); ctx.rumble?.(15, .08); } return true; }
+      if (a === "rs") { emoTarget((P.slot + 1) % 4); ctx.rumble?.(15, .08); return true; }
+      if (a === "a") { emoPlace(); ctx.rumble?.(40, .2); return true; }
+      if (a === "back") { P.place = -1; P.slot = -1; ctx.rumble?.(20, .1); return true; }
+      return true;   // nothing else while placing
+    }
+    if (k.emote) {   // browsing the grid: A picks the emote, X takes it off the wheel, Y Preview is a hint only
+      if (/^emo:\d$/.test(a) || a === "rs") return true;
+      if (a === "y") return true;   // Preview: hint only (user 2026-12-21), the game dev builds the preview on the fighter
+      if (a === "x") { const at = P.wheel.indexOf(P.cell); if (at >= 0) { P.wheel[at] = -1; ctx.rumble?.(30, .15); } return true; }
+      if (a === "a" && P.cell >= 0) {
+        if (k.items[P.cell]) { emoPick(P.cell); ctx.rumble?.(30, .15); } else { P.deny = P.cell; ctx.rumble?.(80, .4); }
+        return true;
+      }
+    }
     if (a === "rs" || a === "y") return true;   // Y does nothing here (no Randomize); swallowed so the Profile overlay does not act on it
     if (a === "x") { P.eq[P.cat] = KIT[P.cat].eq; if (k.zones) P.zv[P.cat] = 0; ctx.rumble?.(30, .15); return true; }
     if (P.zone === "zone") {
+      if (k.colors) { if (a === "a") { pickOpenAt(); ctx.rumble?.(30, .15); return true; } if (a === "left" || a === "right") return true; }
       if (a === "left" || a === "right") { P.zStep = a === "left" ? -1 : 1; P.zv[P.cat] = (P.zv[P.cat] + P.zStep + k.zones.length) % k.zones.length; return true; }
       if (a === "down") { P.zone = "grid"; P.cell = Math.max(P.cell, 0); return true; }
       if (a === "up" || a === "a") return true;
@@ -633,12 +713,21 @@
     return false;
   }
   function tabClick(e, ctx) {
+    const ws = e.target.closest("[data-czk-wheel] [data-emo-slot]");
+    if (ws) { if (P.place >= 0) { emoTarget(+ws.dataset.emoSlot); emoPlace(); } return true; }   // placing: a click on a slot places there
+    if (pickOpen()) {
+      const s = e.target.closest("[data-czk-color]");
+      if (s) { P.pick = +s.dataset.czkColor; pickClose(true); ctx.rumble?.(40, .2); return true; }
+      if (e.target.closest("[data-czk-cat]")) { setCat(+e.target.closest("[data-czk-cat]").dataset.czkCat); return true; }
+      return !!e.target.closest(".cz--tab");
+    }
     const c = e.target.closest("[data-czk-cat]");
     if (c) { setCat(+c.dataset.czkCat); return true; }
     const zs = e.target.closest("[data-czk-zstep]");
     if (zs) { const k = K(); P.zone = "zone"; P.zStep = +zs.dataset.czkZstep; P.zv[P.cat] = (P.zv[P.cat] + P.zStep + k.zones.length) % k.zones.length; return true; }
-    if (e.target.closest("[data-czk-zone]")) { P.zone = "zone"; return true; }
+    if (e.target.closest("[data-czk-zone]")) { P.zone = "zone"; if (K().colors) { pickOpenAt(); ctx.rumble?.(30, .15); } return true; }
     const g = e.target.closest("[data-czk-cell]");
+    if (g && K().emote && P.place >= 0) { e.preventDefault(); P.cell = +g.dataset.czkCell; if (K().items[P.cell]) emoPick(P.cell); return true; }   // placing: a click on another card picks that one instead
     if (g) { e.preventDefault(); P.cell = +g.dataset.czkCell; P.hov = P.cell; P.zone = "grid"; tabHandle("a", ctx); return true; }
     return !!e.target.closest(".cz--tab");
   }
@@ -648,6 +737,24 @@
     const sec = view.querySelector(".cz--tab"), z = tabZoom();
     if (sec && sec.dataset.zoom !== z) { void sec.offsetWidth; sec.dataset.zoom = z; }
     P.lastZoom = z;
+    const wh = view.querySelector("[data-czk-wheel]");
+    if (wh) {
+      if (P.rotPrev !== P.rot) { window.MTX_EMOTE.sweep(wh, P.rot); P.rotPrev = P.rot; }
+      if (P.assign >= 0) { wh.querySelector(`.emo-slot[data-emo-slot="${P.assign}"]`)?.classList.add("is-assign"); P.assign = -1; }
+    }
+    if (!P.stick && window.MTX_UI) {   // right stick picks the slot while the Emote category is open (app.js calls MTX_UI.rStickVec)
+      P.stick = true;
+      window.MTX_UI.rStickVec = (x, y) => {
+        if (!(window.MTX_LOADOUT?.isOpen?.() && window.MTX_LOADOUT.state().page === 3 && K().emote && P.place >= 0)) return;
+        const d = window.MTX_EMOTE.dirOf(x, y, .6);
+        if (d >= 0 && d !== P.slot) window.MTX_LOADOUT.handle("emo:" + d);
+      };
+    }
+    if (!P.pickBound) {
+      P.pickBound = true;
+      window.MTX_POINTER?.hoverPick?.(document.getElementById("tlOverlay"), "[data-czk-color]", el => { const i = +el.dataset.czkColor; if (i !== P.pick) { P.pick = i; pickPatch(); } },
+        { when: () => window.MTX_LOADOUT?.isOpen?.() && window.MTX_LOADOUT.state().page === 3 && pickOpen() });
+    }
     const gv = view.querySelector("[data-czk-gv]"), bar = view.querySelector("[data-czk-sb]");
     if (!gv) return;
     gv.scrollTop = P.scroll;
@@ -672,7 +779,7 @@
     openCharacter, close: () => open && closeCharacter(false), isOpen: () => open, pad: (k, a) => open && charPad(k, a), handle: a => open && charHandle(a),
     state: () => ({ page: st.page, line: st.line, col: st.col, v: { ...st.v } }),
     tab: { html: tabHtml, hints: tabHints, handle: tabHandle, click: tabClick, after: tabAfter, wake: tabWake,
-      state: () => ({ cat: KIT[P.cat].id, zone: P.zone, cell: P.cell, eq: P.eq.slice(), zoneV: P.zv[P.cat] }),
+      state: () => ({ cat: KIT[P.cat].id, zone: P.zone, pick: P.pick, cell: P.cell, eq: P.eq.slice(), zoneV: P.zv[P.cat] }),
       set: o => { if (o?.cat != null) setCat(typeof o.cat === "number" ? o.cat : KIT.findIndex(k => k.id === o.cat)); } }
   };
 })();

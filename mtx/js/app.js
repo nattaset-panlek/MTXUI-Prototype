@@ -815,6 +815,8 @@
       // R-stick X: turn a model that asks for it (MTX_UI.rStickRotate, Customize Character)
       const rx = gp.axes[2] || 0;
       if (Math.abs(rx) > .2) window.MTX_UI?.rStickRotate?.(rx);
+      // R-stick as a vector: pick a direction (MTX_UI.rStickVec, Profile - Customize Emote wheel)
+      if (Math.hypot(rx, ry) > .2) window.MTX_UI?.rStickVec?.(rx, ry);
     }
     requestAnimationFrame(loop);
   }
@@ -857,6 +859,11 @@
       if (window.MTX_CLOBBY?.isOpen?.()) window.MTX_CLOBBY.render();
       toast(`Lobby video: ${sbVideoChk.checked ? "on" : "off"}`);
     });
+  }
+  const clSpectChk = $("#clSpect");   // Custom Lobby: Spectators row editable (default off = locked to Off), read by screen-lobby.js
+  if (clSpectChk) {
+    clSpectChk.checked = store.get("clSpect", "1") !== "0";   // default on since user 2026-12-21
+    clSpectChk.addEventListener("change", () => { store.set("clSpect", clSpectChk.checked ? "1" : "0"); toast(`Lobby spectators: ${clSpectChk.checked ? "editable" : "locked Off"} next lobby`); });
   }
   const sbRandomChk = $("#sbRandom");   // standby values roll per match (read by screen-lobby.js on startStandby)
   if (sbRandomChk) {

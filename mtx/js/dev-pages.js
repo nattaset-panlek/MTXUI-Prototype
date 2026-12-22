@@ -40,7 +40,7 @@
     { id: "MTX_CAMPAIGN", name: "Campaign" },
     { id: "MTX_TOUR", name: "Tournament" },
     { id: "MTX_CLOBBY", name: "Custom Lobby" },
-    { id: "MTX_MATCH_RESULT", name: "Match Result (Rank · RP + Level)", args: [{ mode: "rank" }] },
+    { id: "MTX_MATCH_RESULT", name: "Match Result (pages from Dev > Match Result)", args: [{}] },
     { id: "MTX_LOADOUT", name: "Tactical Loadout" },
     { id: "MTX_FRIENDS", name: "Friends" },
     { id: "MTX_OPTIONS", name: "Options" },

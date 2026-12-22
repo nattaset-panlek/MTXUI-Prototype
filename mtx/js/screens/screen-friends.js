@@ -70,7 +70,7 @@
   const actions = f => window.MTX_PLATFORM ? window.MTX_PLATFORM.filter(actionsAll(f), a => a.pf) : actionsAll(f);
   const platProfile = () => ({ id: "platprofile", k: "profile", label: "View platform profile", pf: "platformProfile" });
   function actionsAll(f) {
-    const invite = () => (LOBBY.in && f.st !== "offline" ? [{ id: "invite", k: "invite", label: "Invite to lobby" }] : []);
+    const invite = () => (LOBBY.in && f.st !== "offline" ? [{ id: "invite", k: "invite", label: "Invite to lobby", off: LOBBY.n >= LOBBY.max }] : []);   // off = lobby full (3 / 3), shown disabled (user 2026-12-21)
     if (tab === 0) return [
       { id: "profile", k: "profile", label: "View profile" }, platProfile(), ...invite(),
       ...(f.st === "match" ? [{ id: "spectate", k: "spectate", label: "Spectate match" }] : []),
@@ -96,7 +96,7 @@
     switch (a.id) {
       case "profile": return toast(`${f.n} profile`);
       case "platprofile": return toast(`${f.n} - platform profile (system overlay)`);
-      case "invite": invited.add(f.n); render(); return toast(`Lobby invite sent to ${f.n}`);
+      case "invite": if (a.off) { api()?.rumble?.(80, .2); return toast("Lobby is full"); } invited.add(f.n); render(); return toast(`Lobby invite sent to ${f.n}`);
       case "spectate": return toast(`Spectate ${f.n} not in this prototype`);
       case "report": return toast(`${f.n} reported thanks`);
       case "add": sent.add(f.n); render(); return toast(`Friend request sent to ${f.n}`);
@@ -132,7 +132,7 @@
       <p class="fz__lobby${LOBBY.in ? " is-on" : ""}">${LOBBY.in ? `<i class="fz-dot fz-dot--online"></i>In lobby <b>${LOBBY.n} / ${LOBBY.max}</b>` : "Not in a lobby"}</p>
       <section class="fz-grid"><div class="fz-search">${ico("search")}<span>Search name or ID</span>${G("y")}</div>${grid}</section>
       ${sel >= 0 ? `<div class="fz-menu" role="menu" aria-label="${esc(O[sel].n)}">${acts.map((a, k) =>
-        `<div class="fz-act focus-ring${k === act ? " is-focused" : ""}${a.warn ? " fz-act--warn" : ""}" data-fz-act="${k}" role="menuitem">${ico(a.k)}<span>${esc(a.label)}</span></div>`).join("")}</div>` : ""}
+        `<div class="fz-act focus-ring${k === act ? " is-focused" : ""}${a.warn ? " fz-act--warn" : ""}${a.off ? " is-disabled" : ""}" data-fz-act="${k}" role="menuitem"${a.off ? ' aria-disabled="true"' : ""}>${ico(a.k)}<span>${esc(a.label)}</span></div>`).join("")}</div>` : ""}
       ${window.MTX_UI.hintBar(hints, { cls: "fz__hints" })}
     </div>`;
     place();

@@ -21,20 +21,21 @@
   <link rel="stylesheet" href="mtx/css/base.css?v=pg6-sd4-fg6-cur1-home1-silk1-mc1-pf1-pch1-pad1-scr1-ring-behind1-pl1">
   <link rel="stylesheet" href="mtx/css/components.css?v=wr1-uw12-hv1-hv2-cta2-sb2-cmb1-ah1-fb1112d">
   <link rel="stylesheet" href="mtx/css/skill-frame.css?v=sf2-none1-pkart1-std1-fr2-slot1">
-  <link rel="stylesheet" href="mtx/css/match-result.css?v=24">
+  <link rel="stylesheet" href="mtx/css/match-result.css?v=64-spo">
   <link rel="stylesheet" href="mtx/css/login.css?v=cta1-fg1-hv1-ring-behind1">
   <link rel="stylesheet" href="mtx/css/shader-preload.css?v=3">
-  <link rel="stylesheet" href="mtx/css/dialog.css?v=cta1-fg2-mh3">
+  <link rel="stylesheet" href="mtx/css/dialog.css?v=cta1-fg2-mh3-mcta1">
   <link rel="stylesheet" href="mtx/css/spotlight.css?v=bl1-hv1">
   <link rel="stylesheet" href="mtx/css/campaign.css?v=30-hv1">
   <link rel="stylesheet" href="mtx/css/tournament.css?v=pop1-fg2-hv1-sb2-ring-behind1">
   <link rel="stylesheet" href="mtx/css/no-brand.css?v=8c-col3-qs3-fb1112d">
-  <link rel="stylesheet" href="mtx/css/screens.css?v=st165-aplus1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3-det2-sr15-grp3-cs13-wt1-srf1-col4-cc1-ic1-ic2-ic3-dv1-qs3-mct1-qs3b-qs4-qs5b-qs7-qs8b-qs10b-qs11-qs12-qs13-qs14-qs15-qs16-qs17-qs18-qs19-qs20-qs21-qs22-qs23-qs24-qs25-qs26-qs27-sf3-op1-flip12-rcf2-pch1-nomm1-clip1-mgr3-ry1-med3-flag5-short1-qtx3-sb2-sbpc2-norim1-lk1-qs28-fb1112d-hublock-lbfinish2-tabsfix-hublocksync-ring-behind1-rr1-fr1-rr3-slot1-attr1-uf1-fintro1-attip1-colbg1-pack1-etype2-evfront5-pkttl1-pkcov1-pkz1-nofi1-spwm1-tip2-cf4">
+  <link rel="stylesheet" href="mtx/css/screens.css?v=st165-aplus1-mc12-ofx2-holo2-cmp1-col1-soc10-enc10-rh3-det2-sr15-grp3-cs13-wt1-srf1-col4-cc1-ic1-ic2-ic3-dv1-qs3-mct1-qs3b-qs4-qs5b-qs7-qs8b-qs10b-qs11-qs12-qs13-qs14-qs15-qs16-qs17-qs18-qs19-qs20-qs21-qs22-qs23-qs24-qs25-qs26-qs27-sf3-op1-flip12-rcf2-pch1-nomm1-clip1-mgr3-ry1-med3-flag5-short1-qtx3-sb2-sbpc2-norim1-lk1-qs28-fb1112d-hublock-lbfinish2-tabsfix-hublocksync-ring-behind1-rr1-fr1-rr3-slot1-attr1-uf1-fintro1-attip1-colbg1-pack1-etype2-evfront5-pkttl1-pkcov1-pkz1-nofi1-spwm1-tip6-cf4-nc7-clr1-hv2-spu1-obs1-obh2-stg1-sl3-lpf1-dm1">
   <link rel="stylesheet" href="mtx/css/key-glyphs.css?v=dp1">
   <link rel="stylesheet" href="mtx/css/character3d.css?v=vid1">
   <link rel="stylesheet" href="mtx/css/hud-style.css?v=13">
   <link rel="stylesheet" href="mtx/css/loadout.css?v=17-pre-dd1-ring-behind1-tier1">
-  <link rel="stylesheet" href="mtx/css/customize.css?v=11">
+  <link rel="stylesheet" href="mtx/css/customize.css?v=17">
+  <link rel="stylesheet" href="mtx/css/emote-wheel.css?v=1">
   <link rel="stylesheet" href="mtx/css/loadout-inventory.css?v=6-h1">
   <link rel="stylesheet" href="mtx/css/profile-layout.css?v=27-pecards-strike">
   <link rel="stylesheet" href="mtx/css/profile-content.css?v=15">
@@ -44,7 +45,7 @@
   <link rel="stylesheet" href="mtx/css/toast.css?v=8">
   <link rel="stylesheet" href="mtx/css/dev-comments.css?v=5">
   <link rel="stylesheet" href="mtx/css/store-redesign.css?v=6">
-  <link rel="stylesheet" href="mtx/css/mode-card-art.css?v=13">
+  <link rel="stylesheet" href="mtx/css/mode-card-art.css?v=17">
 </head>
 
 <body>
@@ -1231,7 +1232,7 @@ Collection</h1>
         <button type="button" class="figma-tab is-active" data-tab="layout">Design</button>
         <button type="button" class="figma-tab" data-tab="prototype">Prototype</button>
         <button type="button" class="figma-tab" data-tab="system">Inspect</button>
-        <button type="button" class="figma-tab" data-tab="player">Player</button>
+        <button type="button" class="figma-tab" data-tab="player">Player data</button>
         <button type="button" class="figma-tab" data-tab="styles">Style Presets</button>
         <button type="button" class="figma-tab" data-tab="keys">Key Map</button>
         <button type="button" class="figma-tab" data-tab="pages">Pages</button>
@@ -1292,6 +1293,7 @@ Collection</h1>
           <h3 class="dev-sec__title">Lobby video</h3>
           <label>Lobby videos (waiting room · Match starts in) <input type="checkbox" id="sbVideo"></label>
           <label>Random standby values (new stats each match, count-up) <input type="checkbox" id="sbRandom"></label>
+          <label>Lobby spectators editable (off: Spectators locked to Off) <input type="checkbox" id="clSpect"></label>
           <div class="dev-time">
             <label class="dev-time__f"><span>Scale %</span><input type="number" id="sbVidScale" min="10" max="400" step="1" placeholder="100" title="Video scale (%)"></label>
             <label class="dev-time__f"><span>X px</span><input type="number" id="sbVidX" min="-1920" max="1920" step="5" placeholder="0" title="Move right (+) / left (-)"></label>
@@ -1311,7 +1313,8 @@ Collection</h1>
       <!-- 3D character controls (dev-character3d.js) -->
       <div class="figma-tab-content" id="tabContentChar3d" style="display:none"></div>
 
-      <!-- Player (save data): progress of the style picked in the header Style dropdown + wallet. player.js fills
+      <!-- Player data (save data): progress of the style picked in the header Style dropdown + wallet. player.js fills
+           the first cards; dev-player-data.js appends presets, every style, unlocks, saved keys and read-only values.
            #devPlayerTracks / #devPlayerWallet; attrPointsDev (screen-attributes.js) and skillTotal (app.js) are read-only -->
       <div class="figma-tab-content" id="tabContentPlayer" style="display:none">
         <p class="dev-note">Save data of <b class="dev-style-name"></b> (switch with the Style dropdown at the top). Tuning values per style: Style Presets tab</p>
@@ -1357,6 +1360,24 @@ Collection</h1>
             </select></label>
           <label>Show Figma map <input type="checkbox" id="showMap"></label>
           <label>Edit text on screen <input type="checkbox" id="editText"></label>
+        </section>
+
+        <section class="dev-sec">
+          <h3 class="dev-sec__title">Match Result after an Ultimate Fight match</h3>
+          <label>Rank page <input type="checkbox" id="mresRank"></label>
+                    <label>Sponsor card, Y on Fighter Progression <select id="mresSponScen">
+              <option value="own">Player's sponsor in Manager</option>
+              <option value="progress">Sample, progress</option>
+              <option value="complete">Sample, all complete</option>
+              <option value="none">Sample, no progress</option>
+            </select></label>
+          <label>Fighter Progression page <input type="checkbox" id="mresProg" checked></label>
+          <label>Quests page <input type="checkbox" id="mresQuest" checked></label>
+          <label>Progression scenario <select id="mresScen">
+              <option value="normal">Normal</option>
+              <option value="levelup">Level up, E and R</option>
+              <option value="allclear">Quest all clear, Style Level up</option>
+            </select></label>
         </section>
 
         <section class="dev-sec">
@@ -1570,7 +1591,7 @@ Collection</h1>
   <script src="mtx/js/components/visual-keyboard.js?v=400-hs2"></script>
   <script src="mtx/js/components/motion.js?v=3-pecards"></script>
   <script src="mtx/js/data/platform.js?v=1-pch1-inv1-pl1-cz1"></script>
-  <script src="mtx/js/data/hints.js?v=4-grp1-qs3-st1-pch1-lt1-inv1-pl4-colqe1-qsqe1-cz2-r23-ah1-bdc1-hl1-xa1-fb1112dh-ex1-attip1-evart1-coltab2-cmp2"></script>
+  <script src="mtx/js/data/hints.js?v=4-grp1-qs3-st1-pch1-lt1-inv1-pl4-colqe1-qsqe1-cz2-r23-ah1-bdc1-hl1-xa1-fb1112dh-ex1-attip1-evart1-coltab2-cmp2-sty1-hc1-ad1-stg1-mr"></script>
   <script src="mtx/js/components/glyph.js?v=400-cb1"></script>
   <script src="mtx/js/components/hint-bar.js?v=pin3-pf1-hs3-pch1"></script>
   <script src="mtx/js/components/tex-headers.js?v=4"></script>
@@ -1583,7 +1604,7 @@ Collection</h1>
   <script src="mtx/js/components/now-playing.js?v=6"></script>
   <script src="mtx/js/components/toast.js?v=7"></script>
   <script src="mtx/js/components/screen-wipe.js?v=6"></script>
-  <script src="mtx/js/components/match-result.js?v=24-hs2"></script>
+  <script src="mtx/js/components/match-result.js?v=64-spo"></script>
   <script src="mtx/js/components/scrollbar.js?v=400-ah1"></script>
   <script src="mtx/js/components/nav-graph.js?v=402"></script>
   <script src="mtx/js/player-data.js?v=400"></script>
@@ -1616,13 +1637,14 @@ Collection</h1>
   <script src="mtx/js/screens/screen-rewards.js?v=db1-unlock1-st9-r35-ah1-sl1-uf1"></script>
   <script src="mtx/js/attr-data.js?v=401-mp1-ren1"></script>
   <script src="mtx/js/data/attr-tips.js?v=3"></script>
-  <script src="mtx/js/screens/screen-attributes.js?v=433-tip2"></script>
+  <script src="mtx/js/screens/screen-attributes.js?v=433-tip6"></script>
   <script src="mtx/js/screens/screen-loadout.js?v=30-pre-dd1-pnart1-pnmask1-skill-icons1-pkart1-spe1-std1-mz1-slot1-rev2"></script>
   <script src="mtx/js/screens/screen-loadout-inventory.js?v=19-ah1"></script>
   <script src="mtx/js/screens/screen-profile-content.js?v=21-np2-ah1"></script>
   <script src="mtx/js/screens/screen-profile-layout.js?v=45-pecards"></script>
   <script src="mtx/js/screens/screen-customize.js?v=hb4-nm1-sf3-np2-cz1-ah1-skill-icons1-std1-slot1"></script>
-  <script src="mtx/js/screens/screen-customize-redesign.js?v=15-ah1"></script>
+  <script src="mtx/js/components/emote-wheel.js?v=1"></script>
+  <script src="mtx/js/screens/screen-customize-redesign.js?v=22-emote7-ic1"></script>
   <script src="mtx/js/screens/screen-store.js?v=db9-r2-sl15-r35-pf1-rd3-ah1-sl1-tabsfix-uf1"></script>
   <script src="mtx/js/screens/screen-leaderboard.js?v=404-r35-pch1-fb1112d-lbfinish"></script>
   <script src="mtx/js/screens/screen-history.js?v=400-r35-fb1112d"></script>
@@ -1631,16 +1653,16 @@ Collection</h1>
   <script src="mtx/js/components/spotlight.js?v=hb1-hs2"></script>
   <script src="mtx/js/components/dialog.js?v=db5-hs2-mh2-hl1"></script>
   <script src="mtx/js/screens/screen-settings.js?v=hb2-r35-pf1-hs2-rs1-ah1"></script>
-  <script src="mtx/js/screens/screen-options.js?v=hb1-pf1-hs2-rs1"></script>
-  <script src="mtx/js/screens/screen-friends.js?v=hb1-pf1-hs2-rs1"></script>
+  <script src="mtx/js/screens/screen-options.js?v=hb1-pf1-hs2-rs1-fr1-clp1"></script>
+  <script src="mtx/js/screens/screen-friends.js?v=hb1-pf1-hs2-rs1-dm1"></script>
   <script src="mtx/js/screens/screen-tournament.js?v=hb3c-r35-hs2-nomm1-ah1-hl1"></script>
-  <script src="mtx/js/screens/screen-lobby.js?v=sb19v60-hs2-sf1-ah1-xa1-fb1112d-skill-icons1-std1-slot1"></script>
+  <script src="mtx/js/screens/screen-lobby.js?v=sb19v60-hs2-sf1-ah1-xa1-fb1112d-skill-icons1-std1-slot1-nc4-sty1-nf1-fr1-nc2-mk1-fr2-ad1-obs1-obh2-stg1-sl3-lo3-lp1-dm1-hm2-ho1-eo1"></script>
   <script src="mtx/js/screens/screen-login.js?v=hb1-pf2-hs2"></script>
   <script src="mtx/js/screens/screen-campaign.js?v=hb1"></script>
   <script src="mtx/js/components/site-home.js?v=1"></script>
   <script src="mtx/js/components/pointer-input.js?v=3-lk1"></script>
   <script src="mtx/js/components/pad-learn.js?v=2"></script>
-  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35-pf1-hs2-rs1-nm1-rc1-none1-eqo1-cmb1-rot-lk2-hublock-tabsfix-hublocksync-df1-pl1-toast2-uf1-stg0"></script>
+  <script src="mtx/js/app.js?v=dp1fcblmvcdfvprsq-r6-uw3-nd4pv-vs1-lo1-sd3-at1-st1-cs1-pi1-r35-pf1-hs2-rs1-nm1-rc1-none1-eqo1-cmb1-rot-lk2-hublock-tabsfix-hublocksync-df1-pl1-toast2-uf1-stg0-cls1-spu1"></script>
   <script src="mtx/js/components/character3d.js?v=vid4-vf1-pl1"></script>
   <script src="mtx/js/dev-text.js?v=400"></script>
   <script src="mtx/js/dev-bake.js?v=400"></script>
@@ -1648,6 +1670,7 @@ Collection</h1>
   <script src="mtx/js/dev-bake-struct.js?v=403"></script>
   <script src="mtx/js/dev-keymap.js?v=404"></script>
   <script src="mtx/js/dev-pages.js?v=3"></script>
+  <script src="mtx/js/dev-player-data.js?v=pd1"></script>
   <script src="mtx/js/hud-style.js?v=7-df1"></script>
   <script src="mtx/js/dev-character3d.js?v=vid2"></script>
   <script src="mtx/js/dev-comments.js?v=4"></script>

@@ -1,18 +1,19 @@
 /* Options (Start: Menu / Options · keyboard Tab) - side rail over the current page (Figma Section 18 "1D · Watermark", 286:38639).
      ↑ ↓ focus   A open   B / Start close   Select Friends
-   Profile -> Character customization (Profile tab) · Settings -> Settings overlay (backing out returns here)
+   Profile -> Character customization (Profile tab) · Friends -> Friends panel · Settings -> Settings overlay (backing out returns here)
    Main Menu -> the main menu page · Exit Game -> not in this prototype
    window.MTX_OPTIONS = { open, close, toggle, isOpen, input, render } */
 (() => {
   const ITEMS = [
     { id: "profile", title: "Profile", sub: "Fighter card, belts and achievements" },
+    { id: "friends", title: "Friends", sub: "Friends list, party invites and requests" },   // user 2026-12-21: Friends also in Options (Select / View still opens it)
     { id: "settings", title: "Settings", sub: "Gameplay, controls, audio, graphics" },
     { id: "main", title: "Main menu", sub: "Log out and go back to the login page" },
     { id: "exit", title: "Exit game", sub: "Close Muay Thai Xtreme", pf: "exitGame" },   // pf: MTX_PLATFORM feature id (data/platform.js)
   ];
   let root = null, open = false, focus = 0, hideT = 0;
   const items = () => (P => P ? P.filter(itemsAll(), it => it.pf) : itemsAll())(window.MTX_PLATFORM);
-  const itemsAll = () => window.MTX_PREGAME?.() ? ITEMS.filter(it => it.id === "settings" || it.id === "exit")
+  const itemsAll = () => window.MTX_PREGAME?.() ? ITEMS.filter(it => it.id === "settings" || it.id === "exit")   // before login: no Profile / Friends / Main menu
     : api()?.getCur?.() === "charselect" ? ITEMS.filter(it => it.id !== "profile") : ITEMS;   // Character Select: no fighter picked yet, so no Profile   // before login: no Profile / Main menu
   const SLIDE_OUT_MS = 180;   // .op.is-closing in screens.css
   const api = () => window.MTX?.api;
@@ -38,7 +39,14 @@
   function select() {
     const it = items()[focus];
     api()?.rumble?.(60, .3);
-    if (it.id === "profile") { close(); return window.MTX_SCREENS?.customize?.show?.(0); }
+    if (it.id === "profile") {
+      close();
+      // over the Custom Lobby: the lobby steps aside (room kept) so Profile is on top and gets the keys; it comes back when Profile closes (user 2026-12-21)
+      const L = window.MTX_CLOBBY;
+      if (L?.isOpen?.() && window.MTX_LOADOUT?.open) { L.close(); return window.MTX_LOADOUT.open({ page: 0, onClose: () => L.open() }); }
+      return window.MTX_SCREENS?.customize?.show?.(0);
+    }
+    if (it.id === "friends") { close(); return window.MTX_FRIENDS?.open?.(); }
     if (it.id === "settings") { close(); return window.MTX_SETTINGS?.open?.({ onClose: () => show() }); }
     if (it.id === "main") { const go = () => { if (api()?.getCur?.() !== "main") api()?.show?.("main"); window.MTX_LOGOUT?.(); }; close(); if (window.MTX_FIND_LEAVE?.(() => { window.MTX_MODE_CARD?.stopFind(false); go(); })) return; go(); return; }   // back to the Login page (logs out)
     if (it.id === "exit") return api()?.toast?.("Exit game not in this prototype");

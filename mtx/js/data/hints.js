@@ -70,7 +70,7 @@ window.MTX_HINTS = {
   "leaderboard":        { screen: "Leaderboard", state: "Top Rank / Friends tabs", keys: { b: "Back", a: "Profile", "lt+rt": "Tabs", ls: "Move" } },
   "history":            { screen: "Match History", keys: { b: "Back", a: "Select", "lt+rt": "Filter", ls: "Move" } },
   "matchdetail":        { screen: "Match Detail", keys: { b: "Back", "lt+rt": "Page", "zl+zr": "Round" } },
-  "matchResult":        { screen: "Match Result", keys: { a: "Skip", "lb+rb": "Tabs" }, note: "A becomes [Next] / [Continue] when a page is done" },
+  "matchResult":        { screen: "Match Result", keys: { b: "Back", a: "Skip" }, note: "components/match-result.js: Space / A = Skip, then Next / Continue when a page is done; Esc / B = Back, only while the page before is Fighter Progression or later (user 2026-12-21: no tabs, no Q / E)" },
   //#endregion
 
   //#region Overlays
@@ -96,6 +96,7 @@ window.MTX_HINTS = {
   "loadout.page":       { screen: "Loadout", state: "Second page", keys: { b: "Close", a: { label: "Select", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout.js" },
   "loadout.inventory":  { screen: "Loadout", state: "Inventory", keys: { b: "Close", a: "Select", y: { label: "Info", off: true }, x: { label: "Filter", off: true }, "lb+rb": "Category", rs: { label: "Level", off: true }, menu: "Options", view: "Friends" }, note: "built in screen-loadout-inventory.js (Figma 787:77133 order): B Back in the detail panel, Y / X / RS not built yet (greyed), no LB RB with the mouse" },
   "loadout.customize":  { screen: "Loadout", state: "Customize tab", keys: { b: "Close", a: "Equip", x: "Reset", menu: "Options", view: "Friends", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1296:158002): Gloves / Shorts / Prajied / Mongkol / Ankle / Hairstyle / Facial Hair / Tattoos (Hairstyle + Facial Hair moved from Customize Character 2026-12-15, Color row like the Tattoo Area row); Rotate = mouse drag / R-stick" },
+  "loadout.customize.color": { screen: "Loadout", state: "Customize tab, colour picker", keys: { b: "Back", a: "Select", menu: "Options" }, note: "screen-customize-redesign.js (user 2026-12-21, Figma Head - Skin 1297:193113): Hairstyle / Facial Hair Color row, A opens the colour slots, A picks and goes back, B backs out unchanged" },
   "customize.character": { screen: "Customize Character", state: "Preset / Head / Body", keys: { b: "Back", rs: "Rotate" }, note: "built in screen-customize-redesign.js (Figma 1297:192495 ...): Z C Section works on Head, not shown; Rotate = mouse drag / R-stick / R 45 deg, hint on controller only (PC_HIDE); A Select, Q E Tab and X Reset work, not shown; no Randomize (user 2026-12-11)" },
   "loadout.grid":       { screen: "Loadout", state: "Card grid", keys: { b: "Cancel", a: "Equip", dall: "Move", "lt+rt": "Level", y: "Video", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: Perk = LT RT Level; Moves = LT RT Tier (family) + Y Video / Hide video" },
   "loadout.group":      { screen: "Loadout", state: "Group", keys: { b: "Close", a: "Open", dall: "Move", rs: "Save", menu: "Options", view: "Friends" }, note: "built in screen-loadout.js: A Locked (off) on a locked style, Save off when nothing changed, + Style / Tab keys" },
@@ -104,10 +105,10 @@ window.MTX_HINTS = {
 
   //#region Create Lobby
   "lobby.browse":       { screen: "Lobby", state: "Lobby list", keys: { b: "Back", a: "Join", y: "Create", lb: "Refresh", rb: "Find" } },
-  "lobby.room":         { screen: "Lobby", state: "Room (player)", keys: { b: "Leave", y: "Preset" }, note: "A Ready is shown on your card; Y Preset appears when available; other player / slot adds A Actions if available; private room adds LB PIN" },
-  "lobby.room.host":    { screen: "Lobby", state: "Room (host)", keys: { b: "Leave", y: "Preset", rb: "Edit" }, note: "same as lobby.room, + RB Edit" },
-  "lobby.room.spec":    { screen: "Lobby", state: "Room (spectating)", keys: { b: "Leave", a: "Actions" }, note: "host adds RB Edit" },
-  "lobby.room.ready":   { screen: "Lobby", state: "Room (you are ready)", keys: { a: "Unready" }, note: "host with both ready: A is the Start CTA, B Unready" },
+  "lobby.room":         { screen: "Lobby", state: "Room (player)", keys: { b: "Leave", a: "Actions" }, note: "A follows the focus (user 2026-12-21): your own card A = Ready up (shown on the card, not in the bar); another seat / slot A = Actions if it has any; no X; no Y Preset; private room adds LB PIN" },
+  "lobby.room.host":    { screen: "Lobby", state: "Room (host)", keys: { b: "Leave", a: "Actions", rb: "Edit" }, note: "same as lobby.room, + RB Edit" },
+  "lobby.room.spec":    { screen: "Lobby", state: "Room (observer or spectator)", keys: { b: "Leave", a: "Actions" }, note: "no Ready; host adds RB Edit" },
+  "lobby.room.ready":   { screen: "Lobby", state: "Room (you are ready)", keys: { a: "Unready" }, note: "host with both ready: hold Y (pad) or hold Enter (PC keyboard) is the Start CTA, shown only then; B Unready" },
   "lobby.room.menu":    { screen: "Lobby", state: "Room (player menu open)", keys: { b: "Close", a: "Confirm", ls: "Choose" } },
   "lobby.modal":        { screen: "Lobby", state: "Create / edit / PIN modal", keys: { b: "Cancel", a: "Confirm" }, note: "built from the modal's buttons + Up Down Digit (PIN) or Right Keyboard on a text row" },
   "lobby.stats":        { screen: "Lobby", state: "Statistics", keys: { a: "Continue", "lb+rb": "Round" } },

@@ -616,9 +616,10 @@
     const tip = (window.MTX_ATTR_TIPS || {})[name] || ["No details yet.", ""];
     el.innerHTML = `<p class="attr-tip__title">${name}</p><p class="attr-tip__text">${tip[0]}${tip[1] ? "<br>" + tip[1] : ""}</p>`;
     const safe = el.parentElement.getBoundingClientRect(), rr = row.getBoundingClientRect(), k = 1920 / safe.width;
-    el.style.left = ((rr.left - safe.left) * k - 11 - 679) + "px";
+    // box width follows the content (max 679): keep its right edge 11 px before the row
     el.style.top = ((rr.top - safe.top) * k - 2) + "px";
     el.classList.add("is-open");
+    el.style.left = ((rr.left - safe.left) * k - 11 - el.offsetWidth) + "px";
   }
   const syncTip = () => showTip(tipOpen ? api.getFocused() : hoverRow);
   function bindHover() {

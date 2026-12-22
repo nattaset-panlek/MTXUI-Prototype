@@ -1,7 +1,7 @@
 /* Match Result (components/match-result.js · Figma 663:60039 Set E: R1-R3, L1-L4, Q1-Q4) */
 .mres { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; z-index: 8900; color: #fff7e1; font-family: var(--font-ui); animation: mtx-load-in .24s ease-out }
 .mres__bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(13 15 20 / .55), rgb(13 15 20 / .85)), url(../assets/img/result-arena.jpg) 0 0 / 1920px 1074px no-repeat, #1a1a1a }
-.mres .mres__title { position: absolute; left: 0; right: 0; top: 71px; z-index: 1; margin: 0; text-align: center; font-size: 55px; line-height: 44px; color: #fff7e1 }
+.mres .mres__title { position: absolute; left: 0; right: 0; top: 71px; z-index: 1; margin: 0; text-align: center; font-size: 55px; line-height: 44px; color: transparent }   /* .tex-text: texture shows through the letters (Figma title: image fill + multiply #f6f1eb) */
 .mres__cta { position: absolute; left: 820px; top: 920px; width: 280px }
 .mres__hints { position: absolute; left: 60px; bottom: 48px }
 
@@ -35,23 +35,6 @@
 .mres-hero__ends { position: absolute; left: 560px; top: 542px; width: 800px; margin: 0; display: flex; justify-content: space-between; font: 600 16px/1 var(--font-ui); color: #9ea6b0 }
 
 /* Level page (MTX / Result Level Row: E / S / R × Open / Closed) */
-.mres-lvs { position: absolute; left: 560px; top: 280px; width: 800px }
-.mres-lv { --c: #fff; position: relative; display: grid; grid-template-columns: 70px 1fr 260px 120px; grid-template-rows: 95px; align-content: start; align-items: center; column-gap: 20px; height: 95px; overflow: hidden; border-bottom: 1px solid rgb(255 255 255 / .12); transition: height .5s cubic-bezier(.2,.8,.2,1) }
-.mres-lv[data-state="open"] { height: var(--open) }
-.mres-lv__k { font: 400 46px/1 "Modi Thorson", var(--font-ui); color: var(--c) }
-.mres-lv__name { font: 700 22px/1 var(--font-ui); text-transform: uppercase }
-.mres-lv__num { font-style: normal }
-.mres-lv__name em { font-style: normal; opacity: 0; transition: opacity .3s }
-.mres-lv.is-up .mres-lv__name em { opacity: 1 }
-.mres-lv__bar { height: 6px }
-.mres-lv__bar .mres-bar__old { background: var(--c) }
-.mres-lv__gain { text-align: right; font: 700 28px/1 var(--font-ui); color: #fff }
-.mres-lv__src { position: absolute; left: 90px; right: 0; top: 84px; margin: 0; padding: 0; list-style: none }
-.mres-lv__src li { position: relative; display: flex; justify-content: space-between; height: 28px; align-items: center; padding-left: 18px; font: 600 16px/1 var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: #c9ccd3; opacity: 0; transform: translateX(-10px); transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1) }
-.mres-lv__src li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; background: var(--c) }
-.mres-lv__src li.is-in { opacity: 1; transform: none }
-.mres-lv__src b { color: #fff }
-.mres-lv[data-state="done"] .mres-lv__src, .mres-lv[data-state="wait"] .mres-lv__src { opacity: 0 }
 
 /* Quests page (MTX / Result Quest Row: Closed / Open / Done; done = yellow fill) */
 .mres-qs { position: absolute; left: 520px; top: 260px; width: 880px; display: flex; flex-direction: column; gap: 14px }
@@ -84,5 +67,301 @@
 .mres.is-closing { opacity: 0; transition: opacity .4s ease-in }
 .mres.is-entering .mres__title { animation: mres-in .5s cubic-bezier(.2,.8,.2,1) both }
 .mres.is-entering .mres-tabs { animation: mres-in .5s .08s cubic-bezier(.2,.8,.2,1) both }
-.mres.is-entering .mres-hero, .mres.is-entering .mres-lvs, .mres.is-entering .mres-qs, .mres.is-entering .mres__cta, .mres.is-entering .mres__hints { animation: mres-in .5s .16s cubic-bezier(.2,.8,.2,1) both }
 @keyframes mres-in { from { opacity: 0; transform: translateY(24px) } }
+.mres.is-entering .mres-hero, .mres.is-entering .mres-qs, .mres.is-entering .mres__cta, .mres.is-entering .mres__hints { animation: mres-in .5s .16s cubic-bezier(.2,.8,.2,1) both }
+
+/* Fighter Progression: values 1:1 from Figma 1466:109377 (final) and 1466:139113 / 139321 / 139529 (E / S / R) */
+.mres-tabs { display: none }
+.mres.is-prog .mres__bg { background: url(../assets/img/mres-prog-bg.jpg) 0 0 / 1920px 1080px no-repeat, #101318 }   /* Figma bg stack: map, left fade, Texture / Scratch 10 %, pattern 50 %, vectors 50 % */
+.mres.is-prog .mres__title { left: 112px; right: auto; top: 96px; font-size: 60px; line-height: 43px; letter-spacing: 0; text-align: left }
+.mres.is-prog .mres__cta { display: none }
+.mres-prog { position: absolute; inset: 0 }
+.mres-sls { position: absolute; left: 154px; top: 236px; width: 1613px; height: 232px }
+.mres-sl { --e: cubic-bezier(.65,0,.25,1); position: absolute; top: 0; height: 232px; transition: left .7s var(--e), width .7s var(--e) }
+/* badge: 130 fill + 150 frame, stroke 2 inside (Rectangle 11859 / 11860); letter Modi Thorson 96 / 87, ls 4.3, plain fill, no texture */
+.mres-sl__box { position: absolute; left: 0; top: 0; width: 130px; height: 130px; background: var(--c) }
+.mres-sl__box::before { content: ""; position: absolute; left: -10px; top: -10px; width: 150px; height: 150px; box-sizing: border-box; border: 2px solid var(--c) }
+.mres-sl__box b { position: absolute; top: 22px; font: 400 96px/87px "Modi Thorson", var(--font-ui); letter-spacing: 4.3px; white-space: nowrap; color: #fff; background: none; -webkit-text-fill-color: currentColor; -webkit-mask: none; mask: none }   /* the global Modi Thorson scratch mask stays off here (user 2026-12-21) */
+.mres-sl__box b[data-t="e"] { left: 26px } .mres-sl__box b[data-t="s"] { left: 20px; top: 21px } .mres-sl__box b[data-t="r"] { left: 18px; top: 21px; color: #000 }
+.mres-sl__lv { position: absolute; left: 172px; top: 80px; height: 60px; display: flex; align-items: center; font: 700 40px/60.4px var(--font-ui); letter-spacing: 4.3px; text-transform: uppercase; color: #fff7e1; white-space: nowrap }
+.mres-sl__lv > span { margin-left: 20px }
+.mres-sl__lv i { font-style: normal; opacity: .35 }
+.mres-sl__lo, .mres-sl__hi { position: absolute; top: 170px; height: 30px; display: flex; align-items: flex-end; font: 600 20px/1 var(--font-ui); color: #fff }
+.mres-sl__lo { left: 0 } .mres-sl__hi { right: 0 }
+.mres-sl__bar { position: absolute; left: 0; right: 1px; top: 207px; height: 18px; background: #121316; box-shadow: 0 0 0 3px #3a3636 }
+.mres-sl__bar i { position: absolute; left: 3px; top: 3px; height: 12px; transition: width .42s cubic-bezier(.2,.8,.2,1) }
+.mres-sl__g { width: calc((100% - 6px) * var(--g)); background: #fff; opacity: 1 }   /* Figma Rectangle 11862 at 100 % (user 2026-12-21) */
+.mres-sl__f { width: calc((100% - 6px) * var(--f)); background: var(--c); transition-duration: .7s !important }
+.mres-sl__tag { position: absolute; top: 165px; left: calc(3px + (100% - 7px) * var(--g) - 42.5px); width: 85px; height: 67px; opacity: 0; transition: left .42s cubic-bezier(.2,.8,.2,1), opacity .3s }
+.mres-sl__tag b { position: absolute; left: 0; top: 0; width: 85px; height: 30px; display: grid; place-items: center; background: #fff7e1; font: 600 24px/1 var(--font-ui); color: #000 }
+.mres-sl__tag i { position: absolute; left: 40px; top: 35px; width: 4px; height: 32px; background: #fff }
+.mres-sl.is-on .mres-sl__tag { opacity: 1 }
+
+/* Buff block: bg #0d0f14 70 %, stroke 1 inside white 12 %, r4; heads Industry Bold 14 / 14 ls 1.2 #8a8d99; head line white 12 % */
+.mres-buffs { position: absolute; left: 154px; top: 500px; width: 1613px; height: 384px; box-sizing: border-box; border: 1px solid rgb(255 255 255 / .12); border-radius: 4px; background: rgb(13 15 20 / .7) }
+.mres-buffs__head { position: absolute; left: 23px; top: 19px; width: 1565px; height: 30px; border-bottom: 1px solid rgb(255 255 255 / .12); font: 700 14px/14px var(--font-ui); letter-spacing: 1.2px; text-transform: uppercase; color: #8a8d99 }
+.mres-buffs__head span { position: absolute; top: 0 }
+.mres-buffs__head span:nth-child(1) { left: 16px } .mres-buffs__head span:nth-child(2) { left: 150px } .mres-buffs__head span:nth-child(3) { left: 802px }
+.mres-buffs__head span:nth-child(4) { left: 1062px } .mres-buffs__head span:nth-child(5) { right: -4px }
+.mres-buffs__vp { position: absolute; left: 23px; top: 59px; width: 1569px; height: 316px; overflow-y: auto; scrollbar-width: none }
+.mres-buffs__vp::-webkit-scrollbar { display: none }
+.mres-buffs__sb { left: 1624px; top: 59px; height: 316px }   /* Figma Scrollbar instance x1779: outside the block, look from components.css .scrollbar */
+/* row 44: gradient 457 x 42 in the stat colour 32 % to 0; chip 110 x 30 r2; Industry Demi 20 / 20 ls .6; XP Industry Black 22; line white 5 % */
+.mres-pr { position: relative; height: 44px; font: 600 20px/20px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #fff7e1; opacity: 0; transform: translateX(-24px); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1) }
+.mres-pr.is-in { opacity: 1; transform: none }
+.mres-pr.is-hide { display: none }
+.mres-pr::after { content: ""; position: absolute; left: 0; top: 43px; width: 1565px; height: 1px; background: rgb(255 255 255 / .05) }
+.mres-pr__grad { position: absolute; left: 0; top: 0; width: 457px; height: 42px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 32%, transparent), color-mix(in srgb, var(--c) 0%, transparent)) }
+.mres-pr__chip { position: absolute; left: 16px; top: 6px; width: 110px; height: 30px; box-sizing: border-box; border-radius: 2px; display: grid; place-items: center; font: 700 14px/14px var(--font-ui); letter-spacing: 1.2px; color: #fff7e1; background: rgb(255 255 255 / .15) }
+.mres-pr__chip.is-manager { background: #fff7e1; color: #16181f }
+.mres-pr__chip.is-sponsor { background: none; border: 1px solid #fff7e1 }
+.mres-pr__name, .mres-pr__fx, .mres-pr__time { position: absolute; top: 11px; white-space: nowrap }
+.mres-pr__name { left: 150px } .mres-pr__fx { left: 802px; color: #3fd28b } .mres-pr__fx.is-neg { color: #ff6078 } .mres-pr__fx.is-none { color: #acacbb }
+.mres-pr__time { left: 1062px; color: #acacbb }
+.mres-pr__xp { position: absolute; right: 0; top: 10px; font: 900 22px/22px var(--font-ui); letter-spacing: .6px; color: #fff }
+.mres-pr__xp.is-neg { color: #ff5a6a }
+
+/* Total bonus 493 x 64: bg #0d0f14 85 %, stroke 1 inside white 20 %, r4, stat colour 55 % to 0; label Bold 24 / 22, numbers Black 24 */
+.mres-tots { position: absolute; left: 154px; top: 900px; width: 1613px; height: 64px }
+.mres-tot { position: absolute; top: 0; width: 493px; height: 64px; box-sizing: border-box; border: 1px solid rgb(255 255 255 / .2); border-radius: 4px; display: flex; align-items: center; padding: 0 23px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), color-mix(in srgb, var(--c) 0%, transparent)), rgb(13 15 20 / .85); font: 700 24px/22px var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #fff7e1 }
+.mres-tot[data-t="e"] { left: 0 } .mres-tot[data-t="s"] { left: 560px } .mres-tot[data-t="r"] { left: 1120px }
+/* Total box (user 2026-12-21): three cells, each value with its own unit: Total +1,839 EXP | Aftermatch 1,170 EXP | Bonus +57% */
+.mres-tot { padding: 0 }
+.mres-tot__c { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 20px; white-space: nowrap }
+.mres-tot__c + .mres-tot__c { border-left: 1px solid rgb(255 255 255 / .2) }
+.mres-tot__c.is-tot { width: 200px; box-sizing: border-box }
+.mres-tot__c em { font: 700 13px/14px var(--font-ui); font-style: normal; letter-spacing: 1px; color: #acacbb }
+.mres-tot__c > span { display: flex; align-items: baseline; gap: 6px }
+.mres-tot__c b { font: 900 20px/22px var(--font-ui); color: #fff7e1 }
+.mres-tot__c.is-tot b { font-size: 26px; color: #fff }
+.mres-tot__c small { font: 700 13px/14px var(--font-ui); color: #acacbb }
+.mres-tot__c.is-bon b { color: #3fd28b }
+.mres.is-entering .mres-prog { animation: mres-in .5s .16s cubic-bezier(.2,.8,.2,1) both }
+/* level up (Figma R progress 1466:139529, Union 1468:140031 / 140036): double chevron #fff7e1 27.2 x 24.2, 21 px after the level.
+   Shown on the final view only (all three bars equal), not at the moment of the level up.
+   Two fixed chevrons at the Figma spots (lower at level top + 20.4, upper 24.4 above); no movement, no overlap:
+   the light runs upward, lower bright then upper bright, the other one at 30 % (the Figma frame), 1.2 s loop */
+.mres-sl__up { position: relative; display: none; width: 27.2px; height: 60px; margin-left: 21px }
+.mres-prog[data-ph="3"] .mres-sl.is-up .mres-sl__up { display: block }
+.mres-sl__up img { position: absolute; left: 0; width: 27.2px; height: 24.2px; opacity: .3; animation: mres-up 1.2s steps(1, end) infinite }
+.mres-sl__up img:nth-child(1) { top: 20.4px }
+.mres-sl__up img:nth-child(2) { top: -4px; animation-delay: .4s }
+@keyframes mres-up { 0% { opacity: 1 } 33.33% { opacity: .3 } 100% { opacity: .3 } }
+.mres-sl.is-up .mres-sl__lv > span { animation: mres-lvpop .5s cubic-bezier(.2,1.4,.4,1) }
+@keyframes mres-lvpop { 0% { transform: scale(1.5); color: var(--c) } 100% { transform: none } }
+.mres-sl__lv > span { display: inline-block; transform-origin: left center }
+.mres-sl.is-reset .mres-sl__bar i, .mres-sl.is-reset .mres-sl__tag { transition: none !important }
+
+/* ---- Quests page (Figma 1468:140039 Match Result Quests): quest screen rows + panel (rules copied from screens.css #s-quests, scoped to .mres-qp) ---- */
+.mres-qp .qs-panel { position: absolute; left: 109px; top: 197px; width: 690px; height: 690px; overflow: hidden;
+  background: #151515; box-shadow: inset 0 0 0 2px #272727 }
+.mres-qp .qs-panel > * { position: absolute; margin: 0 }
+.mres-qp .qs-panel__art { inset: 0; pointer-events: none }
+.mres-qp .qs-panel__art > i { position: absolute; inset: 0;
+  -webkit-mask: var(--qs-art) 0 0 / 100% 100% no-repeat; mask: var(--qs-art) 0 0 / 100% 100% no-repeat }
+.mres-qp .qs-panel__art > .qs-art__base { background: var(--sub); opacity: .55 }
+.mres-qp .qs-panel__tex { inset: 0; background: var(--tex-scratch) center / cover; opacity: .15; mix-blend-mode: lighten }
+.mres-qp .qs-panel__scrim { left: 0; right: 0; top: 330px; height: 360px; opacity: .4;
+  background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .6) 50%, rgb(0 0 0 / .9)) }
+.mres-qp .qs-panel__style { left: 33px; top: 27px; max-width: 640px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 64px/80px var(--font-display); text-transform: uppercase; color: #fff }
+.mres-qp .qs-panel__level { left: 23px; top: 107px; min-width: 194px; width: max-content; height: 118px; display: grid; place-items: center;   /* box grows with wide digits (05): the scratch texture is clipped to the box */
+  font: 400 128px/80px var(--font-display); color: #fff }
+.mres-qp .qs-panel__count { left: 33px; top: 534px; height: 82px; display: flex; align-items: flex-end; gap: 14px; white-space: nowrap }
+.mres-qp .qs-panel__count b { font: 400 128px/82px var(--font-display); color: #bdbdbd }
+.mres-qp .qs-panel__count span { font: 400 40px/26px var(--font-display); color: #8a8a8a; padding-bottom: 2px }
+.mres-qp .qs-panel__done { left: 33px; top: 634px; font: 700 18px/27px var(--font-ui); text-transform: uppercase; color: #878787 }
+.mres-qp .qs-panel__rank { right: 23px; top: 638px; font: 700 18.1px/19px var(--font-ui); text-transform: uppercase; color: #f6f1eb; white-space: nowrap }
+.mres-qp .qs-row { position: relative; flex: none; display: block; width: 900px; height: 108px; box-sizing: border-box; cursor: pointer;
+  background: var(--tex-scratch) center / cover, #131416f0; background-blend-mode: soft-light, normal; box-shadow: inset 0 0 0 2px #242424; color: #fff7e1 }
+.mres-qp .qs-row > * { position: absolute }
+.mres-qp .qs-row__venue { left: 0; top: 0; width: 349px; height: 108px; pointer-events: none; background: color-mix(in srgb, var(--sub) 30%, transparent);   /* Figma 30 %; mask PNG is full alpha */
+  -webkit-mask: url(../assets/img/quests/quest-row-brush.png?v=2) 0 0 / 349px 108px no-repeat; mask: url(../assets/img/quests/quest-row-brush.png?v=2) 0 0 / 349px 108px no-repeat }
+.mres-qp .qs-row__scrim { inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(11 16 24 / .92), rgb(11 16 24 / 0) 55%) }
+.mres-qp .qs-row__name { left: 20px; top: 12px; width: 688px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 600 24px/36px var(--font-ui); color: #fff7e1 }
+.mres-qp .qs-row__obj { left: 20px; top: 44px; width: 688px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: 400 18px/27px var(--font-ui); color: #acacbb }
+.mres-qp .qs-row__bar { left: 20px; top: 76px; width: 600px; height: 20px; background: rgb(0 0 0 / .5) }
+.mres-qp .qs-row__bar::before { content: ""; position: absolute; left: 3.5px; top: 4px; width: 593px; height: 12px; box-sizing: border-box;
+  background: #4e4e4e; box-shadow: inset 0 0 0 1px #6b6b6b }
+.mres-qp .qs-row__bar i { position: absolute; left: 3.5px; top: 4px; width: calc(var(--p, 0) * 5.93px); height: 12px; background: #fff7e1 }
+.mres-qp .qs-row__bar::after { content: ""; position: absolute; top: 0; left: calc(3.5px + var(--p, 0) * 5.93px - 1px); width: 2px; height: 20px; background: #fff7e1 }
+.mres-qp .qs-row__count { right: 20px; top: 44px; height: 48px; display: flex; align-items: flex-end; gap: 0; white-space: nowrap }
+.mres-qp .qs-row__count b { font: 400 64px/48px var(--font-display); color: #c9c6b1 }
+.mres-qp .qs-row__count b.tex-scratched { mask-image: -webkit-cross-fade(url(../assets/img/tex-scratch-white.webp), linear-gradient(#fff, #fff), 75%); mask-size: 960px auto; mask-repeat: repeat }
+.mres-qp .qs-row__count small { min-width: 63px; text-align: right; font: 700 22px/26px var(--font-ui); color: #acacbb }
+.mres-qp .qs-row.is-done .qs-row__count b { background: none; -webkit-text-fill-color: #fff7e1 }
+.mres-qp .qs-row__done { inset: 0; display: grid; place-items: center; background: rgb(3 3 3 / .8);
+  font: 700 32px/48px var(--font-ui); letter-spacing: 6px; text-transform: uppercase; color: #f2df57 }
+.mres-qp .qs-row__done b { font: inherit; background: linear-gradient(90deg, #f2df57, #f3ad3b 50%, #f2df57); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+.mres.is-quest .mres__bg { background: url(../assets/img/mres-prog-bg.jpg) 0 0 / 1920px 1080px no-repeat, #101318 }   /* same background as Fighter Progression */
+.mres.is-quest .mres__title { left: 112px; right: auto; top: 96px; font-size: 60px; line-height: 43px; letter-spacing: 0; text-align: left }
+.mres-qp { position: absolute; inset: 0; --sub: var(--style-color, #e6003f) }
+.mres-qp .qs-panel { left: 154px; top: 196px }
+.mres-qp__label { position: absolute; left: 867px; top: 157px; margin: 0; font: 700 22px/33px var(--font-ui); letter-spacing: 2.2px; text-transform: uppercase; color: #acacbb }
+.mres-qp__list { position: absolute; left: 867px; top: 196px; width: 900px; height: 688px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none }
+.mres-qp__list::-webkit-scrollbar { display: none }
+.mres-qp__sb { left: 1804px; top: 196px; height: 688px }
+/* completed this fight / already full: no Completed overlay, the full bar turns gold (Figma #f6df2f), no end tick */
+.mres-qp .qs-row__bar i { transition: width .6s cubic-bezier(.25,.8,.25,1), background .3s }
+.mres-qp .qs-row__bar::after { transition: left .6s cubic-bezier(.25,.8,.25,1), opacity .2s }
+.mres-qp .qs-row.is-inst .qs-row__bar i, .mres-qp .qs-row.is-inst .qs-row__bar::after { transition: none }
+.mres-qp .qs-row.is-full .qs-row__bar i { background: #f6df2f }
+.mres-qp .qs-row.is-full .qs-row__bar::after { opacity: 0 }
+.mres-qp .qs-row:not(.is-full) .qs-row__count b { background: linear-gradient(#f2df57, #f3ad3b 50%, #f2df57); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+.mres-qp .qs-row.is-full .qs-row__count b { color: #fff7e1 }
+.mres-qp .qs-row.is-flash { animation: mres-qflash .7s ease-out }
+.mres-qp .qs-row.is-flash .qs-row__count b { animation: mres-qpop .45s cubic-bezier(.2,1.4,.4,1) }
+@keyframes mres-qflash { 0% { box-shadow: inset 0 0 0 2px #f6df2f, 0 0 24px rgb(246 223 47 / .45) } 100% { box-shadow: inset 0 0 0 2px #242424 } }
+@keyframes mres-qpop { 0% { transform: scale(1) } 40% { transform: scale(1.15) } 100% { transform: scale(1) } }
+.mres-qp .qs-row__count b { display: inline-block; transform-origin: right bottom }
+/* untracked quest completed this fight: waits as an empty slot, then slides into it from the right */
+.mres-qp .qs-row.is-new[data-state="wait"] > * { opacity: 0; transform: translateX(80px) }
+.mres-qp .qs-row.is-new[data-state="wait"] { background: rgb(19 20 22 / .35); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08) }
+.mres-qp .qs-row.is-new > * { transition: opacity .35s ease-out, transform .38s cubic-bezier(.2,.8,.2,1) }
+.mres-qp .qs-row.is-new > .qs-row__bar, .mres-qp .qs-row.is-new > .qs-row__count { transition: opacity .35s ease-out, transform .38s cubic-bezier(.2,.8,.2,1) }
+/* page in: panel from the left, rows from the right one after another (60 ms) */
+.mres.is-entering .mres-qp .qs-panel { animation: mres-qp-l .45s cubic-bezier(.2,.8,.2,1) .1s both }
+.mres.is-entering .mres-qp__label { animation: mres-qp-r .4s cubic-bezier(.2,.8,.2,1) .15s both }
+.mres.is-entering .mres-qp .qs-row { animation: mres-qp-r .4s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i, 0) * 60ms) both }
+@keyframes mres-qp-l { from { opacity: 0; transform: translateX(-60px) } }
+@keyframes mres-qp-r { from { opacity: 0; transform: translateX(60px) } }
+.mres-qp .qs-panel.is-up .qs-panel__count b { display: inline-block; transform-origin: left bottom; animation: mres-qpop .45s cubic-bezier(.2,1.4,.4,1) }
+/* tracked flag (Figma 1174:117152 Tracker_badge_new); shown on tracked rows, done or not */
+.mres-qp .qs-row__tag { left: 842px; top: 0; width: 30px; height: 50px; background: #f4dd2f; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74.53%, 0 100%) }
+/* no CTA button on the Quests page: Continue / Skip is in the hint bar (user 2026-12-21) */
+.mres.is-quest .mres__cta { display: none }
+/* panel light patches (copied from screens.css #s-quests; keyframes qs-noise-a/b/c live there) */
+.mres-qp .qs-panel__art > .qs-art__n { background: color-mix(in srgb, var(--sub) 55%, #fff);   /* light in the style colour (user 2026-12-04: gold did not fit) */
+  -webkit-mask-image: var(--qs-noise), var(--qs-art); mask-image: var(--qs-noise), var(--qs-art);
+  -webkit-mask-size: 690px 690px, 100% 100%; mask-size: 690px 690px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: qs-noise-a 24s linear infinite }
+.mres-qp .qs-panel__art > .qs-art__n:nth-child(3) { animation: qs-noise-b 33s linear infinite; opacity: .8 }
+.mres-qp .qs-panel__art > .qs-art__n:nth-child(4) { animation: qs-noise-c 42s linear infinite; opacity: .6 }
+.mres-qp .qs-panel__art:not(.is-baked) .qs-art__n { display: none }
+@media (prefers-reduced-motion: reduce) { .mres-qp .qs-panel__art > .qs-art__n { animation: none } }
+
+/* ===== Style Level Up page (Figma 1469:140581 Style Level Up - Before), "Quest all clear" scenario, user 2026-12-22 ===== */
+.mres.is-slvl .mres__bg { background: #0d0e10 }
+.mres-sv { position: absolute; inset: 0 }
+.mres-sv__art { position: absolute; left: 0; top: -420px; width: 1920px; height: 1920px; background: var(--art-a) center / cover no-repeat }   /* no blur (user 2026-12-22) */
+.mres-sv__art.is-b { background-image: var(--art-b); opacity: 0 }
+.mres-sv__art.is-n1, .mres-sv__art.is-n2, .mres-sv__art.is-n3 { -webkit-mask: var(--nz) 0 0 / 640px 640px repeat; mask: var(--nz) 0 0 / 640px 640px repeat }
+.mres-sv__art.is-n2 { -webkit-mask-position: 213px 107px; mask-position: 213px 107px }
+.mres-sv__art.is-n3 { -webkit-mask-position: 427px 320px; mask-position: 427px 320px }
+/* dissolve: three noise steps of art 03, then all of it */
+.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n1 { opacity: 1; transition: opacity .12s }
+.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n2 { opacity: 1; transition: opacity .12s .18s }
+.mres-sv:not([data-ph="0"]) .mres-sv__art.is-n3 { opacity: 1; transition: opacity .12s .36s }
+.mres-sv:not([data-ph="0"]) .mres-sv__art.is-all { opacity: 1; transition: opacity .35s .4s }
+/* the level art is transparent line art: art 02 must leave, and the noise layers of art 03 leave when the whole art is in, or they stack (bug fix 2026-12-22) */
+.mres-sv:not([data-ph="0"]) .mres-sv__art:not(.is-b) { opacity: 0; transition: opacity .7s .15s }
+.mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n1, .mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n2, .mres-sv:not([data-ph="0"]):not([data-ph="1"]) .mres-sv__art.is-n3 { opacity: 0; transition: opacity .3s }
+/* bg texture (Figma 1469:140601): Texture / Scratch 20 %, lighten, 2833x3286 at -893,-821 */
+.mres-sv__bgtex { position: absolute; inset: 0; background: var(--tex-scratch) -893px -821px / 2833px 3286px no-repeat; opacity: .2; mix-blend-mode: lighten; pointer-events: none }
+.mres-sv__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .6) }
+.mres-sv__name { position: absolute; left: 0; right: 0; top: 140px; margin: 0; text-align: center; font: 400 128px/116px var(--font-display); text-transform: uppercase; color: #ed153f }
+/* level track: line at y 416.5, nodes 300 apart from x 354; current node 135 (x1.35) with the red glow */
+.mres-sv__track { position: absolute; left: 0; top: 416.5px; width: 1920px; height: 0 }
+.mres-sv__line { position: absolute; left: -9px; top: -1.5px; width: 1933px; height: 3px; background: #282b35 }
+.mres-sv__fill { position: absolute; left: 354px; top: -1.5px; height: 3px; width: calc((var(--f) - 1) * 300px); background: #ed153f; transition: width .6s cubic-bezier(.2,.8,.2,1) }
+.mres-sv__node { position: absolute; left: var(--x); top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; transition: transform .45s cubic-bezier(.3,1.5,.5,1), filter .45s }
+.mres-sv__slot { position: absolute; inset: 0; width: 100%; height: 100% }
+.mres-sv__slot .o { fill: #000 }
+.mres-sv__slot .i { fill: #29292e; transition: fill .3s }
+.mres-sv__node b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 24px/1 var(--font-ui); color: #8a8a8a; transition: color .3s, font-size .3s }
+.mres-sv__node[data-st="done"] .i, .mres-sv__node[data-st="cur"] .i { fill: #ed153f }
+.mres-sv__node[data-st="cur"] { transform: scale(1.35); filter: drop-shadow(0 0 17px rgb(237 21 63 / .75)) }
+.mres-sv__node[data-st="cur"] b { color: #ed153f }
+/* Unlocked cards: 340x180, 16 apart, Texture / Scratch 20 % lighten, gold check and value */
+.mres-sv__label { position: absolute; left: 78px; top: 577px; margin: 0; font: 700 22px/33px var(--font-ui); letter-spacing: 2.2px; text-transform: uppercase; color: #acacbb }
+.mres-sv__cards { position: absolute; left: 78px; top: 613px; display: flex; gap: 16px }
+.mres-sv__card { position: relative; width: 340px; height: 180px; box-sizing: border-box; padding: 23px 20px 0; overflow: hidden; background: rgb(19 20 22 / .85); box-shadow: inset 0 0 0 1px #4d4d54 }
+.mres-sv__tex { position: absolute; inset: 0; background: var(--tex-scratch) center / cover; opacity: .15; mix-blend-mode: lighten; pointer-events: none }
+/* venue art (masked): Figma 1469:140912 exported at card size, its 20 % baked into the alpha; tinted with the style colour */
+.mres-sv__venue { position: absolute; inset: 0; background: #ed153f; pointer-events: none;
+  -webkit-mask: url(../assets/img/quests/unlock-card-brush.png?v=2) 0 0 / 340px 180px no-repeat; mask: url(../assets/img/quests/unlock-card-brush.png?v=2) 0 0 / 340px 180px no-repeat }
+.mres-sv__card p { position: relative; margin: 0; font: 700 28px/42px var(--font-ui); text-transform: uppercase; color: #fff; white-space: nowrap }
+.mres-sv__card p b { background: linear-gradient(90deg, #f2df57, #f3ad3b 50%, #f2df57); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+.mres-sv__card small { position: relative; display: block; width: 300px; margin-top: 5px; font: 400 18px/27px var(--font-ui); color: #acacbb }
+/* cards come in locked (Figma 1469:140942 Style Level Up - Cards Locked), then unlock one by one at phase 3 */
+.mres-sv__label, .mres-sv__card { opacity: 0; transform: translateY(24px) }
+.mres-sv.is-cards .mres-sv__label, .mres-sv.is-cards .mres-sv__card { opacity: 1; transform: none; transition: opacity .35s ease-out, transform .4s cubic-bezier(.2,.8,.2,1) }
+.mres-sv.is-cards .mres-sv__card { transition-delay: calc(var(--i) * 80ms) }
+.mres-sv__label span { transition: opacity .25s }
+.mres-sv__label .is-ul { position: absolute; left: 0; opacity: 0 }
+.mres-sv__shade { position: absolute; inset: 0; background: rgb(0 0 0 / .6); transition: opacity .3s; pointer-events: none }
+.mres-sv__lock { position: absolute; left: 148px; top: 68px; width: 44px; height: 44px; transition: opacity .25s, transform .35s cubic-bezier(.5,-.6,.7,1) }
+.mres-sv__card .mres-sv__venue { opacity: 0; transition: opacity .5s }
+.mres-sv__card p, .mres-sv__card p b { color: #6b6b75; -webkit-text-fill-color: #6b6b75 }
+.mres-sv__card p { color: #8a8a94; -webkit-text-fill-color: #8a8a94 }
+.mres-sv__card small { color: #5c5c66 }
+.mres-sv__card p, .mres-sv__card small { transition: color .3s, -webkit-text-fill-color .3s }
+/* unlock */
+.mres-sv[data-ph="3"] .mres-sv__card, .mres-sv[data-ph="4"] .mres-sv__card { --d: calc(var(--i) * 220ms) }
+.mres-sv[data-ph="3"] .mres-sv__card *, .mres-sv[data-ph="3"] .mres-sv__card { transition-delay: calc(var(--d) + .3s) }
+.mres-sv[data-ph="3"] .mres-sv__label .is-lk, .mres-sv[data-ph="4"] .mres-sv__label .is-lk { opacity: 0 }
+.mres-sv[data-ph="3"] .mres-sv__label .is-ul, .mres-sv[data-ph="4"] .mres-sv__label .is-ul { opacity: 1 }
+.mres-sv[data-ph="4"] .mres-sv__lock { opacity: 0 }
+.mres-sv[data-ph="3"] .mres-sv__lock { animation: mres-sv-lock .6s var(--d) both }
+@keyframes mres-sv-lock { 0%, 50% { opacity: 1; transform: none } 10% { transform: rotate(-14deg) } 20% { transform: rotate(12deg) } 30% { transform: rotate(-8deg) } 40% { transform: rotate(5deg) } 100% { opacity: 0; transform: scale(1.8) } }
+/* red ring burst and light sweep, from the card centre */
+.mres-sv__card::before { content: ""; position: absolute; left: 170px; top: 90px; width: 44px; height: 44px; margin: -22px; border-radius: 50%; box-shadow: 0 0 0 3px #ed153f; opacity: 0; pointer-events: none }
+.mres-sv__card::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .18), transparent); opacity: 0; pointer-events: none }
+.mres-sv[data-ph="3"] .mres-sv__card::before { animation: mres-sv-ring .5s calc(var(--d) + .3s) ease-out both }
+.mres-sv[data-ph="3"] .mres-sv__card::after { animation: mres-sv-sweep .55s calc(var(--d) + .35s) ease-in-out both }
+@keyframes mres-sv-ring { 0% { opacity: 1; transform: scale(.6) } 100% { opacity: 0; transform: scale(5) } }
+@keyframes mres-sv-sweep { 0% { opacity: 1; left: -60% } 100% { opacity: 1; left: 110% } }
+.mres-sv[data-ph="3"] .mres-sv__shade, .mres-sv[data-ph="4"] .mres-sv__shade { opacity: 0 }
+.mres-sv[data-ph="3"] .mres-sv__venue, .mres-sv[data-ph="4"] .mres-sv__venue { opacity: 1 }
+.mres-sv[data-ph="3"] .mres-sv__card p, .mres-sv[data-ph="4"] .mres-sv__card p { color: #fff; -webkit-text-fill-color: #fff }
+.mres-sv[data-ph="3"] .mres-sv__card p b, .mres-sv[data-ph="4"] .mres-sv__card p b { -webkit-text-fill-color: transparent }
+.mres-sv[data-ph="3"] .mres-sv__card small, .mres-sv[data-ph="4"] .mres-sv__card small { color: #acacbb }
+.mres-sv[data-ph="3"] .mres-sv__card { animation: mres-sv-pop .45s calc(var(--d) + .3s) cubic-bezier(.3,1.6,.5,1) both }
+@keyframes mres-sv-pop { 40% { box-shadow: inset 0 0 0 2px #ed153f; transform: scale(1.04) } }
+.mres-sv.is-inst *, .mres-sv.is-inst { transition: none !important }
+.mres.is-entering .mres-sv__name { animation: mres-in .5s .1s cubic-bezier(.2,.8,.2,1) both }
+.mres.is-entering .mres-sv__track { animation: mres-in .5s .18s cubic-bezier(.2,.8,.2,1) both }
+.mres.is-slvl .mres__cta { display: none }   /* the hint bar carries Next / Continue */
+
+/* ===== Sponsor card overlay on Fighter Progression (Figma 1470:141414 front / 1470:141440 back), user 2026-12-22 =====
+   Y opens it (Y flips, Esc closes); it plays the rise / flip / count sequence by itself when this match moves a challenge */
+.mres-sp { position: absolute; inset: 0; z-index: 5; perspective: 1800px; transition: opacity .3s }
+.mres-sp.is-out { opacity: 0 }
+.mres-sp__dim { position: absolute; inset: 0; background: rgb(6 8 12 / .72); opacity: 0; transition: opacity .3s }
+.mres-sp.is-in .mres-sp__dim { opacity: 1 }
+.mres-sp__host { position: absolute; left: 769px; top: 267px; width: 383px; height: 544px; opacity: 0; transform-style: preserve-3d }
+.mres-sp.is-static .mres-sp__host { animation: mres-sp-pop .4s cubic-bezier(.2,.9,.3,1.2) both }
+@keyframes mres-sp-pop { from { opacity: 0; transform: translateY(40px) scale(.94) } to { opacity: 1; transform: none } }
+.mres-sp__card .sim-card__face { transition: transform .7s cubic-bezier(.3,1.25,.4,1) }
+/* 1. rise: from below, tilted back, lands with a small bounce and a shadow */
+.mres-sp.is-rise .mres-sp__host { animation: mres-sp-rise .95s cubic-bezier(.2,.9,.3,1) both }
+@keyframes mres-sp-rise {
+  0% { opacity: 0; transform: translateY(460px) rotateX(32deg) scale(.82) }
+  45% { opacity: 1 }
+  70% { transform: translateY(-18px) rotateX(-4deg) scale(1.02) }
+  85% { transform: translateY(5px) rotateX(1deg) scale(1) }
+  100% { opacity: 1; transform: none } }
+.mres-sp__host::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: -34px; height: 26px; border-radius: 50%; background: rgb(0 0 0 / .55); filter: blur(12px); z-index: -1 }
+/* 2. flip: the card swells while it turns */
+.mres-sp.is-flip .mres-sp__host { animation: mres-sp-rise .95s cubic-bezier(.2,.9,.3,1) both, mres-sp-swell .7s cubic-bezier(.3,1.4,.5,1) }
+@keyframes mres-sp-swell { 40% { transform: scale(1.07) translateY(-10px) } }
+/* 3. progress: the value counts, a done row gets a strike line */
+.mres-sp .mc-row--ch { position: relative }
+.mres-sp .mc-row--ch b em { font-style: normal; color: #fff }
+.mres-sp .mc-row--ch.is-done b em { color: inherit }
+.mres-sp .mc-row--ch.is-done::after { content: ""; position: absolute; left: 0; top: 50%; height: 1px; width: 100%; background: #5c5c5c; transform-origin: left }   /* Figma: a done challenge is struck */
+.mres-sp .mc-row--ch.is-stamp::after { height: 2px; animation: mres-sp-strike .35s ease-out both }
+@keyframes mres-sp-strike { from { transform: scaleX(0); background: #3fd28b } }
+/* 4. all done: the card flips back to the front as Active, the line under it comes in */
+.mres-sp.is-all .mres-sp__host { animation: mres-sp-rise .95s both, mres-sp-swell .7s cubic-bezier(.3,1.4,.5,1) .05s }
+.mres-sp__done { position: absolute; left: 0; right: 0; top: 852px; margin: 0; text-align: center; font: 700 26px/34px var(--font-ui); text-transform: uppercase; letter-spacing: 1.3px; color: #fff7e1; opacity: 0; transform: translateY(16px) }
+.mres-sp__done b { display: block; font-size: 18px; line-height: 26px; color: #3fd28b }
+.mres-sp.is-all .mres-sp__done { opacity: 1; transform: none; transition: opacity .4s .1s, transform .5s .1s cubic-bezier(.2,.8,.2,1) }
+/* skip / instant: final state, no motion */
+.mres-sp.is-inst .mres-sp__host { animation: none; opacity: 1; transform: none }
+.mres-sp.is-inst .mres-sp__card .sim-card__face, .mres-sp.is-inst .mres-sp__done { transition: none }
+.mres-sp.is-inst .mc-row--ch::after { animation: none }

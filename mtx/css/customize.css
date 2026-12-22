@@ -194,3 +194,29 @@
 /* cosmetic item with no art yet (Facial Hair): its name centred over the card art (user 2026-12-15) */
 .cz-cell__txt { position: absolute; left: 0; right: 0; top: 0; height: 113px; display: grid; place-items: center; font: 600 16px/1 var(--font-ui); letter-spacing: .6px; text-transform: uppercase; color: #acacbb; pointer-events: none }
 .cz-cell:has(.is-focused) .cz-cell__txt, .cz-cell.is-eq .cz-cell__txt { color: #f6f1eb }
+
+/* Emote (Figma 1450:180140, 2026-12-21): grid cards with icon + name, slot chip, wheel right (components/emote-wheel.js), detail under it */
+.cz-owned { left: 485px; width: 180px; text-align: right }
+.cz-emo-lab { left: 1277px }
+.cz-emo-ic { position: absolute; left: 26.5px; top: 20px; width: 84px; height: 84px; z-index: 2; background: #f6f1eb; pointer-events: none;
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat }
+.cz-cell__txt.is-bottom { top: 100px; height: 30px; font-size: 14px; z-index: 2 }
+.cz-emo-dir { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; z-index: 3; pointer-events: none }
+.cz-emo-dir > svg { display: block; width: 28px; height: 28px }
+.cz-emo-wheel { position: absolute; left: 1308px; top: 170px; z-index: 2 }
+.cz-emo-wheel .emo-hub .glyph { transform: scale(1.5) }
+.cz-detail--emote { top: 690px; height: 192px }
+.cz-detail--emote .cz-emo-ic { left: 38px; top: 26px }
+.tl-anim-x .cz--tab .cz-emo-wheel, .cz--tab[data-anim="cat"] .cz-emo-wheel { animation: tl-enter-g .38s var(--cz-ease) 120ms both }
+/* Emote placing (pick on the left first, then a slot): the picked card stays lit, the rest dim */
+.cz-cell.is-dim { opacity: .45; transition: opacity .15s }
+.cz-cell.is-pick .item-card { box-shadow: 0 0 0 2px #f4dd2f }
+/* wheel hub = the key that opens the wheel in a fight (user 2026-12-21): keyboard N, pad R3; follows the live device */
+body[data-device="kb"] .cz-emo-pad, body:not([data-device="kb"]) .cz-emo-kb { display: none }
+
+/* Hairstyle / Facial Hair colour picker (user 2026-12-21, Figma Head - Skin 1297:193113): Color row = swatch + go arrow, A opens 137 px colour slots */
+.cz--pick .cz-slot .cz-part { -webkit-mask-size: 16px 13px; mask-size: 16px 13px }
+.cz--tab[data-anim~="pick"] :is(.cz-label, [data-czk-zone]) { animation: tl-enter-up .36s var(--cz-ease) both }
+.cz--tab[data-anim~="pick"] :is(.cz-slot, .cz-cell) { animation: tl-enter-up .36s var(--cz-ease) calc(50ms + var(--r, 0) * 50ms) both }
+.cz--tab[data-anim~="pick"] .cz-detail { animation: tl-enter-g .38s var(--cz-ease) 100ms both }
+.cz--tab[data-anim~="equip"] .cz-cam { animation: cz-try .4s var(--cz-ease) both }

@@ -104,7 +104,7 @@
     const mode = currentMode === "rank" ? "rank" : "casual";
     // background find: the player may browse Ultimate Fight; the match starts once nothing is busy, back on career
     window.MTX_MODE_CARD.startFind(nextCard(), { bg: true, mode: mode === "rank" ? "Rank Fight" : "Casual Fight",
-      onDone: () => api.findReady(() => window.MTX_CLOBBY.startMatch({ onExit: resolveFight, mode })) });
+      onDone: () => api.findReady(() => window.MTX_CLOBBY.startMatch({ onExit: resolveFight, mode, uf: true })) });
   }
 
   function resolveFight() {
