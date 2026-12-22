@@ -17,6 +17,19 @@ Repos:
 
 ---
 
+## 2026-12-22: Lobby waiting, ping status top right
+
+What changed:
+- Lobby waiting room: a ping chip sits top right (x 1610, y 84, 250 x 46 in the 1920 frame, right edge 60 px in, top lined up with the Lobby title). It reads "Ping", then 3 bars, then "32 ms Good".
+- Same chip box as .cl-server, and the same bars and colours as the lobby list: 60 ms or less Good (green), 120 or less Fair (yellow), above that Poor (red).
+- Joining a lobby, or watching one, shows that lobby's ping from the list. Your own new lobby shows 32 ms.
+
+Files: `mtx/js/screens/screen-lobby.js` (waitingHtml chip, room.ping on join / watch), `mtx/css/screens.css` (.cl-wping), `index.html` (versions -pg1). Backup: `.work/backup/lobby-ping-2026-12-22/`.
+
+Check: host room shows PING 32 MS GOOD top right. Only the backgrounds sit under the chip.
+
+Status: not committed.
+
 ## 2026-12-22: Match Result Quests, tracked always on top, untracked with no progress hidden
 
 What changed (Quests page of Match Result):

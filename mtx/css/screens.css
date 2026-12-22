@@ -9963,3 +9963,7 @@ body.input-mouse .cl .modal-cta .btn-cta--key:hover::before { animation: ring-in
 .cl-start { top: 720px }
 /* Friends menu: Invite to lobby disabled while the lobby is full 3 / 3 */
 .fz-act.is-disabled { opacity: .4 }
+/* Lobby waiting: ping chip top right, same chip as .cl-server (user 2026-12-22) */
+.cl-wping { top: 84px; gap: 14px }
+.cl-wping > span { color: #acacbb }
+.cl-wping .cl-ping { color: #f6f1eb }

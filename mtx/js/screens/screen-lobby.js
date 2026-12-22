@@ -216,7 +216,7 @@
     const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title, tag: OPP.tag, flag: OPP.flag };
     const seat = (label, c) => R.side === "watch" ? corner(label, R.oppSide === c ? opp : FIGHTER2, false, true)
       : R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
-    return `<h1 class="page-title tex-text cl-title">Lobby</h1>
+    return `<h1 class="page-title tex-text cl-title">Lobby</h1><p class="cl-server cl-wping" aria-label="Connection"><span>Ping</span>${ping(R.ping ?? 32)}</p>
       ${seat("Red", "red") + seat("Blue", "blue")}
       <section class="cl-info"><div class="cl-info__map"><img src="${IMG}map-mtx-arena.webp" alt=""><i></i><b>${esc(R.map)}</b></div>
         <div class="cl-info__id"><p class="cl-info__name">${esc(R.name)}</p><small>Lobby number</small><b>${R.no}</b><p>${ico(R.type)}${R.type === "public" ? "Public" : "Private"}</p>
@@ -354,7 +354,7 @@
     // side / oppSide = red | blue (side also spec). User 2026-12-21: everyone who enters (host too) lands in the panel and then picks the red or blue corner;
     // joined someone's lobby: the host is already in the red corner. No watchers before the match starts.
     S.room = asHost ? { ...lobby, no: lobby.no || "5581", host: "me", side: "spec", oppSide: "blue", opp: false, ready: { me: false, opp: false }, specs: [ME.name], watch: 0 }
-      : { name: lobby.name, map: "MTX Arena", no: lobby.no, type: lobby.type, pin: lobby.pin, spect: spectOn() && lobby.sp != null ? "Allowed" : "Off", host: "opp", guest: true, side: "spec", oppSide: "red", opp: true, ready: { me: false, opp: true },
+      : { name: lobby.name, map: "MTX Arena", no: lobby.no, type: lobby.type, pin: lobby.pin, ping: lobby.ping, spect: spectOn() && lobby.sp != null ? "Allowed" : "Off", host: "opp", guest: true, side: "spec", oppSide: "red", opp: true, ready: { me: false, opp: true },
         specs: [ME.name], watch: 0 };
     S.view = "waiting"; S.modal = null; S.pinShown = false; S.menu = null; S.spec = 0;
     S.zone = 1;   // start on your own slot in the panel
@@ -369,7 +369,7 @@
   // In match lobby, Watch: in as a watcher (no slot): you only add 1 to the watching count; B leaves (the count goes back down)
   function enterWatch(l) {
     clearTimeout(S.joinT);
-    S.room = { name: l.name, map: "MTX Arena", no: l.no, type: l.type, pin: l.pin, spect: "Allowed", host: "opp", guest: true, side: "watch", oppSide: "red", opp: true,
+    S.room = { name: l.name, map: "MTX Arena", no: l.no, type: l.type, pin: l.pin, ping: l.ping, spect: "Allowed", host: "opp", guest: true, side: "watch", oppSide: "red", opp: true,
       ready: { me: false, opp: true }, specs: ["MTX Player 3"], watch: (l.sp || 0) + 1 };
     S.view = "waiting"; S.modal = null; S.pinShown = false; S.menu = null; S.spec = 0; S.zone = 1;
     if (window.MTX_LOBBY) window.MTX_LOBBY.in = true;
