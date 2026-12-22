@@ -25,7 +25,7 @@ What changed:
 - Top items: fight result not connected (always a win, random loss after); progression buffs written into code; hold vs tap differs for the same actions; duplicate hint keys; destructive actions without a confirm; wallet / record differ between screens; tournament overview opens the wrong event; 3 missing files (404).
 - The only product change is the Dev Player data editor (see its own entry). The lobby "Hold Space" toast and the mouse-click-on-hold findings are listed in task plan G.
 
-Status: only `docs/REPORT-2026-12-22-full-review.md` is committed, in `178d88b`, pushed to Nattaset main. Everything else stays not committed, as the user asked. mtxworkingstation was not synced.
+Status: report pushed in 178d88b; the rest pushed in Nattaset 3f1aaaa + mtxworkingstation 49437d8.
 
 ## 2026-12-22: Scenario run report, a full play-through as a player (not committed)
 
@@ -37,7 +37,7 @@ What changed
 
 Files: docs/review-2026-12-22/04-scenario-run.md (new).
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -56,7 +56,7 @@ Backups: .work/backup/player-data-2026-12-22/index.pre-pd1.html, handoff.pre-pd1
 Rebuild: none.
 Checks: `node --check mtx/js/dev-player-data.js` passed. Not tested in the browser yet (the coordinator tests it).
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Sponsor card moves into Fighter Progression (Y), flip back before Active (not committed)
 
@@ -78,7 +78,7 @@ What changed
 Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=64-spo). Backups: .work/backup/mres-prog-2026-12-21/match-result.pre-spo.js and .css.
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Sponsor Challenges page: no floating text or glow, auto Next (not committed)
 
@@ -95,7 +95,7 @@ What changed
 Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=63-spon).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Match Result Sponsor Challenges page, before Fighter Progression (not committed)
 
@@ -128,7 +128,7 @@ Files
 Figma: read only, nothing changed.
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Typo fix "Aftermath" to "Aftermatch" (not committed)
 
@@ -141,7 +141,7 @@ What changed
 Files: mtx/js/components/match-result.js, mtx/css/match-result.css (comment only), index.html (match-result.js v=59-amatch).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Style Level Unlocked page: no bg blur, new title (not committed)
 
@@ -155,7 +155,7 @@ What changed
 Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=58-slvl).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Style Unlock page: "Unlocked" label removed (not committed)
 
@@ -167,7 +167,7 @@ What changed
 Files: mtx/js/components/match-result.js, index.html (v=57-slvl).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page title now "Style Unlock" (not committed)
 
@@ -178,7 +178,7 @@ What changed
 Files: mtx/js/components/match-result.js, index.html (v=56-slvl).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Style Level Up background art overlap fix (not committed)
 
@@ -190,7 +190,7 @@ What changed
 Files: mtx/css/match-result.css, index.html (v=55-slvl).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page: bg scratch texture, "Phra nakorn" name, card texture 50 % (not committed)
 
@@ -203,7 +203,7 @@ What changed
 Files: mtx/js/components/match-result.js, mtx/css/match-result.css, index.html (v=54-slvl).
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Match Result Style Level Up page, "Quest all clear" scenario (not committed)
 
@@ -234,7 +234,7 @@ Figma
 
 Rebuild: none. Reload the preview, set Dev > Match Result scenario to "Quest all clear".
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-22: Match Result Quests page lists every quest of the Style Level (not committed)
 
@@ -254,7 +254,7 @@ Files: `mtx/js/components/match-result.js` (backup `.work/backup/mres-prog-2026-
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -273,7 +273,7 @@ Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-t
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -290,7 +290,7 @@ Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-t
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -311,7 +311,7 @@ Files: `mtx/js/components/match-result.js` (tots markup, prSet), `mtx/css/match-
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -325,7 +325,7 @@ Files: `mtx/js/components/match-result.js` (qPanel, qFill, qEnd), `mtx/css/match
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -340,7 +340,7 @@ Files: `mtx/css/match-result.css`, `index.html` (`match-result.css?v=37-gain`).
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -373,7 +373,7 @@ Figma: 1468:140039 (layout and animation annotation).
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -393,7 +393,7 @@ Files: `mtx/js/components/match-result.js` (AFTER, the Aftermath row, the Total 
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -407,7 +407,7 @@ Files: `mtx/js/components/match-result.js` (2 arrows instead of 3), `mtx/css/mat
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -426,7 +426,7 @@ Files: `mtx/js/components/match-result.js` (prSet levels up the moment the value
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -448,7 +448,7 @@ Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css` (`.mres-s
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -460,7 +460,7 @@ Files: `mtx/css/match-result.css`, `index.html` (`match-result.css?v=28-tex`).
 
 Rebuild: none.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -484,7 +484,7 @@ Files: `mtx/js/components/match-result.js`, `mtx/css/match-result.css`, `mtx/js/
 
 Rebuild: none. The background image is re-exported from Figma (the background layers of 1466:109377) if the art changes.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -505,7 +505,7 @@ Files: `mtx/js/components/match-result.js` (Level region replaced by the Fighter
 
 Rebuild: none. Test: Dev > Pages > Match Result, or play an Ultimate Fight match.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -521,7 +521,7 @@ Status: not committed.
   - Enter tap: stays in waiting
   - Enter hold: goes to standby
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby host menu: Make host and Kick only (not committed)
 
@@ -530,7 +530,7 @@ Status: not committed.
 - Files: `mtx/js/screens/screen-lobby.js` (playerActions hostActs), `index.html` (`-ho1`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-hostonly.js`.
 - Checked on 8765 as host: menu on the slot player and on the corner player is the same 5 items, no move.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby fix: hover no longer opens the player menu (not committed)
 
@@ -543,7 +543,7 @@ Status: not committed.
 - Files: `mtx/js/screens/screen-lobby.js` (hoverPick), `index.html` (`-hm2`). Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-nohovermenu.js`.
 - Checked on 8765: hover slot and hover opponent give no menu; a click on the opponent gives 3 items; A on the opponent gives the menu.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby mouse: click moves, hover opens the player menu, Space is Ready (not committed)
 
@@ -563,7 +563,7 @@ Status: not committed.
   - hover own slot: View profile
   - click menu item runs it; Space on own card = Ready
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby: Start under the panel, move to empty spots at once, invite only from Friends (not committed)
 
@@ -582,7 +582,7 @@ Status: not committed.
   - Friends menu: Invite to lobby at 2 / 3, disabled at 3 / 3
   - `.cl-start` top is 720
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby players panel fits its content (not committed)
 
@@ -591,7 +591,7 @@ Status: not committed.
 - Files: `mtx/css/screens.css` (end block), `index.html` (`-lpf1`). Backup: `.work/backup/lobby-namecard-2026-12-21/screens.pre-lpfit.css`.
 - Checked on 8765: top gap 24, bottom gap 24.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby: everyone lands in the panel, panel head "Lobby players n / 3", watchers only for In match lobbies (not committed)
 
@@ -611,7 +611,7 @@ Status: not committed.
   - Friday Night Fights: hint "Join as spectator", Watch dialog, inside 3 / 3
   - Knee Strike Kings (Full): Close only
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: REVERT of the 1-slot Observer panel; slots for the 3 lobby players, watchers as a count (not committed)
 
@@ -629,7 +629,7 @@ Status: not committed.
   - own room: panel at 620,440 345 tall, head "Spectators 0 watching", 3 slots
   - Knee Strike Kings 3 / 3: Watch dialog; inside, "28 watching", both fighters in corners, the third player in a slot, no slot for the watcher
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby Start: hold Enter on PC again, 16px under the Observer panel (not committed)
 
@@ -640,7 +640,7 @@ Status: not committed.
 - Backups: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-startenter.js`, `screens.pre-startgap.css`.
 - Checked on 8765 (keyboard): CTA reads "Enter Start" at 620,847; tap stays in waiting; hold Enter goes to standby.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby Observer panel: same height as the corner name card, moved down (not committed)
 
@@ -650,7 +650,7 @@ Status: not committed.
 - Files: `mtx/css/screens.css` (block at the end), `mtx/js/screens/screen-lobby.js`, `index.html` (`-obh2`). Backup: `.work/backup/lobby-namecard-2026-12-21/screens.pre-obsh.css`.
 - Checked on 8765: panel 620,703 680 x 128, name card 60,703 519 x 128, the row ends at y 815.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby waiting: Spectators panel becomes Observer (1 of 3 players), full lobby asks to watch as a spectator (not committed)
 
@@ -667,7 +667,7 @@ Backup: `.work/backup/lobby-namecard-2026-12-21/screen-lobby.pre-observer.js`.
 
 Checked on 8765: own room shows Observer 0 / 1, Spectators 0, slot menu Switch to observer; Knee Strike Kings (3 / 3, 27) opens the Watch dialog, Watch gives Observer 1 / 1, Spectators 28, both fighters shown, no Start.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Custom Lobby spectators: On / Off setting, no cap, count on the lobby card (not committed)
 
@@ -700,7 +700,7 @@ Checked on 8765:
 
 Note: another session edited screen-lobby.js at the same time (`-mk1-fr2-ad1`); both sets of changes are in the file.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: New Tattoo and Emote icons in the Customize category rail
 - Profile > Customize: the Tattoos and Emote icons in the category rail (the row of 72 px squares) are the new ones from Figma. Emote is now a theatre mask.
@@ -851,7 +851,7 @@ Files: `mtx/js/screens/screen-lobby.js`, `index.html` (`...-fr1-nc2`). Backup: `
 
 Checked on 8765: lobby Start goes from waiting to standby with no .cl-timer; quick match goes timer (empty) to standby with no .cl-timer drawn.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby name card focus ring back (not committed)
 
@@ -861,7 +861,7 @@ Files: `mtx/js/screens/screen-lobby.js` (2 card boxes), `index.html` (`...-nf1-f
 
 Checked on 8765: the focused corner's card has the gradient ring at opacity 1.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby Start match = hold Y (controller) / hold Enter (PC) (not committed)
 
@@ -875,7 +875,7 @@ Files: `mtx/js/screens/screen-lobby.js` (kbDev, startGlyph, cta() glyph arg, wai
 
 Checked on 8765 (keyboard): CTA reads Enter Start; hold Y and hold Enter both go to the countdown; a tap of Enter does not start.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby Spectators panel: no yellow focus outline (not committed)
 
@@ -883,7 +883,7 @@ What changed: the yellow 2 px inset outline on the focused Spectators panel (`.c
 
 Files: `mtx/css/screens.css` (line ~7757), `index.html` (`screens.css ...-nc6`).
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby name card bg art from Figma, empty corner uses the card, no yellow side bar (not committed)
 
@@ -896,7 +896,7 @@ Files: `mtx/js/screens/screen-lobby.js` (corner() empty branch), `mtx/css/screen
 
 Checked on 8765: the card ::before loads lobby-namecard-bg.webp; the empty corner shows the Waiting card; no focus bar is visible.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Lobby corner name card from Figma Waiting room Both ready (not committed)
 
@@ -913,7 +913,7 @@ Files: `mtx/js/screens/screen-lobby.js` (ME, OPP, corner(), opp object), `mtx/cs
 
 Checked on 8765: red card at 60,703 and blue at 1341,703 (Figma 60+0 / 1340+1, 170+533); name card 67,745 and 1349,745; both show flag and account id.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-21: Options menu gets a Friends item (not committed)
 - What: Options (Start / Tab) lists Friends after Profile. A opens the Friends panel, same as Select / View. Hidden before login, like Profile and Main menu.
@@ -947,7 +947,7 @@ Figma nodes: section 1450:180139. Customize - Emote 1450:180140 (wheel 1450:1807
 
 Rebuild: none (plain files).
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ---
 
@@ -965,7 +965,7 @@ Figma (page Feedback Agent, not Prototype): section 331:29412 row y 6300, frames
 
 Rebuild: none (static page on 8765). Render: seq-kit record script at 60 fps.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Attribute Detail Tip back in its fixed place for the mouse, background 80 % (not committed)
 
@@ -977,7 +977,7 @@ Files: `mtx/js/screens/screen-attributes.js`, `mtx/css/screens.css` (.attr-tip::
 
 Checked on 8765: hover with the pointer moving keeps the tip at 769,525 (row top 527); background opacity 0.8.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Attribute Detail Tip follows the mouse (REVERTED the same day)
 
@@ -989,7 +989,7 @@ Files: `mtx/js/screens/screen-attributes.js` (followMouse + pointermove in bindH
 
 Checked on 8765: hover moves with the pointer (clamped at the right edge), leave hides it, Y opens at 775,456 left of the row.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Attribute Detail Tip v3, smaller, from the user's Figma edit (not committed)
 
@@ -1003,7 +1003,7 @@ Files: `mtx/css/screens.css` (block "Attribute Detail Tip v3" at the end), `inde
 
 Checked on 8765: Knee Power tip 769,456 325 x 69, name 785,466, text 785,492 (same as Figma).
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Figma, Attribute Detail Tip smaller (Figma only)
 
@@ -1032,7 +1032,7 @@ Files: `mtx/css/mode-card-art.css`, `index.html` (`mode-card-art.css?v=16`). Bac
 
 Checked on 8765: keyframes loaded as 70px -> 0 -> 0 (A and B) and blood 1.38 -> 1 -> 1.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Break Block screen VFX in FilmCraft (not committed)
 
@@ -1087,7 +1087,7 @@ Files: `transitions/vfx-break-block/filmcraft/` (vfx-break-block.fcproj, element
 
 Rebuild: see transitions/vfx-break-block/filmcraft/README.md.
 
-Status: not committed. Project file is generated; open it in FilmCraft and save there after any edit.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Mode Card art transition, movement only (REVERTED the same day)
 
@@ -1100,7 +1100,7 @@ Files: `mtx/css/mode-card-art.css`, `index.html` (`mode-card-art.css?v=14`). Bac
 
 Checked on 8765: keyframes loaded as translateX only (A and B), blood scale ends at 1; Tournament card hover settles with belt and art in place.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Attribute Detail Tip box fits its content (not committed)
 
@@ -1112,7 +1112,7 @@ Files: `mtx/css/screens.css` (.attr-tip), `mtx/js/screens/screen-attributes.js` 
 
 Checked on 8765: Attack and Defense rows, height 95, widths 236 to 520, gap to the row 11.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Revert, Attributes Overall ring back to starting at the top
 
@@ -1130,7 +1130,7 @@ Backup: `.work/backup/attr-tip2-2026-12-17/index-pre-ring.html`.
 
 Checked on 8765: arc start 68,285, quarter 167,186 (top), half 267,285 (right); 44 shows from the left over the top.
 
-Status: not committed.
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-18: Manager art vertical fit, no close-up crop (not committed)
 
@@ -1316,7 +1316,7 @@ What changed:
 - User: do it in Figma first, not in the prototype. `track-badge-mock.html` and `mtx/assets/svg/track-badge-v2/` are removed from the repo (moved to `.work/backup/track-badge-mock-2026-12-17/`, outside the repo). The prototype is back to how it was before the mock; the cards were never changed.
 - The mock is being built in Figma instead (see the Figma note in the next entry once done).
 
-Status: not committed (nothing of the mock was committed).
+Status: pushed, Nattaset 3f1aaaa + mtxworkingstation 49437d8 (2026-12-22).
 
 ## 2026-12-17: Mock, Track Badge v2 on Manager / Sponsor cards (reverted the same day, see above)
 
