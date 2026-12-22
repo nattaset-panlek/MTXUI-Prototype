@@ -41,8 +41,9 @@
   const pageOn = pg => { try { const v = localStorage.getItem("mtx." + DEV[pg][0]); return v === null ? DEV[pg][1] : v === "true"; } catch (e) { return DEV[pg][1]; } };
   // Quests page (Figma 1468:140039 Match Result Quests): every quest of the Style Level being worked on (user 2026-12-22).
   // Before/this-fight sample values by quest title: [before, this fight, tracked]. Quest list and targets: MTX_QUEST_DATA.phranakorn.
-  // Order (user 2026-12-22): completed this fight, then progress changed, then unchanged, then quests completed before
-  // this fight (last, with the Completed overlay); tracked first inside each group.
+  // Order (user 2026-12-22, second pass): tracked quests always on top, progressed or not; inside them completed this
+  // fight, progress changed, unchanged, completed before. Below: only untracked quests that moved this fight (completed
+  // this fight first, then progress). Untracked quests with no progress are not listed; none moved: tracked only.
   const QSAMPLE = {
     "Straight Shooter II": [80, 15, true], "Body Kick Drill": [52, 13, true], "Jab Drill II": [101, 19], "Iron Knee II": [58, 7],
     "Block & Counter II": [44, 6], "Hook Hunter": [33, 8, true], "Teep Control": [16, 6, true], "Slip & Duck II": [10, 3],
@@ -54,8 +55,9 @@
   const qData = () => { QUESTS = ((window.MTX_QUEST_DATA?.phranakorn?.tiers || []).find(t => t.tier === QTIER)?.quests || [])
     .map(([id, name, obj, n], k) => { let [a = 0, g = 0, trk = false] = QSAMPLE[name] || []; a = Math.min(a, n); if (S?.scen === "allclear" && a < n) g = Math.max(g, n - a); return { name, obj, n, a, g, trk, k }; })
     .map(q => ({ ...q, done: q.a + q.g >= q.n, grp: q.a >= q.n ? 3 : q.a + q.g >= q.n ? 0 : q.g > 0 ? 1 : 2 }))
-    .sort((x, y) => (x.grp - y.grp) || (y.trk - x.trk) || (x.k - y.k));
-    QPANEL = { done: QUESTS.filter(q => q.a >= q.n).length, need: QUESTS.length };   // Style Level Panel, before this fight
+    .sort((x, y) => (y.trk - x.trk) || (x.grp - y.grp) || (x.k - y.k));
+    QPANEL = { done: QUESTS.filter(q => q.a >= q.n).length, need: QUESTS.length };   // Style Level Panel, before this fight (every quest of the level)
+    QUESTS = QUESTS.filter(q => q.trk || (q.g > 0 && q.a < q.n));
   };
   const PAGE = { rank: "Ranked Result", prog: "Fighter Progression", quest: "Quests", slvl: "Style Level Unlocked" };
   const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });

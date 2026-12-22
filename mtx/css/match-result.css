@@ -306,13 +306,13 @@
 .mres-sv[data-ph="3"] .mres-sv__label .is-lk, .mres-sv[data-ph="4"] .mres-sv__label .is-lk { opacity: 0 }
 .mres-sv[data-ph="3"] .mres-sv__label .is-ul, .mres-sv[data-ph="4"] .mres-sv__label .is-ul { opacity: 1 }
 .mres-sv[data-ph="4"] .mres-sv__lock { opacity: 0 }
-.mres-sv[data-ph="3"] .mres-sv__lock { animation: mres-sv-lock .6s var(--d) both }
-@keyframes mres-sv-lock { 0%, 50% { opacity: 1; transform: none } 10% { transform: rotate(-14deg) } 20% { transform: rotate(12deg) } 30% { transform: rotate(-8deg) } 40% { transform: rotate(5deg) } 100% { opacity: 0; transform: scale(1.8) } }
+.mres-sv[data-ph="3"] .mres-sv__lock { animation: mres-sv-lock .3s calc(var(--d) + .15s) cubic-bezier(.4,0,.2,1) both }
+@keyframes mres-sv-lock { 0% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-8px) scale(.92) } }   /* clean fade up, no wobble (user 2026-12-22) */
 /* red ring burst and light sweep, from the card centre */
 .mres-sv__card::before { content: ""; position: absolute; left: 170px; top: 90px; width: 44px; height: 44px; margin: -22px; border-radius: 50%; box-shadow: 0 0 0 3px #ed153f; opacity: 0; pointer-events: none }
 .mres-sv__card::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 50%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .18), transparent); opacity: 0; pointer-events: none }
-.mres-sv[data-ph="3"] .mres-sv__card::before { animation: mres-sv-ring .5s calc(var(--d) + .3s) ease-out both }
-.mres-sv[data-ph="3"] .mres-sv__card::after { animation: mres-sv-sweep .55s calc(var(--d) + .35s) ease-in-out both }
+/* ring burst removed: too cartoon (user 2026-12-22) */
+.mres-sv[data-ph="3"] .mres-sv__card::after { animation: mres-sv-sweep .45s calc(var(--d) + .3s) cubic-bezier(.4,0,.2,1) both }
 @keyframes mres-sv-ring { 0% { opacity: 1; transform: scale(.6) } 100% { opacity: 0; transform: scale(5) } }
 @keyframes mres-sv-sweep { 0% { opacity: 1; left: -60% } 100% { opacity: 1; left: 110% } }
 .mres-sv[data-ph="3"] .mres-sv__shade, .mres-sv[data-ph="4"] .mres-sv__shade { opacity: 0 }
@@ -320,8 +320,8 @@
 .mres-sv[data-ph="3"] .mres-sv__card p, .mres-sv[data-ph="4"] .mres-sv__card p { color: #fff; -webkit-text-fill-color: #fff }
 .mres-sv[data-ph="3"] .mres-sv__card p b, .mres-sv[data-ph="4"] .mres-sv__card p b { -webkit-text-fill-color: transparent }
 .mres-sv[data-ph="3"] .mres-sv__card small, .mres-sv[data-ph="4"] .mres-sv__card small { color: #acacbb }
-.mres-sv[data-ph="3"] .mres-sv__card { animation: mres-sv-pop .45s calc(var(--d) + .3s) cubic-bezier(.3,1.6,.5,1) both }
-@keyframes mres-sv-pop { 40% { box-shadow: inset 0 0 0 2px #ed153f; transform: scale(1.04) } }
+.mres-sv[data-ph="3"] .mres-sv__card { animation: mres-sv-pop .5s calc(var(--d) + .3s) ease-out both }
+@keyframes mres-sv-pop { 0% { box-shadow: inset 0 0 0 1px #4d4d54 } 25% { box-shadow: inset 0 0 0 2px #ed153f } 100% { box-shadow: inset 0 0 0 1px #4d4d54 } }   /* edge flash only, no scale bounce (user 2026-12-22) */
 .mres-sv.is-inst *, .mres-sv.is-inst { transition: none !important }
 .mres.is-entering .mres-sv__name { animation: mres-in .5s .1s cubic-bezier(.2,.8,.2,1) both }
 .mres.is-entering .mres-sv__track { animation: mres-in .5s .18s cubic-bezier(.2,.8,.2,1) both }

@@ -48,7 +48,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch { /* still applies for this visit */ }
   }
   const MODES = ["2d", "3d", "video"];
-  const modeOf = () => MODES.includes(saved.mode) ? saved.mode : (saved.enabled === true ? "3d" : "video");   // default Video (user 2026-11-25)
+  const modeOf = () => "video";   // Video only (user 2026-12-22): the 2D / 3D pick is gone from Dev; screens with no clip keep their 2D art
   const isEnabled = () => modeOf() === "3d";
   let video = null, videoReady = false;
   const settingsOf = id => ({ ...DEFAULTS[id], ...saved[id] });
@@ -289,7 +289,7 @@
     isEnabled,
     setEnabled(on) { this.setMode(on ? "3d" : "2d"); },
     mode: modeOf,
-    setMode(m) { if (!MODES.includes(m)) return; saved.mode = m; delete saved.enabled; save(); markScreens(); sync(); },
+    setMode() { markScreens(); sync(); },   // Video only (user 2026-12-22)
     get: settingsOf,
     set(id, patch) {
       saved[id] = { ...saved[id], ...patch };

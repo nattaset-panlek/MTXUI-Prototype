@@ -68,7 +68,7 @@ window.MTX_HINTS = {
   //#region Records
   "leaderboard.personal": { screen: "Leaderboard", state: "Personal tab (first tab)", keys: { b: "Back", a: "Profile", "lt+rt": "Tabs", ls: "Move" } },
   "leaderboard":        { screen: "Leaderboard", state: "Top Rank / Friends tabs", keys: { b: "Back", a: "Profile", "lt+rt": "Tabs", ls: "Move" } },
-  "history":            { screen: "Match History", keys: { b: "Back", a: "Select", "lt+rt": "Filter", ls: "Move" } },
+  "history":            { screen: "Match History", keys: { b: "Back", a: "Select", ls: "Move" } },   // Q / E tabs: glyphs on the tab row only (user 2026-12-22)
   "matchdetail":        { screen: "Match Detail", keys: { b: "Back", "lt+rt": "Page", "zl+zr": "Round" } },
   "matchResult":        { screen: "Match Result", keys: { b: "Back", a: "Skip" }, note: "components/match-result.js: Space / A = Skip, then Next / Continue when a page is done; Esc / B = Back, only while the page before is Fighter Progression or later (user 2026-12-21: no tabs, no Q / E)" },
   //#endregion

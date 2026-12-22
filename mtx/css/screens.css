@@ -9638,6 +9638,11 @@ body.hide-locked .reward-tile.is-locked {
 :is(#s-history, #s-leaderboard) .lb-tab.is-active { width: 255px; background: #f2d800 }
 :is(#s-history, #s-leaderboard) .lb-table { top: 182px; left: 580px; width: 1219px }
 #s-history .lb-table { left: 80px; width: 1727px }
+/* Match History tabs: more room around the Q / E and LT / RT glyphs (user 2026-12-22) */
+#s-history .lb-tabs { width: 913px }   /* Xbox LT / RT glyph is ~49 px wide: 15 px gap each side */
+#s-history .lb-tab:nth-child(2) { left: 64px }
+#s-history .lb-tab:nth-child(3) { left: 329px }
+#s-history .lb-tab:nth-child(4) { left: 594px }
 :is(#s-history, #s-leaderboard) .lb-table__rows {
   height: 765px; gap: 15px; margin-top: calc(-1 * var(--ring-room));
 }

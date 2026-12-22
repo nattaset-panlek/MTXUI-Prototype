@@ -491,14 +491,14 @@
   // 3D Mockup: the two character hosts live outside the re-rendered markup so the WebGL canvas survives each render
   let sb3d = null;
   const SB_VIDEO = "mtx/assets/video/lobby-standby.mp4?v=3", SB_VIDEO_WAIT = "mtx/assets/video/lobby-waiting.mp4?v=2";
-  const sbVideoOn = () => { try { return localStorage.getItem("mtx.sbVideo") === "1"; } catch (e) { return false; } };
+  const sbVideoOn = () => true;   // Lobby waiting / standby always play the videos (user 2026-12-22, Dev switch removed)
   function sbMount3d() {
     if (!sb3d) {
       sb3d = document.createElement("div"); sb3d.className = "cl-sb3d"; sb3d.setAttribute("aria-hidden", "true");
       sb3d.innerHTML = `<div class="cl-sb3d__f is-l"><img src="${IMG}char-lobby.webp" alt=""></div><div class="cl-sb3d__f is-r"><img src="${IMG}char-lobby.webp" alt=""></div><img class="cl-sb3d__shade" src="${SB_IMG}shade.webp" alt="">`;
     }
     root.querySelector(".cl__bg").after(sb3d);
-    // Dev › Lobby video (store mtx.sbVideo = "1"): mockup videos instead of the 3D fighters
+    // Lobby videos instead of the 3D fighters (always on since 2026-12-22)
     //   waiting room (before Ready) -> lobby-waiting.mp4 · "Match starts in" (standby) -> lobby-standby.mp4
     let vid = sb3d.querySelector(".cl-sb3d__vid");
     const src = S.view === "standby" ? SB_VIDEO : S.view === "waiting" || S.view === "timer" ? SB_VIDEO_WAIT : null;   // the countdown keeps the waiting-room video

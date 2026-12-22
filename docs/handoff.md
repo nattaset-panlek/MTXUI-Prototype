@@ -17,6 +17,62 @@ Repos:
 
 ---
 
+## 2026-12-22: Match Result Quests, tracked always on top, untracked with no progress hidden
+
+What changed (Quests page of Match Result):
+- Tracked quests always come first, progressed or not. Among them: completed this fight, then progress, then no change, then completed before.
+- Below them: only untracked quests that moved this fight. Completed this fight comes first, then progress. Untracked completed rows still slide in as before.
+- Untracked quests with no progress this fight are not listed. That includes untracked quests completed before this fight.
+- If no untracked quest moved, the list shows the tracked quests only.
+- The Style Level Panel count (n / 15) still counts every quest of the level.
+
+Check (node, sample data): Normal shows 9 of 15 rows (4 tracked, then 3 completed and 2 progressed untracked). Quest all clear shows 13 of 15 (4 tracked, then 9 completed untracked).
+
+Files: `mtx/js/components/match-result.js` (qData sort and filter), `index.html` (match-result.js v=64-spo-qs1). Backup: `.work/backup/quest-sort-2026-12-22/`.
+
+Status: not committed.
+
+## 2026-12-22: Style Level Unlocked, unlock card animation calmer (design unchanged)
+
+User: the unlock card animation looked cartoon; the design is solid, so only the motion changed.
+
+What changed (phase 3, each card staggered 220 ms as before):
+- Lock: no more wobble (rotate -14 to +12 deg) and 1.8x blow-up. It now fades up 8 px and shrinks to 0.92 in 0.3 s.
+- Card: no more scale bounce to 1.04 with overshoot. Only the edge flashes red (1 px grey to 2 px red and back) in 0.5 s ease-out.
+- Red ring burst from the card centre: removed.
+- Light sweep: kept, 0.45 s (was 0.55 s) on an even curve.
+- Not changed: brush venue art, gold value, texture, colours, card layout, timing of the unlock order.
+
+Files: `mtx/css/match-result.css` (.mres-sv__lock / __card animations), `index.html` (match-result.css v=64-spo-ua1). Backup: `.work/backup/unlock-anim-2026-12-22/`.
+
+Check: rules load in the browser (lock / pop / sweep as above, ring not used). The full page was not played, so as not to add XP to the shared save.
+
+Status: not committed.
+
+## 2026-12-22: Match History, Filter hint removed, tabs moved right
+
+What changed:
+- Hint bar on Match History: the LT + RT "Filter" entry is gone. It now shows Back, Select, Move. The tabs are switched with the Q / E (LT / RT) glyphs on the tab row at the top only. The keys still work.
+- Tab row: All / Ranked / Casual moved right, so the glyphs no longer touch the tabs. On Xbox the LT / RT glyph is about 49 px wide and overlapped the All tab by about 9 px. Tabs now start at 64 / 329 / 594 px (were 38 / 303 / 568) and the row is 913 px wide (was 861). Only #s-history; the Leaderboard is unchanged.
+- Gaps measured (screen px): keyboard 29 / 40, PS 18 / 29, Xbox 12 / 23, and Xbox with Casual active 12.
+
+Files: `mtx/js/data/hints.js` (history), `mtx/css/screens.css` (#s-history .lb-tabs / .lb-tab), `index.html` (versions -mht1 / -mht2). Backups: `.work/backup/history-tabs-2026-12-22/`.
+
+Status: not committed.
+
+## 2026-12-22: Video only, Dev 2D / 3D / Video pick removed, Lobby always plays its videos
+
+What changed:
+- Dev tools: 3D tab: the Character row 2D / 3D / Video is gone. The character mode is always Video. Screens that have no clip still show their 2D art, and the 2D files stay.
+- Dev tools: Lobby video: the "Lobby videos" checkbox is gone. Lobby waiting (and the countdown) always plays `mtx/assets/video/lobby-waiting.mp4`; Match starts in (standby) always plays `lobby-standby.mp4`. The Scale / X / Y fields stay.
+- An old saved value (`mtx.sbVideo` = 0, or a saved mode of 2d / 3d) no longer changes anything.
+
+Files: `mtx/js/components/character3d.js` (modeOf always video, setMode no-op), `mtx/js/dev-character3d.js`, `mtx/js/screens/screen-lobby.js` (sbVideoOn always true), `index.html` (checkbox removed, versions -vo1). Backups: `.work/backup/video-only-2026-12-22/`.
+
+Check: with mtx.sbVideo = 0, Lobby waiting plays lobby-waiting.mp4 (readyState 4, playing), Dev 3D tab has 0 mode buttons, no console errors.
+
+Status: not committed.
+
 ## 2026-12-22: Full review report (after-match flow, input audit, scenario run, work log, player data), report pushed
 
 What changed:
