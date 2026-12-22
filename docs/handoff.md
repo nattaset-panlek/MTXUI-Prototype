@@ -39,7 +39,7 @@ Check (save restored after):
 - normal: E level 31 at 843 of 30,700, S level 37 at 25,762 of 43,300, R level 22 at 4,215 of 11,648. No min label.
 - levelup: E -> level 32 at 736 of 31,900. R -> level 23 at 341 of 13,167. S stays level 37 at 26,858 of 43,300. Tags do not overlap the max labels.
 
-Status: not committed.
+Status: pushed, Nattaset 9013cef + mtxworkingstation 6b792b9 (2026-12-22).
 
 ## 2026-12-22: Style Level Up page, gold key word in each card label
 
