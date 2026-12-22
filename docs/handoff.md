@@ -30,7 +30,7 @@ Check (node, sample data): Normal shows 9 of 15 rows (4 tracked, then 3 complete
 
 Files: `mtx/js/components/match-result.js` (qData sort and filter), `index.html` (match-result.js v=64-spo-qs1). Backup: `.work/backup/quest-sort-2026-12-22/`.
 
-Status: not committed.
+Status: pushed, Nattaset fdd6553 + mtxworkingstation 33446f9 (2026-12-22).
 
 ## 2026-12-22: Style Level Unlocked, unlock card animation calmer (design unchanged)
 
@@ -47,7 +47,7 @@ Files: `mtx/css/match-result.css` (.mres-sv__lock / __card animations), `index.h
 
 Check: rules load in the browser (lock / pop / sweep as above, ring not used). The full page was not played, so as not to add XP to the shared save.
 
-Status: not committed.
+Status: pushed, Nattaset fdd6553 + mtxworkingstation 33446f9 (2026-12-22).
 
 ## 2026-12-22: Match History, Filter hint removed, tabs moved right
 
@@ -58,7 +58,7 @@ What changed:
 
 Files: `mtx/js/data/hints.js` (history), `mtx/css/screens.css` (#s-history .lb-tabs / .lb-tab), `index.html` (versions -mht1 / -mht2). Backups: `.work/backup/history-tabs-2026-12-22/`.
 
-Status: not committed.
+Status: pushed, Nattaset fdd6553 + mtxworkingstation 33446f9 (2026-12-22).
 
 ## 2026-12-22: Video only, Dev 2D / 3D / Video pick removed, Lobby always plays its videos
 
@@ -71,7 +71,7 @@ Files: `mtx/js/components/character3d.js` (modeOf always video, setMode no-op), 
 
 Check: with mtx.sbVideo = 0, Lobby waiting plays lobby-waiting.mp4 (readyState 4, playing), Dev 3D tab has 0 mode buttons, no console errors.
 
-Status: not committed.
+Status: pushed, Nattaset fdd6553 + mtxworkingstation 33446f9 (2026-12-22).
 
 ## 2026-12-22: Full review report (after-match flow, input audit, scenario run, work log, player data), report pushed
 
