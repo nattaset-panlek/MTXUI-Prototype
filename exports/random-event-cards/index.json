@@ -1,0 +1,2431 @@
+[
+ {
+  "id": "EVN_1",
+  "title": "Fan Meeting Event",
+  "type": "Manager Special Event",
+  "accent": "#2FA36B",
+  "file": "webp/EVN_1.webp"
+ },
+ {
+  "id": "EVN_2",
+  "title": "Fan Handshake Event",
+  "type": "Manager Special Event",
+  "accent": "#2FA36B",
+  "file": "webp/EVN_2.webp"
+ },
+ {
+  "id": "EVN_3",
+  "title": "Solo Concert Event",
+  "type": "Manager Special Event",
+  "accent": "#2FA36B",
+  "file": "webp/EVN_3.webp"
+ },
+ {
+  "id": "EVN_4",
+  "title": "Take a Loan",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_4.webp"
+ },
+ {
+  "id": "EVN_5",
+  "title": "Burned Out",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_5.webp"
+ },
+ {
+  "id": "EVN_6",
+  "title": "Leg Injury",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_6.webp"
+ },
+ {
+  "id": "EVN_7",
+  "title": "Leg Injury",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_7.webp"
+ },
+ {
+  "id": "EVN_8-1",
+  "title": "Click a Random URL From a Stranger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_8-1.webp"
+ },
+ {
+  "id": "EVN_8-2",
+  "title": "Click a Random URL From a Stranger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_8-2.webp"
+ },
+ {
+  "id": "EVN_8-3",
+  "title": "Click a Random URL From a Stranger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_8-3.webp"
+ },
+ {
+  "id": "EVN_8-4",
+  "title": "Click a Random URL From a Stranger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_8-4.webp"
+ },
+ {
+  "id": "EVN_9",
+  "title": "VIP Sponsorship",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_9.webp"
+ },
+ {
+  "id": "EVN_10",
+  "title": "Viral Training",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_10.webp"
+ },
+ {
+  "id": "EVN_11",
+  "title": "Legend Visit",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_11.webp"
+ },
+ {
+  "id": "EVN_12",
+  "title": "Lucky Draw",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_12.webp"
+ },
+ {
+  "id": "EVN_13",
+  "title": "Local Hero",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_13.webp"
+ },
+ {
+  "id": "EVN_14",
+  "title": "Broken Heavy Bag",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_14.webp"
+ },
+ {
+  "id": "EVN_15",
+  "title": "Food Poisoning",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_15.webp"
+ },
+ {
+  "id": "EVN_16",
+  "title": "Fake News",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_16.webp"
+ },
+ {
+  "id": "EVN_17",
+  "title": "Sudden Power Outage",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_17.webp"
+ },
+ {
+  "id": "EVN_18",
+  "title": "Tax Audit",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_18.webp"
+ },
+ {
+  "id": "EVN_19",
+  "title": "Aggressive PR",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_19.webp"
+ },
+ {
+  "id": "EVN_20",
+  "title": "Spartan Camp",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_20.webp"
+ },
+ {
+  "id": "EVN_21",
+  "title": "Sell the Gym's Van",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_21.webp"
+ },
+ {
+  "id": "EVN_22",
+  "title": "Shady Supplement",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_22.webp"
+ },
+ {
+  "id": "EVN_23",
+  "title": "Charity Fight",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_23.webp"
+ },
+ {
+  "id": "EVN_24-1",
+  "title": "Unmarked Package",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_24-1.webp"
+ },
+ {
+  "id": "EVN_24-2",
+  "title": "Unmarked Package",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_24-2.webp"
+ },
+ {
+  "id": "EVN_24-3",
+  "title": "Unmarked Package",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_24-3.webp"
+ },
+ {
+  "id": "EVN_25-1",
+  "title": "Unsanctioned Sparring",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_25-1.webp"
+ },
+ {
+  "id": "EVN_25-2",
+  "title": "Unsanctioned Sparring",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_25-2.webp"
+ },
+ {
+  "id": "EVN_25-3",
+  "title": "Unsanctioned Sparring",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_25-3.webp"
+ },
+ {
+  "id": "EVN_26-1",
+  "title": "Suspicious Drink",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_26-1.webp"
+ },
+ {
+  "id": "EVN_26-2",
+  "title": "Suspicious Drink",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_26-2.webp"
+ },
+ {
+  "id": "EVN_26-3",
+  "title": "Suspicious Drink",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_26-3.webp"
+ },
+ {
+  "id": "EVN_27",
+  "title": "Total Exhaustion",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_27.webp"
+ },
+ {
+  "id": "EVN_28",
+  "title": "Rock Bottom Meeting",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_28.webp"
+ },
+ {
+  "id": "EVN_29",
+  "title": "Unbeaten Run",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_29.webp"
+ },
+ {
+  "id": "EVN_30",
+  "title": "Deadline Crunch",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_30.webp"
+ },
+ {
+  "id": "EVN_31",
+  "title": "Contract Extension Offer",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_31.webp"
+ },
+ {
+  "id": "EVN_32",
+  "title": "Tier Renegotiation",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_32.webp"
+ },
+ {
+  "id": "EVN_33",
+  "title": "Breach of Contract",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_33.webp"
+ },
+ {
+  "id": "EVN_34",
+  "title": "Resignation Letter",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_34.webp"
+ },
+ {
+  "id": "EVN_35",
+  "title": "Double Session Night",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_35.webp"
+ },
+ {
+  "id": "EVN_36",
+  "title": "Neighbourhood Donation",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_36.webp"
+ },
+ {
+  "id": "EVN_37",
+  "title": "Morning Roadwork",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_37.webp"
+ },
+ {
+  "id": "EVN_38",
+  "title": "Leaky Roof",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_38.webp"
+ },
+ {
+  "id": "EVN_39",
+  "title": "Street Fight Reel",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_39.webp"
+ },
+ {
+  "id": "EVN_40",
+  "title": "Skip Rest Day",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_40.webp"
+ },
+ {
+  "id": "EVN_41",
+  "title": "School Visit",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_41.webp"
+ },
+ {
+  "id": "EVN_42",
+  "title": "Stolen Equipment",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_42.webp"
+ },
+ {
+  "id": "EVN_43",
+  "title": "Sparring Import",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_43.webp"
+ },
+ {
+  "id": "EVN_44",
+  "title": "Local TV Spot",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_44.webp"
+ },
+ {
+  "id": "EVN_45",
+  "title": "Amulet Blessing",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_45.webp"
+ },
+ {
+  "id": "EVN_46",
+  "title": "Contaminated Water Tank",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_46.webp"
+ },
+ {
+  "id": "EVN_47-1",
+  "title": "Roadside Fortune Teller",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_47-1.webp"
+ },
+ {
+  "id": "EVN_47-2",
+  "title": "Roadside Fortune Teller",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_47-2.webp"
+ },
+ {
+  "id": "EVN_47-3",
+  "title": "Roadside Fortune Teller",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_47-3.webp"
+ },
+ {
+  "id": "EVN_48",
+  "title": "Sports Science Grant",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_48.webp"
+ },
+ {
+  "id": "EVN_49",
+  "title": "Sparring Partner Injury",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_49.webp"
+ },
+ {
+  "id": "EVN_50",
+  "title": "Overtime Ad Shoot",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_50.webp"
+ },
+ {
+  "id": "EVN_51",
+  "title": "Altitude Camp",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_51.webp"
+ },
+ {
+  "id": "EVN_52",
+  "title": "Ticket Scalping Scandal",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_52.webp"
+ },
+ {
+  "id": "EVN_53",
+  "title": "Hometown Parade",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_53.webp"
+ },
+ {
+  "id": "EVN_54",
+  "title": "Weight Cut Gone Wrong",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_54.webp"
+ },
+ {
+  "id": "EVN_55-1",
+  "title": "Anonymous Investor Call",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_55-1.webp"
+ },
+ {
+  "id": "EVN_55-2",
+  "title": "Anonymous Investor Call",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_55-2.webp"
+ },
+ {
+  "id": "EVN_55-3",
+  "title": "Anonymous Investor Call",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_55-3.webp"
+ },
+ {
+  "id": "EVN_56",
+  "title": "Champion's Seminar",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_56.webp"
+ },
+ {
+  "id": "EVN_57",
+  "title": "Doping Rumour",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_57.webp"
+ },
+ {
+  "id": "EVN_58",
+  "title": "Rival Gym Exchange",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_58.webp"
+ },
+ {
+  "id": "EVN_59",
+  "title": "Pay-Per-View Gamble",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_59.webp"
+ },
+ {
+  "id": "EVN_60",
+  "title": "Experimental Recovery Chamber",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_60.webp"
+ },
+ {
+  "id": "EVN_61",
+  "title": "Brand Ambassador Deal",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_61.webp"
+ },
+ {
+  "id": "EVN_62",
+  "title": "Gym Fire",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_62.webp"
+ },
+ {
+  "id": "EVN_63-1",
+  "title": "Mystery Sparring Challenger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_63-1.webp"
+ },
+ {
+  "id": "EVN_63-2",
+  "title": "Mystery Sparring Challenger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_63-2.webp"
+ },
+ {
+  "id": "EVN_63-3",
+  "title": "Mystery Sparring Challenger",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_63-3.webp"
+ },
+ {
+  "id": "EVN_64",
+  "title": "National Team Call-Up",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_64.webp"
+ },
+ {
+  "id": "EVN_65",
+  "title": "Head Trainer Poached",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_65.webp"
+ },
+ {
+  "id": "EVN_66",
+  "title": "Blood and Iron Camp",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_66.webp"
+ },
+ {
+  "id": "EVN_67",
+  "title": "Legacy Documentary",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_67.webp"
+ },
+ {
+  "id": "EVN_68",
+  "title": "Emergency Surgery Fund",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_68.webp"
+ },
+ {
+  "id": "EVN_69",
+  "title": "Hall of Fame Induction",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_69.webp"
+ },
+ {
+  "id": "EVN_70",
+  "title": "Federation Sanction",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_70.webp"
+ },
+ {
+  "id": "EVN_71-1",
+  "title": "Legendary Kru's Notebook",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_71-1.webp"
+ },
+ {
+  "id": "EVN_71-2",
+  "title": "Legendary Kru's Notebook",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_71-2.webp"
+ },
+ {
+  "id": "EVN_71-3",
+  "title": "Legendary Kru's Notebook",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_71-3.webp"
+ },
+ {
+  "id": "EVN_71-4",
+  "title": "Legendary Kru's Notebook",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_71-4.webp"
+ },
+ {
+  "id": "EVN_72",
+  "title": "Borrow From the Shop",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_72.webp"
+ },
+ {
+  "id": "EVN_73",
+  "title": "Old Champion's Visit",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_73.webp"
+ },
+ {
+  "id": "EVN_74",
+  "title": "Noise Complaint",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_74.webp"
+ },
+ {
+  "id": "EVN_75",
+  "title": "Festival Exhibition",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_75.webp"
+ },
+ {
+  "id": "EVN_76",
+  "title": "Cut-Price Nutritionist",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_76.webp"
+ },
+ {
+  "id": "EVN_77",
+  "title": "Sold Out Local Card",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_77.webp"
+ },
+ {
+  "id": "EVN_78",
+  "title": "Social Media Feud",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_78.webp"
+ },
+ {
+  "id": "EVN_79",
+  "title": "Flooded Ground Floor",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_79.webp"
+ },
+ {
+  "id": "EVN_80",
+  "title": "Crowdfunded Upgrade",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_80.webp"
+ },
+ {
+  "id": "EVN_81",
+  "title": "Perfect Training Week",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_81.webp"
+ },
+ {
+  "id": "EVN_82",
+  "title": "Sponsor Photoshoot Marathon",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_82.webp"
+ },
+ {
+  "id": "EVN_83",
+  "title": "Prize Money Withheld",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_83.webp"
+ },
+ {
+  "id": "EVN_84",
+  "title": "Style Overhaul",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_84.webp"
+ },
+ {
+  "id": "EVN_85-1",
+  "title": "Late Night Message",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_85-1.webp"
+ },
+ {
+  "id": "EVN_85-2",
+  "title": "Late Night Message",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_85-2.webp"
+ },
+ {
+  "id": "EVN_85-3",
+  "title": "Late Night Message",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_85-3.webp"
+ },
+ {
+  "id": "EVN_86",
+  "title": "Corporate Gym Partnership",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_86.webp"
+ },
+ {
+  "id": "EVN_87",
+  "title": "Weight Class Jump",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_87.webp"
+ },
+ {
+  "id": "EVN_88",
+  "title": "Broadcast Blackout",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_88.webp"
+ },
+ {
+  "id": "EVN_89",
+  "title": "Foreign Training Tour",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_89.webp"
+ },
+ {
+  "id": "EVN_90",
+  "title": "Title Belt Homecoming",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_90.webp"
+ },
+ {
+  "id": "EVN_91",
+  "title": "All-In Title Shot",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_91.webp"
+ },
+ {
+  "id": "EVN_92",
+  "title": "Sell the Gym's Name",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_92.webp"
+ },
+ {
+  "id": "EVN_93",
+  "title": "The Last Great Camp",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_93.webp"
+ },
+ {
+  "id": "EVN_94",
+  "title": "Rice Mill Donation",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_94.webp"
+ },
+ {
+  "id": "EVN_95",
+  "title": "Borrowed Ring Time",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_95.webp"
+ },
+ {
+  "id": "EVN_96",
+  "title": "Warped Floorboards",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_96.webp"
+ },
+ {
+  "id": "EVN_97",
+  "title": "Missed Registration",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_97.webp"
+ },
+ {
+  "id": "EVN_98",
+  "title": "Night Shift Job",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_98.webp"
+ },
+ {
+  "id": "EVN_99",
+  "title": "Labour Instead of Fees",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_99.webp"
+ },
+ {
+  "id": "EVN_100",
+  "title": "First Trophy",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_100.webp"
+ },
+ {
+  "id": "EVN_101",
+  "title": "Gas Cylinder Runs Out",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_101.webp"
+ },
+ {
+  "id": "EVN_102",
+  "title": "Fight on Short Notice",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_102.webp"
+ },
+ {
+  "id": "EVN_103-1",
+  "title": "Roadside Stray Dog",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_103-1.webp"
+ },
+ {
+  "id": "EVN_103-2",
+  "title": "Roadside Stray Dog",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_103-2.webp"
+ },
+ {
+  "id": "EVN_103-3",
+  "title": "Roadside Stray Dog",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_103-3.webp"
+ },
+ {
+  "id": "EVN_104",
+  "title": "Sell the Old Gloves",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_104.webp"
+ },
+ {
+  "id": "EVN_105",
+  "title": "Neighbour's Generator",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_105.webp"
+ },
+ {
+  "id": "EVN_106",
+  "title": "Sprained Wrist",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_106.webp"
+ },
+ {
+  "id": "EVN_107",
+  "title": "Push the Beginners Hard",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_107.webp"
+ },
+ {
+  "id": "EVN_108",
+  "title": "Bad Review",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_108.webp"
+ },
+ {
+  "id": "EVN_109",
+  "title": "Overbooked Class",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_109.webp"
+ },
+ {
+  "id": "EVN_110-1",
+  "title": "Envelope Under the Door",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_110-1.webp"
+ },
+ {
+  "id": "EVN_110-2",
+  "title": "Envelope Under the Door",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_110-2.webp"
+ },
+ {
+  "id": "EVN_110-3",
+  "title": "Envelope Under the Door",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_110-3.webp"
+ },
+ {
+  "id": "EVN_111",
+  "title": "Morning Market Sponsor",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_111.webp"
+ },
+ {
+  "id": "EVN_112",
+  "title": "Regional Newspaper Feature",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_112.webp"
+ },
+ {
+  "id": "EVN_113",
+  "title": "Ring Ropes Snap",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_113.webp"
+ },
+ {
+  "id": "EVN_114",
+  "title": "Sell Naming Rights to the Ring",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_114.webp"
+ },
+ {
+  "id": "EVN_115",
+  "title": "Returning Member",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_115.webp"
+ },
+ {
+  "id": "EVN_116",
+  "title": "Assistant Coach Quits",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_116.webp"
+ },
+ {
+  "id": "EVN_117",
+  "title": "Weekend Seminar Hosting",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_117.webp"
+ },
+ {
+  "id": "EVN_118",
+  "title": "Buy on Credit",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_118.webp"
+ },
+ {
+  "id": "EVN_119",
+  "title": "Member Injured in Sparring",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_119.webp"
+ },
+ {
+  "id": "EVN_120",
+  "title": "Provincial Title Win",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_120.webp"
+ },
+ {
+  "id": "EVN_121",
+  "title": "Cut Corners on Recovery",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_121.webp"
+ },
+ {
+  "id": "EVN_122-1",
+  "title": "Discount Supplement Stall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_122-1.webp"
+ },
+ {
+  "id": "EVN_122-2",
+  "title": "Discount Supplement Stall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_122-2.webp"
+ },
+ {
+  "id": "EVN_122-3",
+  "title": "Discount Supplement Stall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_122-3.webp"
+ },
+ {
+  "id": "EVN_123",
+  "title": "Landlord Raises Rent",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_123.webp"
+ },
+ {
+  "id": "EVN_124",
+  "title": "Volunteer Physio",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_124.webp"
+ },
+ {
+  "id": "EVN_125",
+  "title": "Late Night Open Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_125.webp"
+ },
+ {
+  "id": "EVN_126",
+  "title": "Equipment Recall",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_126.webp"
+ },
+ {
+  "id": "EVN_127",
+  "title": "Rival's Cast-Off Fighter",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_127.webp"
+ },
+ {
+  "id": "EVN_128",
+  "title": "Charity Run Turnout",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_128.webp"
+ },
+ {
+  "id": "EVN_129",
+  "title": "Push for the Bigger Card",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_129.webp"
+ },
+ {
+  "id": "EVN_130",
+  "title": "Power Bill Arrears",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_130.webp"
+ },
+ {
+  "id": "EVN_131",
+  "title": "Regional Broadcast Deal",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_131.webp"
+ },
+ {
+  "id": "EVN_132",
+  "title": "Head Cut in Sparring",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_132.webp"
+ },
+ {
+  "id": "EVN_133",
+  "title": "Aggressive Recruiting Drive",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_133.webp"
+ },
+ {
+  "id": "EVN_134",
+  "title": "Sell a Prospect's Contract",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_134.webp"
+ },
+ {
+  "id": "EVN_135",
+  "title": "Veteran Cornerman Joins",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_135.webp"
+ },
+ {
+  "id": "EVN_136",
+  "title": "Fixture Clash",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_136.webp"
+ },
+ {
+  "id": "EVN_137",
+  "title": "Convert the Storeroom",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_137.webp"
+ },
+ {
+  "id": "EVN_138-1",
+  "title": "Stranger at the Back Wall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_138-1.webp"
+ },
+ {
+  "id": "EVN_138-2",
+  "title": "Stranger at the Back Wall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_138-2.webp"
+ },
+ {
+  "id": "EVN_138-3",
+  "title": "Stranger at the Back Wall",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_138-3.webp"
+ },
+ {
+  "id": "EVN_139",
+  "title": "Documentary Short",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_139.webp"
+ },
+ {
+  "id": "EVN_140",
+  "title": "Water Damage to Records",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_140.webp"
+ },
+ {
+  "id": "EVN_141",
+  "title": "Two Fights in One Week",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_141.webp"
+ },
+ {
+  "id": "EVN_142",
+  "title": "Coach Suspended",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_142.webp"
+ },
+ {
+  "id": "EVN_143",
+  "title": "Import a Nutrition Program",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_143.webp"
+ },
+ {
+  "id": "EVN_144",
+  "title": "Anniversary Night",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_144.webp"
+ },
+ {
+  "id": "EVN_145",
+  "title": "Trial by Fire",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_145.webp"
+ },
+ {
+  "id": "EVN_146",
+  "title": "Sponsor Pulls Out Early",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_146.webp"
+ },
+ {
+  "id": "EVN_147-1",
+  "title": "Second-Hand Ring Purchase",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_147-1.webp"
+ },
+ {
+  "id": "EVN_147-2",
+  "title": "Second-Hand Ring Purchase",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_147-2.webp"
+ },
+ {
+  "id": "EVN_147-3",
+  "title": "Second-Hand Ring Purchase",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_147-3.webp"
+ },
+ {
+  "id": "EVN_148",
+  "title": "Open the Doors to Everyone",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_148.webp"
+ },
+ {
+  "id": "EVN_149",
+  "title": "National Magazine Cover",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_149.webp"
+ },
+ {
+  "id": "EVN_150",
+  "title": "Failed Medical",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_150.webp"
+ },
+ {
+  "id": "EVN_151",
+  "title": "Buy Out the Rival Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_151.webp"
+ },
+ {
+  "id": "EVN_152",
+  "title": "Fight Abroad",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_152.webp"
+ },
+ {
+  "id": "EVN_153",
+  "title": "Government Sports Grant",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_153.webp"
+ },
+ {
+  "id": "EVN_154",
+  "title": "Key Fighter Leaves",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_154.webp"
+ },
+ {
+  "id": "EVN_155",
+  "title": "Data Analytics Partnership",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_155.webp"
+ },
+ {
+  "id": "EVN_156-1",
+  "title": "Investor Due Diligence",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_156-1.webp"
+ },
+ {
+  "id": "EVN_156-2",
+  "title": "Investor Due Diligence",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_156-2.webp"
+ },
+ {
+  "id": "EVN_156-3",
+  "title": "Investor Due Diligence",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_156-3.webp"
+ },
+ {
+  "id": "EVN_157",
+  "title": "Arena Contract Lost",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_157.webp"
+ },
+ {
+  "id": "EVN_158",
+  "title": "Isolation Retreat",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_158.webp"
+ },
+ {
+  "id": "EVN_159",
+  "title": "Youth Academy Opens",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_159.webp"
+ },
+ {
+  "id": "EVN_160",
+  "title": "Take the Rematch",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_160.webp"
+ },
+ {
+  "id": "EVN_161",
+  "title": "Match Fixing Investigation",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_161.webp"
+ },
+ {
+  "id": "EVN_162",
+  "title": "Premium Facility Lease",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_162.webp"
+ },
+ {
+  "id": "EVN_163",
+  "title": "Legacy Endorsement",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_163.webp"
+ },
+ {
+  "id": "EVN_164",
+  "title": "Overhaul the Coaching Staff",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_164.webp"
+ },
+ {
+  "id": "EVN_165",
+  "title": "Fanbase Backlash",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_165.webp"
+ },
+ {
+  "id": "EVN_166",
+  "title": "Merchandise Line Launch",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_166.webp"
+ },
+ {
+  "id": "EVN_167",
+  "title": "Contender Ranking",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_167.webp"
+ },
+ {
+  "id": "EVN_168",
+  "title": "Title Eliminator Won",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_168.webp"
+ },
+ {
+  "id": "EVN_169",
+  "title": "Licence Suspension",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_169.webp"
+ },
+ {
+  "id": "EVN_170",
+  "title": "Global Streaming Exclusive",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_170.webp"
+ },
+ {
+  "id": "EVN_171",
+  "title": "Lifetime Achievement Award",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_171.webp"
+ },
+ {
+  "id": "EVN_172",
+  "title": "Mortgage the Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_172.webp"
+ },
+ {
+  "id": "EVN_173",
+  "title": "Rival Superstar Emerges",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_173.webp"
+ },
+ {
+  "id": "EVN_174",
+  "title": "Sign the Superstar",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_174.webp"
+ },
+ {
+  "id": "EVN_175-1",
+  "title": "Anonymous Bequest",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_175-1.webp"
+ },
+ {
+  "id": "EVN_175-2",
+  "title": "Anonymous Bequest",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_175-2.webp"
+ },
+ {
+  "id": "EVN_175-3",
+  "title": "Anonymous Bequest",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_175-3.webp"
+ },
+ {
+  "id": "EVN_175-4",
+  "title": "Anonymous Bequest",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_175-4.webp"
+ },
+ {
+  "id": "EVN_176",
+  "title": "The Farewell Fight",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_176.webp"
+ },
+ {
+  "id": "EVN_177",
+  "title": "Olympic Federation Partnership",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_177.webp"
+ },
+ {
+  "id": "EVN_178",
+  "title": "Refuse the Sanctioning Body",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_178.webp"
+ },
+ {
+  "id": "EVN_179-1",
+  "title": "The Comeback Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_179-1.webp"
+ },
+ {
+  "id": "EVN_179-2",
+  "title": "The Comeback Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_179-2.webp"
+ },
+ {
+  "id": "EVN_179-3",
+  "title": "The Comeback Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_179-3.webp"
+ },
+ {
+  "id": "EVN_179-4",
+  "title": "The Comeback Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_179-4.webp"
+ },
+ {
+  "id": "EVN_180",
+  "title": "Rebuild From the Ground Up",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_180.webp"
+ },
+ {
+  "id": "EVN_181",
+  "title": "National Stadium Residency",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_181.webp"
+ },
+ {
+  "id": "EVN_182",
+  "title": "Sponsor Fraud Collapse",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_182.webp"
+ },
+ {
+  "id": "EVN_183",
+  "title": "Franchise the Gym's Name",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_183.webp"
+ },
+ {
+  "id": "EVN_184",
+  "title": "Undisputed",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_184.webp"
+ },
+ {
+  "id": "EVN_185",
+  "title": "The Legacy Decision",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_185.webp"
+ },
+ {
+  "id": "EVN_186",
+  "title": "Pawn the Ring Bell",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_186.webp"
+ },
+ {
+  "id": "EVN_187",
+  "title": "Two Jobs at Once",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_187.webp"
+ },
+ {
+  "id": "EVN_188",
+  "title": "Sleep at the Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_188.webp"
+ },
+ {
+  "id": "EVN_189",
+  "title": "Free Classes for Reviews",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_189.webp"
+ },
+ {
+  "id": "EVN_190",
+  "title": "Train Through the Rain",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_190.webp"
+ },
+ {
+  "id": "EVN_191",
+  "title": "Borrow a Rival's Partner",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_191.webp"
+ },
+ {
+  "id": "EVN_192",
+  "title": "Discount the Front Row",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_192.webp"
+ },
+ {
+  "id": "EVN_193",
+  "title": "Coach the Neighbours' Kids",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_193.webp"
+ },
+ {
+  "id": "EVN_194",
+  "title": "Hire a Fight Agent",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_194.webp"
+ },
+ {
+  "id": "EVN_195",
+  "title": "Night Market Booth",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_195.webp"
+ },
+ {
+  "id": "EVN_196",
+  "title": "Spar the Bigger Ones",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_196.webp"
+ },
+ {
+  "id": "EVN_197",
+  "title": "Skip the Physio, Buy the Camera",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_197.webp"
+ },
+ {
+  "id": "EVN_198",
+  "title": "Take the Hard Challenge",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_198.webp"
+ },
+ {
+  "id": "EVN_199",
+  "title": "Weigh-In Spectacle",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_199.webp"
+ },
+ {
+  "id": "EVN_200",
+  "title": "Poach a Corner Team",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_200.webp"
+ },
+ {
+  "id": "EVN_201",
+  "title": "Fight in Their Hometown",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_201.webp"
+ },
+ {
+  "id": "EVN_202",
+  "title": "Ban Outside Work",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_202.webp"
+ },
+ {
+  "id": "EVN_203",
+  "title": "Livestream Every Session",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_203.webp"
+ },
+ {
+  "id": "EVN_204",
+  "title": "Rush the Renovation",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_204.webp"
+ },
+ {
+  "id": "EVN_205",
+  "title": "Sign a Foreign Prospect",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_205.webp"
+ },
+ {
+  "id": "EVN_206",
+  "title": "Court the Press Aggressively",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_206.webp"
+ },
+ {
+  "id": "EVN_207",
+  "title": "Reject the Safe Opponent",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_207.webp"
+ },
+ {
+  "id": "EVN_208",
+  "title": "Medical Team on Standby",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_208.webp"
+ },
+ {
+  "id": "EVN_209",
+  "title": "Every Card This Month",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_209.webp"
+ },
+ {
+  "id": "EVN_210",
+  "title": "Buy the Promotion",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_210.webp"
+ },
+ {
+  "id": "EVN_211",
+  "title": "Open a Second Country",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_211.webp"
+ },
+ {
+  "id": "EVN_212",
+  "title": "Defy the Promoter",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_212.webp"
+ },
+ {
+  "id": "EVN_213",
+  "title": "One Fighter, Everything",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_213.webp"
+ },
+ {
+  "id": "EVN_214",
+  "title": "Take the Interim Belt",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_214.webp"
+ },
+ {
+  "id": "EVN_215",
+  "title": "Bet the Purse on Yourself",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_215.webp"
+ },
+ {
+  "id": "EVN_216",
+  "title": "Statue in the Square",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_216.webp"
+ },
+ {
+  "id": "EVN_217",
+  "title": "Camp Fully Booked",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_217.webp"
+ },
+ {
+  "id": "EVN_218",
+  "title": "Federation Board Seat",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_218.webp"
+ },
+ {
+  "id": "EVN_219",
+  "title": "Archive Rediscovered",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_219.webp"
+ },
+ {
+  "id": "EVN_220",
+  "title": "Undefeated Season Bonus",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_220.webp"
+ },
+ {
+  "id": "EVN_221",
+  "title": "Venue Roof Collapse",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_221.webp"
+ },
+ {
+  "id": "EVN_222",
+  "title": "Star Fighter Retires",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_222.webp"
+ },
+ {
+  "id": "EVN_223",
+  "title": "Copycat Gym Opens",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_223.webp"
+ },
+ {
+  "id": "EVN_224",
+  "title": "Currency Collapse",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_224.webp"
+ },
+ {
+  "id": "EVN_225",
+  "title": "Betting Sweep",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_225.webp"
+ },
+ {
+  "id": "EVN_226",
+  "title": "Coaching Licence Lapsed",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_226.webp"
+ },
+ {
+  "id": "EVN_227",
+  "title": "Ring Doctor Walks Out",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_227.webp"
+ },
+ {
+  "id": "EVN_228",
+  "title": "Founder's Debt Surfaces",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_228.webp"
+ },
+ {
+  "id": "EVN_229",
+  "title": "Buy the Arena",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_229.webp"
+ },
+ {
+  "id": "EVN_230",
+  "title": "Poach the Champion's Coach",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_230.webp"
+ },
+ {
+  "id": "EVN_231",
+  "title": "Fight Three Weight Classes Up",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_231.webp"
+ },
+ {
+  "id": "EVN_232",
+  "title": "Open the Vault",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_232.webp"
+ },
+ {
+  "id": "EVN_233",
+  "title": "Year-Long Exclusivity",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_233.webp"
+ },
+ {
+  "id": "EVN_234",
+  "title": "Full Roster Overhaul",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_234.webp"
+ },
+ {
+  "id": "EVN_235",
+  "title": "Political Endorsement",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_235.webp"
+ },
+ {
+  "id": "EVN_236",
+  "title": "The Impossible Schedule",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_236.webp"
+ },
+ {
+  "id": "EVN_237",
+  "title": "Licence the Training System",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_237.webp"
+ },
+ {
+  "id": "EVN_238",
+  "title": "Refuse the Broadcast Edit",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_238.webp"
+ },
+ {
+  "id": "EVN_239",
+  "title": "Hire the Rival's Analyst",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_239.webp"
+ },
+ {
+  "id": "EVN_240",
+  "title": "The Retirement Fund",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_240.webp"
+ },
+ {
+  "id": "EVN_241",
+  "title": "Twenty-Four Hour Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_241.webp"
+ },
+ {
+  "id": "EVN_242",
+  "title": "Sell the Founder's Belt",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_242.webp"
+ },
+ {
+  "id": "EVN_243",
+  "title": "Sign the Untested Phenom",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_243.webp"
+ },
+ {
+  "id": "EVN_244",
+  "title": "Public Feud with the Federation",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_244.webp"
+ },
+ {
+  "id": "EVN_245",
+  "title": "Extend the Camp Abroad",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_245.webp"
+ },
+ {
+  "id": "EVN_246",
+  "title": "The Farewell Tour",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_246.webp"
+ },
+ {
+  "id": "EVN_247-1",
+  "title": "The Sealed Crate",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_247-1.webp"
+ },
+ {
+  "id": "EVN_247-2",
+  "title": "The Sealed Crate",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_247-2.webp"
+ },
+ {
+  "id": "EVN_247-3",
+  "title": "The Sealed Crate",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_247-3.webp"
+ },
+ {
+  "id": "EVN_247-4",
+  "title": "The Sealed Crate",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_247-4.webp"
+ },
+ {
+  "id": "EVN_248-1",
+  "title": "Blind Contract Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_248-1.webp"
+ },
+ {
+  "id": "EVN_248-2",
+  "title": "Blind Contract Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_248-2.webp"
+ },
+ {
+  "id": "EVN_248-3",
+  "title": "Blind Contract Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_248-3.webp"
+ },
+ {
+  "id": "EVN_248-4",
+  "title": "Blind Contract Offer",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_248-4.webp"
+ },
+ {
+  "id": "EVN_249-1",
+  "title": "The Ghost Sponsor",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_249-1.webp"
+ },
+ {
+  "id": "EVN_249-2",
+  "title": "The Ghost Sponsor",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_249-2.webp"
+ },
+ {
+  "id": "EVN_249-3",
+  "title": "The Ghost Sponsor",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_249-3.webp"
+ },
+ {
+  "id": "EVN_249-4",
+  "title": "The Ghost Sponsor",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_249-4.webp"
+ },
+ {
+  "id": "EVN_250-1",
+  "title": "The Fixer's Favour",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_250-1.webp"
+ },
+ {
+  "id": "EVN_250-2",
+  "title": "The Fixer's Favour",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_250-2.webp"
+ },
+ {
+  "id": "EVN_250-3",
+  "title": "The Fixer's Favour",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_250-3.webp"
+ },
+ {
+  "id": "EVN_250-4",
+  "title": "The Fixer's Favour",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_250-4.webp"
+ },
+ {
+  "id": "EVN_251-1",
+  "title": "Midnight Phone Auction",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_251-1.webp"
+ },
+ {
+  "id": "EVN_251-2",
+  "title": "Midnight Phone Auction",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_251-2.webp"
+ },
+ {
+  "id": "EVN_251-3",
+  "title": "Midnight Phone Auction",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_251-3.webp"
+ },
+ {
+  "id": "EVN_251-4",
+  "title": "Midnight Phone Auction",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_251-4.webp"
+ },
+ {
+  "id": "EVN_252-1",
+  "title": "The Rival's Gift",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_252-1.webp"
+ },
+ {
+  "id": "EVN_252-2",
+  "title": "The Rival's Gift",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_252-2.webp"
+ },
+ {
+  "id": "EVN_252-3",
+  "title": "The Rival's Gift",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_252-3.webp"
+ },
+ {
+  "id": "EVN_252-4",
+  "title": "The Rival's Gift",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_252-4.webp"
+ },
+ {
+  "id": "EVN_253-1",
+  "title": "Unproven Method from Abroad",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_253-1.webp"
+ },
+ {
+  "id": "EVN_253-2",
+  "title": "Unproven Method from Abroad",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_253-2.webp"
+ },
+ {
+  "id": "EVN_253-3",
+  "title": "Unproven Method from Abroad",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_253-3.webp"
+ },
+ {
+  "id": "EVN_253-4",
+  "title": "Unproven Method from Abroad",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_253-4.webp"
+ },
+ {
+  "id": "EVN_254-1",
+  "title": "The Unlisted Number",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_254-1.webp"
+ },
+ {
+  "id": "EVN_254-2",
+  "title": "The Unlisted Number",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_254-2.webp"
+ },
+ {
+  "id": "EVN_254-3",
+  "title": "The Unlisted Number",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_254-3.webp"
+ },
+ {
+  "id": "EVN_255-1",
+  "title": "The Locked Office",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_255-1.webp"
+ },
+ {
+  "id": "EVN_255-2",
+  "title": "The Locked Office",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_255-2.webp"
+ },
+ {
+  "id": "EVN_255-3",
+  "title": "The Locked Office",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_255-3.webp"
+ },
+ {
+  "id": "EVN_256-1",
+  "title": "Offer From a Stranger at the Weigh-In",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_256-1.webp"
+ },
+ {
+  "id": "EVN_256-2",
+  "title": "Offer From a Stranger at the Weigh-In",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_256-2.webp"
+ },
+ {
+  "id": "EVN_256-3",
+  "title": "Offer From a Stranger at the Weigh-In",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_256-3.webp"
+ },
+ {
+  "id": "EVN_257-1",
+  "title": "The Old Sparring Tape",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_257-1.webp"
+ },
+ {
+  "id": "EVN_257-2",
+  "title": "The Old Sparring Tape",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_257-2.webp"
+ },
+ {
+  "id": "EVN_257-3",
+  "title": "The Old Sparring Tape",
+  "type": "Appear Random",
+  "accent": "#8F5BD6",
+  "file": "webp/EVN_257-3.webp"
+ },
+ {
+  "id": "EVN_258",
+  "title": "Museum Wing Donation",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_258.webp"
+ },
+ {
+  "id": "EVN_259",
+  "title": "Rule Named After the Gym",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_259.webp"
+ },
+ {
+  "id": "EVN_260",
+  "title": "Perfect Medical Report",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_260.webp"
+ },
+ {
+  "id": "EVN_261",
+  "title": "Legacy Scholarship Fund",
+  "type": "All Positive",
+  "accent": "#D9A93A",
+  "file": "webp/EVN_261.webp"
+ },
+ {
+  "id": "EVN_262",
+  "title": "Rival Buys the Broadcast Slot",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_262.webp"
+ },
+ {
+  "id": "EVN_263",
+  "title": "Equipment Supplier Collapse",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_263.webp"
+ },
+ {
+  "id": "EVN_264",
+  "title": "Anniversary Show Rained Out",
+  "type": "All Negative",
+  "accent": "#C8323A",
+  "file": "webp/EVN_264.webp"
+ },
+ {
+  "id": "EVN_265",
+  "title": "Two Camps, One Roster",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_265.webp"
+ },
+ {
+  "id": "EVN_266",
+  "title": "Sell Broadcast Archive",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_266.webp"
+ },
+ {
+  "id": "EVN_267",
+  "title": "Hire a Sports Psychologist",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_267.webp"
+ },
+ {
+  "id": "EVN_268",
+  "title": "Take the Regional Franchise",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_268.webp"
+ },
+ {
+  "id": "EVN_269",
+  "title": "Ban Phones in the Gym",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_269.webp"
+ },
+ {
+  "id": "EVN_270",
+  "title": "Chase the Vacant Title",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_270.webp"
+ },
+ {
+  "id": "EVN_271",
+  "title": "Import the Whole Coaching Team",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_271.webp"
+ },
+ {
+  "id": "EVN_272",
+  "title": "Undercut the Rivals",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_272.webp"
+ },
+ {
+  "id": "EVN_273",
+  "title": "Build the Academy",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_273.webp"
+ },
+ {
+  "id": "EVN_274",
+  "title": "Take Over a Failing Promotion",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_274.webp"
+ },
+ {
+  "id": "EVN_275",
+  "title": "The Ten-Year Contract",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_275.webp"
+ },
+ {
+  "id": "EVN_276",
+  "title": "Publish Everything",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_276.webp"
+ },
+ {
+  "id": "EVN_277",
+  "title": "Defend Four Times in a Year",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_277.webp"
+ },
+ {
+  "id": "EVN_278",
+  "title": "Fire the Business Team",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_278.webp"
+ },
+ {
+  "id": "EVN_279",
+  "title": "The Charity Superfight",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_279.webp"
+ },
+ {
+  "id": "EVN_280",
+  "title": "Move the Camp to the Capital",
+  "type": "Trade Off",
+  "accent": "#3FA9C4",
+  "file": "webp/EVN_280.webp"
+ }
+]

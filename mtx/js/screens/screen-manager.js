@@ -206,6 +206,8 @@
     try { sponsorProgress = JSON.parse(api.store.get("sponsorProgress", "{}")) || {}; } catch (e) { sponsorProgress = {}; }
     if (currentSponsor) sponsorDaysLeft = Math.min(sponsorDaysLeft, currentSponsor.days);
     if (currentSponsor && sponsorStage === "active" && sponsorDaysLeft <= 0) expireSponsor(false);
+    // challenges done (any reason) = ready: kept even at deadline 0, Active on the next Simulate Day (user 2026-12-22)
+    if (currentSponsor && sponsorStage === "deadline" && challengesDone(currentSponsor)) sponsorStage = "ready";
     if (currentSponsor && sponsorStage === "deadline" && sponsorDeadlineLeft <= 0) expireSponsor(false);
   }
 
@@ -271,11 +273,11 @@
       else gain = Math.ceil(target * (.25 + Math.random() * .35));
       p[i] = (p[i] || 0) + gain;
     });
+    // challenges done: the benefits wait for the next Simulate Day, they are not active in this fight (user 2026-12-22)
     if (challengesDone(currentSponsor)) {
-      sponsorStage = "active";
-      sponsorDaysLeft = currentSponsor.days;
-      api.toast(`${currentSponsor.name}: challenges complete, bonus active for ${currentSponsor.days} days`);
-      api.log(`Sponsor challenges complete: ${currentSponsor.name}, bonus active`, "action");
+      sponsorStage = "ready";
+      api.toast(`${currentSponsor.name}: challenges complete, benefits active after 1 Simulate Day`);
+      api.log(`Sponsor challenges complete: ${currentSponsor.name}, active after the next Simulate Day`, "action");
       api.rumble(120, .45);
     }
     saveSponsorStage();
@@ -382,7 +384,7 @@
   }
   // live sponsor contract: stage 1 = inactive (deadline running, challenges with progress), stage 2 = active (bonus days left)
   function sponsorOpts() {
-    const pending = sponsorStage === "deadline";
+    const pending = sponsorStage !== "active";   // deadline or ready (done, waiting for the next Simulate Day)
     const progress = {};
     currentSponsor.challenges.forEach(c => { progress[c[2]] = pending ? challengeValue(c) : c[1]; });
     return { state: pending ? "inactive" : "active", left: pending ? sponsorDeadlineLeft : sponsorDaysLeft, progress };
@@ -837,7 +839,17 @@
 
         simDate.setDate(simDate.getDate() + 1);
         api.store.set("simDate", simDate.toISOString());
-        if (currentSponsor && sponsorStage === "deadline") {
+        // challenges done (ready, or met for any other reason): the card is kept and the benefits turn Active now,
+        // also when only 1 deadline day was left (user 2026-12-22)
+        if (currentSponsor && sponsorStage !== "active" && (sponsorStage === "ready" || challengesDone(currentSponsor))) {
+          sponsorStage = "active";
+          sponsorDaysLeft = currentSponsor.days;
+          sponsorDeadlineLeft = 0;
+          saveSponsorStage();
+          api.toast(`${currentSponsor.name}: sponsor benefits active for ${currentSponsor.days} days`);
+          api.log(`Sponsor benefits active: ${currentSponsor.name}`, "action");
+          api.rumble(120, .45);
+        } else if (currentSponsor && sponsorStage === "deadline") {
           sponsorDeadlineLeft = Math.max(0, sponsorDeadlineLeft - 1);
           saveSponsorStage();
           if (sponsorDeadlineLeft === 0) expireSponsor(true, true);
@@ -874,7 +886,7 @@
       hasManager: () => !!currentManager,
       currentManagerName: () => currentManager?.name || "",
       currentManagerId: () => currentManager?.id || "",
-      sponsorNote: () => `<b>${currentSponsor.name}</b>, ${sponsorStage === "deadline" ? `deadline in ${sponsorDeadlineLeft} days` : `${sponsorDaysLeft} days left`}`,
+      sponsorNote: () => `<b>${currentSponsor.name}</b>, ${sponsorStage === "ready" ? "active after 1 Simulate Day" : sponsorStage === "deadline" ? `deadline in ${sponsorDeadlineLeft} days` : `${sponsorDaysLeft} days left`}`,
       hireManager(id) {
         const mgr = MG().manager(id);
         if (!mgr) return null;
@@ -946,9 +958,9 @@
     const now = api?.$("#devMgmtNow"), btn = api?.$("#devSponToggle");
     if (!now || !btn) return;
     const m = currentManager, sp = currentSponsor;
-    now.textContent = `Manager: ${m ? `${m.name} (${MG().TRACK_LETTER[m.track]}, T${m.tier})` : "none"} | Sponsor: ${sp ? `${sp.name} (T${sp.tier} Lv ${sp.level}, ${sponsorStage === "deadline" ? "Inactive" : "Active"})` : "none"}`;
+    now.textContent = `Manager: ${m ? `${m.name} (${MG().TRACK_LETTER[m.track]}, T${m.tier})` : "none"} | Sponsor: ${sp ? `${sp.name} (T${sp.tier} Lv ${sp.level}, ${sponsorStage === "ready" ? "Ready, Active after 1 Simulate Day" : sponsorStage === "deadline" ? "Inactive" : "Active"})` : "none"}`;
     btn.disabled = !sp;
-    btn.textContent = !sp ? "Sponsor: none signed" : sponsorStage === "deadline" ? "Sponsor: set Active" : "Sponsor: set Inactive";
+    btn.textContent = !sp ? "Sponsor: none signed" : sponsorStage !== "active" ? "Sponsor: set Active" : "Sponsor: set Inactive";
   }
   function refreshCardsAll() {
     renderCards();
@@ -956,7 +968,7 @@
   }
   function toggleSponsorStage() {
     if (!currentSponsor) { api.toast("No sponsor signed"); return; }
-    if (sponsorStage === "deadline") {
+    if (sponsorStage !== "active") {
       sponsorStage = "active";
       sponsorDaysLeft = currentSponsor.days;
     } else {

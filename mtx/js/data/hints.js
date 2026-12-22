@@ -59,9 +59,9 @@ window.MTX_HINTS = {
   "event.compare":      { screen: "Event details", keys: { b: "Close", "dl+dr": "Other cards" } },
   "event.result":       { screen: "Simulate Day Result", keys: { a: "Continue" } },
   "event.resultPlaying": { screen: "Simulate Day Result", state: "Playing", keys: { a: "Skip" } },
-  "offer":              { screen: "Offer page", keys: { b: "Decline" } },
+  "offer":              { screen: "Offer page", keys: { b: "Decline", a: "Choose (Hold)" } },   // A moved here from under the card (user 2026-12-22)
   "offer.empty":        { screen: "Offer page", state: "No offer", keys: { b: "Continue" } },
-  "offer.card":         { screen: "Offer page", state: "Keys under the selected card", keys: { a: "Choose (Hold)", y: "Flip" } },
+  "offer.card":         { screen: "Offer page", state: "Keys under the selected card", keys: { y: "Flip" } },
   "media":              { screen: "Social media", keys: { b: "Back", ls: "Scroll" } },
   //#endregion
 

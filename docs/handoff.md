@@ -17,6 +17,121 @@ Repos:
 
 ---
 
+## 2026-12-22: Random Event pack, file names = event id
+
+The user picked ID only. Files in exports/random-event-cards/webp/ are named EVN_<id>.webp (variants EVN_<id>-<n>.webp), the same names as the prototype art folder. For a short time they were EVN_<id>_<title>.webp; that was reverted the same day. The title of each id is in index.json (art team _index.csv, spelled right). README updated.
+
+Files: exports/random-event-cards/ (webp names, index.json, README.md).
+
+Status: not committed.
+
+## 2026-12-22: Random Event art, the last 179 cards from MTX_Event_Cards (all 347 new now)
+
+What changed:
+- The new download "Random Event-20261222T090312Z-1-002 / MTX_Event_Cards" has all 347 cards. The 179 that still had old art are converted the same way as the first 168: crop 1720 x 2114 at 100,98, then 600 x 738 WebP q70 (ffmpeg, see the 2026-12-18 entry). They overwrite the old files in mtx/assets/img/events/random-event/art/. Examples: EVN_22 to 39, 60 to 78, 101 to 140, 161 to 179, 227 to 253, 270 to 280, and every variant event.
+- The 168 cards already done are byte for byte the same in the new download and were left as they are. _index.csv is the same too.
+- All 347 art files are now 600 x 738. No old 1536 x 768 art is left. Folder 29 MB.
+- event-card.js: the art URL gets ?v=347, so browsers drop the cached old pictures. Bump it when the art changes again.
+- Pack exports/random-event-cards/: all 347 WebP (29 MB), index.json with 347 rows, README updated.
+
+Files: mtx/assets/img/events/random-event/art/ (179 files), mtx/js/components/event-card.js, index.html (event-card -a347), exports/random-event-cards/. Backup of the 179 old pictures: .work/backup/random-event-art-2026-12-22/old-art/.
+
+Check: EVN_274, EVN_22, EVN_101 and EVN_247-1 load at 600 x 738. The EVN_274 "Take Over a Failing Promotion" card shows the new art.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card end of Match Result, smooth out (no hard cut)
+
+Problem: at the end of the sponsor card, Match Result disappeared in one frame. The close fade in match-result.css (.mres.is-closing, opacity .4 s) never played on any Match Result close: dialog.css "#stage > :not(#dialog) { transition: filter .18s }" has 2 ids and outranks it.
+
+What changed, after the hold at the end of the card:
+1. The card sinks 36 px, scales to .94 and fades out (.6 s). The "Challenges complete" line fades with it.
+2. The blur and dim fade (.8 s, starting at .2 s).
+3. At .7 s, Match Result closes with a real fade (.38 s). It is gone at about 1.1 s.
+
+The close fade fix (#stage > .mres.is-closing:not(#dialog)) also makes every other Match Result close fade instead of cut.
+
+Files: mtx/js/components/match-result.js (exit step), mtx/css/match-result.css (.is-exit, close fade fix), index.html (-sb5 to -sb8). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-exit.js and .css.
+
+Check (sampled every 40 to 80 ms): card opacity 1 to 0 over .6 s, dim 1 to 0 by 1.0 s, page 1 to .03 by 1.07 s, then removed. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Random Event card pack for the front-end dev (exports/random-event-cards)
+
+What changed: a new folder exports/random-event-cards/ holds the 168 new Random Event cards (MTX_Event_Cards) as compressed WebP, ready to pull from git. Size: 600 x 738, q70, cream frame and label cut, 15 MB in total (source PNGs 1.3 GB). It also has index.json (id, title, type, accent, file) and a README.
+
+Checked: every PNG in MTX_Event_Cards (168) is already in the prototype art folder and tracked in git. The 179 images with no new art (144 events) are not in the pack. The prototype still shows their old art.
+
+Files: exports/random-event-cards/ (webp/, index.json, README.md). The images are copies of mtx/assets/img/events/random-event/art/.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card at the end of Match Result, blurred background and focus ring
+
+What changed: while the sponsor card plays, the Match Result page behind it is blurred (backdrop blur 14 px, dim 60 %, was a 72 % dim with no blur). The card gets the standard flowing focus ring: same gradient, width and gap as the base.css .focus-ring, with square corners like the card. It fades in as the card rises. No glow, which was removed on purpose earlier. The ring is its own element (.mres-sp__ring), because the .focus-ring class on the card would flatten its 3D flip.
+
+Files: mtx/js/components/match-result.js (ring element), mtx/css/match-result.css, index.html (-sb3 / -sb4). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-ring.js and .css.
+
+Check: blur is on, the ring shows at full opacity with the flow animation and a 4 px gap each side on screen, and a screenshot was taken during the count. Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Offer page, A Choose (Hold) moves from under the card to the hint bar
+
+What changed: under the selected card there is now only Y Flip. A Choose (Hold) is in the bottom hint bar instead: Esc Decline, Space Choose (Hold), X Reroll (Hold) when the manager perk gives a reroll. Every card with a key on it now shows only Y Flip: Offer, Management, Random Event.
+
+Files: mtx/js/data/hints.js (offer, offer.card), index.html (hints -of1). Backup: .work/backup/select-hint-2026-12-22/hints.pre-offer.js.
+
+Check: the hint sets render, bar "Esc Decline, Space Choose (Hold), X Reroll (Hold) 1/1", card "Y Flip".
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card description = the sponsor's quote from the sheet
+
+What changed: every sponsor card description is now the Quote column of "[MTX] - Ultimate Fight Status - Sponsor.csv". All 16 sponsors are matched by No. (SPN_n). Before this, 10 sponsors had no quote and showed "<focus> focused sponsor.". Changed: Shark Spark "Fuel the Predator." (was "Push Past Your Limits."), SPN_5 "Legacy in Every Strike." (was "Forging Tomorrow."), and 10 new quotes.
+
+Not changed: names. The sheet now says Twins Special (SPN_5, prototype Primehook) and Crown Brew (SPN_11, prototype Crown Couture).
+
+Files: card-prototype/data/sponsors.json (quote), mtx/js/data/mgmt-cards.js (rebuilt), index.html (mgmt-cards -q1). Backup: .work/backup/sponsor-quote-2026-12-22/.
+Rebuild: node tools/build-mgmt-cards.mjs
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card at the end of Match Result is a transition with no input, no Y Sponsor
+
+User follow-up to the entry below:
+- Fighter Progression has no Y Sponsor any more (the hint and the key are gone).
+- After the last Continue, the card plays as a transition. Nothing can skip, flip or close it: no CTA, no hint bar, and every key is ignored. When it ends, it holds 1.8 s (1.2 s when not complete), then Match Result closes by itself.
+- It shows only when this match moves at least one challenge. Same as before.
+- All done: the card flips back to an Active front (Duration), and the line reads "Challenges complete / Active, effect starts after 1 Simulate Day". In Manager the benefits still start on the next Simulate Day (stage ready, entry below).
+
+Files: mtx/js/components/match-result.js, mtx/css/match-result.css (.is-spo hides CTA and hints), index.html (-sb2). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.v2.js.
+
+Check (save restored after): no Sponsor hint on any page. A / Esc / Y during the card do nothing. It closes by itself about 7.4 s after it opens. End state: Active front with the line.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor card benefit, shown at the end of Match Result, Active after 1 Simulate Day
+
+What changed
+- Match Result: the sponsor card no longer plays at the start of Fighter Progression. The bars play at once. When this match moves a challenge, the card plays at the END: A Continue on the last page opens it. Same sequence: rise, flip to the back, count, a done row struck.
+- When every challenge is done, the card flips back to its front, which stays Inactive. The line under it reads "Challenges complete / Benefits active after 1 Simulate Day". The card stays up: A Continue leaves Match Result, Y flips, Esc closes it.
+- Y Sponsor on Fighter Progression still opens the card by hand, as before.
+- Manager: new sponsor stage "ready". When a fight completes the challenges, the stage goes to ready, not Active. The toast reads "challenges complete, benefits active after 1 Simulate Day". The benefits stay off: isSponsorActive is false.
+- Simulate Day: the stage is checked before the deadline ticks. If it is ready, or the challenges are done for any other reason, the card is kept and turns Active for its full days. This holds when only 1 deadline day is left too. On load, a done contract is never dropped at deadline 0.
+- The card in the ready stage shows like Inactive, with full progress. The note reads "active after 1 Simulate Day". The Dev toggle turns ready to Active.
+
+Files: mtx/js/screens/screen-manager.js, mtx/js/components/match-result.js, index.html (-sb1). Backup: .work/backup/sponsor-benefit-2026-12-22/.
+
+Checks (save backed up before and restored after):
+- Match Result, sample all complete: no card at the start. Continue on the last page opens it. It ends on the Inactive front with the line, and Continue leaves.
+- Deadline 1 day left, challenges done, Simulate Day: the sponsor is kept and the stage is Active.
+- A fight completes the challenges: the stage is ready and the benefits are off. Simulate Day: Active.
+- Not done with 1 day left: Simulate Day withdraws the offer, as before.
+
+Status: not committed.
+
 ## 2026-12-22: Loadout grid choosing, other slots dim as a whole (overflowing art too)
 
 Problem: while choosing in the grid, the other slots of the group got a 70 % black diamond overlay (.tl-sdim, 135 px). The fighter art that overflows the slot on purpose stuck out of the diamond and stayed bright.

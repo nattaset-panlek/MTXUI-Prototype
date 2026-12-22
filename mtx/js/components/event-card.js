@@ -43,13 +43,14 @@
   // assets/img/events/random-event/art/<id>.webp; an event with several variants has one picture per variant, <id>-<n>.webp.
   // Falls back to the type picture.
   const OWN = "mtx/assets/img/events/random-event/art/";
+  const ART_V = "?v=347";   // 2026-12-22: all 347 cards from MTX_Event_Cards; bump when the art changes so browsers drop the cached old art
   const typeArt = ev => `${ART}${(TYPE[ev?.type] || TYPE["Trade Off"]).pool}.webp`;
   function art(ev, v) {
     if (!ev?.id) return typeArt(ev);
     const list = ev.variants || [];
-    if (list.length < 2) return `${OWN}${ev.id}.webp`;
+    if (list.length < 2) return `${OWN}${ev.id}.webp${ART_V}`;
     const i = Math.max(0, list.indexOf(v || list[0]));
-    return `${OWN}${ev.id}-${i + 1}.webp`;
+    return `${OWN}${ev.id}-${i + 1}.webp${ART_V}`;
   }
 
   // ---- One card style only (user 2026-12-04): Silver Flip. Front = Figma mockups "Mockup - Random Event - Front - <Type>"

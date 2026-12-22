@@ -64,7 +64,7 @@
   const G = b => window.MTX_UI?.glyph ? window.MTX_UI.glyph(b) : `<span class="glyph" data-btn="${b}"></span>`;
   const cta = (label, primary) => `<span class="btn-cta btn-cta--key${primary ? "" : " btn-cta--secondary"} mres__cta"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${G("a")}<span class="btn-cta__label">${label}</span></span>`;
   // data/hints.js "matchResult"; a = the label of A when a page is done (Next / Continue)
-  const hints = a => window.MTX_UI?.hintBar ? window.MTX_UI.hintBar("matchResult", { cls: "mres__hints", launcher: false, patch: S?.spo ? { a: S.spo.seq ? "Skip" : null, y: "Flip", b: "Close" } : { a: a || "Skip", y: S?.page === "prog" && S.sp ? "Sponsor" : null, b: canBack() ? "Back" : null } }) : "";
+  const hints = a => window.MTX_UI?.hintBar ? window.MTX_UI.hintBar("matchResult", { cls: "mres__hints", launcher: false, patch: S?.spo ? { a: null, y: null, b: null } : { a: a || "Skip", y: null, b: canBack() ? "Back" : null } }) : "";
   // Esc / B goes back one page, never before Fighter Progression (Rank stays behind); after Continue on the last page nothing comes back
   const canBack = () => { if (!S) return false; const i = S.pages.indexOf(S.page), f = S.pages.indexOf("prog"); return f >= 0 && i > f; };
   const FX = `<div class="mres__fx" aria-hidden="true"><i class="mres__grunge"></i><img class="mres__tag" src="mtx/assets/svg/fx-tag.svg" alt=""></div>`;
@@ -400,11 +400,12 @@
 
 
   //#region Sponsor card on Fighter Progression (Figma 1470:141414 front, 1470:141440 back; user 2026-12-22)
-  // Y on Fighter Progression opens the player's Manager sponsor card in every case (Y flips it, Esc / B closes it).
-  // When this match moves a challenge (done or not), the card opens by itself before the E / S / R bars play (its
-  // benefits count in that XP), only the first time the page plays: it rises in, flips once to the back, each challenge
-  // that moved counts up (a done row gets struck); when every challenge is done it flips back to the front, and only
-  // when that flip is over the card turns Active and the "Challenges complete" line comes in. Then it closes by itself.
+  // No Y Sponsor on Fighter Progression any more (user 2026-12-22).
+  // When this match moves a challenge (done or not), the card plays at the END of Match Result (A Continue on the last
+  // page, user 2026-12-22): it rises in, flips once to the back, each challenge that moved counts up (a done row gets
+  // struck); when every challenge is done it flips back to the front, which stays Inactive, and the line
+  // "Challenges complete / Benefits active after 1 Simulate Day" comes in (Manager: stage ready, Active on the next
+  // Simulate Day; the card front shows Active, the effect starts after 1 Simulate Day). No skip: it leaves by itself.
   // The store is not written (sample match).
   const SP_GAIN = [[/^Win \(Match\)/i, 1], [/Win Streak/i, 1], [/Fanbase/i, 140], [/Damage/i, 96], [/Any Part Strike/i, 24],
     [/Head Strike/i, 9], [/Body Strike/i, 8], [/Leg Strike/i, 7], [/Knock ?out|\bKO\b/i, 1], [/Knockdown/i, 1]];
@@ -417,7 +418,7 @@
     const M = window.MTX_MGMT, sc = G("mresSponScen") || "own", sample = SP_SAMPLE[sc];
     const key = sample ? "SPN_1|1|0" : G("mtx_sponsor"); if (!M || !key) return null;
     const c = M.resolve(key); if (!c) return null;
-    const pending = sample ? true : (G("sponsorStage") || "active") === "deadline";
+    const pending = sample ? true : (G("sponsorStage") || "active") !== "active";   // deadline or ready (done, Active after the next Simulate Day)
     let prog = sample || {}; if (!sample) try { prog = JSON.parse(G("sponsorProgress") || "{}") || {}; } catch (e) {}
     const left = sample ? 4 : pending ? +(G("sponsorDeadlineLeft") || c.deadline) : +(G("sponsorDaysLeft") || c.days);
     const rows = (c.challenges || []).map(([name, target, i]) => { const from = pending ? Math.min(target, prog[i] || 0) : target;
@@ -430,11 +431,12 @@
   function spoOpen(seq) {
     const d = S.sp, M = window.MTX_MGMT; if (!d || !M || S.spo) return;
     S.spo = { seq, timers: [] };
-    (root.querySelector(".mres__hints") || root.lastElementChild).insertAdjacentHTML("beforebegin", `<div class="mres-sp${seq ? "" : " is-static"}"><i class="mres-sp__dim"></i><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}</div>
-      <p class="mres-sp__done">Challenges complete <b>Benefits active</b></p></div>`);
+    (root.querySelector(".mres__hints") || root.lastElementChild).insertAdjacentHTML("beforebegin", `<div class="mres-sp${seq ? "" : " is-static"}"><i class="mres-sp__dim"></i><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i></div>
+      <p class="mres-sp__done">Challenges complete <b>Active, effect starts after 1 Simulate Day</b></p></div>`);
     spoRows().forEach((el, k) => { const r = d.rows[k], b = el.querySelector("b"); if (!r || !b) return;
       b.innerHTML = `<em>${fmt(r.from)}</em>/${fmt(r.target)}`; b.querySelector("em")._v = r.from; el.classList.toggle("is-done", r.from >= r.target); });
-    setCta(S.done ? "Next" : "Skip", S.done);
+    setCta(seq ? "Skip" : S.done ? "Next" : "Skip", !seq && S.done);
+    root.classList.toggle("is-spo", !!seq);   // hides the CTA and the hint bar during the transition
     const sp = root.querySelector(".mres-sp"), card = root.querySelector(".mres-sp__card"), T = (ms, fn) => S.spo.timers.push(setTimeout(fn, ms));
     requestAnimationFrame(() => sp.classList.add("is-in"));
     if (!seq) return;
@@ -443,8 +445,8 @@
     const moved = d.rows.map((r, k) => r.to > r.from ? k : -1).filter(k => k >= 0);
     moved.forEach((k, n) => T(2250 + n * 520, () => spoRow(k)));
     let end = 2250 + moved.length * 520 + 500;
-    if (d.all) { T(end, () => spoFlipBack()); end += 1900; }   // flip back (0.7 s), then Active + text, then a beat
-    T(end + 900, () => spoClose());
+    if (d.all) { T(end, () => spoFlipBack()); end += 1300; }   // flip back (0.7 s) to the still inactive front, then the text
+    T(end, () => spoEnd());
   }
   function spoRow(k, inst) {
     const r = S.sp.rows[k], el = spoRows()[k]; if (!r || !el || r.to <= r.from) return;
@@ -453,13 +455,24 @@
     window.MTX_UI?.rumble?.(30, .15);
     S.spo.timers.push(setTimeout(() => { if (r.to >= r.target) { el.classList.add("is-done", "is-stamp"); window.MTX_UI?.rumble?.(60, .3); } }, 720));
   }
-  // all challenges done: flip back to the (still inactive) front first; when the flip is over the front turns Active
+  // all challenges done: flip back to the front, which stays Inactive: the benefits turn Active after the next
+  // Simulate Day, not in this match (user 2026-12-22); the line under the card says so
   function spoFlipBack(inst) {
     const card = root.querySelector(".mres-sp__card"), sp = root.querySelector(".mres-sp"); if (!card) return;
     card.classList.remove("is-flipped");
-    const active = () => { const tmp = document.createElement("div"); tmp.innerHTML = window.MTX_MGMT.front(S.sp.key, { state: "active" });
+    const done = () => { const tmp = document.createElement("div"); tmp.innerHTML = window.MTX_MGMT.front(S.sp.key, { state: "active" });
       card.querySelector(".sim-card__face--front")?.replaceWith(tmp.firstElementChild); sp.classList.add("is-all"); if (!inst) window.MTX_UI?.rumble?.(120, .5); };
-    if (inst) active(); else S.spo.timers.push(setTimeout(active, 750));
+    if (inst) done(); else S.spo.timers.push(setTimeout(done, 750));
+  }
+  // sequence over: a short hold, then Match Result closes by itself (no input during the whole card transition)
+  function spoEnd() {
+    const o = S?.spo; if (!o) return; o.timers.forEach(clearTimeout); o.timers = [];
+    o.seq = false; o.end = true; S.sp.done = true;
+    // smooth out (user 2026-12-22): the card sinks and fades, then the blur fades, then Match Result closes
+    o.timers.push(setTimeout(() => {
+      root.querySelector(".mres-sp")?.classList.add("is-exit");
+      o.timers.push(setTimeout(() => { S.spo = null; finish(); }, 700));
+    }, S.sp.all ? 1800 : 1200));
   }
   // A while the sequence plays: jump to its end state, then close shortly after
   function spoSkip() {
@@ -467,12 +480,14 @@
     const sp = root.querySelector(".mres-sp"), card = root.querySelector(".mres-sp__card");
     sp.classList.add("is-rise", "is-inst"); S.sp.rows.forEach((r, k) => spoRow(k, true));
     if (S.sp.all) spoFlipBack(true); else card.classList.add("is-flipped");
-    o.timers.push(setTimeout(spoClose, 600));
+    spoEnd();
   }
   function spoInput(a) {
     const o = S.spo;
+    if (o.seq || o.end) return;   // end-of-Match-Result transition: nothing can skip or close it (user 2026-12-22)
     if (a === "y") { if (o.seq) return; root.querySelector(".mres-sp__card")?.classList.toggle("is-flipped"); window.MTX_UI?.rumble?.(30, .12); return; }
     if (a === "a" && o.seq) return spoSkip();
+    if (a === "a" && o.end) { spoClose(); return finish(); }
     if (a === "back" || a === "a") spoClose();
   }
   function spoClose() {
@@ -483,11 +498,8 @@
     sp?.classList.add("is-out"); setTimeout(() => sp?.remove(), 320);
     if (o.seq && S.page === "prog" && !S.prStarted) { S.prStarted = true; later(450, () => prPhase(0)); }
   }
-  // Fighter Progression start: the sponsor sequence first when this match moves a challenge (first play only)
-  function prStart() {
-    if (S.sp?.moved && !S.sp.done) { S.prStarted = false; later(450, () => spoOpen(true)); return; }
-    S.prStarted = true; later(600, () => prPhase(0));
-  }
+  // Fighter Progression start: the bars play at once; the sponsor sequence moved to the end of Match Result (user 2026-12-22)
+  function prStart() { S.prStarted = true; later(600, () => prPhase(0)); }
   //#endregion
 
   //#region Style Level Up page (Figma 1469:140581 Style Level Up - Before; "Quest all clear" scenario, after Quests)
@@ -548,12 +560,12 @@
     if (!S || S.page === "swap" || S.page === "out") return;   // page transition running
     const i = S.pages.indexOf(S.page);
     if (S.spo) return spoInput(a);   // sponsor card overlay open: Y flips, Esc / B closes, A skips the sequence
-    if (S.page === "prog" && a === "y" && S.sp) return spoOpen(false);
     if (S.page === "prog" && (a === "up" || a === "down")) return prScroll(a === "up" ? -1 : 1);
     if (S.page === "quest" && (a === "up" || a === "down")) return qScroll(a === "up" ? -1 : 1);
     if (a === "a") {
       if (!S.done) return skip();
       if (i < S.pages.length - 1) return go(S.pages[i + 1]);
+      if (S.sp?.moved && !S.sp.done) return spoOpen(true);   // end of Match Result: sponsor card sequence, then Continue leaves (user 2026-12-22)
       return finish();
     }
     if (a === "back" && canBack()) { window.MTX_UI?.rumble?.(30, .12); go(S.pages[i - 1]); }
