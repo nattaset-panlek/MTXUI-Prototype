@@ -28,7 +28,7 @@ Files: `mtx/js/screens/screen-lobby.js` (waitingHtml chip, room.ping on join / w
 
 Check: host room shows PING 32 MS GOOD top right. Only the backgrounds sit under the chip.
 
-Status: not committed.
+Status: pushed, Nattaset 3f87cd2 + mtxworkingstation 19eae15 (2026-12-22).
 
 ## 2026-12-22: Match Result Quests, tracked always on top, untracked with no progress hidden
 
