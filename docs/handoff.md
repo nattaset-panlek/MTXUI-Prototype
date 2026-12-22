@@ -27,7 +27,7 @@ Files: `mtx/js/screens/screen-loadout.js` (clusterHtml is-dim, dimHtml skips the
 
 Check: grid mode on slot 3: slots 0 to 2 are dim (brightness .3), no .tl-sdim, and the overflowing art is dark too.
 
-Status: not committed.
+Status: pushed, Nattaset e8e81d1 + mtxworkingstation 7541ce2 (2026-12-22).
 
 ## 2026-12-22: Loadout / Customize hint bar, no Space Select, no Z / C Style
 
@@ -41,7 +41,7 @@ Bars now (keyboard): group ESC Close, Y Preset, R Save. Slot ESC Back, Y Preset,
 
 Files: `mtx/js/screens/screen-loadout.js`, `mtx/js/screens/screen-customize-redesign.js`, `mtx/js/data/hints.js`, `index.html` (-nsel1). Backup: `.work/backup/select-hint-2026-12-22/`.
 
-Status: not committed.
+Status: pushed, Nattaset e8e81d1 + mtxworkingstation 7541ce2 (2026-12-22).
 
 ## 2026-12-22: Equipped flag removed from the Loadout too
 
@@ -53,7 +53,7 @@ Files: `mtx/css/skill-frame.css`, `index.html` (skill-frame.css -notag3). Backup
 
 Check: Loadout slot mode and grid mode for all 4 groups: flags in the DOM 0 to 4, visible 0.
 
-Status: not committed.
+Status: pushed, Nattaset e8e81d1 + mtxworkingstation 7541ce2 (2026-12-22).
 
 ## 2026-12-22: Loadout, slot focus ring above the decoration, under the slot art
 
@@ -68,7 +68,7 @@ Files: `mtx/js/screens/screen-loadout.js` (clusterRingHtml, inClusterRing, ringH
 
 Check: ring centred on the slot (0 / 0 offset), ring z 1 in the cluster, focused slot z 2. On Left, the new ring fades in and the old one fades out in the cluster, with 1 ring left.
 
-Status: not committed.
+Status: pushed, Nattaset e8e81d1 + mtxworkingstation 7541ce2 (2026-12-22).
 
 ## 2026-12-22: Skill tree, equipped tag removed (flag and Option G edge label)
 
