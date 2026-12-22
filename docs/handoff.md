@@ -28,7 +28,7 @@ Files: `mtx/css/skill-frame.css` (#s-skilltree hides .sf__flag / .sf__elab, body
 
 Check: 5 equipped nodes on the tree, 0 flags or labels visible. A flag in #s-tactical still displays (block).
 
-Status: not committed.
+Status: pushed, Nattaset 6f4a3fa + mtxworkingstation 15ed0ce (2026-12-22).
 
 ## 2026-12-22: Rewards, mouse hover selects
 
@@ -42,7 +42,7 @@ Files: `index.html` (#s-rewards). Backup: `.work/backup/rewards-hover-2026-12-22
 
 Check: focus r1_0, then hover on tile r0_1 selects r0_1, then Right moves to r0_2.
 
-Status: not committed.
+Status: pushed, Nattaset 6f4a3fa + mtxworkingstation 15ed0ce (2026-12-22).
 
 ## 2026-12-22: Lobby waiting ping chip, bars and ms only
 
