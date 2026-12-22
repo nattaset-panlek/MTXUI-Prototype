@@ -216,7 +216,7 @@
     const opp = { name: oppName(), title: R.oppName && R.oppName !== OPP.name ? "Spectator" : OPP.title, tag: OPP.tag, flag: OPP.flag };
     const seat = (label, c) => R.side === "watch" ? corner(label, R.oppSide === c ? opp : FIGHTER2, false, true)
       : R.side === c ? corner(label, ME, true, R.ready.me) : corner(label, R.opp && R.oppSide === c ? opp : null, false, R.ready.opp);
-    return `<h1 class="page-title tex-text cl-title">Lobby</h1><p class="cl-server cl-wping" aria-label="Connection"><span>Ping</span>${ping(R.ping ?? 32)}</p>
+    return `<h1 class="page-title tex-text cl-title">Lobby</h1><p class="cl-server cl-wping" aria-label="Ping">${ping(R.ping ?? 32, false)}</p>
       ${seat("Red", "red") + seat("Blue", "blue")}
       <section class="cl-info"><div class="cl-info__map"><img src="${IMG}map-mtx-arena.webp" alt=""><i></i><b>${esc(R.map)}</b></div>
         <div class="cl-info__id"><p class="cl-info__name">${esc(R.name)}</p><small>Lobby number</small><b>${R.no}</b><p>${ico(R.type)}${R.type === "public" ? "Public" : "Private"}</p>

@@ -17,6 +17,16 @@ Repos:
 
 ---
 
+## 2026-12-22: Lobby waiting ping chip, bars and ms only
+
+What changed: the ping chip top right no longer shows the "Ping" label or the Good / Fair / Poor word. It shows only the 3 bars and the value, e.g. "32 ms". Bar colours are unchanged.
+
+Files: `mtx/js/screens/screen-lobby.js` (waitingHtml), `index.html` (screen-lobby -pg2). Backup: `.work/backup/lobby-ping-2026-12-22/screen-lobby.pre-noword.js`.
+
+Check: chip text is "32 MS" with 3 bars lit.
+
+Status: not committed.
+
 ## 2026-12-22: Lobby waiting, ping status top right
 
 What changed:
