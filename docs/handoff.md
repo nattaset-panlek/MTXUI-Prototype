@@ -25,7 +25,7 @@ Files: `mtx/js/screens/screen-lobby.js` (waitingHtml), `index.html` (screen-lobb
 
 Check: chip text is "32 MS" with 3 bars lit.
 
-Status: not committed.
+Status: pushed, Nattaset a0a90c7 + mtxworkingstation cedad87 (2026-12-22).
 
 ## 2026-12-22: Lobby waiting, ping status top right
 
