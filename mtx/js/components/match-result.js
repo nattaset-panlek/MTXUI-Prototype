@@ -59,7 +59,7 @@
     QPANEL = { done: QUESTS.filter(q => q.a >= q.n).length, need: QUESTS.length };   // Style Level Panel, before this fight (every quest of the level)
     QUESTS = QUESTS.filter(q => q.trk || (q.g > 0 && q.a < q.n));
   };
-  const PAGE = { rank: "Ranked Result", prog: "Fighter Progression", quest: "Quests", slvl: "Style Level Unlocked" };
+  const PAGE = { rank: "Ranked Result", prog: "Fighter Progression", quest: "Quests", slvl: "Style Level Unlocked", spon: "Sponsor Benefit" };
   const fmt = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
   const G = b => window.MTX_UI?.glyph ? window.MTX_UI.glyph(b) : `<span class="glyph" data-btn="${b}"></span>`;
   const cta = (label, primary) => `<span class="btn-cta btn-cta--key${primary ? "" : " btn-cta--secondary"} mres__cta"><span class="btn-cta__grad"></span><span class="btn-cta__tex"></span><span class="btn-cta__hold-bar"></span>${G("a")}<span class="btn-cta__label">${label}</span></span>`;
@@ -98,6 +98,7 @@
     const from = SCEN[scen] || SCEN.normal;
     const base = {}; for (const t of TR) base[t] = { lo: PROG[t].lo, hi: PROG[t].hi, from: from[t], lvl: lvl[t] };
     S = { onDone, base, pages, scen, played: new Set(), page: pages[0], done: false, sp: spData(), spo: null };
+    if (S.sp?.moved) pages.push("spon");   // Sponsor Benefit: its own page, always the last one (user 2026-12-22)
     root = document.createElement("section");
     root.className = "mres";
     (document.getElementById("stage") || document.body).appendChild(root);
@@ -116,10 +117,10 @@
     S.page = page; S.done = false; S.cur = 0; S.instant = false;
     root.className = "mres is-" + page;
     root.innerHTML = `<div class="mres__bg"></div>${page === "rank" ? FX : ""}<h1 class="page-title tex-text mres__title">${PAGE[page]}</h1>
-      ${{ rank: rankHtml, prog: progHtml, quest: questHtml, slvl: slHtml }[page]()}${cta("Skip")}${hints()}`;
+      ${{ rank: rankHtml, prog: progHtml, quest: questHtml, slvl: slHtml, spon: spoPageHtml }[page]()}${cta("Skip")}${hints()}`;
     enter();
-    if (instant) { S.instant = true; ({ rank: () => { rpStep(1); rpStep(2); rpStep(3); }, prog: prEnd, quest: () => { qStart(); clearTimers(); qEnd(); }, slvl: slEnd })[page](); S.instant = false; return; }
-    ({ rank: startRp, prog: prStart, quest: qStart, slvl: slStart })[page]();
+    if (instant) { S.instant = true; ({ rank: () => { rpStep(1); rpStep(2); rpStep(3); }, prog: prEnd, quest: () => { qStart(); clearTimers(); qEnd(); }, slvl: slEnd, spon: spoPageEnd })[page](); S.instant = false; return; }
+    ({ rank: startRp, prog: prStart, quest: qStart, slvl: slStart, spon: spoPageStart })[page]();
   }
   function pageDone() {
     S.done = true; S.played.add(S.page);
@@ -432,7 +433,7 @@
     const d = S.sp, M = window.MTX_MGMT; if (!d || !M || S.spo) return;
     S.spo = { seq, timers: [] };
     (root.querySelector(".mres__hints") || root.lastElementChild).insertAdjacentHTML("beforebegin", `<div class="mres-sp${seq ? "" : " is-static"}"><i class="mres-sp__dim"></i><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i></div>
-      <p class="mres-sp__done">Challenges complete <b>Active, effect starts after 1 Simulate Day</b></p></div>`);
+      <p class="mres-sp__done">Challenges complete <b>Active, effect starts tomorrow</b></p></div>`);
     spoRows().forEach((el, k) => { const r = d.rows[k], b = el.querySelector("b"); if (!r || !b) return;
       b.innerHTML = `<em>${fmt(r.from)}</em>/${fmt(r.target)}`; b.querySelector("em")._v = r.from; el.classList.toggle("is-done", r.from >= r.target); });
     setCta(seq ? "Skip" : S.done ? "Next" : "Skip", !seq && S.done);
@@ -453,7 +454,7 @@
     tween(el.querySelector("em"), r.to, inst ? 0 : 700);
     if (inst) { el.classList.toggle("is-done", r.to >= r.target); return; }
     window.MTX_UI?.rumble?.(30, .15);
-    S.spo.timers.push(setTimeout(() => { if (r.to >= r.target) { el.classList.add("is-done", "is-stamp"); window.MTX_UI?.rumble?.(60, .3); } }, 720));
+    later(720, () => { if (r.to >= r.target) { el.classList.add("is-done", "is-stamp"); window.MTX_UI?.rumble?.(60, .3); } });
   }
   // all challenges done: flip back to the front, which stays Inactive: the benefits turn Active after the next
   // Simulate Day, not in this match (user 2026-12-22); the line under the card says so
@@ -462,7 +463,7 @@
     card.classList.remove("is-flipped");
     const done = () => { const tmp = document.createElement("div"); tmp.innerHTML = window.MTX_MGMT.front(S.sp.key, { state: "active" });
       card.querySelector(".sim-card__face--front")?.replaceWith(tmp.firstElementChild); sp.classList.add("is-all"); if (!inst) window.MTX_UI?.rumble?.(120, .5); };
-    if (inst) done(); else S.spo.timers.push(setTimeout(done, 750));
+    if (inst) done(); else later(750, done);
   }
   // sequence over: a short hold, then Match Result closes by itself (no input during the whole card transition)
   function spoEnd() {
@@ -497,6 +498,40 @@
     setCta(S.done ? (S.pages.indexOf(S.page) === S.pages.length - 1 ? "Continue" : "Next") : "Skip", S.done, S.done ? (S.pages.indexOf(S.page) === S.pages.length - 1 ? "Continue" : "Next") : undefined);
     sp?.classList.add("is-out"); setTimeout(() => sp?.remove(), 320);
     if (o.seq && S.page === "prog" && !S.prStarted) { S.prStarted = true; later(450, () => prPhase(0)); }
+  }
+  // Sponsor Benefit page (user 2026-12-22): its own page, last after Quests / Style Level Unlocked, only when this match
+  // moved a challenge. First visit: the card rises, flips to the back, the challenges that moved count up (a done row is
+  // struck); all done: it flips back to the Active front and "Challenges complete / Active, effect starts after 1 Simulate
+  // Day" comes in. A skips to the end; then A Continue leaves Match Result, Esc / B goes back. A revisit shows the end state.
+  function spoPageHtml() {
+    const d = S.sp, M = window.MTX_MGMT; if (!d || !M) return "";
+    return `<div class="mres-sp is-page"><div class="mres-sp__host">${M.card(d.key, { state: d.pending ? "inactive" : "active", left: d.left, progress: d.pending ? d.from : undefined, cls: "mres-sp__card" })}<i class="mres-sp__ring" aria-hidden="true"></i></div>
+      <p class="mres-sp__done">Challenges complete <b>Active, effect starts tomorrow</b></p></div>`;
+  }
+  function spoFill() {
+    spoRows().forEach((el, k) => { const r = S.sp.rows[k], b = el.querySelector("b"); if (!r || !b) return;
+      b.innerHTML = `<em>${fmt(r.from)}</em>/${fmt(r.target)}`; b.querySelector("em")._v = r.from; el.classList.toggle("is-done", r.from >= r.target); });
+  }
+  function spoPageStart() {
+    spoFill();
+    const sp = $(".mres-sp"), card = $(".mres-sp__card"), d = S.sp; if (!sp) return pageDone();
+    requestAnimationFrame(() => sp.classList.add("is-in"));
+    later(250, () => sp.classList.add("is-rise"));
+    later(1500, () => { sp.classList.add("is-flip"); card.classList.add("is-flipped"); window.MTX_UI?.rumble?.(40, .2); });
+    const moved = d.rows.map((r, k) => r.to > r.from ? k : -1).filter(k => k >= 0);
+    moved.forEach((k, n) => later(2400 + n * 520, () => spoRow(k)));
+    let end = 2400 + moved.length * 520 + 500;
+    if (d.all) { later(end, () => spoFlipBack()); end += 1300; }
+    later(end, () => { d.done = true; pageDone(); });
+  }
+  function spoPageEnd() {
+    if (S?.page !== "spon") return; clearTimers();
+    spoFill();
+    const sp = $(".mres-sp"), card = $(".mres-sp__card"); if (!sp) return pageDone();
+    sp.classList.add("is-in", "is-rise", "is-inst");
+    S.sp.rows.forEach((r, k) => spoRow(k, true));
+    if (S.sp.all) spoFlipBack(true); else card.classList.add("is-flipped");
+    S.sp.done = true; pageDone();
   }
   // Fighter Progression start: the bars play at once; the sponsor sequence moved to the end of Match Result (user 2026-12-22)
   function prStart() { S.prStarted = true; later(600, () => prPhase(0)); }
@@ -552,7 +587,7 @@
   function skip() {
     clearTimers();
     S.instant = true;
-    if (S.page === "rank") { rpStep(2); rpStep(3); } else if (S.page === "prog") prSkip(); else if (S.page === "slvl") slEnd(); else qSkip();
+    if (S.page === "rank") { rpStep(2); rpStep(3); } else if (S.page === "prog") prSkip(); else if (S.page === "slvl") slEnd(); else if (S.page === "spon") spoPageEnd(); else qSkip();
     S.instant = false;
   }
 
@@ -565,7 +600,6 @@
     if (a === "a") {
       if (!S.done) return skip();
       if (i < S.pages.length - 1) return go(S.pages[i + 1]);
-      if (S.sp?.moved && !S.sp.done) return spoOpen(true);   // end of Match Result: sponsor card sequence, then Continue leaves (user 2026-12-22)
       return finish();
     }
     if (a === "back" && canBack()) { window.MTX_UI?.rumble?.(30, .12); go(S.pages[i - 1]); }

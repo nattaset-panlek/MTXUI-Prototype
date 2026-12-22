@@ -379,3 +379,10 @@
 .mres-sp.is-exit .mres-sp__dim { opacity: 0; transition: opacity .8s ease-in-out .2s }
 /* the close fade was never played: dialog.css "#stage > :not(#dialog) { transition: filter }" outranks .mres.is-closing (user 2026-12-22, smooth out) */
 #stage > .mres.is-closing:not(#dialog) { transition: opacity .38s ease-in-out, filter .18s ease-out }
+/* Sponsor Benefit page (user 2026-12-22): same card + ring, page background, no dim / blur (it is a page now, not an overlay) */
+.mres.is-spon .mres__bg { background: url(../assets/img/mres-prog-bg.jpg) 0 0 / 1920px 1080px no-repeat, #101318 }
+.mres-sp.is-page { z-index: 1 }
+.mres-sp.is-page .mres-sp__host { top: 250px }
+.mres-sp.is-page .mres-sp__done { top: 830px }
+/* Sponsor Benefit page: no header, no CTA button; the hint bar keeps Back / Skip / Continue (user 2026-12-22) */
+.mres.is-spon .mres__title, .mres.is-spon .mres__cta { display: none }

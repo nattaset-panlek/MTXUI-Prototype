@@ -17,6 +17,43 @@ Repos:
 
 ---
 
+## 2026-12-22: Sponsor Benefit page, no header and no CTA button
+
+What changed: the Sponsor Benefit page hides its header ("Sponsor Benefit") and the CTA button. The hint bar stays: Esc Back, Space Skip, then Space Continue. Other Match Result pages are not changed.
+
+Files: mtx/css/match-result.css (.mres.is-spon .mres__title / .mres__cta), index.html (match-result.css -pg2).
+
+Check: on the sponsor page, header and CTA are display none, and the hints read "Esc Back Space Continue" at the end. Screenshot taken, save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor Benefit line reads "Effect starts tomorrow"
+
+What changed: the line under the completed sponsor card now reads "Challenges complete / Active, effect starts tomorrow". It was "... effect starts after 1 Simulate Day". The CSS still shows it in capitals. The Manager toast and the note text are unchanged.
+
+Files: mtx/js/components/match-result.js, index.html (-pg2).
+
+Check: Sponsor Benefit page, all complete: "CHALLENGES COMPLETE / ACTIVE, EFFECT STARTS TOMORROW". Save restored.
+
+Status: not committed.
+
+## 2026-12-22: Sponsor Benefit is its own Match Result page, always the last one
+
+What changed: the sponsor card is no longer an overlay. It is a normal Match Result page, "Sponsor Benefit" (page key spon). It is always the last page: Fighter Progression > Quests > Style Level Unlocked (when it shows) > Sponsor Benefit.
+- It shows only when this match moved at least one sponsor challenge. Same rule as before.
+- It works like the other pages. First visit: the card rises, flips to the back and the moved challenges count up. All done: it flips back to the Active front with "Challenges complete / Active, effect starts after 1 Simulate Day". A Skip jumps to the end. Then A Continue leaves Match Result with the fade. Esc / B Back goes to the page before it. A revisit shows the end state at once.
+- Page background = the Fighter Progression background, with the focus ring on the card. No dim or blur (it is a page now). The overlay no-input transition and the end-of-Continue trigger are gone.
+- Benefit timing in Manager is unchanged: stage ready, Active on the next Simulate Day.
+
+Files: mtx/js/components/match-result.js (spoPageHtml / spoPageStart / spoPageEnd, pages list, skip), mtx/css/match-result.css (.mres.is-spon, .mres-sp.is-page), index.html (-pg1). Backup: .work/backup/sponsor-benefit-2026-12-22/match-result.pre-page.js and .css.
+
+Check (save restored after):
+- allclear + complete: prog > quest > slvl > spon, title "Sponsor Benefit", Skip then Continue, hints Esc Back / Space Continue. Back goes to slvl, A comes back to spon in the end state, A Continue closes.
+- normal + progress: prog > quest > spon.
+- no progress: prog > quest, no sponsor page.
+
+Status: not committed.
+
 ## 2026-12-22: Random Event pack, file names = event id
 
 The user picked ID only. Files in exports/random-event-cards/webp/ are named EVN_<id>.webp (variants EVN_<id>-<n>.webp), the same names as the prototype art folder. For a short time they were EVN_<id>_<title>.webp; that was reverted the same day. The title of each id is in index.json (art team _index.csv, spelled right). README updated.
