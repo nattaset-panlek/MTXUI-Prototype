@@ -17,6 +17,18 @@ Repos:
 
 ---
 
+## 2026-12-23: Sponsor logos complete, last 3
+
+What changed: Strikesense (SPN_7) and Apex Holdings (SPN_14) get their own logo, and Bronto Protein (SPN_13) changes from the old "Proten" image to the vector logo. All 16 sponsors now have their own logo; no card uses the placeholder.
+Open: the logo reads "STRYK SENSE", the sheet and the card say "Strikesense".
+
+Files: `mtx/assets/svg/sponsor-{strikesense,bronto,apex}.svg`; `LOGOS` in `mtx/js/components/mgmt-card.js`; `index.html` (`?v=`). `sponsor-bronto.webp` stays as the fallback image.
+Packs (outside the repo), 16 logos each, named by sponsor id: `Figma FlowUX Prototype/sponsor-logos-2026-12-23-png.zip` (PNG, transparent, long side 2048 px) and `sponsor-logos-2026-12-23.zip` (SVG).
+Figma: 1484:109329, 1484:109330, 1484:109331. Read only.
+Checks: the three cards rendered in the browser; both zips hold SPN_1 to SPN_16.
+
+Status: not committed.
+
 ## 2026-12-23: Sponsor names and logos from the new sheet
 
 What changed: three sponsors are renamed to match "[MTX] - Ultimate Fight Status - Sponsor (1).csv", and six cards get their own logo.
@@ -79,7 +91,7 @@ What changed: a new document lists every value a player has, on every screen, ov
 
 Files: docs/data-structure/player-data-inventory.md (new). The list of 2026-12-22 (docs/review-2026-12-22/05-player-data-inventory.md) stays as the guide for the Dev "Player data" tab.
 
-Decisions (user, 2026-12-23): only MTX Credit and Tickets are shared by the whole account; Money, R Points, Rank and RP belong to each character (levels, skills, career and items: to confirm); name, AKA, look, equipped cosmetics, emote wheel and Profile page belong to each character; RP, Money, fans, manager, sponsor and calendar are shared by all Tactical Styles; attribute points are one pool for each style; the "R" in tournament prizes is not R Point; R Points come from R Level up, 100 for each level; Tournament data is on hold until the Tournament system is final. They are recorded, with the matching rules from the game wiki, in section 7 of the document.
+Decisions (user, 2026-12-23): only MTX Credit and Tickets are shared by the whole account; everything else belongs to each character, also levels, skills, career and owned items; name, AKA, look, equipped cosmetics, emote wheel and Profile page belong to each character; RP, Money, fans, manager, sponsor and calendar are shared by all Tactical Styles; attribute points are one pool for each style; the "R" in tournament prizes is not R Point; R Points come from R Level up, 100 for each level; Tournament data is on hold until the Tournament system is final. They are recorded, with the matching rules from the game wiki, in section 7 of the document.
 
 Check: made by reading the code; the saved keys were read once in the browser. Every file and line reference points to an existing line, and a random sample was compared with the code. No screen was tested by playing.
 
