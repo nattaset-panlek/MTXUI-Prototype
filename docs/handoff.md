@@ -34,7 +34,7 @@ Pack (outside the repo): `Figma FlowUX Prototype/sponsor-logos-2026-12-23.zip`, 
 Figma: 1511:111908, 1512:111917, 1507:111826, 1510:111854, 1497:111722, 1510:111855. Read only.
 Checks: all six cards rendered in the browser with the right name and logo, no console errors. The data differs from before only in the three names and one quote.
 
-Status: not committed.
+Status: pushed, Nattaset 8002710 + mtxworkingstation 657d1a4 (2026-12-23).
 
 ## 2026-12-23: VFX Perk HUD states, HTML sequence and 440p video (new)
 
