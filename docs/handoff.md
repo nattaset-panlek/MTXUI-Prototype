@@ -27,7 +27,7 @@ Packs (outside the repo), 16 logos each, named by sponsor id: `Figma FlowUX Prot
 Figma: 1484:109329, 1484:109330, 1484:109331. Read only.
 Checks: the three cards rendered in the browser; both zips hold SPN_1 to SPN_16.
 
-Status: not committed.
+Status: pushed, Nattaset 5fd6829 + mtxworkingstation 068e53e (2026-12-23).
 
 ## 2026-12-23: Sponsor names and logos from the new sheet
 
