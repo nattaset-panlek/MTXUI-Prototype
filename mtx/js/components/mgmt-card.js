@@ -41,15 +41,20 @@
   }
   const photoOf = id => { const n = +String(id).replace(/^MGR_/i, ""); return n >= 1 && n <= MGR_PHOTO_COUNT ? `${IMG}managers/MGR_${String(n).padStart(3, "0")}.webp?v=v6` : ""; };   // ?v: art set version (v4 GameStyle 2026-12-14)
   const LOGOS = {
+    SPN_1: SVG + "sponsor-sharkspark.svg",
     SPN_2: SVG + "sponsor-beefybuff.svg",
     SPN_3: SVG + "sponsor-kronix.svg",
     SPN_4: SVG + "sponsor-arken.svg",
-    SPN_5: SVG + "sponsor-primehook.svg",
+    SPN_5: SVG + "sponsor-twinsspecial.svg",
     SPN_6: SVG + "sponsor-stryke.svg",
     SPN_8: SVG + "sponsor-horizon.svg",
+    SPN_9: SVG + "sponsor-superb.svg",
     SPN_10: SVG + "sponsor-vrtx.svg",
+    SPN_11: SVG + "sponsor-crownbrew.svg",
     SPN_12: SVG + "sponsor-thaipride.svg",
     SPN_13: IMG + "sponsor-bronto.webp",
+    SPN_15: SVG + "sponsor-risingwaves.svg",
+    SPN_16: SVG + "sponsor-cryptopulse.svg",
   };
   const PH_PHOTO = IMG + "manager-thanong.webp", PH_LOGO = IMG + "sponsor-bronto.webp";
 

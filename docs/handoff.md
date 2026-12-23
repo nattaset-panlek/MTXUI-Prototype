@@ -17,6 +17,74 @@ Repos:
 
 ---
 
+## 2026-12-23: Sponsor names and logos from the new sheet
+
+What changed: three sponsors are renamed to match "[MTX] - Ultimate Fight Status - Sponsor (1).csv", and six cards get their own logo.
+- SPN_5 Primehook is now Twins Special, new logo.
+- SPN_9 Vogue & Victory is now Superb, new logo, quote "Where the fashion hits you.". The sponsor rows in the Match Result progression sample are renamed too.
+- SPN_11 Crown Couture is now Crown Brew, new logo.
+- New logos: Shark Spark (SPN_1), RisingWaves Exchange (SPN_15), CryptoPulse Pay (SPN_16).
+Not changed: all benefit, level, quest and day values already equal the sheet. The prototype label "Money Gain ... per day" stays; the sheet writes "Money +... per day".
+Still on the Bronto placeholder: Strikesense (SPN_7), Apex Holdings (SPN_14).
+Sheet to fix: the last SPN_9 row (Tier 1) still says "Vogue & Victory". Read as Superb by its No. `card-prototype/convert.mjs` groups by name, so running it on this sheet would split SPN_9 in two.
+
+Files: `mtx/assets/svg/sponsor-{sharkspark,twinsspecial,superb,crownbrew,risingwaves,cryptopulse}.svg`; `LOGOS` in `mtx/js/components/mgmt-card.js`; `mtx/js/components/match-result.js`; `mtx/js/data/mgmt-cards.js` (rebuilt); `index.html` (`?v=`). Outside the repo: `card-prototype/data/sponsors.json`. `sponsor-primehook.svg` is no longer used and is kept.
+Rebuild: `node tools/build-mgmt-cards.mjs`
+Pack (outside the repo): `Figma FlowUX Prototype/sponsor-logos-2026-12-23.zip`, 14 logos named by sponsor id. 13 SVG; Bronto is a PNG at 646x320 because its source is a raster.
+Figma: 1511:111908, 1512:111917, 1507:111826, 1510:111854, 1497:111722, 1510:111855. Read only.
+Checks: all six cards rendered in the browser with the right name and logo, no console errors. The data differs from before only in the three names and one quote.
+
+Status: not committed.
+
+## 2026-12-23: VFX Perk HUD states, HTML sequence and 440p video (new)
+
+What changed: a new sequence shows how the three perk states move in the player HUD. 22.13 s, plays, replays and scrubs. No prototype code changed.
+- Debuff: the red ring drains clockwise from 12 o'clock, 4 s. The grey base ring stays.
+- perk_Duration: starts bright, the dark shade grows clockwise from 12 o'clock until the icon is fully dark, 5 s. The user inverted this on 2026-12-23 (it was dark to bright). The Figma still has its open slice right of 12 o'clock; in this motion the last open slice is left of 12.
+- perk_active_Instance: pops up 0.28 s, holds 1.2 s, fades out 0.45 s.
+- Debuff icon updated the same day to the user's edited Figma art (vector 1495:111634, replaces the cracked torso and red arrows). New `art/debuff-base.svg`. In `index.html` the grey ring is also drawn above the icon, so the glove tip stays under the ring after the red drains (in Figma the grey ring is below the icon).
+- Opens on the Figma still, zooms to each state, closes with all three running in the HUD.
+
+Files: `transitions/vfx-perk-hud-states/index.html`, `transitions/vfx-perk-hud-states/art/` (Figma exports). Uses `transitions/seq-kit/`.
+Figma: group 1493:111587 (Debuff 1493:111548, perk_Duration 1493:111556, perk_active_Instance 1493:111566). Read only.
+
+Open: http://localhost:8765/transitions/vfx-perk-hud-states/. Times are constants under "TUNE HERE" in `index.html`.
+
+For another team: `transitions/vfx-perk-hud-states/perk-hud-states_standalone.html` is one file with the art and player inside. It opens by double click, no server or internet needed.
+
+Rebuild: after editing `index.html`, run `node make-standalone.mjs` in that folder and record the video again.
+
+Video: `transitions/vfx-perk-hud-states/vfx-perk-hud-states_440p.mp4`, 782 x 440, 60 fps, 22.13 s, H.264, no sound. Recorded with `tools/seq-record/record.mjs` using deviceScaleFactor 440/1080 (the page is fixed at 1920 x 1080, so `--w` and `--h` alone would crop it).
+
+Status: not committed.
+
+## 2026-12-23: Transition studies, handoff and how-to docs (docs and tools only)
+
+What changed:
+- `docs/TRANSITION-HANDOFF.md`: state of TR 07 and Studies A to D, the V1 Base pick for Study D, Figma nodes, open points.
+- `docs/TRANSITION-KNOWLEDGE.md`: how to build a transition, recipes, render steps, problems and fixes, what the user likes. Written for reuse in another project.
+- `transitions/seq-kit/template.html`: small working starter page.
+- `transitions/tr-study-slab-glitch/make-variants.mjs`: rebuilds V2 to V6 from `index.html`.
+- Outside this repo: `tools/seq-record/` (video recorder, moved out of a temp folder).
+
+No sequence or prototype page changed. Checked on 8765: TR 07, Studies A to D and the template play through without script errors.
+
+Rebuild: none.
+
+Status: not committed.
+
+## 2026-12-23: Player data inventory (new doc, before the Data Structure)
+
+What changed: a new document lists every value a player has, on every screen, overlay and component. For each value: meaning, type, example, range, where it shows, what changes it, where it lives, and whether it must be saved. It also lists duplicates and conflicts, sample numbers, every storage key, a coverage list and questions for the design. No prototype code changed. It is an inventory only, with no schema.
+
+Files: docs/data-structure/player-data-inventory.md (new). The list of 2026-12-22 (docs/review-2026-12-22/05-player-data-inventory.md) stays as the guide for the Dev "Player data" tab.
+
+Decisions (user, 2026-12-23): only MTX Credit and Tickets are shared by the whole account; Money, R Points, Rank and RP belong to each character (levels, skills, career and items: to confirm); name, AKA, look, equipped cosmetics, emote wheel and Profile page belong to each character; RP, Money, fans, manager, sponsor and calendar are shared by all Tactical Styles; attribute points are one pool for each style; the "R" in tournament prizes is not R Point; R Points come from R Level up, 100 for each level; Tournament data is on hold until the Tournament system is final. They are recorded, with the matching rules from the game wiki, in section 7 of the document.
+
+Check: made by reading the code; the saved keys were read once in the browser. Every file and line reference points to an existing line, and a random sample was compared with the code. No screen was tested by playing.
+
+Status: not committed.
+
 ## 2026-12-22: E / S / R level XP from LegacyCoreLevel.csv, Fighter Progression bar per level from 0
 
 What changed:

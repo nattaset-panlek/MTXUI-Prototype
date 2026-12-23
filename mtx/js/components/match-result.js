@@ -13,17 +13,17 @@
 (function () {
   const RP_TOTAL = 17, RANK = { name: "National Tournament 4", lo: 600, hi: 700, from: 640, next: "NT3" };
   // fight sample: win by KO, R2 1:45 (285 s in the ring), 1 knockdown
-  // Fighter Progression sample (Figma v2 scenario: manager Master Fon, sponsor Vogue & Victory T5, 4 active events + overflow rows)
+  // Fighter Progression sample (Figma v2 scenario: manager Master Fon, sponsor Superb T5, 4 active events + overflow rows)
   // rows: [source, name, % effect, time left, XP]; bar range lo..hi, from = value before the fight
   const MF = 'Nichaphat "Master Fon" Wonganan';
   const PROG = {
-    e: { c: "#ff0027", k: "EXP", lo: 2000, hi: 5200, from: 3200, rows: [["Manager", MF, 35, "Hired", 410], ["Sponsor", "Vogue & Victory", 25, "Signed", 293],
+    e: { c: "#ff0027", k: "EXP", lo: 2000, hi: 5200, from: 3200, rows: [["Manager", MF, 35, "Hired", 410], ["Sponsor", "Superb", 25, "Signed", 293],
       ["Event", "Isolation Retreat", 15, "3 days", 176], ["Event", "Court the Press Aggressively", -9, "2 days", -105], ["Event", "Overhaul the Coaching Staff", -8, "1 day", -94],
       ["Event", "Returning Member", 8, "4 days", 94], ["Event", "Olympic Federation Partnership", 8, "4 days", 94], ["Event", "Head Trainer Poached", -9, "2 days", -105],
       ["Event", "Coaching License Lapsed", -8, "1 day", -94]] },
-    s: { c: "#6100ff", k: "SXP", lo: 2000, hi: 5200, from: 3000, rows: [["Manager", MF, -10, "Hired", -65], ["Sponsor", "Vogue & Victory", 25, "Signed", 163],
+    s: { c: "#6100ff", k: "SXP", lo: 2000, hi: 5200, from: 3000, rows: [["Manager", MF, -10, "Hired", -65], ["Sponsor", "Superb", 25, "Signed", 163],
       ["Event", "Overhaul the Coaching Staff", 18, "1 day", 117], ["Event", "Isolation Retreat", 12, "3 days", 78], ["Event", "Social Media Feud", -10, "1 day", -65]] },
-    r: { c: "#f5e5b5", k: "RXP", lo: 2000, hi: 5200, from: 3100, rows: [["Sponsor", "Vogue & Victory", 28, "Signed", 168], ["Event", "Social Media Feud", 14, "1 day", 84],
+    r: { c: "#f5e5b5", k: "RXP", lo: 2000, hi: 5200, from: 3100, rows: [["Sponsor", "Superb", 28, "Signed", 168], ["Event", "Social Media Feud", 14, "1 day", 84],
       ["Event", "Court the Press Aggressively", 10, "2 days", 60], ["Event", "Isolation Retreat", -10, "3 days", -60]] },
   };
   const TR = ["e", "s", "r"];
